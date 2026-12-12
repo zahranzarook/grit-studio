@@ -1,0 +1,203 @@
+#!/bin/bash
+# Builds gritcut's release zip for one platform, from the repository root.
+#
+#   setup/build_release --target aarch64-apple-darwin      (macOS, Apple Silicon; run on macOS 14)
+#   setup/build_release --target x86_64-apple-darwin       (macOS, Intel; run on an Intel Mac, macos-15-intel)
+#   setup/build_release --target x86_64-pc-windows-msvc    (Windows, x86_64; run in bash on Windows)
+#   setup/build_release --target x86_64-unknown-linux-gnu  (Linux, x86_64; run on Ubuntu 22.04)
+#
+# The steps are the former release workflow's build job, in its order: the minimum
+# macOS, the interface, the frozen engine, gritcut's LGPL ffmpeg, the app, the zip
+# in release-dist/, and on macOS a check of the app as a person downloads it.
+#
+# This repository builds nothing itself: nodemode-dev/formcompiler runs this script
+# for each platform from a compile_vX.Y.Z branch and opens the draft release.
+#
+# Why Ubuntu 22.04: the AppImage then runs on glibc 2.35 and newer.
+# Intel Macs build natively on an Intel runner; setup/build_macos_app --intel also builds one on any Mac.
+# macOS: when formcompiler has the Apple identity (APPLE_SIGNING_IDENTITY, with
+# APPLE_ID, APPLE_PASSWORD and APPLE_TEAM_ID), the app is Developer ID signed with
+# hardened runtime and src-tauri/entitlements.plist, and notarized and stapled by
+# Tauri; the entitlements turn library validation off, so the one-file engine
+# still loads its own libraries and OpenH264 still loads Cisco's. Without it the
+# app is signed ad hoc (tauri.conf.json: signingIdentity "-", hardened runtime
+# off), which needs no Apple account: without a seal macOS calls a downloaded copy
+# damaged, with no way to open it, and the release notes say how to open it the
+# first time.
+# Windows: formcompiler signs the app, the engine sidecar and the installer
+# through the tauri.windows.conf.json it writes before the build; nothing here
+# signs Windows files.
+#
+# The caller provides (formerly actions): Python 3.12 (python on PATH), Node 20
+# with npm, a Rust toolchain with the target installed, and on Linux the apt
+# packages libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev
+# librsvg2-dev patchelf file. Network access to the gritstudio-binaries release,
+# where the LGPL ffmpeg comes from.
+set -euo pipefail
+
+say() { printf '\n== %s ==\n' "$1"; }
+
+TARGET=
+case "${1:-}" in
+  --target) TARGET="${2:-}" ;;
+esac
+case "$TARGET" in
+  aarch64-apple-darwin) BUNDLES="--bundles app" ;;
+  x86_64-apple-darwin) BUNDLES="--bundles app" ;;
+  x86_64-pc-windows-msvc) BUNDLES="--bundles nsis" ;;
+  x86_64-unknown-linux-gnu) BUNDLES="--bundles appimage,deb" ;;
+  *) echo "usage: setup/build_release --target aarch64-apple-darwin|x86_64-apple-darwin|x86_64-pc-windows-msvc|x86_64-unknown-linux-gnu"; exit 1 ;;
+esac
+
+cd "$(dirname "$0")/.."
+
+case "$(uname -s)" in
+  Darwin) RUNNER_OS=macOS ;;
+  Linux) RUNNER_OS=Linux ;;
+  *) RUNNER_OS=Windows ;;
+esac
+
+if [ "$RUNNER_OS" = macOS ]; then
+  say "the minimum macOS"
+  MACOSX_DEPLOYMENT_TARGET=$(python -c "import json; print(json.load(open('src-tauri/tauri.conf.json'))['bundle']['macOS']['minimumSystemVersion'])")
+  export MACOSX_DEPLOYMENT_TARGET
+fi
+
+# The interface is built first because the frozen engine carries it.
+say "build the interface"
+(
+  cd frontend
+  npm ci
+  npm run build
+)
+
+# The Rust kernels go into the engine, and an engine without them is refused,
+# as setup/build_macos_app does. PyPI's OpenCV brings its own FFmpeg, which
+# freeze.py refuses, so prepare_cv.py rebuilds it first.
+say "freeze the engine"
+(
+  cd backend
+  python -m pip install -r requirements.txt pyinstaller "maturin==1.15.0"
+  # PyAV rebuilt against an LGPL FFmpeg; freeze.py refuses the binary wheel's GPL x264 and x265
+  if [ "$RUNNER_OS" = Windows ]; then
+    cmd //c "..\\setup\\build_lgpl_av.bat $(cygpath -w "$(command -v python)")"
+  else
+    ../setup/build_lgpl_av "$(command -v python)"
+  fi
+  python -m maturin build --release --manifest-path native/Cargo.toml --target "$TARGET" --features gpu --out native-dist
+  python -m pip install --force-reinstall --no-deps native-dist/*.whl
+  python -c "import gritcut_native; print('kernels load:', gritcut_native.__file__)"
+  # the executor every speed reading used (GpuFrame exists only with --features gpu): a release without it is refused
+  python -c "import gritcut_native, sys; sys.exit(0 if hasattr(gritcut_native, 'GpuFrame') else 'the Rust kernels were built without the GPU executor')"
+  # the plugin host runs CLAP and VST3 plugins in a process of its own; freeze.py puts it in the engine
+  cargo build --release --manifest-path native/Cargo.toml -p gritcut-plughost --target "$TARGET"
+  export GRITCUT_PLUGHOST="native/target/$TARGET/release/gritcut-plughost$([ "$RUNNER_OS" = Windows ] && echo .exe)"
+  python prepare_cv.py
+  python freeze.py --onefile
+  suffix=""
+  if [ "$RUNNER_OS" = "Windows" ]; then suffix=".exe"; fi
+  # The self-check's verdict and its output, shown even when it fails: a failure used to stop the build here silently.
+  rc=0
+  check=$(./dist/gritcut-engine$suffix --selfcheck) || rc=$?
+  echo "$check"
+  if [ "$rc" -ne 0 ]; then
+    echo "the frozen engine's self-check exited $rc (above: its report; 137 or 9 means the system killed it)"
+    if [ "$RUNNER_OS" = macOS ]; then file "./dist/gritcut-engine$suffix"; codesign -dv "./dist/gritcut-engine$suffix" 2>&1 | head -8 || true; fi
+    exit 1
+  fi
+  case "$check" in *'"native_kernels": true'*) ;; *) echo "the engine was frozen without gritcut's Rust kernels"; exit 1 ;; esac
+  # Windows: PyAV built from source loads FFmpeg's DLLs from beside it; an engine frozen without PyAV is refused
+  if [ "$RUNNER_OS" = Windows ]; then
+    case "$check" in *'"pyav": "'*) ;; *) echo "the engine was frozen without PyAV"; exit 1 ;; esac
+  fi
+  mkdir -p ../src-tauri/binaries
+  cp "dist/gritcut-engine$suffix" "../src-tauri/binaries/gritcut-engine-$TARGET$suffix"
+)
+
+# gritcut's LGPL ffmpeg from the gritstudio-binaries release, every file checked
+# against the record by the code the app's first-run fetch uses.
+say "bundle ffmpeg"
+python setup/bundle_ffmpeg.py --target "$TARGET"
+
+say "build the app"
+# With formcompiler's Developer ID (APPLE_SIGNING_IDENTITY, in a keychain on the
+# search list), Tauri signs gritcut and the engine sidecar with hardened runtime
+# and src-tauri/entitlements.plist, and notarizes when APPLE_ID, APPLE_PASSWORD
+# and APPLE_TEAM_ID are set. It does not sign resources, so the ffmpeg programs
+# and libraries are signed here first, libraries before the programs that load
+# them. Without the identity nothing changes: ad hoc, no hardened runtime.
+HARDENED=
+if [ "$RUNNER_OS" = macOS ] && [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
+  say "sign the bundled ffmpeg with the Developer ID"
+  entitlements="$PWD/src-tauri/entitlements.plist"
+  find src-tauri/ffmpeg -type f -name '*.dylib' -print0 | while IFS= read -r -d '' lib; do
+    codesign --force --timestamp --options runtime --sign "$APPLE_SIGNING_IDENTITY" "$lib"
+  done
+  find src-tauri/ffmpeg -type f ! -name '*.dylib' -print0 | while IFS= read -r -d '' program; do
+    if file -b "$program" | grep -q Mach-O; then
+      codesign --force --timestamp --options runtime --entitlements "$entitlements" --sign "$APPLE_SIGNING_IDENTITY" "$program"
+    fi
+  done
+  find src-tauri/ffmpeg -type f -print0 | while IFS= read -r -d '' part; do
+    if file -b "$part" | grep -q Mach-O; then codesign --verify --strict "$part"; fi
+  done
+  HARDENED='{"bundle":{"macOS":{"hardenedRuntime":true}}}'
+fi
+# linuxdeploy is an AppImage; extracting it lets it run without FUSE.
+# FORMCOMPILER_CONFIG_ARG is formcompiler's --config file (updater settings, or
+# the ad hoc identity on macOS when it has no Apple identity), empty otherwise.
+# shellcheck disable=SC2086
+APPIMAGE_EXTRACT_AND_RUN=1 npx --yes @tauri-apps/cli@2 build --target "$TARGET" $BUNDLES ${FORMCOMPILER_CONFIG_ARG:-} ${HARDENED:+--config "$HARDENED"}
+
+# Tauri staples once, right after Apple accepts the notarization, and goes on if
+# the ticket is not served yet (Apple's ticket service can lag the acceptance by
+# minutes): the app then ships unstapled and the seal check below fails. Staple
+# here until stapler validate passes, before the app is zipped.
+if [ "$RUNNER_OS" = macOS ] && [ -n "${APPLE_SIGNING_IDENTITY:-}" ] && [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
+  say "staple the notarization ticket"
+  built="src-tauri/target/$TARGET/release/bundle/macos/$(python -c 'import json; print(json.load(open("src-tauri/tauri.conf.json"))["productName"])').app"
+  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    if xcrun stapler validate "$built" >/dev/null 2>&1 || { xcrun stapler staple "$built" && xcrun stapler validate "$built"; }; then
+      echo "stapled (attempt $attempt)"
+      break
+    fi
+    if [ "$attempt" = 10 ]; then echo "Apple did not serve the notarization ticket for $built after 10 attempts"; exit 1; fi
+    sleep 30
+  done
+fi
+
+say "package the zip"
+python setup/package_release.py --target "$TARGET"
+# Windows ships the NSIS installer beside the portable zip; a build without it stops here.
+if [ "$RUNNER_OS" = Windows ] && ! ls release-dist/gritcut-*-windows-*-setup.exe >/dev/null 2>&1; then
+  echo "the NSIS installer was not built"
+  exit 1
+fi
+
+# The app as a person gets it: unzipped from the release zip, then checked
+# as Gatekeeper checks it. A signature that does not seal the bundle is what
+# macOS reports as damaged, so it stops the release here.
+if [ "$RUNNER_OS" = macOS ]; then
+  say "the downloaded macOS app is sealed"
+  unpacked=$(mktemp -d)
+  ditto -x -k release-dist/*.zip "$unpacked"
+  app="$unpacked/$(python -c 'import json; print(json.load(open("src-tauri/tauri.conf.json"))["productName"])').app"
+  codesign --verify --deep --strict --verbose=2 "$app"
+  if [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
+    # Developer ID: the app and the engine carry the identity's team and hardened runtime.
+    for code in "$app" "$app/Contents/MacOS/gritcut-engine"; do
+      details=$(codesign -dv --verbose=4 "$code" 2>&1)
+      echo "$details" >&2
+      case "$details" in *"Authority=Developer ID Application:"*) ;; *) echo "$code is not signed with a Developer ID"; exit 1 ;; esac
+      case "$details" in *"TeamIdentifier=not set"*) echo "$code has no team identifier"; exit 1 ;; esac
+      case "$details" in *"(runtime)"*) ;; *) echo "$code was signed without hardened runtime"; exit 1 ;; esac
+    done
+    if [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
+      xcrun stapler validate "$app"
+      spctl --assess --type execute --verbose=2 "$app"
+    fi
+  else
+    codesign -dv "$app" 2>&1 | tee /dev/stderr | grep -q "Signature=adhoc"
+  fi
+  codesign --verify --strict "$app/Contents/MacOS/gritcut-engine"
+fi

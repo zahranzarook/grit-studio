@@ -1,0 +1,298 @@
+/* The Device section (ui/device-inspector.ts): finish swatches. Rows use the inspector's own prop-row styles. */
+
+.device-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.device-swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--edge-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.device-section select[data-dev-source] {
+  width: 100%;
+  min-width: 0;
+  max-width: 150px;
+}
+
+.device-section select[data-dev-fit] {
+  width: 76px;
+}
+
+/* the library's Devices tab (ui/devices-view.ts) */
+.devices-view {
+  padding: 4px 10px 12px;
+  overflow-y: auto;
+}
+
+.devices-hint {
+  margin: 6px 2px 10px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.devices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.device-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 6px 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-l);
+  background: var(--panel-raised, var(--float));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-card:hover,
+.device-card:focus-visible {
+  border-color: var(--cue);
+  box-shadow: 0 0 0 2px var(--cue-wash);
+}
+
+.device-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: var(--radius-m);
+  background: radial-gradient(circle at 50% 40%, var(--edge) 0%, transparent 75%);
+}
+
+.device-name,
+.device-style {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.device-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.device-style {
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+/* the library's Pro tab (ui/pro-view.ts): source monitor, three-point editing, lift and extract */
+.pro-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 10px 12px;
+  overflow-y: auto;
+}
+
+.pro-head {
+  margin-top: 4px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pro-pick {
+  width: 100%;
+}
+
+.pro-monitor {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-m);
+  background: #000;
+}
+
+.pro-monitor video,
+.pro-monitor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pro-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+.pro-scrub {
+  width: 100%;
+  accent-color: var(--cue);
+}
+
+.pro-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 16px;
+  font-size: 11px;
+}
+
+.pro-time {
+  color: var(--ink);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+.pro-marks {
+  color: var(--ink-faint);
+  font-family: var(--mono, ui-monospace, monospace);
+  text-align: right;
+}
+
+.pro-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pro-trim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.pro-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.pro-keys li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pro-keys kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-s, 4px);
+  background: var(--panel-raised, var(--float));
+  color: var(--ink);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pro-report {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+.pro-report:empty {
+  display: none;
+}
+
+.pro-report .is-done {
+  margin-left: -14px;
+  color: var(--ink);
+  list-style: none;
+}
+
+.pro-status {
+  min-height: 14px;
+  margin: 0 0 var(--space-1);
+  color: var(--cue);
+  font-size: 11px;
+}
+
+.pro-buttons button {
+  padding: 5px 10px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-m);
+  background: var(--panel-raised, var(--float));
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pro-buttons button:hover,
+.pro-buttons button:focus-visible {
+  border-color: var(--cue);
+  box-shadow: 0 0 0 2px var(--cue-wash);
+}
+
+/* the guided tour (ui/tour.ts): a ring around the control in question and a card beside it */
+.tour-ring {
+  position: fixed;
+  z-index: var(--z-overlay);
+  border: 2px solid var(--cue);
+  border-radius: var(--radius-m);
+  box-shadow: 0 0 0 4px var(--cue-wash);
+  pointer-events: none;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: var(--z-overlay);
+  width: min(300px, calc(100vw - 16px));
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-l);
+  background: var(--float);
+  color: var(--ink);
+  box-shadow: 0 8px 24px var(--veil);
+}
+
+.tour-count {
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+.tour-title {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.tour-body {
+  margin: 6px 0 10px;
+  color: var(--ink-soft);
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.device-swatch.is-on {
+  border-color: var(--cue);
+  box-shadow: 0 0 0 2px var(--cue-wash);
+}

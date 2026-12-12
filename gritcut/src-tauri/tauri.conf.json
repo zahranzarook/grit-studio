@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritCut",
+  "version": "2.36.0",
+  "identifier": "io.grittech.gritcut",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritCut",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Video",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 NodeAgentc, Inc. Modifications copyright 2026 GRIT Technologies FZE LLC. Apache-2.0",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/icon.png"],
+    "externalBin": ["binaries/gritcut-engine"],
+    "resources": { "ffmpeg/": "ffmpeg/", "../LICENSE": "LICENSE", "../NOTICE": "NOTICE", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt", "../.docs/wiki/Licences.md": "Licences.md" },
+    "linux": {
+      "deb": {
+        "recommends": ["gstreamer1.0-plugins-base", "gstreamer1.0-plugins-good", "gstreamer1.0-libav"]
+      },
+      "rpm": {
+        "recommends": ["gstreamer1-plugins-base", "gstreamer1-plugins-good"]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false,
+      "entitlements": "./entitlements.plist"
+    }
+  }
+}

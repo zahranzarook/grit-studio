@@ -1,0 +1,303 @@
+name: checks
+
+# Every change to main is checked on all three platforms: the interface builds
+# and type-checks, the engine passes its lint and its full test suite, and the
+# desktop shell compiles and is formatted.
+#
+# Only main and compile_v* branches are checked: pushes to them, and pull requests
+# into main. A compile_vX.Y.Z branch is cut from a release commit for
+# nodemode-dev/formcompiler to build. Other branches run nothing until they are
+# proposed for main. A push to main that touches only
+# documentation skips the run; the Markdown under .claude is generated from the
+# code and held by the tests, so a change there still runs. Pull requests always
+# run, whatever they touch, because a ruleset that requires these checks would
+# otherwise wait forever on a pull request that changes only documentation.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'compile_v*']
+    paths:
+      - "**"
+      - "!**/*.md"
+      - ".claude/**"
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: interface (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      # onnxruntime-node fetches CUDA binaries from nuget on Linux; nothing here
+      # loads them, and that download timing out failed npm ci.
+      - run: npm ci
+        working-directory: frontend
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - name: audit
+        run: npm audit --audit-level=low
+        working-directory: frontend
+      - name: type-check
+        run: npx tsc --noEmit
+        working-directory: frontend
+      - name: build
+        run: npm run build
+        working-directory: frontend
+      - name: locale key counts match
+        shell: bash
+        run: |
+          cd frontend/src/i18n
+          for f in es de; do
+            a=$(node -e "console.log(Object.keys(require('./en.json')).length)")
+            b=$(node -e "console.log(Object.keys(require('./$f.json')).length)")
+            [ "$a" = "$b" ] || { echo "en has $a keys, $f has $b"; exit 1; }
+          done
+      - name: the language pack has no blank rows
+        shell: bash
+        run: |
+          cd frontend/src/i18n
+          node -e "
+            const s = require('fs').readFileSync('language-pack.ts','utf8');
+            const table = s.split('\`')[1].split('\n').filter(Boolean);
+            const bad = table.filter(l => l.split('|').length !== 10);
+            if (bad.length) { console.error('rows with the wrong column count:', bad.length); process.exit(1); }
+          "
+
+  engine:
+    name: engine (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # Pinned on purpose. Installing the newest ruff on every run means a rule
+      # added upstream fails a push that changed nothing here, which is how
+      # these checks first went red.
+      - name: tools, at fixed versions
+        run: python -m pip install --upgrade pip && python -m pip install "ruff==0.16.8" "pytest==8.3.4"
+      - name: engine dependencies
+        run: pip install -r backend/requirements.txt
+      # The Rust kernels, checked and built, so their tests run here rather than skip.
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: native kernels
+        shell: bash
+        working-directory: backend/native
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --release -- -D warnings
+          python -m pip install "maturin==1.15.0"
+          maturin build --release --out ../../native-dist
+          python -m pip install ../../native-dist/*.whl
+      - name: compile
+        run: python -m compileall -q backend/app mcp
+      - name: lint
+        run: ruff check backend/app mcp setup tests
+      - name: format
+        run: ruff format --check backend/app mcp setup tests
+      # The sturdiest thing about gritcut is that preview and export go through
+      # one renderer, and it is the easiest thing to lose quietly. These are
+      # output checks, not tests of how anything is written: fixed projects
+      # built from generated content only, so they render the same anywhere.
+      # Golden frames compare exact pixels, and text is rasterised differently by
+      # every platform's font stack, so the same correct render hashes
+      # differently on macOS and Windows. They are pinned on one platform on
+      # purpose: the check is for a change in our code, not in someone's
+      # freetype build. The parity check inside it is platform-independent and
+      # runs here too.
+      # The suite runs everywhere, because it is the part that has to hold on
+      # every platform. Only the pixel-exact checks below are pinned to one.
+      # The tests make and read media by running ffmpeg, and no runner has it
+      # installed: a release build carries gritcut's own and the engine finds it,
+      # but the tests call ffmpeg by name. Without it, every test that makes a
+      # clip failed on all three runners. Linux keeps the ffmpeg and fonts the
+      # golden frames below were pinned against.
+      - name: ffmpeg for the tests (Linux, with the fonts the golden frames use)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: ffmpeg for the tests (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: ffmpeg for the tests (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: tests
+        run: python -m pytest tests -q
+      # THIRD-PARTY-NOTICES.txt must list every Python package, npm package in the window, crate and binary that
+      # ships, with its licence text; setup/notices.py regenerates it.
+      - name: third-party notices cover what ships
+        run: python setup/notices.py --check
+
+      - name: golden frames, and preview against export
+        if: matrix.os == 'ubuntu-latest'
+        run: python setup/golden_frames.py
+
+      # An export can finish and still produce a file of the wrong size, length
+      # or codec, and an RPC reply can succeed while a renamed field breaks
+      # every caller. Both are read back rather than assumed.
+      - name: exports read back with ffprobe, and the RPC contract
+        if: matrix.os == 'ubuntu-latest' || matrix.os == 'windows-latest'
+        run: python setup/output_checks.py
+
+      # The Windows build has never had a machine of its own. The runner opens
+      # the engine headless, exports the demo through the read-back checks
+      # above, and runs the frame-rate bench on whatever adapter the runner
+      # offers (a software one; the lines are for the record, and the bench
+      # refuses to run without any adapter rather than print a false reading).
+      - name: frame-rate bench on this runner
+        if: matrix.os == 'windows-latest' || matrix.os == 'macos-latest'
+        shell: bash
+        env:
+          GRITCUT_NO_WARM: "1"
+          GRITCUT_DATA_DIR: ${{ runner.temp }}/gritcut-bench-data
+        run: |
+          cd backend
+          python -c "from app.bench import _demo_project" 2>/dev/null || true
+          python -m app.bench --frames 12 --width 640 --record ../bench-${{ matrix.os }}.json || echo "bench: no adapter on this runner, refused as designed"
+      - name: the perf table
+        if: matrix.os == 'windows-latest' || matrix.os == 'macos-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.os }}
+          path: bench-${{ matrix.os }}.json
+          if-no-files-found: ignore
+
+      # bash on every runner: Windows would run this under PowerShell, which
+      # cannot read the heredoc.
+      - name: the engine imports and its routes mount once
+        shell: bash
+        env:
+          GRITCUT_DATA_DIR: ${{ runner.temp }}/gritcut-routes-data
+        run: |
+          python - <<'PY'
+          import sys, collections
+          sys.path.insert(0, "backend")
+          from app.main import app
+          paths = [f"{m}:{r.path}" for r in app.routes for m in getattr(r, "methods", {"GET"})]
+          repeated = [p for p, n in collections.Counter(paths).items() if n > 1]
+          assert not repeated, f"routes mounted more than once: {repeated}"
+          print(len(paths), "routes, none repeated")
+          PY
+
+  # The built window, opened in Chromium at 4x CPU slowdown on a slow network
+  # against an engine with an empty data folder: no layout shift, no console
+  # error, no failed request and none refused by the guard (family test F7).
+  # Linux only; the engine job above already covers the three platforms.
+  window:
+    name: window smoke (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: build the window
+        working-directory: frontend
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+        run: |
+          npm ci
+          npm run build
+      - name: engine, pytest and Playwright
+        run: |
+          pip install -r backend/requirements.txt playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: window smoke (F7)
+        run: python -m pytest frontend/tests/window -q -p no:cacheprovider
+
+  shell:
+    name: desktop shell
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: system libraries for tauri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+      # Tauri validates externalBin when the crate is compiled, and the frozen
+      # engine is produced by the release workflow rather than this one. A check
+      # job that had to freeze Python to compile Rust would take twenty minutes
+      # to tell us about a syntax error, so a stub stands in for the sidecar.
+      # It is named for the host triple, which is what tauri looks for, and it
+      # never leaves the runner.
+      - name: stub the engine sidecar so the shell can compile
+        run: |
+          triple=$(rustc -vV | awk '/^host:/ {print $2}')
+          mkdir -p src-tauri/binaries
+          printf '#!/bin/sh\necho "stub for cargo check"\n' > "src-tauri/binaries/gritcut-engine-$triple"
+          chmod +x "src-tauri/binaries/gritcut-engine-$triple"
+          echo "stubbed gritcut-engine-$triple"
+      # tauri::generate_context! also reads the built interface (frontendDist,
+      # ../frontend/dist) when the crate compiles, and this job does not build
+      # it, so cargo check stopped there before compiling any Rust. A one-page
+      # stand-in is enough to compile; it never leaves the runner either.
+      - name: stub the built interface so the shell can compile
+        run: mkdir -p frontend/dist && printf '<!doctype html><title>gritcut</title>\n' > frontend/dist/index.html
+      - run: cargo check --manifest-path src-tauri/Cargo.toml
+      # Clippy reports rather than blocks until it has been seen to pass once on
+      # a real runner; promoting it to -D warnings before that would fail every
+      # push for warnings nobody has read.
+      - name: clippy
+        continue-on-error: true
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets
+      # Blocking: it failed unseen behind continue-on-error until 1.41.1. Clippy
+      # stays advisory, since each Rust release can add lints.
+      - name: rust formatting
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check

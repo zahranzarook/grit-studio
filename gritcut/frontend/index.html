@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GritCut</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <style>html[data-oled] { background: #000000; }</style>
+    <script>
+      // Pre-paint appearance. Runs before the first paint and before any module
+      // loads, so a stored profile or accent is never visible as a change. The
+      // derived accent values were computed when the accent was chosen, so this
+      // applies them verbatim rather than repeating that arithmetic here.
+      (function () {
+        try {
+          var raw = localStorage.getItem("gritcut.appearance");
+          if (!raw) {
+            document.documentElement.dataset.theme = "grit-matte";
+            return;
+          }
+          var saved = JSON.parse(raw);
+          // The direction is set before the first paint too, so an RTL language
+          // never shows a frame of the interface the wrong way round.
+          try {
+            var lang = localStorage.getItem("gritcut.locale") || "";
+            var rtl = ["ar","he","fa","ur","yi","dv","ps"].indexOf(lang.split("-")[0]) >= 0;
+            document.documentElement.dir = rtl ? "rtl" : "ltr";
+            if (lang) document.documentElement.lang = lang;
+          } catch (e) {}
+          if (saved && typeof saved.theme === "string") {
+            // P5: Automatic resolves here too, so following the OS is applied
+            // before the first paint rather than after the module loads.
+            // Studio became the default in 2.9.1: a store from before it moves gritcut Dark to Studio, as appearance.ts does.
+            var moved = function (id) { return saved.family !== 1 && id === "gritcut-dark" ? "studio" : id; };
+            var theme = moved(saved.theme);
+            if (theme === "automatic") {
+              var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+              theme = dark ? (moved(saved.dark) || "grit-matte") : (saved.light || "grit-light");
+            }
+            document.documentElement.dataset.theme = theme;
+            if ({ "amoled": 1, "grit-black": 1 }[theme]) document.documentElement.setAttribute("data-oled", "");
+          }
+          if (saved && saved.derived) {
+            for (var name in saved.derived) document.documentElement.style.setProperty(name, saved.derived[name]);
+          }
+        } catch (error) {
+          // A blocked store leaves the default profile in place, which is fine.
+        }
+      })();
+      (function () {
+        try {
+          if (window.__TAURI_INTERNALS__) return;
+          var scale = Number(localStorage.getItem("gritstudio.uiScale"));
+          if (scale >= 0.5 && scale <= 2 && scale !== 1) document.documentElement.style.setProperty("zoom", String(Math.round(scale * 100) / 100));
+        } catch (error) {}
+      })();
+      // The terminal panel's row or column is reserved before the first paint from gritcut.dock, with the limits dock-adapter.ts gives the panel.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var dock = JSON.parse(localStorage.getItem("gritcut.dock") || "{}") || {};
+          var wide = Math.min(window.innerWidth * 0.4, window.innerWidth - 940);
+          var tall = Math.min(window.innerHeight * 0.45, window.innerHeight - 440);
+          var w = Math.round(Math.max(320, Math.min(wide, typeof dock.w === "number" ? dock.w : 400)));
+          var h = Math.round(Math.max(120, Math.min(tall, typeof dock.h === "number" ? dock.h : 260)));
+          var small = window.matchMedia && window.matchMedia("(max-width: 940px), (max-height: 500px)").matches;
+          root.setAttribute("data-ft-dock", dock.open === true ? "open" : "closed");
+          root.setAttribute("data-ft-dock-side", dock.side === "right" && !small && wide >= 320 ? "right" : "bottom");
+          root.setAttribute("data-ft-dock-h", String(h));
+          root.setAttribute("data-ft-dock-w", String(w));
+          root.style.setProperty("--ft-dock-size", h + "px");
+          root.style.setProperty("--ft-dock-wsize", w + "px");
+        } catch (error) {
+          // Without the store the panel starts closed.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

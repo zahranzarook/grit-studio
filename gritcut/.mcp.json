@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritcut": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritcut",
+      "args": ["mcp"]
+    }
+  }
+}

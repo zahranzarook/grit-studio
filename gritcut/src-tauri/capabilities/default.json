@@ -1,0 +1,19 @@
+{
+  "identifier": "default",
+  "windows": ["splash", "main"],
+  "remote": { "urls": ["http://127.0.0.1:*"] },
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "allow-app-ready",
+    "allow-desktop-entry-status",
+    "allow-desktop-entry-set",
+    "allow-ui-scale-get",
+    "allow-ui-scale-set",
+    "core:webview:allow-set-webview-zoom",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [{ "name": "binaries/gritcut-engine", "sidecar": true }]
+    }
+  ]
+}

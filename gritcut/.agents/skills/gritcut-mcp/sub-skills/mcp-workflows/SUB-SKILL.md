@@ -1,0 +1,165 @@
+---
+name: mcp-workflows
+description: "Do real work in gritcut through its MCP tools: assemble a cut from local files and render it, make precise edits with raw commands, and build a rough cut from detected scenes, with the recovery steps for stale revisions, failed renders and interrupted jobs."
+---
+
+# MCP Workflows
+
+## Purpose
+
+Turn a request like "cut these three clips together and give me an mp4" into the right sequence of tool calls, carrying each handle from the call that returns it to the call that needs it. The exact tool list, with parameters, limits and defaults, is `references/tools.md`; quote names from there, never from memory.
+
+## Before any workflow
+
+1. `gritcut_status`. If it does not return a version, stop and load `../mcp-setup/SUB-SKILL.md`.
+2. Paths are on the machine running the engine, and must be absolute. A path from the user's own machine is only valid if the engine runs there too.
+3. Keep a running note of every id and revision returned. The server remembers nothing.
+
+## Workflow 1: assemble a cut and render it
+
+Trigger: "put these files together", "make a video from these clips", "export this as an mp4".
+
+1. `gritcut_import_media` with `path`, once per file. Each returns a media id, its kind and its duration. The file is copied into the library; the original is untouched.
+2. `gritcut_create_project` with `title`, and `width`, `height`, `fps` if the user named them (defaults 1920, 1080, 30). Returns the project id and its first revision.
+3. `gritcut_add_clip` for each clip, in order: `project_id`, the `revision` returned by the previous call, `media_id`, `start` on the timeline in seconds, `duration`, `track` (0 is the top track), and `source_in` to start partway into the source. Each call returns the revision the next one must carry. Place clips end to end by starting each where the previous one ends; a still image needs an explicit `duration`.
+4. `gritcut_get_project` to confirm the clips, the frame and the total duration match what was asked.
+5. `gritcut_render` with `project_id`, `file_format` (`mp4` or `webm`) and `quality` (`low`, `medium` or `high`). Returns a job id at once; rendering takes minutes.
+6. `gritcut_render_status` with the job id until it reports done, which carries the output path. Poll at a sensible interval, not in a tight loop. Report the path to the user.
+
+## Workflow 2: precise edits with raw commands
+
+Trigger: trimming, splitting, effects, keyframes, transitions, anything the named tools do not cover.
+
+1. `gritcut_get_project`: the current revision and the clip ids on each track. Commands address clips by id.
+2. `gritcut_capabilities`: the edit operation names and project properties the engine accepts. Build commands only from names listed here.
+3. `gritcut_catalogue` when the edit names an effect, transition or blend mode: `kind` is `video`, `audio`, `transitions`, `blendModes` or `all`, and `group` narrows it (for example Blur, Adjust or Voice). Use the ids it returns.
+4. `gritcut_edit` with `project_id`, `revision` and `commands_json`: a JSON array of commands, for example `[{"op": "clip.split", "clipId": "abc", "time": 2.0}]`. Send related changes in one call so they land at one revision.
+5. `gritcut_get_project` again to confirm the result.
+
+## Workflow 3: a rough cut from detected scenes
+
+Trigger: "split this recording into its shots", "keep the best moments", "cut out the dead air between scenes".
+
+1. `gritcut_import_media` for the long recording, if it is not already in `gritcut_list_media`.
+2. `gritcut_find_scenes` with `media_id` and `sensitivity` from 0 to 1 (default 0.5; higher finds more cuts). It returns each cut's time and the segments between them, and changes nothing.
+3. Choose segments with the user, then build the cut: `gritcut_create_project`, and one `gritcut_add_clip` per kept segment, with `source_in` at the segment's start and `duration` its length, placed end to end on the timeline. To cut an existing clip at the scene times instead, use `gritcut_edit` with `clip.split` commands.
+4. Render as in workflow 1, steps 5 and 6.
+
+For large or awkwardly encoded footage, `gritcut_media_proxy` with `build` true makes previewing fast. Exports always read the original, so a proxy never lowers render quality.
+
+## Workflow 4: make an effect package
+
+Trigger: "make a look", "create a filter", "design a preset", "a vintage film effect I can reuse", "add an effect package".
+
+A video package is a stack of gritcut's own effects and grades, run by the same renderer as everything else, so it previews and exports alike and needs no code. Audio packages are filter chains added through the interface as a .zip; the tools here add video packages.
+
+1. `gritcut_package_guide`: the manifest format, every effect id with its parameters and ranges, and every grade setting with its range. Pass `group` (Blur, Stylize, Distort or Texture) to list one group in full. Use only ids, parameter names and values it lists.
+2. Design the stack, usually a grade first and a finish after it:
+   - A `grade` step sets the colour: temperature and tint for warmth, lift and contrast for the tone, saturation, per-channel shadows and highlights for split toning, sepia. Settings not named stay neutral.
+   - Then one to three effect steps for texture: grain, vignette, light-leak, dust, halftone and the rest, each with an `amount` from 0 to 1 and `params` for its controls. Amounts from 0.3 to 0.8 read as a finish; 1 is the full effect.
+   - Every step costs render time on every frame. Four steps is plenty; the heavier effects (oil-paint, crt-screen, clarity, lens-flare, stained-glass) are best alone.
+   - Give it a lowercase id with hyphens, a name, and a `category` to group it in the browser. `names` can carry the name in each interface language.
+3. `gritcut_add_package` with the manifest. A refusal names the exact problem, such as a setting a grade does not have or a value outside its range; fix that and add again.
+4. `gritcut_preview_package` with its id: the rendered picture, as the effects browser shows it. Judge it; to refine, change the stack and add again with the same id, which replaces it.
+5. Use it like any effect: its id is in `gritcut_catalogue` (group Packages), and workflow 2 applies it to a clip with `gritcut_edit`.
+
+`gritcut_list_packages` lists what has been added and any that failed to load. `gritcut_remove_package` deletes one; gritcut's own looks cannot be removed, and a package a saved project uses is refused with the projects' names, since they would not load without it.
+
+## Workflow 5: run an extension's command
+
+Extensions (Form Extension Contract, API 1) run in the gritcut window, not in the engine, so these two tools need the window open. They reach it through the engine's HTTP RPC; `python -m app.cli` cannot run extension commands.
+
+1. `gritcut_extensions_list`: each extension's id, version, source, state and commands. A row in state `refused` carries the reason (wrong product, newer API, `minimum_app`); it cannot run. With the window closed the list still comes back, marked as such, without permission state.
+2. `gritcut_extension_command` with the id and command from that list, and `args` if the command takes any. The first run of an extension version shows gritcut's consent dialog to the person; the call waits for them, and Not Now fails it with code -32001. Say so to the user instead of retrying.
+3. An extension changes the project through gritcut's own commands, as one undo step, so re-read the project (`gritcut_get_project` after a save, or ask the person) before further raw edits.
+
+## Workflow 6: picture and sound on V and A tracks
+
+Trigger: "put the music on an audio track", "add a V2", "split the sound off and keep it in sync", "solo the dialogue".
+
+A track can be a video track or an audio track. `gritcut_tracks` shows each track's V or A tag, whether its kind is set or read from its clips, its mute, solo and lock, and which pictures and sounds are linked. An older track has no kind and takes the kind of what it holds, so nothing changes for it.
+
+1. `gritcut_edit` with `{"op": "track.add", "kind": "video"}` puts a new V track on top (the next V number) and `"kind": "audio"` puts an A track last. A clip added or moved onto a track with a kind must match it: audio on A, everything else on V. A refusal says so; pick the right track index.
+2. `clip.detach` with `clipId` and the sound's `mediaId` places the picture's sound on an audio track, linked to it. With `"follow": true`, `clip.move`, `clip.split`, `clip.remove`, `clips.move` and `clips.remove` move, cut or delete the linked partner too, as the window does in Advanced mode.
+3. `clip.unlink` and `clip.link` with either clip's id stop or restore that. `clip.reattach` puts the sound back inside the picture.
+4. `track.update` with `track` (its index) and `patch` sets `name`, `locked`, `hidden`, `muted`, `magnetic`, `solo` or `kind`. While any track is soloed, only soloed tracks are heard, in the export as well as in playback.
+
+## Workflow 7: sequences and nesting
+
+Trigger: "nest these clips", "make the intro its own sequence", "duplicate this timeline", "put the openers in a folder", "what does this sequence contain".
+
+A project holds up to thirteen sequences (timelines); a clip of kind `timeline` plays one inside another.
+
+1. `gritcut_sequences`: every sequence's index, id, name, folder, counts and length, which one is open, and which sequences each one plays.
+2. `gritcut_nest` with the clip ids from `gritcut_get_project`, an optional `name`, and `follow` true to take linked pictures and sounds along. The clips move into a new sequence at the same places relative to each other, and one clip plays it where they began, so the cut looks and sounds the same.
+3. `gritcut_edit` with `{"op": "timeline.duplicate", "index": 1}` copies a sequence, `{"op": "timeline.update", "index": 1, "patch": {"folder": "Openers"}}` files it in a folder (an empty folder removes it), and `{"op": "project.settings", "patch": {"activeTimeline": 1}}` opens one so edits apply to it.
+
+## Workflow 8: three-point edits from a source
+
+Trigger: "drop 4 seconds of the interview at 0:12", "insert this shot and push the rest later", "overwrite the middle with the B-roll", "put the sound on A2".
+
+1. `gritcut_tracks` to choose the tracks: a picture goes on a V track, a sound on an A track.
+2. `gritcut_place` with `media_id`, `at` on the sequence, `source_in` and `duration` in the source, `mode` (`overwrite` replaces that range on the track; `insert` makes room on every unlocked track, so the cut after it moves later), `track`, and for a video `sound_track` to put its sound on an audio track, linked and in sync, with the picture silent.
+3. `gritcut_get_project` to confirm; an insert changes the times of everything after `at`, so read the clip ids again before further edits.
+
+## Workflow 9: mix a sequence
+
+Trigger: "bring the music down under the dialogue", "add a reverb bus", "send the voice to the reverb", "what is the loudness", "make it -14 LUFS".
+
+1. `gritcut_mixer`: every track's strip (fader in dB, balance, mute, solo, inserts, sends, output), the buses and the master.
+2. `gritcut_edit` with `mixer.set`: `{"op": "mixer.set", "target": "track", "track": 1, "patch": {"gain": -8}}`. A track's patch takes `gain` (-96 to 24 dB, -96 is off), `pan` (-1 to 1), `inserts` (a list of `{"id", "amount"}` from `gritcut_catalogue` kind `audio`, at most 8), `sends` (`[{"bus": id, "level": dB}]`, after the fader) and `output` (a bus id, or `"master"`); a bus's takes `name`, `gain`, `pan`, `inserts`, `muted`; the master's `gain`, `pan`, `inserts`. A value of null removes the setting. `{"op": "bus.add", "name": "Reverb"}` adds a bus (its id is in `gritcut_mixer`), `{"op": "bus.remove", "bus": id}` removes it and any output or send to it.
+3. `gritcut_meter`: every strip's peak and the master's loudness and true peak, measured on the mix the export writes. For a loudness target on the file itself, `gritcut_render` takes one.
+
+## Workflow 10: an effect with its settings
+
+Trigger: "EQ the voice", "cut the low end", "compress the dialogue", "limit the music to -1 dB", "gate the noise", "add an echo", "put a drop shadow on the picture-in-picture", "crop the sides", "burn in the timecode", "write DRAFT over it", "show the clip name".
+
+1. `gritcut_catalogue` with kind `audio` (group `Mix` holds `parametric-eq`, `compressor`, `limiter`, `gate`, `multiband-compressor`, `delay`) or kind `video` (group `Layer` holds `drop-shadow` and `crop-edges`; `Burn-in` holds `timecode`, `clip-name` and `text-burn`).
+2. `gritcut_effect` with the clip, the effect id and `settings_json`, for example `{"lowGain": -6, "mid2Gain": 3}` for the EQ, `{"threshold": -24, "ratio": 4}` for the compressor, `{"ceiling": -1}` for the limiter, `{"left": 10, "right": 10}` for the crop. A setting outside its range or a name the effect does not have is refused with the full list of its settings and ranges, so one call shows them. `text` is the words `text-burn` writes; `timecode` writes the sequence's time and `clip-name` the clip's name by themselves. `remove` takes one off. To set a bus's or the master's insert, use `mixer.set` (Workflow 9) with `{"id", "amount", "params"}` entries.
+3. `gritcut_render` or `gritcut_frame_check` to see the result: the preview and the export draw these the same way.
+
+## Workflow 11: a lower third or other graphic from a template
+
+Trigger: "add a lower third for Dana Ortiz", "put a name title on the interview", "a headline card", "a LIVE badge in the corner", "change the bar to blue", "make the name bigger".
+
+1. `gritcut_graphics` (read-only): the templates (`lower-third`, `headline`, `callout`, `badge`, and the user's own, whose ids start `own-`) with the controls each exposes; with `project_id`, every graphic clip already on the sequences with its controls' values and its layers.
+2. `gritcut_graphic` with `template`, `start`, `duration` and `values_json`, for example `{"name": "Dana Ortiz", "title": "Producer", "bar": "#1f3a93"}`. It lands on a new top track unless `track` is given. The bar of a lower third follows the name and title it carries, so a longer name widens it by itself.
+3. To change one later, `gritcut_graphic` with `clip_id` and `values_json`. For anything not exposed, `layers_json` patches a layer by id: places and sizes are percent of the frame (`x`, `y`, `w`, `h`; text `size` is percent of the frame's height), colours are `#rrggbb`, and null removes a setting. A value out of range or a colour in another form is refused by name.
+4. `gritcut_frame_check` at a time inside the clip to look at it. The preview and the export draw graphics the same way.
+
+## Workflow 12: a CLAP, VST3, LV2, AudioUnit or OFX plugin on a clip or a strip
+
+Trigger: "put my FabFilter EQ on the dialogue track", "use the Valhalla reverb on the music bus", "which plugins do I have", "set the plugin's mix to 30 percent", "add the OFX glow to the intro clip", "use my LV2 compressor", "put AUDelay on the music", "take the plugin off".
+
+1. `gritcut_plugins` (read-only): the plugins installed on this computer with their ids (`plugin:clap:[plugin id]`, `plugin:vst3:[class id]`, `plugin:lv2:[plugin URI]`, `plugin:au:[type, subtype and manufacturer codes in hex]` on macOS, or `plugin:ofx:[identifier]`) and kind (audio, or video for OFX), effects first, and the plugin files that could not be used with the reason. `rescan` looks again after a plugin was installed. If it says the plugin host is not installed, plugins cannot run here: say so and stop.
+2. `gritcut_plugins` with `plugin_id`: that plugin's parameters, each with its id, name, range and default. Read them before setting any; a VST3 parameter runs from 0 to 1 whatever it means.
+3. `gritcut_plugin_insert` with `plugin_id` and either `clip_id`, or `target` track (with `track`), bus (with `bus`, from `gritcut_mixer`) or master, and `params_json` by parameter id, for example `{"0": 0.5}`. `amount` mixes it in like any effect. The same call with the same plugin changes its values; `remove` takes it off. A video (OFX) plugin takes `clip_id` only: it draws on that clip's picture, and a mixer strip refuses it. Its parameters are numbered by parameter and component, so a colour's red, green and blue have three ids; read them from step 2.
+4. `gritcut_meter` or `gritcut_render_audio` to hear or measure an audio plugin, `gritcut_frame_check` to look at a video one. A plugin that is missing, refuses to load or crashes plays dry and does not stop a render; `gritcut_plugins` then shows its last problem. The plugin's own window is opened from gritcut's Mixer or Creator panel by the person, never by an agent.
+
+## Workflow 13: trims, fit to fill, and timelines to and from other editors
+
+Trigger: "roll that cut a few frames later", "slip the B-roll half a second", "slide the insert", "tighten the gap after the intro", "nudge the dialogue by 3 samples", "fit this shot into that gap", "send the timeline to the colourist as an EDL", "open this OTIO".
+
+1. `gritcut_get_project` for the clip ids and the revision.
+2. `gritcut_trim` with `operation`: `roll` (the edit point after the clip), `slip` (which part of the source plays, in place), `slide` (the clip between its neighbours) or `ripple` with `edge` `in` or `out` (that edge and everything after it on the track, no gap left). `delta` is in `unit` seconds, frames or samples; an audio clip lands on the 48 kHz sample grid, so a sample trim is exact. A refusal says why and changes nothing.
+3. Fit to fill: `gritcut_edit` with `{"op": "edit.fit", "track": n, "clip": {... "start", "sourceIn", "mediaId", "kind"}, "sourceOut": s, "end": e, "mode": "overwrite"}`; the clip's speed is set so the source range fills `[start, end)` (0.05 to 16). Lift a range, leaving the gap: `{"op": "edit.lift", "start": a, "end": b}`.
+4. `gritcut_timeline_export` (read-only) with `format` `otio`, `edl` (one track, `track`), `fcp7` or `fcpxml` returns the file's text and what the format could not carry; save it yourself.
+5. `gritcut_timeline_import` with the file's text, `format` and the revision adds it as a new, opened timeline; media is matched by name in the library, so `gritcut_import_media` the footage first. Read the report it returns.
+
+## When something goes wrong
+
+- **Stale revision.** The edit is refused and the reply carries the current revision. Call `gritcut_get_project`, rebuild the command against what the project now contains (someone, or another agent, changed it), and retry once. Never retry with a guessed revision.
+- **Engine not answering.** The reply names the address it tried. Stop and load `../mcp-setup/SUB-SKILL.md`; nothing in a workflow fixes a stopped engine.
+- **A tool name does not resolve.** Compare with the host's listing and `references/tools.md`. There is no tool for a verb the list does not have; use `gritcut_edit` with an operation from `gritcut_capabilities`.
+- **A package refused.** The reply names the step and the setting. Correct that one thing against `gritcut_package_guide` and add again; do not guess other keys.
+- **An edit refused as invalid.** Call `gritcut_capabilities` and correct the operation name or property; do not invent operation names.
+- **A render fails or is cancelled.** `gritcut_render_status` gives the reason. Fix the cause it names, then call `gritcut_render` again; `gritcut_cancel_render` stops a render that is no longer wanted, and discards its partial output.
+- **An interrupted, half-finished job.** Do not start over. `gritcut_list_projects` and `gritcut_get_project` show what already exists; `gritcut_list_media` shows what was imported. Continue from the last step that landed, so nothing is imported or added twice.
+
+## Is it the tools or this skill
+
+When a step fails, call that tool directly, with this skill not loaded. If the direct call also fails, the fault is in the server or the engine, and no change to this skill fixes it: record it as such and load `../mcp-setup/SUB-SKILL.md`.
+
+## Gate
+
+The user has the output path from `gritcut_render_status`, or a named, reported reason why not, and every id and revision used came from a tool's reply.

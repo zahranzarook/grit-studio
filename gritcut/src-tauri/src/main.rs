@@ -1,0 +1,240 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+#[cfg(target_os = "linux")]
+mod desktop_entry;
+mod engine_lifecycle;
+mod engine_start;
+mod reveal;
+#[cfg(target_os = "linux")]
+mod system_wayland;
+mod ui_scale;
+#[cfg(windows)]
+mod win_job;
+use std::sync::Mutex;
+
+use tauri::menu::{
+    AboutMetadata, MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder,
+};
+use tauri::{Manager, RunEvent};
+use tauri_plugin_shell::process::CommandChild;
+use tauri_plugin_shell::ShellExt;
+
+struct Backend(Mutex<Option<CommandChild>>);
+
+const FALLBACK_LOGICAL: (f64, f64) = (1323.0, 860.0);
+const MIN_LOGICAL: (f64, f64) = (980.0, 640.0);
+const SCREEN_FRACTION: f64 = 0.9;
+
+#[cfg(target_os = "linux")]
+const DESKTOP: desktop_entry::Spec = desktop_entry::Spec {
+    id: "io.grittech.gritcut",
+    name: "GritCut",
+    comment: "A local-first multi-track video editor with no account and no upload: timeline, colour grading, captions, effects and export.",
+    categories: "AudioVideo;Video;AudioVideoEditing;",
+};
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_status(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, desktop_entry::DesktopEntry>,
+) -> desktop_entry::Status {
+    desktop_entry::status(&app, &state, &DESKTOP)
+}
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_set(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, desktop_entry::DesktopEntry>,
+    on: bool,
+) -> Result<desktop_entry::Status, String> {
+    desktop_entry::set_enabled(&app, &DESKTOP, on)?;
+    Ok(desktop_entry::status(&app, &state, &DESKTOP))
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_status() -> serde_json::Value {
+    serde_json::json!({ "outcome": "none", "appimage": false, "enabled": false, "path": "" })
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_set(on: bool) -> serde_json::Value {
+    let _ = on;
+    desktop_entry_status()
+}
+
+fn kill_backend(handle: &tauri::AppHandle) {
+    if let Some(child) = handle.state::<Backend>().0.lock().unwrap().take() {
+        #[cfg(windows)]
+        win_job::end();
+        let _ = child.kill();
+    }
+}
+
+fn main() {
+    #[cfg(target_os = "linux")]
+    system_wayland::use_system_wayland();
+    reveal::mark_launch();
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "linux")]
+    let builder = builder.manage(desktop_entry::DesktopEntry::default());
+    let app = builder
+        .invoke_handler(tauri::generate_handler![
+            reveal::app_ready,
+            desktop_entry_status,
+            desktop_entry_set,
+            ui_scale::ui_scale_get,
+            ui_scale::ui_scale_set
+        ])
+        .on_page_load(|webview, payload| {
+            if payload.event() == tauri::webview::PageLoadEvent::Started {
+                ui_scale::apply(webview);
+            }
+        })
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_dialog::init())
+        .manage(Backend(Mutex::new(None)))
+        .setup(|app| {
+            #[cfg(target_os = "linux")]
+            desktop_entry::sync(app.handle(), &DESKTOP);
+            reveal::round_splash(app.handle());
+            let file_new = MenuItemBuilder::new("New Project")
+                .id("file-new")
+                .accelerator("CmdOrCtrl+N")
+                .build(app)?;
+            let file_save = MenuItemBuilder::new("Save Project")
+                .id("file-save")
+                .accelerator("CmdOrCtrl+S")
+                .build(app)?;
+            let app_menu = SubmenuBuilder::new(app, "GritCut")
+                .about(Some(AboutMetadata::default()))
+                .separator()
+                .services()
+                .separator()
+                .hide()
+                .hide_others()
+                .show_all()
+                .separator()
+                .quit()
+                .build()?;
+            let file = SubmenuBuilder::new(app, "File")
+                .item(&file_new)
+                .item(&file_save)
+                .build()?;
+            let history_undo = MenuItemBuilder::new("Undo").id("edit-undo").accelerator("CmdOrCtrl+Z").build(app)?;
+            let history_redo = MenuItemBuilder::new("Redo").id("edit-redo").accelerator("CmdOrCtrl+Shift+Z").build(app)?;
+            let edit = SubmenuBuilder::new(app, "Edit")
+                .item(&history_undo)
+                .item(&history_redo)
+                .separator()
+                .cut()
+                .copy()
+                .paste()
+                .select_all()
+                .build()?;
+            let zoom_in = MenuItemBuilder::new("Zoom In").id("view-zoom-in").accelerator("CmdOrCtrl+=").build(app)?;
+            let zoom_out = MenuItemBuilder::new("Zoom Out").id("view-zoom-out").accelerator("CmdOrCtrl+-").build(app)?;
+            let zoom_reset = MenuItemBuilder::new("Actual Size").id("view-zoom-reset").accelerator("CmdOrCtrl+0").build(app)?;
+            let view = SubmenuBuilder::new(app, "View")
+                .item(&zoom_in)
+                .item(&zoom_out)
+                .item(&zoom_reset)
+                .separator()
+                .item(&PredefinedMenuItem::fullscreen(app, None)?)
+                .build()?;
+            let window = SubmenuBuilder::new(app, "Window")
+                .minimize()
+                .separator()
+                .close_window()
+                .build()?;
+            #[cfg(target_os = "macos")]
+            window.set_as_windows_menu_for_nsapp()?;
+            let help_version = MenuItemBuilder::new(format!("gritcut v{}", env!("CARGO_PKG_VERSION")))
+                .id("help-version")
+                .enabled(false)
+                .build(app)?;
+            let demo_edit = MenuItemBuilder::new("Demo: High Country").id("help-demo-edit").build(app)?;
+            let demo_grade = MenuItemBuilder::new("Demo: Last Light").id("help-demo-grade").build(app)?;
+            let demo_deliver = MenuItemBuilder::new("Demo: Why I went to the woods").id("help-demo-deliver").build(app)?;
+            let help = SubmenuBuilder::new(app, "Help")
+                .item(&demo_edit)
+                .item(&demo_grade)
+                .item(&demo_deliver)
+                .separator()
+                .item(&help_version)
+                .build()?;
+            #[cfg(target_os = "macos")]
+            help.set_as_help_menu_for_nsapp()?;
+            let menu = MenuBuilder::new(app)
+                .items(&[&app_menu, &file, &edit, &view, &window, &help])
+                .build()?;
+            // only the Mac's menu bar sits outside the window; on Linux and Windows a native bar would sit above the
+            // window's own menus and show them twice
+            #[cfg(target_os = "macos")]
+            app.set_menu(menu)?;
+            #[cfg(not(target_os = "macos"))]
+            drop(menu);
+            app.on_menu_event(|handle, event| {
+                let script = match event.id().as_ref() {
+                    "file-new" => "window.gritcut && window.gritcut.actions.newProject()",
+                    "file-save" => "window.gritcut && window.gritcut.actions.save()",
+                    "view-zoom-in" => "window.gritcut && window.gritcut.actions.zoomIn()",
+                    "view-zoom-out" => "window.gritcut && window.gritcut.actions.zoomOut()",
+                    "view-zoom-reset" => "window.gritcut && window.gritcut.actions.zoomReset()",
+                    "help-demo-edit" => "window.gritcut && window.gritcut.actions.openDemo(\"edit\")",
+                    "help-demo-grade" => "window.gritcut && window.gritcut.actions.openDemo(\"grade\")",
+                    "help-demo-deliver" => "window.gritcut && window.gritcut.actions.openDemo(\"deliver\")",
+                    "edit-undo" => "document.activeElement?.matches(\"input,textarea,[contenteditable=true]\") ? document.execCommand(\"undo\") : window.gritcut?.engine.dispatch(\"history.undo\")",
+                    "edit-redo" => "document.activeElement?.matches(\"input,textarea,[contenteditable=true]\") ? document.execCommand(\"redo\") : window.gritcut?.engine.dispatch(\"history.redo\")",
+                    _ => return,
+                };
+                if let Some(webview) = handle.get_webview_window("main") {
+                    let _ = webview.eval(script);
+                }
+            });
+
+            let handle = app.handle().clone();
+            let started = app
+                .shell()
+                .sidecar("gritcut-engine")
+                .map_err(|_| engine_start::Failure::Missing)
+                .and_then(|engine| {
+                    engine
+                        .env("GRITCUT_PORT", "0")
+                        .env("GRITCUT_WINDOW_KEY_STDOUT", "1")
+                        .env(engine_start::SHELL_ENV, std::process::id().to_string())
+                        .spawn()
+                        .map_err(|error| engine_start::Failure::NotStarted(error.to_string()))
+                });
+            let (rx, child) = match started {
+                Ok(pair) => pair,
+                Err(failure) => {
+                    std::thread::spawn(move || {
+                        engine_lifecycle::failed(
+                            &handle,
+                            failure,
+                            &engine_start::Tail::default(),
+                        )
+                    });
+                    return Ok(());
+                }
+            };
+            #[cfg(windows)]
+            win_job::hold_pid(child.pid());
+            app.state::<Backend>().0.lock().unwrap().replace(child);
+
+            tauri::async_runtime::spawn(engine_lifecycle::supervise(handle, rx));
+            Ok(())
+        })
+        .build(tauri::generate_context!())
+        .expect("tauri app should build");
+
+    app.run(|handle, event| {
+        if let RunEvent::Exit = event {
+            kill_backend(handle);
+        }
+    });
+}

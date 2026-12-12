@@ -1,0 +1,201 @@
+formcut
+Copyright 2026 NodeAgentc, Inc.
+https://github.com/nodemode-dev/formcut
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party components under their own licences, among them the
+timeline glyphs derived from the Lucide icon set (ISC) and, in release builds,
+formcut's LGPL-2.1 build of FFmpeg. The demo media in examples/demo ship inside
+the app and keep their own licences (listed under Demo media below). The device models in
+backend/app/device_library (from 3d-mock-models) are original designs, modelled
+from scratch in code, under CC0-1.0; their keyboard legends were drawn with the
+Inter font (SIL Open Font License 1.1). They are provided as is and used at
+each person's own risk, as USE_POLICY.md sets out. Every component and its obligations are
+listed in .docs/wiki/Licences.md, and the full licence text of every third-party software component
+that ships is in THIRD-PARTY-NOTICES.txt (Settings, About, Third-party notices).
+
+Use of formcut is set out in USE_POLICY.md. As the Apache License, Version 2.0 provides (sections 7 and 8), formcut
+is provided "as is", without warranties or conditions of any kind, and its contributors are not liable for its use
+or misuse. AI models formcut can download at a person's request, such as Krea 2, are not part of formcut, are not
+distributed with it, and remain under their publishers' own licences.
+
+PyAV and its FFmpeg libraries. The engine includes PyAV 18.1.0 (BSD-3-Clause), built from source against
+FFmpeg 8.0.3's libraries (LGPL-2.1-or-later), the unmodified release https://ffmpeg.org/releases/ffmpeg-8.0.3.tar.xz
+(SHA-256 6136812ea6d4e68bdba27e33c2a94382711cdf4f8602ffef056ff792bd6f9818), configured with --disable-gpl
+--disable-nonfree --disable-version3 by setup/build_lgpl_av. They are separate shared libraries. Every release
+attaches that source tarball, and the 7.1.5 source of the ffmpeg program, beside the bundles; formcut's source and
+build scripts are public, so the engine can be rebuilt against another FFmpeg (LGPL_FFMPEG_PREFIX).
+
+The window includes onnxruntime-web (MIT) for in-window Whisper transcription. Whisper and the other models listed in
+.docs/wiki/Licences.md are downloaded at a person's request, each file pinned to its SHA-256; SD Turbo (Stability AI
+Non-Commercial Research Community License) is optional and never downloaded on its own.
+
+Bundled model: backend/app/bundled_models/u2netp.onnx is U2Net small (Qin et al.), from the rembg release
+v0.0.0 (MIT redistribution of the Apache-2.0 weights), under the Apache License, Version 2.0. It is used for
+background removal.
+
+OpenH264. OpenH264 Video Codec provided by Cisco Systems, Inc. On a computer with no H.264 encoder, formcut
+downloads Cisco's binary from Cisco on first use (never bundled); Settings > Advanced > H.264 turns its use off and
+on again, shows this notice beside the switch, and shows Cisco's licence. Cisco's licence follows.
+
+-------------------------------------------------------
+About The Cisco-Provided Binary of OpenH264 Video Codec
+-------------------------------------------------------
+
+Cisco provides this program under the terms of the BSD license.
+
+Additionally, this binary is licensed under Cisco's AVC/H.264 Patent Portfolio License from MPEG LA, at no cost to you, provided that the requirements and conditions shown below in the AVC/H.264 Patent Portfolio sections are met.
+
+As with all AVC/H.264 codecs, you may also obtain your own patent license from MPEG LA or from the individual patent owners, or proceed at your own risk. Your rights from Cisco under the BSD license are not affected by this choice.
+
+For more information on the OpenH264 binary licensing, please see the OpenH264 FAQ found at http://www.openh264.org/faq.html#binary
+
+A corresponding source code to this binary program is available under the same BSD terms, which can be found at http://www.openh264.org
+
+-----------
+BSD License
+-----------
+
+Copyright © 2014 Cisco Systems, Inc.
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-----------------------------------------
+AVC/H.264 Patent Portfolio License Notice
+-----------------------------------------
+
+The binary form of this Software is distributed by Cisco under the AVC/H.264 Patent Portfolio License from MPEG LA, and is subject to the following requirements, which may or may not be applicable to your use of this software:
+
+THIS PRODUCT IS LICENSED UNDER THE AVC PATENT PORTFOLIO LICENSE FOR THE PERSONAL USE OF A CONSUMER OR OTHER USES IN WHICH IT DOES NOT RECEIVE REMUNERATION TO (i) ENCODE VIDEO IN COMPLIANCE WITH THE AVC STANDARD ("AVC VIDEO") AND/OR (ii) DECODE AVC VIDEO THAT WAS ENCODED BY A CONSUMER ENGAGED IN A PERSONAL ACTIVITY AND/OR WAS OBTAINED FROM A VIDEO PROVIDER LICENSED TO PROVIDE AVC VIDEO. NO LICENSE IS GRANTED OR SHALL BE IMPLIED FOR ANY OTHER USE. ADDITIONAL INFORMATION MAY BE OBTAINED FROM MPEG LA, L.L.C. SEE HTTP://WWW.MPEGLA.COM
+
+Accordingly, please be advised that content providers and broadcasters using AVC/H.264 in their service may be required to obtain a separate use license from MPEG LA, referred to as "(b) sublicenses" in the SUMMARY OF AVC/H.264 LICENSE TERMS from MPEG LA found at http://www.openh264.org/mpegla
+
+---------------------------------------------
+AVC/H.264 Patent Portfolio License Conditions
+---------------------------------------------
+
+In addition, the Cisco-provided binary of this Software is licensed under Cisco's license from MPEG LA only if the following conditions are met:
+
+1. The Cisco-provided binary is separately downloaded to an end user's device, and not integrated into or combined with third party software prior to being downloaded to the end user's device;
+
+2. The end user must have the ability to control (e.g., to enable, disable, or re-enable) the use of the Cisco-provided binary;
+
+3. Third party software, in the location where end users can control the use of the Cisco-provided binary, must display the following text:
+
+       "OpenH264 Video Codec provided by Cisco Systems, Inc."
+
+4. Any third-party software that makes use of the Cisco-provided binary must reproduce all of the above text, as well as this last condition, in the EULA and/or in another location where licensing information is to be presented to the end user.
+
+                          v1.0
+
+Demo media. The browser demo in demo/ carries eight Pexels video clips (Pexels License) and one piano recording (CC0 1.0, The Open Goldberg Variations). They are not covered by formcut's Apache-2.0 licence; each file, its author, source page and licence is listed in demo/CREDITS.md. The demo is not bundled into frozen builds.
+
+Demo media, grade. The browser demo in demos/grade/ carries six Pexels video clips (Pexels License, five distinct source videos) and one piano recording (CC0 1.0, The Open Goldberg Variations). They are not covered by formcut's Apache-2.0 licence; each file, its author, source page and licence is listed in demos/grade/CREDITS.md. The demo is not bundled into frozen builds.
+
+Demo media, deliver. The browser demo in demos/deliver/ carries eight Pexels video clips (Pexels License), a reading of Thoreau's Walden by Gord Mackenzie for LibriVox (public domain) and one piano recording (CC0 1.0, The Open Goldberg Variations). They are not covered by formcut's Apache-2.0 licence; each file, its author, source page and licence is listed in demos/deliver/CREDITS.md. The demo is not bundled into frozen builds.
+
+Form Extension Contract kit, Apache-2.0, nodemode. backend/app/formext_host.py and frontend/src/extensions/host-bridge.ts are the kit's host files, included unchanged.
+
+Trademarks. Adobe, After Effects and Premiere are either registered trademarks or trademarks of Adobe in the
+United States and/or other countries. Apple and Final Cut Pro are trademarks of Apple Inc. CapCut is a trademark of
+its owner. Cisco is a trademark of Cisco Systems, Inc. Canon, Canon Log and Cinema Gamut are trademarks of
+Canon Inc. S-Log and S-Gamut are trademarks of Sony Group Corporation. V-Log and V-Gamut are trademarks of
+Panasonic Holdings Corporation. ARRI, ALEXA and LogC are trademarks of Arnold & Richter Cine Technik GmbH & Co.
+Betriebs KG. formcut is not affiliated with or endorsed by any of them; the names describe file formats, key
+sets, camera recording formats and compatibility only.
+
+Demo media
+----------
+The first-run demo ships these files from examples/demo inside the app. They are
+not covered by formcut's Apache-2.0 licence, and their creators do not endorse formcut.
+
+- input-clip-example.mp4: "Abstract Digital Light Particle Animation" by Nicola Narracci
+  (https://www.pexels.com/@nicola-narracci-157460431/), from
+  https://www.pexels.com/video/abstract-digital-light-particle-animation-34637281/
+  Pexels License, https://www.pexels.com/license/
+- model-drop-MV.mp4: "Abstract Waves of Blue and Purple Animation" by Nicola Narracci
+  (https://www.pexels.com/@nicola-narracci-157460431/), from
+  https://www.pexels.com/video/abstract-waves-of-blue-and-purple-animation-38724728/
+  Pexels License, https://www.pexels.com/license/
+- effect-example-image.jpg: "Abstract Orange Sculptural Form on Gradient Background" by
+  Mahmoud Ramadan (https://www.pexels.com/@mahmoudramadan/), from
+  https://www.pexels.com/photo/abstract-orange-sculptural-form-on-gradient-background-36025195/
+  Pexels License, https://www.pexels.com/license/
+- a-sample.wav: a spoken line generated for formcut with Kokoro-82M
+  (https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0.
+
+Demo films
+----------
+Help > Demos and the start screen open the repository's three demo films (demo/,
+demos/grade, demos/deliver) inside the app. Their media ships in the built interface
+under demos/<id>/ (written from the demos' data packs by scripts/extract_demo_media.py),
+with poster.jpg, a thumbnail of each film's first clip. What was changed in each file is
+in that demo's CREDITS.md. The Pexels License is https://www.pexels.com/license/.
+
+- demos/edit/film-01.mp4: "Stunning Milky Way Timelapse Over Mountains" by Erhan Dayi (@moments), from https://www.pexels.com/video/stunning-milky-way-timelapse-over-mountains-39220755/
+  License: Free (Pexels License)
+- demos/edit/film-02.mp4: "Stunning Mountain Sunrise Aerial View" by GIANG VU, from https://www.pexels.com/video/stunning-mountain-sunrise-aerial-view-33354461/
+  License: Free (Pexels License)
+- demos/edit/film-03.mp4: "Dramatic Sunrise Over Snowy Swiss Peaks" by Marek Piwnicki, from https://www.pexels.com/video/dramatic-sunrise-over-snowy-swiss-peaks-39264188/
+  License: Free (Pexels License)
+- demos/edit/film-04.mp4: "Aerial View of Misty Forest in Autumn" by Julien Goettelmann, from https://www.pexels.com/video/aerial-view-of-misty-forest-in-autumn-29792712/
+  License: Free (Pexels License)
+- demos/edit/film-05.mp4: "Stunning Cascading Waterfall in Remote Valley" by Gylfi Gylfason, from https://www.pexels.com/video/stunning-cascading-waterfall-in-remote-valley-40393750/
+  License: Free (Pexels License)
+- demos/edit/film-06.mp4: "Breathtaking Sunrise Over Ocean of Clouds" by 小小 兵 (pexels.com/@1516822895), from https://www.pexels.com/video/breathtaking-sunrise-over-ocean-of-clouds-34470558/
+  License: Free (Pexels License)
+- demos/edit/film-07.mp4: "Evening Campfire Glowing in Dark Outdoors" by yaman ozuduru, from https://www.pexels.com/video/evening-campfire-glowing-in-dark-outdoors-33667473/
+  License: Free (Pexels License)
+- demos/edit/film-08.mp4: "Stunning Southern Lights Over Queenstown Lake" by Eclipse Chasers, from https://www.pexels.com/video/stunning-southern-lights-over-queenstown-lake-34794659/
+  License: Free (Pexels License)
+- demos/edit/film-music.mp3: "J.S. Bach, Aria from the Goldberg Variations, BWV 988 (track 01 of The Open Goldberg Variations)" by Kimiko Ishizaka, from https://archive.org/details/OpenGoldbergVariations
+  CC0 1.0 Universal, license URL http://creativecommons.org/publicdomain/zero/1.0/
+- demos/grade/grade-01.mp4: "Silhouette Of Mountains At Sunset" by Engin Akyurt, from https://www.pexels.com/video/silhouette-of-mountains-at-sunset-1722697/
+  License: Free (Pexels License)
+- demos/grade/grade-02.mp4: "Silhouette Of Mountains At Sunset" by Engin Akyurt, from https://www.pexels.com/video/silhouette-of-mountains-at-sunset-1722697/
+  License: Free (Pexels License)
+- demos/grade/grade-03.mp4: "Dramatic Sunrise Over Snowy Swiss Peaks" by Marek Piwnicki, from https://www.pexels.com/video/dramatic-sunrise-over-snowy-swiss-peaks-39264188/
+  License: Free (Pexels License)
+- demos/grade/grade-04.mp4: "Aerial View of Misty Forest in Autumn" by Julien Goettelmann, from https://www.pexels.com/video/aerial-view-of-misty-forest-in-autumn-29792712/
+  License: Free (Pexels License)
+- demos/grade/grade-05.mp4: "Evening Campfire Glowing in Dark Outdoors" by yaman ozuduru, from https://www.pexels.com/video/evening-campfire-glowing-in-dark-outdoors-33667473/
+  License: Free (Pexels License)
+- demos/grade/grade-06.mp4: "Stunning Southern Lights Over Queenstown Lake" by Eclipse Chasers, from https://www.pexels.com/video/stunning-southern-lights-over-queenstown-lake-34794659/
+  License: Free (Pexels License)
+- demos/grade/grade-music.mp3: "J.S. Bach, Variatio 13 a 2 Clav., BWV 988 (The Open Goldberg Variations)" by Kimiko Ishizaka, from https://archive.org/details/OpenGoldbergVariations
+  CC0 1.0 Universal, license URL http://creativecommons.org/publicdomain/zero/1.0/
+- demos/deliver/talk-01.mp4: "Stunning Mountain Sunrise Aerial View" by GIANG VU, from https://www.pexels.com/video/stunning-mountain-sunrise-aerial-view-33354461/
+  License: Free (Pexels License)
+- demos/deliver/talk-02.mp4: "Aerial View of Misty Forest in Autumn" by Julien Goettelmann, from https://www.pexels.com/video/aerial-view-of-misty-forest-in-autumn-29792712/
+  License: Free (Pexels License)
+- demos/deliver/talk-03.mp4: "Stunning Cascading Waterfall in Remote Valley" by Gylfi Gylfason, from https://www.pexels.com/video/stunning-cascading-waterfall-in-remote-valley-40393750/
+  License: Free (Pexels License)
+- demos/deliver/talk-04.mp4: "Silhouette Of Mountains At Sunset" by Engin Akyurt, from https://www.pexels.com/video/silhouette-of-mountains-at-sunset-1722697/
+  License: Free (Pexels License)
+- demos/deliver/talk-05.mp4: "Dramatic Sunrise Over Snowy Swiss Peaks" by Marek Piwnicki, from https://www.pexels.com/video/dramatic-sunrise-over-snowy-swiss-peaks-39264188/
+  License: Free (Pexels License)
+- demos/deliver/talk-06.mp4: "Evening Campfire Glowing in Dark Outdoors" by yaman ozuduru, from https://www.pexels.com/video/evening-campfire-glowing-in-dark-outdoors-33667473/
+  License: Free (Pexels License)
+- demos/deliver/talk-07.mp4: "Breathtaking Sunrise Over Ocean of Clouds" by 小小 兵 (pexels.com/@1516822895), from https://www.pexels.com/video/breathtaking-sunrise-over-ocean-of-clouds-34470558/
+  License: Free (Pexels License)
+- demos/deliver/talk-08.mp4: "Stunning Milky Way Timelapse Over Mountains" by Erhan Dayi (@moments), from https://www.pexels.com/video/stunning-milky-way-timelapse-over-mountains-39220755/
+  License: Free (Pexels License)
+- demos/deliver/talk-voice.mp3: Henry David Thoreau, Walden (1854), chapter 2 "Where I Lived, and What I Lived For", part 2, read by Gord Mackenzie for LibriVox, from https://archive.org/details/walden_librivox
+  Public Domain, license URL http://creativecommons.org/licenses/publicdomain/
+- demos/deliver/talk-music.mp3: "J.S. Bach, Variatio 13 a 2 Clav., BWV 988 (The Open Goldberg Variations)" by Kimiko Ishizaka, from https://archive.org/details/OpenGoldbergVariations
+  CC0 1.0 Universal, license URL http://creativecommons.org/publicdomain/zero/1.0/
+
+GritCut modifications (2026, GRIT Technologies FZE LLC):
+GritCut is a rebranded build of formcut by NodeAgentc, Inc. GRIT Technologies changed its name, icons,
+default themes and type; the work above is otherwise NodeAgentc's and its licensors'.
+- Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
+  SIL Open Font License 1.1. Shipped as frontend/public/fonts/manrope/*.woff2 with OFL.txt beside it.

@@ -1,0 +1,13 @@
+{
+  "name": "gritcut-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "gritcut on phones: a shell that opens the gritcut running on your computer",
+  "license": "Apache-2.0",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.0"
+  }
+}

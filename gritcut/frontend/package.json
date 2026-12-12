@@ -1,0 +1,21 @@
+{
+  "name": "gritcut-frontend",
+  "version": "2.36.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "demo": "vite build --config ../demo/vite.config.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vite": "^7.3.7"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.0",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0"
+  }
+}

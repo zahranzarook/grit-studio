@@ -1,0 +1,154 @@
+{
+  "format": "form-agent-manifest",
+  "version": 1,
+  "app": "gritcut",
+  "mcp": {
+    "tools": [
+      "gritcut_status",
+      "gritcut_list_media",
+      "gritcut_import_media",
+      "gritcut_create_project",
+      "gritcut_get_project",
+      "gritcut_tracks",
+      "gritcut_sequences",
+      "gritcut_nest",
+      "gritcut_media_proxy",
+      "gritcut_find_scenes",
+      "gritcut_list_projects",
+      "gritcut_add_clip",
+      "gritcut_mixer",
+      "gritcut_meter",
+      "gritcut_effect",
+      "gritcut_graphics",
+      "gritcut_graphic",
+      "gritcut_plugins",
+      "gritcut_plugin_insert",
+      "gritcut_place",
+      "gritcut_set_frame",
+      "gritcut_render",
+      "gritcut_render_status",
+      "gritcut_plan_cutdown",
+      "gritcut_music",
+      "gritcut_transcribe",
+      "gritcut_speech_range",
+      "gritcut_speech_check",
+      "gritcut_devices",
+      "gritcut_device",
+      "gritcut_focus_motion",
+      "gritcut_frame_check",
+      "gritcut_qc",
+      "gritcut_render_audio",
+      "gritcut_cancel_render",
+      "gritcut_catalogue",
+      "gritcut_edit",
+      "gritcut_package_guide",
+      "gritcut_add_package",
+      "gritcut_preview_package",
+      "gritcut_list_packages",
+      "gritcut_remove_package",
+      "gritcut_capabilities",
+      "gritcut_extensions_list",
+      "gritcut_extension_command",
+      "gritcut_trim",
+      "gritcut_timeline_export",
+      "gritcut_timeline_import"
+    ],
+    "read_only": [
+      "gritcut_status",
+      "gritcut_list_media",
+      "gritcut_get_project",
+      "gritcut_tracks",
+      "gritcut_sequences",
+      "gritcut_find_scenes",
+      "gritcut_list_projects",
+      "gritcut_mixer",
+      "gritcut_graphics",
+      "gritcut_plugins",
+      "gritcut_render_status",
+      "gritcut_plan_cutdown",
+      "gritcut_music",
+      "gritcut_speech_range",
+      "gritcut_speech_check",
+      "gritcut_devices",
+      "gritcut_qc",
+      "gritcut_catalogue",
+      "gritcut_package_guide",
+      "gritcut_preview_package",
+      "gritcut_list_packages",
+      "gritcut_capabilities",
+      "gritcut_extensions_list",
+      "gritcut_timeline_export"
+    ],
+    "approval_gated": [
+      "gritcut_import_media",
+      "gritcut_create_project",
+      "gritcut_nest",
+      "gritcut_media_proxy",
+      "gritcut_add_clip",
+      "gritcut_meter",
+      "gritcut_effect",
+      "gritcut_graphic",
+      "gritcut_plugin_insert",
+      "gritcut_place",
+      "gritcut_set_frame",
+      "gritcut_render",
+      "gritcut_transcribe",
+      "gritcut_device",
+      "gritcut_focus_motion",
+      "gritcut_frame_check",
+      "gritcut_render_audio",
+      "gritcut_cancel_render",
+      "gritcut_edit",
+      "gritcut_add_package",
+      "gritcut_remove_package",
+      "gritcut_extension_command",
+      "gritcut_trim",
+      "gritcut_timeline_import"
+    ],
+    "transports": [
+      "stdio"
+    ]
+  },
+  "skills": [
+    {
+      "name": "gritcut-mcp",
+      "sub_skills": [
+        "cutdown",
+        "mcp-development",
+        "mcp-director",
+        "mcp-setup",
+        "mcp-workflows",
+        "remove-speech"
+      ]
+    },
+    {
+      "name": "gritcut-skillset",
+      "sub_skills": [
+        "build-discipline",
+        "engine-architect",
+        "gritcut-director",
+        "interface-architect",
+        "orchestration-and-mcp",
+        "timeline-and-render"
+      ]
+    }
+  ],
+  "dock": {
+    "present": true,
+    "positions": [
+      "bottom",
+      "right"
+    ],
+    "tabs": [
+      "shell",
+      "claude",
+      "codex",
+      "cursor",
+      "antigravity",
+      "grok"
+    ]
+  },
+  "extensions": {
+    "host_api": "1"
+  }
+}

@@ -1,0 +1,8 @@
+# The binaries are built by the setup/ scripts and are not committed. The
+# licence record and the notices that must ship beside them are tracked.
+*
+!.gitignore
+!LGPL-2.1.txt
+!THIRD-PARTY-NOTICES.txt
+!README-ffmpeg.md
+!ffmpeg-licence.json
