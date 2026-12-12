@@ -80,7 +80,8 @@ Every app ships with full source. Each folder is a complete app with its own bui
 - `tools/grit_app.py`, `tools/rebrand.py`: bring an app into the set (name, identifiers, icons, publisher).
 - `tools/grit_theme.py`, `tools/grit_theme_rows.py`: add the Grit themes, accent and type.
 - `tools/grit_mark.py`: put the Grit icon in the app window.
-- `brand/`: the Grit app icons, logo, wordmark and fonts.
+- `tools/cut_icon.py`, `tools/grit_icons.py`: cut the final icons from their renders, and put them everywhere an app shows an icon (app, installer, favicon, document, tray and catalogue icons).
+- `brand/`: the Grit app icons (`brand/icons/`, from the renders in `brand/icons-src/`), logo, wordmark and fonts.
 
 ## Licences
 
