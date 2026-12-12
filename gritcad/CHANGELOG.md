@@ -1,0 +1,412 @@
+# Changelog
+
+Versions follow `v*.*.*`. Dates are UTC.
+
+## 0.34.0 · 2026-12-11
+
+Added
+
+- `./GritCAD agents install` registers GritCAD's MCP server with Grok Build too, as `[mcp_servers.gritcad]` in `~/.grok/config.toml` (or `$GROK_HOME/config.toml`), so Grok Build started outside the app's own tab reaches GritCAD. Every other table and comment in that file is kept, the file is backed up before it changes and is replaced in one step, a `gritcad` server GritCAD did not write is left alone, and a server you turned off stays off. `./GritCAD agents install grok` registers it alone.
+
+## 0.33.0 · 2026-12-11
+
+Added
+
+- Grok is the fifth agent program in the agent dock, beside Claude Code, Codex, Cursor and Antigravity. Its tab is connected to this window like the others.
+- Install buttons: when one of the five programs is missing, the dock (and the Install commands in the command palette) runs its maker's official installer in a new tab, with the command shown, and opens the program when it is done.
+- The dock opens on Claude Code when it is installed, and on a terminal otherwise.
+- Interface size: Preferences has presets from 75 to 150 % and a custom size from 50 to 200 %, View has an Interface Size menu with Zoom In, Zoom Out and Actual Size, and Ctrl or Cmd with `=`, `-` and `0` do the same. In the desktop app it is the window's own zoom, so text stays sharp, and it is applied before the window first paints. A size you chose before keeps applying.
+- 26 themes, among them Grit Black and four new light ones (Paper, Mist, Sage and Blossom). New users start with Grit Black and GritCAD's violet accent. If you already chose a theme or an accent, it stays as it is, and you can switch at any time. Ember, Violet Haze, Slate, Mono Ink, Deep Ocean, Rose Noir, Terminal Green and High Contrast are no longer offered, but keep working for anyone who uses one.
+- Text on accent-coloured buttons and tabs turns black or white by contrast, so it stays readable on any accent.
+- Linux AppImage: GritCAD adds itself to your applications menu, with its icon, the first time it starts. A notice says so with a Remove button, and Preferences, General can turn it off at any time.
+- The Home side panel and About show the GritCAD mark, GritCAD and "by GRIT"; About shows the version.
+
+Fixed
+
+- Linux AppImage no longer crashes at start on Wayland desktops; it uses the system's Wayland libraries when present; GRITCAD_BUNDLED_WAYLAND=1 keeps the AppImage's own copies; deb, rpm and Flatpak are not affected.
+- On Windows, Claude Code starts from a `.cmd` launcher again: its connection settings and instructions go in private files instead of words the command interpreter refused, paths with spaces fall back to short names, and a first prompt that cannot pass is typed into the tab when it is ready. Codex gets its settings in a form the command interpreter passes.
+- On Windows, the terminal tab starts when `COMSPEC` is quoted or missing.
+- The Windows installer ends a running engine before it replaces or removes its files, so an update no longer stops with a file-in-use error.
+- A prompt sent to a Claude Code tab that is already running arrives whole, even when it has several lines.
+- The agent finder is the family's 1.2.0 and the agent dock is the family's module 2.3.0.
+
+## 0.32.2 · 2026-12-07
+
+- A drawing that holds solids, such as an imported STEP file, opens in the 3D view. Before, its solids never reached the canvas.
+- Agents connected over MCP can see what you see. New tools return the window's state and a picture of it, render the 3D bodies without a window, read any of the engine's document views as data, list bodies, interference, the feature tree, the assembly, faces and edges with lasting ids, sixteen checks, and what changed since a revision. Import notes, units and warnings come back with every answer that describes a document.
+- Every MCP tool has a title and says whether it only reads, can be undone, is safe to repeat and reaches the network.
+- An agent outside GritCAD now asks before it changes anything. A question in the window names the agent and what it wants to do, with its arguments: Deny, Allow once, or Always allow. Reading never asks, and agent tabs inside GritCAD are not asked.
+- Settings, Agents, Permissions: choose whether outside agents are asked each time, allowed or blocked, which tools they are offered (Standard, Full or Restricted, which keeps files and folders out of their reach), and what happens when no window is open.
+- Agent activity, a new tab beside the terminals in the dock, lists every agent call with its time, the agent, the tool and how long it took. Refused calls show the reason the agent was given.
+- Agents and macros reading through the engine keep their own limits on every internal route, so they cannot reach a view that names files or folders.
+
+## 0.32.1 · 2026-11-30
+
+A small fix release for Windows. 0.32.0 was never published, so this release also carries everything listed under 0.32.0 below.
+
+- On Windows the app builds again. The step that packs the engine stopped with "unrecognized arguments", because the licence notices file and the option after it ran together into one argument.
+
+## 0.32.0 · 2026-11-30
+
+- Menus from the menu bar always open just under it and are at most three quarters of the window tall; what does not fit scrolls. Before, a menu longer than the room under the bar was moved up over the bar, to the top of the window. Their submenus keep under the bar too.
+- A menu that is cut off shows a soft fade and a small pill with a down arrow at its bottom while more rows are below. Both go at the last row and come back when you scroll up. A menu that fits shows nothing.
+- Right-click menus (the drawing, the file tabs, the Properties panel, the command line, the feature tree, the layer and layout lists) still open at the pointer, but never above the menu bar's bottom edge, take the same three-quarter limit, and the long ones show the same fade and pill. Before, a long right-click menu in a short window could cover the menu bar.
+- Python macros run in a system sandbox and reach the engine only through a pipe: sandbox-exec on macOS, Landlock and a seccomp filter on Linux where available, a restricted job object on Windows. Each run reports what was enforced. Macro paths are resolved and checked more strictly.
+- Saving over a DXF, DWG or DWT file keeps a backup of the old file.
+- Help, About GritCAD shows the licence texts of everything the app contains.
+- Agent folders: templates and the autosave and template variables stay inside the granted folders, and on Windows npm, pnpm and bun shims start their own program.
+- Labels and port names read from a document are shown as text.
+
+- GritCAD has tests. `./GritCAD test` runs five layers: interface logic (vitest), the engine and the kernel and mesher workers (pytest against the real app), the app in a browser (Playwright) and the setup scripts. `./GritCAD test engine` runs one layer. `docs/TESTING.md` says how to run them and what a test must do to be accepted.
+- 1,468 cases run the app and check what a user or a calling program would notice: geometry against closed forms, exported files read back by independent readers for DXF, G-code, Gerber, drill, mesh, PDF and SVG files, undo and save round trips, refusals, and what the window draws.
+- No app code changed. Where a test showed the app to be wrong, the test stays as a strict expected failure whose reason starts with `DEFECT:`. There are 12 such defects in 15 cases, among them 3D roughing and waterline toolpaths that cut into the part, the Properties panel hidden in the dock, and typed FEATEXTRUDE ending without a feature. `git grep -n "DEFECT:" backend/tests e2e` lists them.
+- CI runs the tests on every pull request in one job, `test`, on Linux, against the kernel and mesher code in this repository.
+- Against the published kernel `occt-8.0.1`, 255 of the 257 worker tests pass. The two that do not are the 0.30.0 features that need a newer kernel (solids in 3DM, the surface control net), and the app says so. They will pass once that kernel is published.
+- Not run for this version: the tests on macOS and Windows, the desktop window, and the 3D view in a browser. The desktop shell has no tests yet.
+- Law 10 in `CLAUDE.md` now says a change in behaviour updates its tests in the same pull request.
+
+## 0.30.0 · 2026-11-22
+
+- 3DM export writes each body as one trimmed, joined polysurface, so a solid opens as a closed solid in the receiving program instead of loose untrimmed faces. A body that cannot be written this way falls back to separate faces and the export report says why.
+- Curves from surfaces: project curves onto surfaces along a direction or the view, pull them on along the surface normal, cut contours at even spacing, and extract isocurves (`crvproject`, `crvpull`, `srfcontour`, `srfisocurve`).
+- Deform solids and surfaces: Bend, Flow along Curve, Flow along Surface and Cage Edit under Modify > Deform (`bend`, `flow`, `flowsrf`, `cage`, `cageedit`, `cageoff`). A closed solid stays closed, each result reports its distance from the exact shape against the model tolerance, and resetting a cage returns the original.
+- These need the 3D kernel released with this version; an older kernel says so.
+- The new labels are translated in every language.
+- Not run for this version: the desktop window, macOS and Windows, the new tools with a published kernel, and a 3DM file opened in Rhino itself (the file was read back with the 3DM library and measured). The cage has no handles in the 3D view yet; its points are moved from the command line.
+
+## 0.29.0 · 2026-11-22
+
+- Surfaces: fillet, chamfer and variable-radius fillet between two surfaces that share an edge or cross, trimmed back and joined into a valid polysurface or solid (`srffillet`, `srfchamfer`, `srfvarfillet`).
+- Drag the control points of a surface in the 3D view: the surface follows live with zebra stripes, and each drag is one undo step. Show Zebra Stripes is one click.
+- Untrim gives a trimmed surface back its whole surface or removes only its holes; Shrink Trimmed cuts the underlying surface down to its trim.
+- The seam continuity check measures G3 and the seam badge in the 3D view shows it.
+- Surface match and extend work on surfaces shown in the 3D view; before, they failed there with "could not be converted to a B-spline surface".
+- These need the 3D kernel released with this version; an older kernel says so.
+- The new labels are translated in every language.
+- Not run for this version: the desktop window, macOS and Windows, and the new surface tools with a published kernel.
+
+## 0.28.0 · 2026-11-22
+
+- Drawings: a hole table lists the holes seen in a view, with a tag beside each hole, its position from the part's corner and its size ("⌀6.00 THRU", or "M6x1 THRU" for a tapped hole), and follows the part when it changes. A revision table lists the drawing's revisions; Add Revision takes the next letter and today's date and updates the title blocks. Dimensions placed on view geometry stay on it through part edits.
+- Parts: modelled threads (cut into a hole or added onto a shaft, sized from the hole table or the tapped hole that made the face), Thicken for faces and sheet bodies, and Delete Face that heals the gap or patches it. They need the 3D kernel released with this version; an older kernel says so instead of failing silently.
+- Assemblies open with lightweight components: parts are drawn from the copy the assembly keeps and load in full only when a command needs them. A 100-part assembly opens in under a second on the engine; the Assembly panel shows which parts are lightweight and resolves them.
+- The new labels are translated in every language.
+- Not run for this version: the desktop window, macOS and Windows, a real GPU for the large assembly, and the new kernel features with a published kernel.
+
+## 0.27.0 · 2026-11-22
+
+- References survive edits to an early sketch. Move, add or remove vertices of a sketch outline and the fillets, chamfers and face sketches on its other sides stay where they were. A reference to a side or corner you removed fails with its name instead of jumping to a neighbour.
+- Sketches: a midpoint relation (`gcmidpoint`, and Midpoint under Parametric), splines in relations (their ends and points on them), and a status bar chip that shows the state and freedoms of what you selected. A sketch of about 200 constrained objects solves in well under a second.
+- Assemblies: five new mates, symmetric, width, path, slot and cam. A component resting against a slot end or a limit mate's stop now comes off it when you drag it back.
+- Hole and fastener sizes come from published standards, each with its source and how well it could be read: coarse thread pitches and tap drills from M1 to M64, clearance holes from M42 to M64, and in the toolbox hex nut sizes and socket head cap screw sizes from M14. A value that could not be read is left for you to type. Counterbore and countersink sizes do not ship, because no free published source for them was found.
+- While a part sketch is open the window no longer logs failed requests for it.
+- The new labels are translated in every language.
+- Not run for this version: the desktop window, macOS and Windows.
+
+## 0.26.0 · 2026-11-22
+
+- DWG has two routes. A converter you install yourself (the ODA File Converter) works as before and saves every DWG version. New are the DWG tools: GNU LibreDWG as a separate program that GritCAD downloads from its release page and checks file by file. With them GritCAD opens every DWG version and saves DWG in the 2000 format only, and the save dialog says exactly that. They appear in Preferences once they are published; until then nothing changes. A drawing with multiline text or angular dimensions does not save through them yet: the save stops with LibreDWG's message and writes no file.
+- Opening a DWG lists what was lost: LibreDWG's own warnings and every kind of object kept but not shown.
+- Images and PDF pages can be placed under a drawing: Insert, Raster Image Reference or PDF Underlay. Clip them to a rectangle or a polygon, fade them, and show their frame, hide it or keep it off the plot (`IMAGEFRAME`, `PDFFRAME`). They sit beneath the drawing, plot in place to PDF, SVG and PNG, and are kept in DXF.
+- Publish takes sheets from several drawings into one PDF; it is the replacement for a sheet set manager.
+- A table can link to an Excel workbook (`.xlsx`), to its first sheet or one you name, as well as to CSV. Update Data Links reads it again.
+- LISP reaches drawing objects through `vla-` and `vlax-` functions, so routines written that way run unchanged.
+- The new labels are translated in every language.
+- Not run for this version: the desktop window, macOS and Windows, the ODA converter, and the DWG tools on macOS and Windows.
+
+## 0.25.0 · 2026-11-22
+
+- The five proof walks (SolidWorks, AutoCAD, Rhino, Grasshopper, Fusion) were run on Linux with the 3D kernel and the mesher installed. Each step's result is recorded; what failed for a bug is fixed below, and what is missing is planned.
+- Drawings: dimension, model-dimension and balloon commands work on drawing views; a vertical model dimension is placed vertically; dimensions on a view follow a model change at once; balloons on an assembly view take that assembly's parts list; an assembly view of a changed component asks you to reload it instead of failing.
+- Sketches: the sketch status counts what you have drawn in an open part sketch, and a relation added there belongs to that sketch.
+- Agents can open and export STEP, IGES, 3DM and mesh files through `gritcad_open_document` and `gritcad_export`, and `gritcad_status` sees an installed mesher in a new session. A mistyped word gets "Unknown command".
+- DXF: extended data, dimension style overrides and repairs that could not be kept are listed in the import notes instead of being dropped silently.
+- Kernel source: a fillet on an inside corner is accepted; the sweep along two rails follows both rails; two identical bodies are written to STEP and IGES as two; a shape the kernel cannot translate on import is named in the notes. These reach you with the next kernel download.
+- Not run for this version: the desktop window, macOS and Windows, and a real machine for the toolpaths.
+
+## 0.24.0 · 2026-11-22
+
+- The interface speaks 29 languages besides English: Spanish (and Mexican Spanish), Brazilian Portuguese, French (and Canadian French), German, Italian, Dutch, Danish, Finnish, Norwegian Bokmål, Swedish, Russian, Polish, Czech, Hungarian, Ukrainian, Turkish, Greek, Serbian (Latin), Simplified and Traditional Chinese, Japanese, Korean, Indonesian, Thai, Vietnamese, Arabic and Hindi.
+- GritCAD starts in your system's language when it has it. Choosing a language in Preferences keeps that choice; Auto goes back to the system language. The switch happens in place, without a restart.
+- In Arabic the window mirrors: menus, dialogs and the side column read right to left. The drawing area, the command line and the terminal stay left to right.
+- Translated: Home, every menu, Preferences, the agent dock and the Studies panel. Other panels and every message the engine writes are still in English. The translations were made by a model and have not been read by native speakers yet.
+- Not run for this version: the desktop window, macOS and Windows.
+
+## 0.23.0 · 2026-11-22
+
+- Agents get a true picture of GritCAD. The MCP server describes the whole studio, and the new `gritcad_status` tool says whether the 3D kernel and the mesher are installed and which folders an agent may use.
+- The server offers a short list of tools by default, so an agent's context stays small; every command is still reachable through `gritcad_execute`, and `--tools all` lists them all.
+- An agent can start a simulation study or a toolpath run and follow it to the end: `gritcad_sim_start`, `gritcad_cam_start`, `gritcad_job_status`, `gritcad_job_cancel`.
+- Tool names use only letters, digits and underscores. A tool called by its old name still works.
+- The skill pack for driving GritCAD starts from `gritcad_status` and covers the agent dock, rendering and the vault. The kernel notes name the published kernel 8.0.1 and mesher 6.2.2608.
+- Not run for this version: a study or a toolpath job to its end, and Claude Code, Codex, Cursor or Antigravity as the client.
+
+## 0.22.0 · 2026-11-22
+
+- GritCAD has its own accent, a violet, in place of GritPhoto's orange. If you chose an accent yourself it is kept.
+- Panels in the side column can be arranged: drag a panel by the grip in its header to move it, and drag its lower edge to give it a height of its own. Reset Panels puts everything back.
+- Short two-way choices (Save new drawings as, Orientation) are a segmented bar. The Layers list and the feature tree show their rows as cards.
+- Nothing jumps when a drawing or a graph opens from Home, and a graph node or a layer that is renamed updates where it is. After a layer rename the keyboard stays in the Layer Properties Manager.
+- Not run for this version: the desktop window, macOS and Windows.
+
+## 0.21.0 · 2026-11-22
+
+- The session key reaches one window. The desktop app hands it to its own window; the engine no longer writes it into the pages it serves. Run for a browser, the engine gives it to the first page only, and a later page says so in its status line.
+- The app's window stays on its engine: it refuses to load any other address.
+- Render environment downloads are checked with SHA-256.
+- `GRITCAD_HOST` set beyond this computer prints a warning at start.
+- The agent dock is the family's module 2.2.1; its guide now names Codex, Cursor and Antigravity.
+- The README and `SECURITY.md` say what GritCAD sends over the network: the kernel and mesher downloads, a render environment when you ask for one, and nothing else.
+- The shell, the scripts, the kernel and the mesher each have a living log beside their code.
+- Not run for this version: the app on macOS or Windows.
+
+## 0.20.1 · 2026-11-22
+
+- On Windows the engine can no longer outlive the app. It runs inside a job object that Windows ends with the app, so a crashed or killed GritCAD leaves no `gritcad-engine.exe` behind and the next start has one engine.
+- An engine that cannot be started shows "The GritCAD engine failed to start" and exits, where the window used to vanish without a word.
+- An installed app runs only the engine it shipped with. A build made for release no longer looks in parent folders for an engine script, and says "The GritCAD engine is missing. Reinstall the app." when its engine folder is gone.
+- `GritCAD.bat agents sync`, `check` and `install` work on Windows.
+- One Node minimum everywhere, 22.12: the README, `package.json` and both installers, which refuse an older Node with the same sentence.
+- The engine installs from `backend/requirements.lock`, a lock file with hashes for every platform. pip, pip-licenses, Rust (1.97.0, `rust-toolchain.toml`) and Node (`.nvmrc`) have a version in the repository. The unused `backend/requirements_macos.txt` is removed.
+- The check workflow checks the agent kit, type-checks the desktop shell on macOS and Windows, and freezes the engine on an Intel Mac as well.
+- The frozen engine folder carries `form-app.json` beside `gritcad-engine`, so the registry can name how an installed copy starts its MCP server.
+- The bundle's long description names Grit Studio and its copyright names NodeAgentc, Inc.
+- Not run for this version: the app on macOS or Windows, a freeze, and the changed workflow.
+
+## 0.20.0 · 2026-11-20
+
+- The agent dock: Window, Agent Dock (Ctrl+J, Cmd+J on a Mac) opens a panel at the bottom or the right of the window with a terminal and tabs that run the real Claude Code, Codex, Cursor and Antigravity, each already connected to this window's engine over MCP with a token made for that tab and ended when the tab closes. A program that is not installed shows the line that installs it. While the home screen is open the dock stays beside it and the home makes room. It is Grit Studio's shared agent dock module 2.2.0, copied unchanged.
+- `./GritCAD agents install [--dry-run]` registers GritCAD's MCP server with Claude Code, Codex, Cursor and Antigravity for the current user, keeping every other entry and leaving alone a `gritcad` server it did not write. `./GritCAD agents sync` copies `skills/` into `.claude/skills` and `.agents/skills` and writes `agents/manifest.json`; `./GritCAD agents check` checks the kit.
+- New dependencies: `@xterm/xterm` 6.0.0 and `@xterm/addon-fit` 0.11.0 (MIT), `ptyprocess` 0.7.0 (ISC, macOS and Linux) and `pywinpty` 3.0.5 (MIT, Windows). The frozen engine collects the pseudo-terminal library.
+- Not in this version: a Chat tab, and an `agents` command on Windows.
+
+## 0.19.6 · 2026-11-20
+
+- Simulation can mesh. Mesher 6.2.2608 (Netgen) is published in gritstudio-binaries for Apple silicon, Intel Macs, Windows and Linux, and the app carries the record of that release. The Studies panel has an Install mesher button where it used to say only that the mesher was not installed; it downloads the mesher, checks every file and installs it, showing progress.
+- The repository has the family's community pages: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md`, linked from the README. `BRANCHING.md` says work reaches `main` through pull requests.
+- A checkout names GritCAD's MCP server for Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`) and Codex (`.codex/config.toml`), so opening the folder in any of them connects it.
+- Not in this version: the agent panel inside the app, with its terminal and its Claude Code, Codex, Cursor and Antigravity tabs.
+
+## 0.19.5 · 2026-11-20
+
+- The app can install its 3D kernel. Kernel 8.0.1 (OpenCascade 8.0.1) is published in gritstudio-binaries for Apple silicon, Intel Macs, Windows and Linux, and the app now carries the record of that release, so "Install kernel" downloads it, checks every file and installs it. Before, the app said no kernel was published.
+- On Windows the install unpacks into a shorter temporary folder, so a long user name does not push a file past the system's path limit.
+- The mesher is not released yet; meshing stays unavailable until it is.
+
+## 0.19.4 · 2026-11-20
+
+- The worker build moved to formcompiler, where the family's signing values are. This repository's `binaries` workflow is removed; formcompiler's `binaries` workflow checks this repository out and runs the same scripts. Nothing has to be set in this repository, and anything 0.19.3 asked to be set here is not needed.
+- `docs/RELEASE.md` says how to start it and lists the scripts formcompiler calls here by path.
+- Nothing in the app itself changed since 0.19.0.
+
+## 0.19.3 · 2026-11-20
+
+- A publishing run of the worker build (`binaries` workflow, `publish` checked) checks every credential in its first few seconds: it names everything that is missing at once, checks that the release tag is free and that it can create a release in gritstudio-binaries, and only then starts the four builds.
+- The signing values have the same names and formats as in formcompiler, so the same values serve both. They still have to be set in this repository.
+- Windows signing through Azure uses Microsoft's own action; the program the workflow called before is not one Microsoft offers.
+- On macOS the worker is flattened before it is signed, the same shape the app's engine has had since 0.18.1, and the signed program is started once before it is recorded. If Apple refuses a worker, the run prints Apple's reason.
+- Nothing in the app itself changed since 0.19.0.
+
+## 0.19.2 · 2026-11-20
+
+- The worker build (`binaries` workflow) can finish. Its last job stopped because the Windows build wrote the notices file with Windows line ends, so its record disagreed with the other three. The notices are written the same on every platform now.
+- Three more stops behind that one are fixed before they were reached. All four platforms install the worker from one committed lock on Python 3.12 (they were making four different locks, and the Mac builds were using Python 3.14). The pre-release check accepts a release of one worker while the other has none yet, and no longer asks for a checksum on a source that is a PyPI page.
+- Nothing in the app itself changed since 0.19.0.
+
+## 0.19.1 · 2026-11-20
+
+- The worker build (`binaries` workflow) asks for the `macos-15` runner for Apple silicon. GitHub retired the macOS 14 image on 2026-11-02, so the first run lost that job before it started. The Apple silicon worker's recorded minimum is macOS 15, as the Intel one already was.
+- Nothing in the app itself changed since 0.19.0.
+
+## 0.19.0 · 2026-11-19
+
+- The menu bar has 13 menus where it had 28: File, Edit, View, Insert, Format, Draw, Modify, Annotate, Model, Engineer, Tools, Window, Help. Annotate holds Dimension and Drawing; Model holds Sketch, Parametric, Part, Solid (the old Model menu), Assembly, Curve, Surface, Form, Mesh and Graph; Engineer holds Simulate, Generate, Manufacture, Produce, Routing and Electronics. Every command is where it was, one level down, and keeps its group in the command palette.
+- The home is a port of gritslides's home. The side panel is narrower, can be resized by its edge and hidden with a tab, and remembers both. Demos, templates and recent files are cards in grids that fill the width; templates have category chips and a search box; an empty Recent shows a card, not a box. While the home is open it fills the window and the status bar is hidden.
+- The tool rail and the panel column on the right take gritphoto's measurements: a 52 px rail with its tinted surface, smaller tool buttons with a dot for variants, a glass flyout; panel heads with the name in a tab chip. The column collapses to a strip of icons, each opening its panel in a flyout beside the strip, and remembers it.
+- The three browser demos carry the new interface.
+- Known: the panel column still stacks every panel of every workspace, so its strip is long. Showing a panel only in the workspaces it belongs to is the next step. The drawing that stays hidden until the first zoom in the packaged Linux build on a virtual display (0.18.0) is still open.
+
+## 0.18.1 · 2026-11-19
+
+- The Mac builds are accepted by Apple's notary. Both Mac builds of 0.18.0 were refused for two files, the engine's Python library as it was reached through two links: the library was signed inside its framework and then shipped as two plain copies outside it. The engine now leaves the freeze on macOS with the library as one regular file, no framework and no links, and is signed after that. Linux and Windows builds are unchanged.
+- Nothing in the app itself changed since 0.18.0.
+
+## 0.18.0 · 2026-11-19
+
+- AMOLED Black, a true-black theme for OLED screens: the window, the panels, the drawing canvas and the 3D view are `#000000`, and panels are told apart by their borders. It is in Preferences with the other themes and paints black from the first frame of a reload.
+- The tools on the left rail are grouped as in the rest of the family: 16 groups in four clusters, one button per group showing its current tool, and a flyout on press and hold or right click that lists the group's tools with their shortcuts. The chosen tool is remembered per group. Every tool that was on the rail is still there.
+- The empty row between the document tabs and the canvas is gone. The array bar that used it now floats over the top edge of the canvas only while an array is edited, and the canvas no longer moves when it appears. Window > Tool Bar, which toggled that row, is removed.
+- Drawing surfaces follow the theme properly: the 2D canvas, the 3D view, the render preview and the ECAD views repaint in the same frame as a theme change, the grid stays visible on black, the 3D selection highlight is the same blue as in 2D, and the `THREE.Color` warnings on every document are gone.
+- The interface passes the family design-language audit: the ECAD colours moved into the token sheet and two stray literals are tokens.
+- A drawing opened while the engine was still answering for another document could show an empty canvas until the next zoom: the request for the new document was dropped. The canvas now always goes on to the document that is active.
+- The registry entry signs Mac builds with `apple` (Developer ID signature plus notarization), as formcompiler 0.16.0 requires of every app. The first Mac builds of this app are therefore also its first notarization.
+- Known and open: in the packaged Linux build on a virtual display with software rendering, a demo opened from the home shows the grid only until the first wheel step or zoom extents. The cause is not found; it is not the fault above. `frontend/HASHOUT_LOG.md`, entry R24, has what is known.
+
+## 0.17.0 · 2026-11-18
+
+- The first build through formcompiler. The registry file passes its check and builds in contract mode for Apple silicon, Intel Macs, Linux and Windows; the release stays a draft on this repository. The Linux AppImage no longer stops on the physics library's plugin files, and `GritCAD.bat desktop build` passes its arguments on.
+- The splash bar carries the family gradient. On macOS a window whose page stops twice within two minutes offers Restart GritCAD or Quit, and the engine now exits with the shell even when its launcher was force-closed.
+- The home screen follows the family layout: the GritCAD mark, Start, Recent, Templates, Projects and Outputs, a list of open drawings, and a Demos section.
+- Three demos open from the home screen as untitled copies: a dimensioned floor plan on an A3 sheet, a parametric plate with its feature tree, and a node graph that drives a plate with a ring of bolt holes. The part and the graph show without the 3D worker; editing them needs it.
+- Three browser demos, `demo/`, `demos/part/` and `demos/graph/`: the real window over a recording of the engine, opened from `index.html` with no install and no network.
+- The kernel and mesher workers are downloaded from the `gritcad/` releases of nodemode-dev/formai-binaries. No worker release exists yet, so 3D editing and simulation wait for the first one.
+
+## 0.16.2 · 2026-11-04
+
+- A README in Grit Studio layout with screenshots of the part, drawing sheet, node graph and NURBS views.
+- The manual, the wiki and the skill packs now state the current version.
+
+## 0.16.1 · 2026-11-03
+
+- The unified app icon for the desktop window, the web favicon and the README, and the family icon set.
+- Co-ownership of the repository is recorded in the code owners file.
+
+## 0.16.0 · 2026-11-03
+
+- Two agent skill packs: `skills/gritcad-harness` for agents that install, run, verify and extend GritCAD, and `skills/gritcad-driving` for agents that operate it through its MCP server and command line, both passing the skill validator.
+- A user manual (`docs/MANUAL.md`) covering every workspace, and a wiki (`.docs/wiki/`) on getting started, the architecture, each workspace group, automation and agents, building and releasing, licensing and data provenance, and contributing.
+- Workspace panels load their data only when shown and only for the documents they serve, so editing a board or a part no longer waits on every other workspace.
+
+## 0.15.0 · 2026-11-03
+
+- Weldments: structural members from your own profile sketches along a frame of lines, with miter, butt, cope and trim corners, gussets and end caps, and a cut list with both cut angles placed as a table on a drawing.
+- Mold tools: draft and undercut colours for a pull direction, a parting line, shut-offs for through holes, a mold block split into core and cavity with a volume check, and shrinkage.
+- A toolbox of screws, nuts, washers, pins, bearings and structural shapes built from the sizes you enter or import from your own table, inserted into assemblies with their mates.
+- Inspection: numbered characteristics from product manufacturing information and drawing dimensions, balloons and a first-article style report; saved model-based views.
+- Cost estimates from material, machine time, setup and tooling, manufacturability checks for machining, sheet metal, printing and molding, a design checker for your own rules, and a carbon estimate from factors you enter.
+- Release preparation: the binaries repository layout with checksums and the source offer, signing scripts, release workflows and the family registry files, ready to publish.
+
+## 0.14.0 · 2026-11-03
+
+- Generative design: preserved and obstacle regions, loads, a safety factor target and manufacturing methods (3D printing, milling, cutting, casting), giving several outcomes with mass and safety factor that you can apply as mesh or solid bodies.
+- Electronics: schematic capture with generated symbols, hierarchical sheets, buses and electrical rule checks; boards with layers, footprints from GritCAD's own land pattern generator, tracks, vias, copper pours with thermal reliefs, design rule checks with fabricator profiles that name their sources, and a two-layer autorouter.
+- Board outputs: Gerber X2, Excellon drill, IDF, a 3D board for assemblies, an outline kept in step with an enclosure part, and KiCad files on request.
+- Harnesses routed through clips with bend radius checks, flattened to a formboard drawing with wire lists and from-to tables.
+- Tube and pipe runs with bend tables for benders, generated fittings and cut lists, and electrical schematics numbered and matched to the harness wires.
+
+## 0.13.0 · 2026-11-03
+
+- A Simulation workspace: studies on parts and assemblies with materials that name their sources, loads, fixtures, contacts and mesh controls, meshed by a separate mesher program, with contour plots, deformed shapes, animation, probes, sections and reports.
+- Linear static stress, modal frequencies, heat conduction, thermal stress and linear buckling on curved second-order elements, in jobs you can cancel, with memory checked before a solve.
+- First versions of nonlinear statics with plasticity and rubber-like materials, contact, quasistatic and dynamic events, fatigue life from S-N curves, and laminated composites, each checked against a published or analytic case.
+- Topology optimization with preserved regions, symmetry and a stress check that keeps the result under your limit, turned into a mesh body; basic shape optimization.
+- Flow: laminar pipe and duct flow on GritCAD's own solver, an optional link to SU2 if you install it, electronics cooling, duct pressure loss, and injection fill time with pack and warp shown as estimates.
+
+## 0.12.0 · 2026-11-03
+
+- A Manufacture workspace: setups with stock and work coordinates, a tool library of your own, feeds and speeds, and operations that regenerate when the model changes.
+- Milling: face, pocket, contour with leads, adaptive clearing, drilling cycles, rest machining, and 3D parallel, waterline, scallop and adaptive roughing; NC output through post templates for LinuxCNC and grbl with a cycle time.
+- Stock removal simulation with gouge marks, 3+2 indexing and simultaneous 5-axis on a table-table machine with collision checks.
+- Turning, mill-turn setups, probing cycles, and laser, plasma, waterjet and router cutting with kerf, leads, pierce points and cut order; parts and flat patterns nested onto sheets.
+- 3D printing: GritCAD's own slicer with perimeters, rectilinear, grid and gyroid infill, skins, supports, bridges, retraction and Marlin G-code, an orientation study, build plate arrangement, 3MF plates and a layer-by-layer preview; metal printing gets orientation, block supports and warnings.
+
+## 0.11.0 · 2026-11-03
+
+- Joints in assemblies: rigid, revolute, slider, cylindrical, pin-slot, planar and ball, with limits, as-built joints, joint links and drives.
+- Motion studies on a timeline with plots of joint values, contact sets that stop the motion, and dynamics with gravity and contacts through MuJoCo in a job you can cancel (not available on Intel Macs).
+- A local vault for your files: versions, branches, merges that list each conflict with both values, check-in and check-out with locks, lifecycle states and revisions, where-used, and comments and markup pinned to the model.
+- Path-traced rendering in the 3D view, appearances and environments that name their sources, decals, turntables, and final images up to 4K rendered in the window, a hidden window or a headless browser.
+- Storyboards from exploded steps, drives and camera moves, five technical illustration styles, and MP4 video export.
+
+## 0.10.0 · 2026-11-03
+
+- STEP files in the AP203, AP214 and AP242 schemas and IGES files carry names, colours, layers, assembly structure and units both ways; when a file's unit differs from the drawing's you choose to convert or keep the numbers.
+- Product manufacturing information in 3D: dimensions, the fourteen geometric tolerance characteristics and datums attached to faces and edges, written to AP242 STEP and read back with a report of anything dropped.
+- 3MF, GLB and PLY files, with a warning whenever a mesh format carries no unit.
+- Form modelling: subdivision bodies with creases, primitives, forms from sketches, editing with soft selection and live symmetry, bridge and fill hole, converted to a closed solid with a continuity report.
+- A mesh workspace: repair, self-intersection marks, reduce, remesh, plane sections, mesh booleans and mesh to solid with flat and cylinder face merging, each with progress and Cancel.
+- Plastic parts: a rule set whose every value names its source, boss, rib, snap hook, lip and groove features, a wall thickness map and a checks report.
+- Graph: the headless run takes a document, the editor reopens your last graph, and loops get scope, pass and collect settings.
+
+## 0.9.0 · 2026-11-03
+
+- Sheet metal parts: a rule for thickness, inside radius and bend method (K-factor, bend allowance, bend deduction or your own table); base, edge and miter flanges, closed, open, teardrop and rolled hems, jogs, bends along a sketch line, bend and corner reliefs, and converting a constant-thickness solid by finding its bends.
+- Flat patterns: show and refold in place, bend lines marked up or down with angle and radius, cut list properties (blank size, area, cutting length, bend count), DXF export for laser cutting or for bending, and flat pattern views on drawings with bend notes.
+- The graph: a node editor for building geometry from wired nodes, with data trees, item, list and tree access, longest, shortest and cross matching, graft, flatten, simplify and the other tree tools, and only the affected nodes recomputing when something changes.
+- About 185 nodes: numbers, sliders, panels, toggles, buttons, value lists, maths and expressions, lists, sets, vectors, planes and transforms, curves, surfaces, solids, intersections, references to the open drawing and attributes; preview in the 3D view and bake into the drawing in one undoable step.
+- Loops, an optimizer that tunes sliders to minimise or maximise a result, graphs run without the window from the command line, over HTTP or by an agent through MCP, `.graph` files, and node plugins that load like other plugins, with placeholders when one is missing.
+- Fixes: pressing Enter at a file prompt from a macro or an agent now obeys the granted folders; detail views draw their boundary circle.
+
+## 0.8.0 · 2026-11-03
+
+- Analysis in the 3D view: zebra stripes, Gaussian and mean curvature, draft angle against a pull direction, deviation between surfaces or from points, and curvature combs, each with a colour scale you can edit.
+- A gumball for moving, rotating and scaling with typed values, a pivot you can relocate and align, and 3D object snaps.
+- 3DM files: open and save through the kernel, with curves and untrimmed surfaces kept exactly; trimmed faces are written as a surface plus its trim curves with a warning that STEP keeps them better.
+- Meshes: from solids or files, weld, unify normals, fill holes, show naked edges; STL and OBJ read and write.
+- Assemblies: components from part files or embedded parts, sub-assemblies, missing and changed file handling that never takes a change silently, patterns that follow part features, configurations and a bill of materials with fixed find numbers.
+- Mates: thirteen kinds with degrees of freedom shown per component and an explanation when mates conflict; drive or drag a mechanism, exploded views with steps, interference and clearance checks.
+- Drawings from 3D on the layout sheets: projected views in first or third angle, auxiliary, section, detail, broken and cropped views that update with the model; dimensions that follow the model, model items, centre marks, section hatching, geometric tolerance frames and datums drawn from GritCAD's own symbols, balloons, a BOM table and a title block filled from the document.
+- Splitting and copying bodies now stay through a rebuild; curve drag previews come from the engine.
+
+## 0.7.0 · 2026-11-02
+
+- A new app icon on the desktop app, the browser tab and the splash, and a README in Grit Studio layout.
+- Parametric parts: a feature tree with a rollback bar, suppress, reorder, rename and errors that never lose the tree; sketches on planes and faces; extrude and revolve with every end condition; fillet, chamfer, shell, draft, linear and circular patterns and mirror; references that survive edits upstream.
+- Sweep, loft, boundary solids, ribs and a hole builder (simple, counterbored, countersunk and tapped holes). Its size table ships with 24 coarse thread pitch rows from one public standard copy, each marked with its source and status; clearance, counterbore, countersink and tap drill sizes are left for you to fill in, because no free primary source for them could be read.
+- Multibody parts, reference planes, axes, points and coordinate systems, configurations, design tables, a materials library with sources, and mass properties about any coordinate system.
+- NURBS curves: by control points or through points, rebuild, fit, degree and knot editing, offset, extend, match, and blend curves up to G3, with a continuity report.
+- Surfaces: loft, one and two rail sweeps, network, patch, edge, planar, blend and match surfaces to G2, extend, offset, trim, split and join; fillet, chamfer and blend edges; booleans that explain why they failed and show naked edges; a seam continuity check with G0, G1 and G2 badges in the 3D view.
+- A model tolerance setting used by every 3D operation.
+- Fixes: construction planes and the 3D grid are computed by the engine; installed-package plugins are checked by hash; VPORTS 4 always makes four tiles; layout tab menus update in place.
+
+## 0.6.0 · 2026-11-02
+
+- A built-in LISP language: type expressions at the command line, load routines with APPLOAD, run commands from routines, with file access limited to the support folders you choose and runaway routines stopped.
+- Scripts (.scr) with progress, stop and resume; your own command aliases; a macro recorder that saves what you do as a script or a Python macro.
+- Python macros that run in a separate, limited process after you trust each file.
+- GritCAD as an MCP server for agents such as Claude Code, over stdio or HTTP, with a tool for every command; a local control protocol; a command-line tool that converts and runs files without the window.
+- Plugins from a folder or from installed packages, off until you enable each one and checked against their file hashes.
+- Inquiry and file commands: LIST, STATUS, TIME, COUNT, NEW, CLOSE, SAVE, AUDIT, RECOVER and COMPARE.
+- A 3D view: open STEP and IGES files, create boxes, cylinders, spheres, cones, tori and extrusions, combine them, measure mass properties, and view them wireframe, shaded, with edges, hidden line, ghosted, x-ray or technical, with orbit, a view cube, named views and construction planes.
+- Parametric constraints on drawings and sketches: geometric and dimensional constraints, auto-constrain, status colours, a conflict explainer that refuses over-defining dimensions, and a Parameters Manager with equations and units.
+- Layouts from template files; Named Viewports shows the configuration you pick; a wider layer manager in viewports; several fixes to TRIM, ARRAYPOLAR, DIMLINEAR and MLEADER.
+
+## 0.5.0 · 2026-11-02
+
+- Blocks with base points, insertion at any scale and rotation, exploded insertion, writing a block to its own drawing, purge, replace and burst; attributes with prompts, defaults, display modes, editing, synchronising and the Block Attribute Manager; attribute data extraction to CSV.
+- The Block Editor with dynamic block parameters and actions, in-place reference editing, and external references to other drawings with relative, absolute or no paths, nesting, reload, unload, bind and clipping.
+- Layers completed: every property, filters, layer states, and the layer tools (isolate, freeze, lock, merge, delete, walk, previous and more); the Layer Properties Manager and a Layers panel.
+- Layouts with paper sizes, margins and page setups; viewports with their own scale, lock, clipping and per-viewport layer overrides; switching between paper and model space; named views and tiled model viewports.
+- DXF open and save from R12 to R2018, keeping layers, blocks, attributes, layouts and viewports; SVG and SVGZ import; DWG open and save through a converter you install yourself.
+- Plotting to PDF (several sheets, layers you can switch in the viewer, searchable text, links), PNG at a set resolution and SVG in millimetres, with colour-dependent and named plot styles, page setups, plot preview and publishing several layouts at once.
+- The Properties palette now asks the engine to change lengths, angles and areas, and Quick Select runs in the engine.
+- Stretch with a crossing window drawn on the canvas now moves only the points inside it.
+
+## 0.4.0 · 2026-11-02
+
+- Every Modify command: erase and restore, move, copy, rotate, scale, mirror, stretch, offset, trim and extend (quick and standard), break, join, lengthen, align, reverse, fillet, chamfer, blend, explode, polyline and spline editing, nested copy, move-copy-rotate, change space and flatten.
+- Selection by window, crossing, fence and polygons now follows the real shape of each object.
+- Rectangular, polar and path arrays stay editable as one object; groups; match properties and the property commands; rename; linetype, colour and lineweight commands.
+- The Properties palette, Quick Properties, QuickCalc, Find and Replace and Quick Select.
+- Hatches and gradients with 23 patterns, island detection, gap tolerance and boundaries that the hatch follows when they move; boundary and region creation and region union, subtract and intersect; a hatch dialog with pattern swatches.
+- Single-line and multiline text with an in-place editor, text styles, right-to-left text, Arabic joining, Thai and kerning.
+- Every dimension type with styles, all dimension settings, 20 arrowheads, editing tools and dimensions that follow their objects; the Dimension Style Manager with a live preview.
+- Leaders, multileaders, annotative scales, and tables with cell formulas such as SUM, merged cells and table styles.
+
+## 0.3.0 · 2026-11-02
+
+- The drawing area now draws: lines, arcs, circles, ellipses, polylines with widths, splines, points, text, fills and linetypes, in colour and lineweight, with a grid, axes, a crosshair, a view cube and a coordinate icon.
+- Pan with the middle button or trackpad, zoom at the cursor with the wheel, double-click the middle button to see everything.
+- Every Draw command works with all its options: line, construction line, ray, polyline, polygon, rectangle, arc (all eleven ways), circle (including tangent to two or three objects), donut, ellipse and elliptical arc, 2D solid, point, divide, measure, spline, helix, revision cloud, wipeout, 3D polyline, centre mark, centre line, multiline with styles and editing, and break line.
+- Commands show a live preview while you pick points.
+- Object snaps (endpoint, midpoint, centre, node, quadrant, intersection, apparent intersection, insertion, perpendicular, tangent, nearest, parallel, extension, geometric centre) with markers and tooltips; polar and object snap tracking, ortho, snap and grid, isometric drafting, typed distances along the cursor direction.
+- Select by clicking, by window or by crossing; grips stretch, move, rotate, scale and mirror, with copies.
+- Dynamic input shows coordinates, distances and angles next to the cursor.
+- Text renders with an original single-stroke font or any installed TrueType or OpenType font, with every multiline text formatting code.
+- A constraint solver for drafting and sketching reports under, fully and over defined geometry and names conflicting constraints.
+
+## 0.2.0 · 2026-11-02
+
+- GritCAD opens as a desktop app: a rounded splash, then the window appears whole with the GritCAD Home screen, title bar, menus and status bar.
+- Home offers eight templates (2D drawings in millimetres or inches, part, assembly, drawing sheet, surface, form and graph) and lists recent files, projects and outputs.
+- A docked command line takes commands with autocomplete, history, recall and clickable options; LINE, CIRCLE, ARC, PLINE, RECTANG, POINT, ERASE, MOVE, COPY, UNDO, REDO, SETVAR, LAYER and UNITS work with typed coordinates.
+- The status bar switches grid, snap, ortho, polar, object snap, tracking, dynamic input and lineweight, and shows the 3D kernel's state.
+- Preferences has seventeen sections with every drafting, display, selection, file and interface option; the theme follows the rest of Grit Studio.
+- Drawings save as .fcad files, keep a backup, autosave in the background and offer recovery after a crash.
+- The 3D kernel runs as a separate program; in development it reports OpenCascade 8.0.1.
+- The command palette (Ctrl or Cmd K) finds every interface and drafting command.
+
+## 0.1.0 · 2026-11-02
+
+- The repository starts: Apache-2.0 license with the NodeAgentc, Inc. copyright, notices, readme, editor and git settings, and the rules agents follow when they work on GritCAD.
+- No application code yet: the development plan is waiting for review.

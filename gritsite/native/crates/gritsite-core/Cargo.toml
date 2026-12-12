@@ -1,0 +1,11 @@
+[package]
+name = "gritsite-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gritsite-model.workspace = true
+gritsite-engine.workspace = true
+gritsite-export.workspace = true
+serde_json.workspace = true

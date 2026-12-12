@@ -1,0 +1,19 @@
+[package]
+name = "gritconnect-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "GritConnect on the command line: the family list and the MCP server over stdio."
+
+[[bin]]
+name = "gritconnect-cli"
+path = "src/main.rs"
+
+[dependencies]
+gritconnect-core = { path = "../core" }
+serde_json = "1"
+
+[dev-dependencies]
+base64 = "0.22"
+ed25519-dalek = "2"

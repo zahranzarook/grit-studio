@@ -1,0 +1,23 @@
+@echo off
+setlocal
+cd /d "%~dp0.."
+set "ROOT=%cd%"
+if not exist backend\venv\Scripts\activate.bat ( echo [gritslides] backend venv missing, run gritslides.bat install & exit /b 1 )
+call backend\venv\Scripts\activate.bat
+python -c "import PyInstaller" >nul 2>nul || ( echo [gritslides] PyInstaller missing, run gritslides.bat install-desktop & exit /b 1 )
+set "TRIPLE="
+if defined GRITSLIDES_TARGET ( set "TRIPLE=%GRITSLIDES_TARGET%" ) else ( for /f "tokens=2" %%t in ('rustc -vV 2^>nul ^| findstr /b "host:"') do set "TRIPLE=%%t" )
+if not defined TRIPLE ( echo [gritslides] rustc not found, install Rust or set GRITSLIDES_TARGET & exit /b 1 )
+if not exist frontend\dist\index.html ( call setup\build_frontend.bat || exit /b 1 )
+set "FONTS="
+if exist "%ROOT%\backend\app\fonts" set FONTS=--add-data "%ROOT%\backend\app\fonts;fonts"
+set "WINDOWED=--noconsole"
+if "%GRITSLIDES_ENGINE_WINDOWED%"=="0" set "WINDOWED="
+cd backend
+if exist build\pyinstaller rmdir /s /q build\pyinstaller
+if exist dist-engine rmdir /s /q dist-engine
+pyinstaller --noconfirm --clean --onefile %WINDOWED% --name gritslides-engine --distpath dist-engine --workpath build\pyinstaller --specpath build\pyinstaller --add-data "%ROOT%\frontend\dist;frontend_dist" --add-data "%ROOT%\addins;addins" --add-data "%ROOT%\THIRD-PARTY-NOTICES.txt;." --collect-submodules app --collect-submodules uvicorn --collect-all pptx --collect-all pdfplumber --hidden-import pypdfium2 --collect-all latex2mathml --collect-submodules keyring --collect-all onnxruntime --add-data "%ROOT%\backend\app\services\odp\presets.json;app\services\odp" %FONTS% "%ROOT%\backend\gritslides_engine.py" || exit /b 1
+if not exist "%ROOT%\src-tauri\binaries" mkdir "%ROOT%\src-tauri\binaries"
+copy /y dist-engine\gritslides-engine.exe "%ROOT%\src-tauri\binaries\gritslides-engine-%TRIPLE%.exe" >nul || exit /b 1
+"%ROOT%\src-tauri\binaries\gritslides-engine-%TRIPLE%.exe" --selfcheck || exit /b 1
+echo [gritslides] sidecar ready: %ROOT%\src-tauri\binaries\gritslides-engine-%TRIPLE%.exe

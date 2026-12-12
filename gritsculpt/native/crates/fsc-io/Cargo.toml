@@ -1,0 +1,18 @@
+[package]
+name = "fsc-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+fsc-core.workspace = true
+fsc-paint.workspace = true
+glam = "0.34"
+serde_json.workspace = true
+base64 = "0.22"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# FBX stores large arrays zlib-compressed; already in the tree through zip.
+miniz_oxide = "0.8"

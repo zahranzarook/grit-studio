@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+export GOTOOLCHAIN="${GOTOOLCHAIN:-auto}"
+
+usage() {
+  printf 'GritSpace %s · workspace for people and agents\n' "$(sed -n 's/^  "version": "\(.*\)",$/\1/p' web/package.json 2>/dev/null)"
+  cat << 'EOF'
+
+usage: ./form-md [command] [options]
+
+  (none) | boot        boot the server (8750) and the web client (5750) together
+  install              install the Go modules and the web client's packages
+  backend              boot the server only
+  frontend             boot the web client only
+  build                build the desktop app with the server inside it (same as ./build_app)
+  desktop build|dev    build the desktop app, or run it from source with the server just compiled
+  release              build every server release target into release/ (same as ./build_app --all)
+  serve                run the built binary (bin/form-md serve) on 127.0.0.1:8750
+  claude [args]        Claude Code in this terminal with GritSpace's MCP tools attached (needs FORMMD_MCP_TOKEN)
+  mcp                  the MCP server over stdio for agents that start a command (Codex, Claude Desktop); starts the local server when it is not running
+  agents install       register GritSpace with Claude Code and print where the Codex, Cursor, Antigravity and Grok configs go (needs FORMMD_MCP_TOKEN)
+  agents manifest [--check]  write agents/manifest.json from the MCP server's own tool list, or check that it is current
+  cli list|describe|run  the command catalogue of the open window: list [text], describe ID, run ID key=value ...
+  doctor | backup | restore | admin | keygen | encrypt | version   the binary's own commands
+  check                gofmt, go vet, the wiki and skill checks and the TypeScript check
+  counts               lines of Go, TypeScript and CSS (product code)
+  clean [--all]        remove build output (--all also web/node_modules)
+  help                 this text
+EOF
+}
+
+binary() {
+  if [ -x bin/form-md ]; then exec bin/form-md "$@"; fi
+  exec go run ./cmd/form-md "$@"
+}
+
+agent_path() {
+  if [ -x bin/form-md ]; then bin/form-md where "$1"; else go run ./cmd/form-md where "$1"; fi
+}
+
+cmd="${1:-boot}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  boot|dev) ;;
+  install) exec ./form-md_oc_install "$@" ;;
+  backend) exec ./tools/boot_backend "$@" ;;
+  frontend) exec ./web/boot_frontend "$@" ;;
+  build) exec ./build_app "$@" ;;
+  release) exec ./build_app --all "$@" ;;
+  desktop)
+    sub="${1:-build}"
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+      build) exec ./build_app "$@" ;;
+      dev)
+        ./build_app --server-only
+        [ -x "$HOME/.cargo/bin/rustc" ] && export PATH="$HOME/.cargo/bin:$PATH"
+        triple="$(rustc -vV | awk '/^host:/ {print $2}')"
+        mkdir -p src-tauri/binaries
+        rm -f src-tauri/binaries/form-md-server-*
+        cp bin/form-md "src-tauri/binaries/form-md-server-$triple"
+        cd src-tauri && exec ../web/node_modules/.bin/tauri dev "$@" ;;
+      *) usage; exit 2 ;;
+    esac ;;
+  serve)
+    [ -x bin/form-md ] || ./build_app
+    export FORMMD_ADDR="${FORMMD_ADDR:-127.0.0.1:8750}"
+    export FORMMD_DATA="${FORMMD_DATA:-./data}"
+    exec bin/form-md serve "$@" ;;
+  claude)
+    claude_bin="$(agent_path claude)" || { printf '[form-md] Claude Code is not installed: https://claude.com/claude-code\n' >&2; exit 1; }
+    [ -n "${FORMMD_MCP_TOKEN:-}" ] || { printf '[form-md] set FORMMD_MCP_TOKEN to a personal API token (Account settings, API tokens), or use the terminal panel inside GritSpace, which signs in for you\n' >&2; exit 1; }
+    exec "$claude_bin" --mcp-config "{\"mcpServers\":{\"form-md\":{\"type\":\"stdio\",\"command\":\"$PWD/form-md\",\"args\":[\"mcp\"]}}}" --allowedTools mcp__form-md "$@" ;;
+  mcp) binary mcp "$@" ;;
+  cli) binary cli "$@" ;;
+  doctor|backup|restore|admin|keygen|encrypt|version) binary "$cmd" "$@" ;;
+  agents)
+    sub="${1:-install}"
+    if [ "$sub" = manifest ]; then
+      case "${2:-}" in
+        "") FORMMD_AGENTS_MANIFEST=write go test -count=1 -run '^TestAgentManifest$' ./internal/server && printf '[form-md] wrote agents/manifest.json\n' ;;
+        --check) go test -count=1 -run '^TestAgentManifest$' ./internal/server || { printf '[form-md] agents/manifest.json is not current; run ./form-md agents manifest\n' >&2; exit 1; } ;;
+        *) usage; exit 2 ;;
+      esac
+      exit 0
+    fi
+    [ "$sub" = install ] || { usage; exit 2; }
+    [ -n "${FORMMD_MCP_TOKEN:-}" ] || { printf '[form-md] set FORMMD_MCP_TOKEN to a personal API token first\n' >&2; exit 1; }
+    url="${FORMMD_MCP_URL:-http://127.0.0.1:8750}"
+    url="${url%/}"
+    url="${url%/mcp}/mcp"
+    if claude_bin="$(agent_path claude 2>/dev/null)"; then
+      "$claude_bin" mcp remove formmd -s user >/dev/null 2>&1 || true
+      "$claude_bin" mcp remove form-md -s user >/dev/null 2>&1 || true
+      "$claude_bin" mcp add --transport http -s user form-md "$url" --header 'Authorization: Bearer ${FORMMD_MCP_TOKEN}' && printf '[form-md] Claude Code: form-md added for every project; it reads FORMMD_MCP_TOKEN from its environment when it connects, so keep it exported where you start claude\n'
+    else
+      printf '[form-md] Claude Code not found; skipped\n'
+    fi
+    if agent_path codex >/dev/null 2>&1; then
+      printf '[form-md] Codex: copy examples/agents/codex.config.toml into ~/.codex/config.toml\n'
+    fi
+    printf '[form-md] Cursor: copy examples/agents/cursor.mcp.json to ~/.cursor/mcp.json\n'
+    printf '[form-md] Antigravity: copy the form-md entry of examples/agents/antigravity.mcp_config.json into ~/.gemini/config/mcp_config.json\n'
+    printf '[form-md] Grok: Grok Build reads a project'"'"'s .mcp.json like Claude Code; copy examples/agents/claude-code.mcp.json to .mcp.json in the project folder\n'
+    exit 0 ;;
+  check) exec make check ;;
+  counts)
+    go_lines="$(find cmd internal tools -name '*.go' ! -name '*_test.go' -print0 | xargs -0 cat | wc -l)"
+    ts_lines="$(find web/src -name '*.ts' -print0 | xargs -0 cat | wc -l)"
+    css_lines="$(find web/src -name '*.css' -print0 | xargs -0 cat | wc -l)"
+    printf 'Go %s · TypeScript %s · CSS %s\n' "$go_lines" "$ts_lines" "$css_lines"
+    exit 0 ;;
+  clean)
+    make clean
+    if [ "${1:-}" = --all ]; then rm -rf web/node_modules; fi
+    exit 0 ;;
+  help|-h|--help) usage; exit 0 ;;
+  *) printf '[form-md] unknown command: %s\n\n' "$cmd" >&2; usage >&2; exit 2 ;;
+esac
+
+pids=()
+./tools/boot_backend &
+pids+=($!)
+./web/boot_frontend &
+pids+=($!)
+
+echo "GritSpace dev: open http://127.0.0.1:5750 (API on http://127.0.0.1:8750)"
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT
+wait

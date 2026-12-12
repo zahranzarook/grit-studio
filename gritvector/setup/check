@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/lib.sh"
+fail=0
+py="$GRITVECTOR_ROOT/backend/venv/bin/python"
+[ -x "$py" ] || py="$GRITVECTOR_ROOT/backend/venv/Scripts/python.exe"
+[ -x "$py" ] || py="$(fp_python)" || { fp_say "Python 3.12+ is required"; exit 1; }
+run() { fp_say "$1"; shift; "$@" || fail=1; }
+run "frontend typecheck and build" bash -c "cd '$GRITVECTOR_ROOT/frontend' && npm run build --silent"
+run "engine compile" "$py" -m compileall -q "$GRITVECTOR_ROOT/backend/app"
+run "engine self-check" bash -c "cd '$GRITVECTOR_ROOT/backend' && '$py' gritvector_engine.py --selfcheck"
+run "harness skill in step with the MCP catalogue" "$py" "$GRITVECTOR_ROOT/setup/agents.py" sync --check
+run "no sparkle icon" "$py" -B "$GRITVECTOR_ROOT/setup/icon_rules.py"
+exit "$fail"

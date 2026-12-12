@@ -1,0 +1,1170 @@
+# GritBricks 0.x · functional specification
+
+Version 0.1.0 · written 26 November 2026 · clean room, from the public sources in `PROVENANCE.md`
+
+This file says what a person can do with GritBricks 0.x and what they see. It describes outcomes, not code. Each rule ends with the id of the public source it was learned from, such as `[S1]`, or with `[our own design]`. The names used for GritBricks' own tools and panels are listed in `NAMES.md`. How LDraw files and the parts library are read and written is in `LDRAW.md`; the connector kinds and the snapping rule are in `CONNECTIONS.md`.
+
+## 0. Ground rules
+
+### 0.1 What a model is
+
+- A model is a tree of submodels; the top of the tree is the main model. [S2; our own design]
+- Each submodel holds placements and steps. A placement is one part (or one use of another submodel) with a colour, a position and a rotation. [S1; our own design]
+- Every placement belongs to exactly one step of the submodel that holds it. [S1; our own design]
+- Parts come from the LDraw parts library on the person's machine; the model refers to a part by its library file name and never contains the part's shape. [S1, S10]
+
+### 0.2 Units and axes
+
+- Lengths are kept in LDU, the LDraw unit of about 0.4 mm. [S1]
+- One stud pitch is 20 LDU, a brick is 24 LDU high and a plate 8 LDU high. [S1]
+- Positions use the LDraw axes: right-handed, with -Y pointing up. Every number the person types, sees in a panel, or passes on the command line or to an MCP tool means the same thing as the same number in an LDraw file. [S1; our own design]
+- One exception, decided in 0.3.0: a pointer ray belongs to the viewport, so the commands and routes that take one (`part.place_at_ray`, `part.move_at_ray`, `part.duplicate_at_ray`, `part.pick`, and the window's `POST /api/place/preview`, `/api/place/drag` and `/api/place/pick`) take its origin, its direction and a held rotation in the window's scene axes, +Y up, which are LDraw's turned half way round the X axis (`LDRAW.md`, "The one conversion to a +Y-up scene"). Their answers give the resulting pose in LDraw's axes beside the scene's, and every placement they make is stored and reported in LDraw's axes. An agent that works in LDraw positions uses `part.place` and `part.fit`, which take LDraw's axes for positions and rotations; decided in 0.4.0, `part.fit`'s optional pointer ray (`origin`, `direction`) is in the scene's axes like every other ray, so a ray means one thing wherever it is given. [our own design]
+- Panels that show a height also show it in plates and bricks, because "-48" is harder to read than "6 plates up". [our own design]
+- Rotations are kept as the 3 by 3 matrix an LDraw file carries; panels show them as three angles in degrees about X, Y and Z. [S1; our own design]
+
+### 0.3 One command catalogue
+
+- Every action in this specification is a command in one catalogue owned by the engine. The window's menus, buttons, keys and mouse gestures, the command line `./gritbricks cli`, and the MCP tools all call the same commands with the same arguments. [our own design]
+- A command has an id written as `area.verb` (for example `part.place`), named arguments, and a result. The command line runs it as `./gritbricks cli run <area>.<verb> [name=value ...]`; the MCP tool is named `cmd_<area>_<verb>`, the id with its dots and dashes made underscores, the form every Grit app's MCP server uses. [our own design]
+- Each command has one of four kinds, and the kind alone decides whether it is an undo step, by the rule of section 16.2: `read` (reads only; no revision); `view` (changes only what is shown: the selection, the step shown, the submodel being edited; moves the revision, is no undo step); `change` (changes the model, hiding and showing included; exactly one undo step however many parts it touches); `file` (starts, opens or writes a model file; never an undo step, and new and open start a new history). Settings and the camera are not model changes either: their commands are of kind `view` and never undo steps. Undo and redo themselves are not commands of the catalogue. MCP tools of kind `change` or `file` ask the person in the window before an outside agent's change runs, unless the person has allowed that agent always or blocked agents; `read` and `view` tools never ask.
+  So the kind is the one rule for outside agents: a hide waits for the person because it changes the model, and a change of keys does not because it changes only the settings. [our own design]
+- The window never changes the model by itself; it sends a command and draws what the engine reports back. [our own design]
+- The command tables in each section below give the id, how the window reaches it, and its kind. They are the plan for the catalogue, not a final list of argument names. [our own design]
+
+### 0.4 What the person sees while the engine works
+
+- Every panel is in its final place and size from the first frame; content arrives into it without anything moving. [our own design]
+- A command that takes longer than half a second shows its progress in the status bar and can be cancelled. [our own design]
+- A command that fails changes nothing and says why in the status bar, in plain words, with the command id for reference. [our own design]
+
+## 1. The window's regions
+
+### 1.1 What the person sees
+
+- A menu bar across the top holds file, edit, view, select, model, step and help actions; on macOS it is the system menu bar. [S13, S14]
+- There is no toolbar row, decided in 0.3.0: the top bar holds the menu, the file tools and the edit and window tools, and the tools to come (select, stamp, pivot, hide, brush, sampler) take their place in it; the snap switch, the grid step and the overlap check switch are buttons in the status bar; the step controls are the step strip under the viewport, with a chip per step and the New Step button. This keeps the viewport as tall as it can be. [S13, S15; our own design]
+- The viewport fills the centre: the 3D view of the model on a ground grid. [S13, S14]
+- The parts palette runs down the left side. [S13, S14; our own design]
+- The right side is one column of three panels from top to bottom: the colour palette, a panel with tabs (the model tree, the steps, and since 0.4.0 and 0.5.0 the parts list and the model information), and the details panel for the current selection. [S13, S14, S15; our own design]
+- The status bar runs along the bottom: on the left what is selected and a hint for whatever is under the pointer, in the middle the current step and submodel, on the right the pointer's position on the grid in LDU, the snap and overlap states, and progress of long work. [S13, S14, S15]
+- Below the status bar the family dock can be opened for terminals and agents; it is closed by default. [our own design]
+
+### 1.2 Rules
+
+- Panels are resized by dragging the separators between them; the viewport takes whatever room is left. [S15]
+- Decided in 0.5.0, the right column's heights. Each of its three sections has a header and folds to it with a click on the header or Enter on it: the colour palette's header names the current colour, the details panel's names the selection, and the tab section's header is its tab bar, where a click on a tab opens the section again.
+  The tab section is the one that grows: it takes every pixel the palette and the details panel leave, because the list a person is working in is the one that needs rows.
+  The palette and the details panel keep the height the person dragged them to, held between a least and a greatest height set in the window's tokens: the palette between its search, hue row and two rows of swatches and a bound past which more height would only show more of a scrolled list, the details panel between its first three rows and all of them; corrected in 0.6.0, both heights move in whole rows of their own content, the swatch rows and the details rows, and neither ever shows part of a row, the room left over going to the tab section.
+  The tab section keeps at least its bar, its filter and four rows of the model tree (corrected in 0.6.0 from five rows, which did not fit a 700 pixel window beside the palette's and the details panel's least heights). With the tab section folded the palette grows instead, and with both folded the details panel.
+  Dragging a divider changes heights only; nothing in the sections is built again. Double-click on a divider, or Up and Down on it, work as before: back to the default height, or one row of the section's content at a time (corrected in 0.6.0 from 16 pixels, with the whole rows above).
+  When the column is too short for every open section's least height (a short window, or the dock at the bottom), the palette and the details panel first shrink to their least heights, and then the one that still cannot fit is shown folded, the details panel before the palette, without changing what the person chose; the section the person opened last is the last to be folded this way.
+  The heights, the folded sections and the tab shown are kept in the engine's settings (`right_column`) and restored before the window first paints, so nothing moves when it opens; the window keeps its own copy to restore from, and when the engine's differs (another browser, or the desktop app and a browser on one data folder) the engine's is used from the next start rather than moving the column under the person. [our own design]
+- Each side column can be collapsed to a narrow rail and opened again; one key hides both side columns at once for a clear view. [S15; our own design]
+- The layout (column widths, collapsed panels, which tab is open) is saved when the window closes and restored at the next start. [our own design]
+- The interface is dark by default, and its colours come from a theme that can be changed in preferences. [our own design]
+- One model is open per window in 0.x. Opening another model when the current one has unsaved changes asks to save, discard or cancel. [our own design]
+- The window title shows the model's file name and a mark while there are unsaved changes. [our own design]
+
+### 1.3 Empty and first-run states
+
+- With no model open the viewport shows a start card with "new model", "open", and the recent files list. [S15]
+- When no LDraw parts library is known, the viewport shows the library card instead: find a library folder already on this computer, or fetch the library, with the address it will come from, its size, its licence and whose work it is shown before anything is downloaded. [S7, S8, S11; our own design]
+- "Find a folder" accepts a folder that holds `parts`, `p` and `LDConfig.ldr`; GritBricks reads it in place and never writes into it. [S59; our own design]
+- "Fetch" names the one address it will use, `https://library.ldraw.org/library/updates/complete.zip`, and the size the server reports at that moment. The archive is rebuilt with every release, about monthly, so no stored size is shown; when last measured it was 146,853,687 bytes (about 147 MB), for the archive of 9 November 2026. [S7, S52, S53; our own design]
+- The consent text beside the Fetch button reads, with the reported size filled in: "GritBricks will download the LDraw Parts Library, about 147 MB, from library.ldraw.org and keep it on this computer. The parts are the work of the library's many authors. Each part is licensed under CC BY 4.0, or, for some older parts, under CC BY 2.0 and CC BY 4.0; each part's own file names its author and its licence. GritBricks fetches nothing else." Under it the card shows the attribution set out in `LDRAW.md`, "The attribution GritBricks shows". [S54; our own design]
+- After a fetch GritBricks records the address, the size, the server's date, the archive's SHA-256 and the library release, as `LDRAW.md`, "What GritBricks records", sets out. [S53; our own design]
+- Until a library is present, the parts palette shows an empty state that points at the library card, and every command that needs a part answers that no library is installed. [our own design]
+
+### 1.4 Edge cases
+
+- When the window is narrower than 1024 pixels both side columns start collapsed; the viewport never gets narrower than 320 pixels. [our own design]
+- A panel never jumps or reflows when its content arrives; it shows a quiet placeholder of the same size until then. [our own design]
+
+### 1.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `view.panel` (name, open or closed) | View menu, rail buttons | settings [our own design] |
+| `view.clear` (all side panels hidden or back) | View menu, key | settings [our own design] |
+| `view.layout_reset` | View menu, command palette: Reset Right Column, a window command since 0.5.0 that opens the right column's sections at their default heights; not yet an engine command | settings [our own design] |
+| `app.state` (what is open, library status, version) | none; status bar uses it | reads only [our own design] |
+
+- From the command line the panel commands change the layout the window will use at its next start or, when a window is running, the live layout. [our own design]
+
+## 2. The parts palette
+
+### 2.1 What the person sees
+
+- A search box at the top of the palette. [S16, S19]
+- Under it, a switch between four lists: Categories, Favourites, Recent, and Hidden (the last appears only when something is hidden). [S16, S17, S18, S20; our own design]
+- In Categories, a list of category names, each opening to a grid of part thumbnails. [S14, S16]
+- A size control with three thumbnail sizes. [S16]
+- A switch that shows or hides printed and stickered parts; they are hidden by default so the plain shapes are easy to find. [S16; our own design]
+- A part counts as printed when a word of its description is one of "pattern", "patterned", "print", "printed", "sticker", "stickers" or "decorated", or its category starts with "Sticker" (so the sticker shortcuts count too). Words are taken as search takes them, case ignored. A number with a pattern suffix whose description names only colours (an assembly in other colours) stays plain. On the 2026-10 library this marks 12,611 of 20,342 listed parts printed. [S5; our own design]
+- Pointing at a thumbnail shows its part number, description, category and keywords, and the part's author and licence lines from its own file. [S5, S48; our own design]
+
+### 2.2 Categories
+
+- A part's category is the one named in its file's category line, or else the first word of its description. [S5]
+- Categories are listed in alphabetical order; the person can drag a category to another place and the order is kept. [S17]
+- A category can be starred; starred categories are listed first. [S17]
+- Subparts and primitives are never listed; they are pieces of parts, not parts. [S1, S5]
+- Files whose description marks them as special are not listed: alias parts (another number for the same shape), moved and obsolete parts, third-party parts and physical colour parts. Search still finds them when their number is typed exactly. [S5, S9, S48; our own design]
+- A moved part is shown under its old number with a pointer to its new one; picking it picks the new part. The index follows every move, so typing `3023` finds the 1 x 2 plate, whose shape is now in `3023b`. A model that names the old number keeps that name when it is opened and saved, and is drawn and seated through the move. [S48, S61; our own design]
+- Within a category, parts are sorted by description in natural order, so "Brick 1 x 2" comes before "Brick 1 x 10". [our own design]
+
+### 2.3 Search
+
+- The list filters on every keystroke. [S19]
+- A search matches the part number, the words of the description, the keywords and the category. [S5, S19]
+- Word order does not matter: "plate round" and "round plate" find the same parts. [S19]
+- A size may be typed with or without spaces: "2x4", "2 x 4" and "2 by 4" are the same. [S19; our own design]
+- Runs of spaces count as one, in what is typed and in the library's descriptions alike, since descriptions carry extra spaces (the 2 by 4 brick's description has two spaces before each number). [S61; our own design]
+- Ranking: an exact part number first, then numbers that start with what was typed, then parts whose description holds every word, then parts that match only through keywords or category. Within a rank, shorter descriptions first, then by number. So "brick 2 x 4" lists part 3001 first. [S9, S19; our own design]
+- The search covers every list: typing while Favourites is shown searches only favourites. [our own design]
+- Ctrl+F (Cmd+F on macOS) puts the cursor in the search box from anywhere in the window. [S19]
+- When nothing matches, the palette says so and suggests fewer words, a different word for the shape, or browsing the categories. [S19]
+
+### 2.4 Favourites, recent and hidden parts
+
+- A star on any thumbnail adds the part to Favourites; the star again removes it. [S17, S21]
+- Recent lists the last thirty parts placed, newest first; a pin keeps a part at the top. [S20; our own design]
+- A part can be hidden from the palette; Hidden lists such parts and restores them one at a time or all at once. [S17, S18]
+- Favourites, recent and hidden parts belong to the person, not to the model: they are kept in the app's settings and are the same for every model. [our own design]
+
+### 2.5 Thumbnails
+
+- Each thumbnail is a small picture of the part drawn by the engine from the library, from the same corner angle for every part, in a neutral light grey. [our own design]
+- A thumbnail is drawn once and kept on disk; it is drawn again only when the library is updated. [our own design]
+- Until its picture is ready a thumbnail shows a quiet placeholder of the same size with the part number. [our own design]
+
+### 2.6 Picking a part
+
+- Clicking a thumbnail picks the part: a ghost of it follows the pointer in the viewport (section 4). [S16, S22]
+- Dragging a thumbnail into the viewport and letting go places it where it is dropped. [S14, S22]
+
+### 2.7 Edge cases
+
+- A favourite or recent part that a library update removed stays listed, greyed, with "not in this library"; it cannot be picked. [our own design]
+- After a library update the search index and the thumbnail cache are rebuilt in the background; the palette works from the old index until the new one is ready. [our own design]
+- Each list keeps its own scroll position while the person switches between lists. [our own design]
+
+### 2.8 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `parts.search` (text, category, list, limit) | search box | reads only [S19; our own design] |
+| `parts.categories` | Categories list | reads only [S5; our own design] |
+| `parts.info` (part) | pointing at a thumbnail | reads only [our own design] |
+| `parts.thumbnail` (part, size) | thumbnails | reads only; returns a picture file [our own design] |
+| `parts.favourite` (part, on or off) | star | settings [S17; our own design] |
+| `parts.recent` | Recent list | reads only [S20; our own design] |
+| `parts.hide` (part, on or off) | context menu | settings [S17; our own design] |
+| `parts.category_order` (names) | dragging a category | settings [S17; our own design] |
+
+- `./gritbricks cli parts search "brick 2 x 4"` prints the ranked list as JSON, the same answer as `parts.search`; with `--lines` it prints part number, description and category, one per line, separated by tabs. `--json` is accepted and changes nothing. [our own design]
+
+## 3. The colour palette
+
+### 3.1 What the person sees
+
+- At the top, the current colour as a large swatch with its name and LDraw number. [S23; our own design]
+- A row of favourite colours. [S23]
+- A row of the colours used in the open model, most used first. [S23]
+- Corrected in 0.6.0: the recent colours, the colours used in the model and the favourite colours share one row, whose heading chooses which of the three it shows; three rows with headings did not leave the full list any room in a short right column (1.2). A colour is starred with S on its swatch or a right click on it. [our own design]
+- A full list of colours, grouped by finish: solid, transparent, chrome, pearl, metallic, rubber, and the material finishes (glitter, speckle, fabric). [S3, S23]
+- Two narrowing controls over the full list: a row of hue families (reds, blues, greys and so on, plus "all"), and a name search in which word order does not matter. [S23]
+- Pointing at a swatch shows its name, number, value and finish. [S3; our own design]
+- Transparent colours are drawn over a light checker so they read as transparent. [our own design]
+
+### 3.2 Rules
+
+- The colours are the ones the library defines in its colour definitions file; GritBricks adds none of its own. [S3]
+- The two special numbers 16 (the colour of whatever uses the part) and 24 (its edge colour) are never offered as swatches. [S1]
+- The current colour is the colour the next placed part gets. [S16, S23]
+- Choosing a colour while parts are selected also recolours the selection, as one undoable change. [S23; our own design]
+- The brush tool recolours each part it is clicked on with the current colour; dragging across parts with the brush recolours each part the pointer crosses, as one undoable change. [S23; our own design]
+- The sampler tool makes the colour of the clicked part the current colour and then returns to the previous tool. [S23; our own design]
+- A colour is starred or unstarred from its swatch; favourite colours belong to the person, not to the model. [S23; our own design]
+- Recolouring a use of a submodel changes only the parts inside it that are drawn in colour 16; parts with their own colour keep it. [S1]
+
+### 3.3 Edge cases
+
+- A model that uses a colour number the library does not define keeps that number, shows it in the "used in this model" row with its number and a neutral grey, and saves it unchanged. [S3; our own design]
+- Colour definitions written inside a model file are kept and saved again; they appear in the "used in this model" row only. [S3; our own design]
+- Recolouring a selection that is all in the current colour already changes nothing and adds no undo step. [our own design]
+
+### 3.4 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `colours.list` (group, the finish group; hue, one family named as in 3.1, plural: reds, oranges, yellows, greens, blues, purples, pinks, browns, greys, or all; text) | full list | reads only [S3; our own design] |
+| `colours.used` | "used in this model" row | reads only [S23; our own design] |
+| `colours.current` (colour) | clicking a swatch | settings [S23; our own design] |
+| `colours.favourite` (colour, on or off) | star on a swatch | settings [S23; our own design] |
+| `selection.recolour` (colour) | swatch with a selection, brush | changes the model [S23; our own design] |
+| `placement.colour` (placement) | sampler | reads only [S23; our own design] |
+
+- Colours are named on the command line by LDraw number or by name, so `--colour 4` and `--colour Red` are the same. [S3; our own design]
+
+## 4. Placing a part
+
+### 4.1 Pick
+
+- A part is picked by clicking its thumbnail in the parts palette or in Recent. [S20, S22]
+- Pressing Enter in the search box picks the first result. [our own design]
+- A part can also be dragged from the palette straight into the viewport; it is placed where the button is let go. [S22]
+- Decided in 0.6.0: the drop places the part as a click drop would at that point (seated, resting or on the ground, in the current colour, one undo step, selected). No ghost follows the pointer during such a drag, because a browser keeps a drag's data unreadable until the drop; the ghost of 4.2 belongs to a click pick. [our own design]
+
+### 4.2 The ghost under the pointer
+
+- After a click pick, a ghost of the part follows the pointer over the viewport: the part's shape in the current colour, drawn half transparent with a thin outline. [S22; our own design]
+- While the ghost is held, the camera can still be orbited, panned and zoomed; while a part is being dragged from the palette, the camera stays still. [S22]
+- The rotation keys turn the ghost while it is held (section 5.2). [S22]
+- Where the ghost goes depends on what is under the pointer: [S22]
+  - over a part with snapping on, it seats on the nearest free compatible connectors within reach, as `CONNECTIONS.md` defines; small marks show the connectors it would join; [S22; our own design]
+  - over a part with nothing to seat on, or with snapping off, it rests on the surface under the pointer, moved to the grid step; [S22, S14; our own design]
+  - over empty ground, it stands on the ground with its lowest point on the ground plane: with snapping on and anti-studs underneath, seated on the ground's stud lattice (section 7.3); otherwise moved to the grid step. [S22; our own design]
+  - decided in 0.4.0: wherever the pointer is, a part never stands inside another part because the point under the pointer was lower than what lies under the rest of it. When the place found at the pointer would cut into another part, the ghost rests instead on the lowest top under its whole footprint where it fits, so a plate held over the open inside of four walls lies across their tops, seated on their studs; with nothing to rest on it keeps the place at the pointer. The rule is `CONNECTIONS.md`, "Resting on what is under the whole footprint". [our own design]
+- With the overlap check on, a place where the ghost would overlap another part is not taken: the ghost stays at the last free place it had and its outline turns to the warning colour while the pointer is over the blocked place. [S22; our own design]
+- When the pointer leaves the viewport the ghost is hidden and the pick is kept; it shows again when the pointer comes back. [our own design]
+
+### 4.3 Drop
+
+- A left click, or Space, drops the ghost: the part becomes a placement in the model at the ghost's place, rotation and colour. [S22]
+- After a drop, another ghost of the same part in the same rotation waits under the pointer, so a row of parts is a row of clicks; a preference turns this off. [S22]
+- Esc or a right click drops nothing and ends the pick. [S22]
+- The new placement goes into the submodel being edited and into the step being shown; when the last step is shown it goes into the last step. [our own design]
+- The newly dropped part becomes the selection, so the colour palette and details panel describe it. [our own design]
+- Each drop is one undoable change. [our own design]
+
+### 4.4 Edge cases
+
+- Hidden parts are ignored: the ghost neither seats on them nor rests on them. [our own design]
+- When the pointer points at the sky, the ghost stays where it last was. [our own design]
+- A part with no connectors at all (for example a sticker) is placed on surfaces and the ground by the grid only. [our own design]
+- Picking a part that is missing from the library is refused with a message; this can happen only from a stale favourite or the command line. [our own design]
+
+### 4.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `part.place` (part, colour, position, rotation, submodel, step, on) | dropping the ghost | changes the model [S22; our own design] |
+| `part.fit` (part, rotation, pointer ray or target placement) | moving the ghost | reads only; answers where the part would go and which connectors it would join [our own design] |
+
+- `part.place` with `on` set to a placement and no position seats the part on that placement's first free compatible connectors, so an agent can build without coordinates: `./gritbricks cli run part.place part=3001 colour=4 on=p12`. [our own design]
+- `part.place` answers the new placement's id, position, rotation and the connectors it joined. [our own design]
+
+## 5. Moving, rotating, duplicating, deleting
+
+### 5.1 Moving with the mouse
+
+- Pressing on a selected part and dragging moves the whole selection together; pressing on a part that is not selected selects it first and then drags it. [S24]
+- While dragged, the selection follows the same rules as the ghost: it seats on connectors, rests on surfaces, or stands on the ground, on the grid step. [S22, S24]
+- A part that is seated needs a short pull (six pixels of pointer travel) before it comes loose, so a click does not nudge it by accident. [S29; our own design]
+- Letting go of the button puts the selection down; Esc during the drag puts it back where it was. [our own design]
+- The parts being moved never seat on each other; they keep their places relative to one another. [our own design]
+- A move seats the lowest point of what is being moved: the moved part whose lowest point is lowest (the part pressed on, when it is level with that one) is the part that seats under the pointer by the ghost's rules, and the others follow it, so a stack dragged by its top brick stands on whatever is under the pointer. [our own design]
+- Nothing moved with the mouse may end below the ground: when any part of what is being moved, or of copies held under the pointer, would reach below the ground plane, the whole of it is lifted straight up until its lowest point is on the ground. Nudges and typed values stay exact (5.3). [our own design]
+- Decided in 0.4.0, where this section was silent: [our own design]
+  - The pull counts from the press on any part, seated or not, so a press that moves less than six pixels is a click (6.1) whatever is under it.
+  - Shift held at the press adds a part that is not selected to the selection before the drag, and the whole selection moves; without Shift a part that is not selected becomes the selection alone. A press with Ctrl that does not move toggles the part (6.1); one that moves drags with snapping off (7.3) and selects as a plain press does.
+  - Alt held at the press on a part copies instead of moving: copies of what would have moved follow the pointer, the originals stay, and letting go drops the copies, which become the selection, as one undoable change ("Duplicate"). Alt with a left drag from empty space still orbits and Shift with Alt still pans (15.1); only a press on a part is a copy.
+  - While a selection is dragged, the parts stay drawn where they are and a ghost of each shows where it would go, by the ghost's rules of 4.2: seated with its marks, resting on what is under its whole footprint (`CONNECTIONS.md`, "Resting on what is under the whole footprint"), or on the ground; blocked, the ghosts stay at the last free place in the warning colour and letting go there changes nothing.
+  - The engine works out every place: the window sends the pointer's ray on each move and on the drop, and the drop runs the same rule once more, so the parts land where the ghosts were. Each drag is one undo step ("Move"); Esc, or losing the pointer, puts nothing down and adds no step, and the selection the press made stays.
+
+### 5.2 Rotating
+
+- R turns the selection 90 degrees about the up axis, clockwise seen from above; Shift+R turns it the other way. [S24; our own design]
+- T tips the selection 90 degrees about the horizontal axis that runs most nearly left to right on the screen; Shift+T tips it back. [S24, S26; our own design]
+- Y rolls the selection 90 degrees about the horizontal axis that runs most nearly into the screen; Shift+Y rolls it back. [S24, S26; our own design]
+- Holding Alt (Option on macOS) with any of these keys turns by the fine angle instead, 45 degrees unless preferences say 22.5, 15, 5 or 1. [S21, S24, S25]
+- Later, decided in 0.3.0: 0.3.0 turns by quarter turns only. `part.rotate` takes whole quarter turns, the ghost turns by quarter turns, and the fine angle, its preference (17.2), Alt with R, T and Y (18.2) and the pivot tool below are not built yet; the details panel shows a part's angles but does not take typed ones. [our own design]
+- The keys turn the selection about its centre. When the selection was seated and the turned selection still fits the same connectors (a 2 by 4 brick turned half way round), it stays seated; otherwise it lifts free. [S24; our own design]
+- The rotation keys work on a held ghost and during a drag as well as on a still selection. A held ghost or a dragged selection turns about the connector it is held by, not about its centre, so it stays under the pointer, and the snap then runs again; `CONNECTIONS.md`, "Rotation", defines the point and axis. [S22, S24; our own design]
+- The pivot tool turns about a chosen point instead: the person clicks a connector or a point on a part to set the pivot, then drags around a dial or types an angle; the drag moves in fine-angle steps and Shift frees it to whole degrees. [S25; our own design]
+- With the overlap check on, a turn with the mouse stops at the last free angle; a turn by key that would overlap is refused with a message. [S25; our own design]
+- Decided in 0.5.0, turning with the pointer, which replaces the quarter turn limit of 0.3.0 above: [our own design]
+  - The pivot dial shows whenever parts are selected with the select tool, nothing is held and nothing is dragged: one ring lying flat about the up axis through the selection's pivot, a little wider than the selection. One ring and not three, because a turn about the up axis is the turn that leaves a part standing where it can seat, it is by far the most common, and three rings around a small selection cover the parts a press would take hold of to drag. J, the pivot tool, shows all three rings, about LDraw's X, Y and Z through the pivot, each in its own colour; J again, or Esc with no drag, goes back to the one ring. The rings are drawn in the viewport, so they appear and go without moving anything else in the window.
+  - The pivot is the centre of the box around the selected parts' shapes as they are placed. When the selection is one part joined by a hinge connector (`CONNECTIONS.md`), the pivot is the hinge's axis: the dial shows that one ring, about the hinge axis through the hinge, in place of the others. The engine answers the pivot (`part.pivot`); the window draws what it is told. Corrected in 0.7.0: the readout and the status bar name what the part turns about, the pin, the axle, the bar or the hinge, which `part.pivot` gives as the axis's `joint`.
+  - Pressing on a ring and dragging along it turns the selection about the ring's axis, in steps of the angle step; Shift held frees the turn to whole degrees. The selected parts turn in place in the viewport while dragged, with the angle turned in the status bar. Letting go sends one `part.rotate` with the axis, the point and the angle, which is one undo step ("Rotate"); Esc during the drag, or losing the pointer, puts the parts back and adds no step.
+  - The angle step is one setting of 90, 45, 22.5, 15, 5 or 1 degrees, 90 at the first start, shown in the status bar beside the grid step; a click on it or A goes to the next value, and it is the person's setting, like the grid step. It takes the place of the fine angle: Alt with R, T or Y turns by the angle step. 90 comes first because a quarter turn leaves a part where its studs can seat again; finer steps are a choice.
+  - The engine decides every turn's result. A turn, by the pointer, by the keys or by `part.rotate`, never leaves what turned below the ground: when the turned parts' lowest point would be below the ground plane, the whole selection is lifted straight up until it rests on it, or, when it was already lower, until it is no lower than it was. A turn about a hinge is never lifted, which would pull the part off its hinge: the ground stops it as a part would, and the dial stays at the last free angle. With the overlap check on, a turn that would put a turned part into a part that does not turn is refused with a message naming the parts, as a move is; while dragging a ring, the engine is asked once for each step reached, not for each pointer move, and the parts stay at the last free angle in the warning colour until the pointer comes back to a free one.
+  - Snapping never turns a part (7.3), and a turn does not seat a part: a turned part keeps the place the turn gives it. Rotation matrices of quarter turns stay exact: four quarter turns give back the same file, byte for byte (`LDRAW.md`, "Numbers GritBricks writes").
+  - With the pivot tool on, a plain click on a part sets the pivot there: on the connector (a stud, say) within 8 LDU of the point clicked, else on the point itself, with the three rings; the point stays for turns of the same selection, and a new selection, leaving the tool or a click on no part goes back to the centre. Shift and Ctrl clicks still change the selection. `part.pivot` takes the click's pointer ray for this.
+  - Decided in 0.6.0, typing an angle: the dial's angle readout is a field at the bottom centre of the viewport, there from the first paint and shown while the dial is. It reads the angle turned and the axis a typed angle turns about, the axis of the ring last dragged, the up axis until one is. A click on it, or a digit, a minus or a point pressed while the pivot tool is on, starts typing; Enter turns the selection by exactly that many degrees about that axis through the pivot, with one `part.rotate` and one undo step, under the ground and overlap rules above; Esc leaves the field and nothing turns. `part.rotate` with `angle`, `about` and `axis_vector` turns by any angle about any point and axis from the command line and MCP tools.
+
+### 5.3 Nudging and exact values
+
+- The arrow keys move the selection one grid step along the horizontal axis nearest to the screen's left and right (Left and Right) or into the screen (Up and Down). [S26; our own design]
+- Shift+Up and Shift+Down move the selection one grid step up or down. [S14; our own design]
+- Holding Alt with any nudge key moves by one LDU whatever the grid step. [S26; our own design]
+- Decided in 0.8.0: Ctrl with Left and Right turns the selection or the held part a quarter turn about the up axis (anticlockwise and clockwise seen from above), and Ctrl with Up and Down tips it a quarter turn about the screen's left to right axis; Ctrl+Shift with the same arrows turns or tips 45 degrees. A switch on the Keys page, "Arrow keys turn parts", swaps the two: the arrows turn, Shift with an arrow turns 45 degrees, Ctrl with an arrow nudges and Ctrl+Shift with Up or Down nudges up or down. The switch writes ordinary changed keys, so each key can still be changed alone afterwards. [our own design]
+- M shows move handles on the selection: three arrows along the model's axes; dragging one moves the selection along that axis only, in grid steps. [S14, S26]
+- Decided in 0.8.0: the move handles also carry three small squares, one in each of the planes X and up, Z and up, and X and Z, coloured as the axis the plane stands across; dragging a square moves the selection in that plane only, each axis in its own grid step, as one undo step. A square seen edge on cannot be taken. While the handles are shown the pivot dial shows its three rings, as the pivot tool does, so one key gives moving along, moving in a plane and turning about all three axes. [our own design]
+- The details panel shows the position and rotation of a single selected part as numbers; typing a value moves or turns it exactly. With several parts selected the fields show the selection's centre and typing moves them together. [S15; our own design]
+- Built in 0.7.0: the turn is three angles in degrees, about X, then Y, then Z of LDraw's axes, each from -360 to 360. A typed turn is one `part.rotate` about the part's own origin (about the middle of several parts that share one turn), so it follows every rule of a turn and is refused into another part with the overlap check on; several different turns, or a mirrored matrix, cannot be typed. The colour is chosen from the library's colours in a list, one `part.recolour` of the selection. [S15; our own design]
+- Nudges and typed values ignore connectors: the selection goes exactly where it is sent, and the overlap check still applies. [our own design]
+
+### 5.4 Duplicating
+
+- Ctrl+D (Cmd+D on macOS) duplicates the selection as a ghost under the pointer, which is dropped like any ghost; after a drop another copy waits until Esc. [S27; our own design]
+- Decided in 0.3.0, until the window drags a selection (5.1): Ctrl+D copies the selection one grid step across along X (20, 10 or 1 LDU, by the grid step of 7.2), with the originals' colours and rotations, as one undoable change, and the copies become the selection, so the arrow keys or the details panel then put them where they belong. The engine already answers the ghost form for agents (`part.duplicate_at_ray`); the window moves to it with the drag. [our own design]
+- Decided in 0.4.0, now that the window drags: Ctrl+D holds copies of the selection under the pointer, one ghost per part, placed by the same rules as a dragged selection (5.1); a click or Space drops them as one undoable change through `part.duplicate_at_ray`, another set of copies of the same parts then waits under the pointer, and Esc or a right click stops. The copies appear at the pointer's first move. Uses of submodels cannot be held this way (they have no connectors to seat by), so a selection of uses alone keeps the one grid step copy of 0.3.0. [our own design]
+- The stamp tool (key C) does the same from a click: clicking a part, or dragging a box, picks up a copy as a ghost; with a selection already made, choosing the tool picks up a copy of it at once. [S27]
+- Copy, cut and paste use the usual keys. Paste brings the copied parts in as a ghost under the pointer rather than on top of the originals. [S28; our own design]
+- The clipboard holds the copied parts as LDraw lines, so parts can be pasted between GritBricks windows and into any text editor, and LDraw lines copied from elsewhere can be pasted in. [S1; our own design]
+- Duplicates keep the colours and relative positions of the originals; a duplicated use of a submodel is another use of the same submodel, not a new submodel. [S30; our own design]
+- Decided in 0.6.0, the clipboard: copy writes one LDraw part line (type 1) per selected placement as a saved file writes it, and the engine also keeps the last text copied, so the command line and agents, which have no system clipboard, can paste without giving it. Paste reads only the part lines of any LDraw text, refuses a name that is neither in the library nor a submodel of the model, and holds the parts under the pointer as Ctrl+D holds copies (5.1, 5.4): the lowest of them seats by the snap and the rest keep their places relative to it, R, T and Y turn them, a click or Space drops them as one undo step ("Paste"), another set waits until Esc. Uses of submodels alone cannot be held, as for Ctrl+D, and are pasted where their lines put them, moved by an offset. [our own design]
+
+### 5.5 Deleting
+
+- Delete (Backspace on macOS) removes the selection. [S28]
+- Removing every part of a step leaves the step in place, shown as empty, until the person deletes the step. [our own design]
+- Deleting the last use of a submodel keeps the submodel in the model tree, marked unused; it is dropped only when the person deletes it there. [our own design]
+
+### 5.6 Edge cases
+
+- A selection can only be moved within the submodel being edited; a use of a submodel moves as one piece. [S30]
+- Moving, turning, duplicating and deleting are each one undoable change, however many parts they touch. [our own design]
+- A typed position outside plus or minus one million LDU is refused. [our own design]
+
+### 5.7 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `selection.move` (by or to, snap on or off) | drag, arrows, handles, details | changes the model [S24, S26; our own design] |
+| `selection.rotate` (axis, angle, pivot) | R, T, Y, pivot tool, details | changes the model [S24, S25; our own design] |
+| `selection.duplicate` (by, to or on) | Ctrl+D, stamp tool | changes the model [S27; our own design] |
+| `selection.delete` | Delete | changes the model [S28] |
+| `clipboard.copy`, `clipboard.cut`, `clipboard.paste` (to or on) | Ctrl+C, Ctrl+X, Ctrl+V | copy reads only; cut and paste change the model [S28; our own design] |
+| `placement.set` (placement, position, rotation, colour) | details panel | changes the model [S15; our own design] |
+
+- Agents usually move by naming targets rather than coordinates: `selection.move` and `selection.duplicate` take `on` (a placement whose free connectors to seat on) as well as plain offsets. [our own design]
+
+## 6. Selection
+
+### 6.1 Single, added and box selection
+
+- A click on a part selects that part alone; a click on empty space or the ground clears the selection. [S31]
+- Shift+click adds a part to the selection; Ctrl+click (Cmd+click on macOS) adds it if it is not selected and removes it if it is. [S31; our own design]
+- Dragging from empty space draws a box. Dragged left to right, it selects the parts wholly inside; dragged right to left, it selects every part it touches. With Shift held, the box adds to the selection; with Ctrl held, decided in 0.4.0, it adds the parts it finds that are not selected, or, when all are, takes them away, as a Ctrl click does. Esc while the box is drawn drops it and selects nothing. [S31; our own design]
+- Ctrl+A (Cmd+A) selects every visible part of the submodel being edited; Esc clears the selection. [S28; our own design]
+- Ctrl+I (Cmd+I) inverts: every visible part that was not selected becomes selected and the rest are let go. [S31; our own design]
+
+### 6.2 Selection by kind
+
+- The select tool has five pick modes, chosen from a small menu beside its button in the top bar or cycled with Q: one part, same colour, same part, same part and colour, attached. [S31; our own design]
+- Same colour selects every visible part in the colour of the clicked part. [S31]
+- Same part selects every visible part with the same part file as the clicked part; a printed version of a part is a different part. [S31]
+- Same part and colour selects the parts that match in both. [S31]
+- Attached selects the clicked part and every part joined to it through seated connectors, as `CONNECTIONS.md` defines them, however far the chain goes. [S31; our own design]
+- In any mode, Shift+click adds what the mode would select to the selection already made, so kinds can be combined. [S31]
+- The Select menu offers the same kinds for the selection already made ("same colour as selected" and so on), which is how they are reached without the pointer. [our own design]
+- After one use of a kind mode the tool stays in that mode until it is changed; its button shows which mode is on. [our own design]
+
+### 6.3 What the person sees
+
+- Selected parts are drawn with an outline in the theme's accent colour; a part under the pointer gets a fainter outline before it is clicked. [S31; our own design]
+- The status bar says how many parts are selected and in how many colours. [S13; our own design]
+- Selected parts are highlighted in the model tree and the steps panel; selecting rows there selects the parts in the viewport. [S31, S33]
+
+### 6.4 Rules and edge cases
+
+- Hidden parts are never selected by a box, a kind or select all. [our own design]
+- While a submodel is being edited, only its own placements can be selected; outside it, a use of a submodel is selected as one piece. [S32]
+- Changing the selection is not an undo step; undoing a change brings back the selection that went with it. [our own design]
+- A selection survives saving and is not written into LDraw files. [our own design]
+
+### 6.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `selection.get` | status bar, details panel | reads only [our own design] |
+| `selection.set`, `selection.add`, `selection.remove` (placements) | clicks, tree and steps rows | selection only [S31; our own design] |
+| `selection.all`, `selection.none`, `selection.invert` | Ctrl+A, Esc, Ctrl+I | selection only [S28, S31] |
+| `selection.by_colour`, `selection.by_part`, `selection.by_part_colour` (colour or part, or a placement to copy them from) | pick modes, Select menu | selection only [S31] |
+| `selection.attached` (placement) | attached mode | selection only [S31; our own design] |
+| `selection.box` (rectangle, direction) | box drag | selection only; window only, since it needs the view [our own design] |
+
+- Selection commands are neither undoable changes nor approval-gated for agents, since they change nothing in the model. [our own design]
+- From the command line every command that acts on "the selection" also takes `--parts` with placement ids, so a script never needs to select first. [our own design]
+
+## 7. Snapping and the grid
+
+### 7.1 What the person sees
+
+- A snap switch in the status bar (1.1), lit when snapping is on; S toggles it. [S29; our own design]
+- A grid step control beside it with three steps, naming the step; G cycles them. [S34; our own design]
+- The status bar also shows the pointer's position on the grid. [S14, S15]
+- The ground: a plane at height zero with thin lines every stud and stronger lines every ten studs, fading with distance; it can be hidden from the View menu. [S28; our own design]
+
+### 7.2 The grid steps
+
+| Step | Across (X and Z) | Up and down (Y) | Source |
+| --- | --- | --- | --- |
+| Stud | 20 LDU, one stud | 8 LDU, one plate | [S1, S34; our own design] |
+| Plate | 10 LDU, half a stud | 8 LDU, one plate | [S1, S21, S34; our own design] |
+| Fine | 1 LDU | 1 LDU | [S34] |
+
+- Up and down is one plate at both the Stud and the Plate step, because a brick is three plates high: bricks and plates stacked in any mix all land on an 8 LDU grid, and a 24 LDU step would leave a brick on a plate off the grid. [S1; our own design]
+- The grid steps move parts only; turns are always a quarter turn or the fine angle (section 5.2), whatever the step. [our own design]
+- How the step is applied to a part (which point of the part is rounded) is defined in `CONNECTIONS.md`, "The grid fallback". [our own design]
+- Stud is the step at the first start, so a part set down without seating lands where it could have seated; the last step chosen is remembered. [our own design]
+
+### 7.3 What snapping does
+
+- With snapping on, a part being placed or moved seats where the most of its connectors mate with free compatible connectors within reach of the pointer. The mechanics (which connector pairs are candidates, the reach, how the seat is chosen among them, the test that refuses a seat with a stud standing under a wall, and rotation while dragging) are defined in `CONNECTIONS.md`, "Snapping while a part is dragged", and this section does not restate them. In 0.x the only kinds are studs and the anti-studs that take them. [S29; our own design]
+- What the person sees: the ghost or the dragged selection jumps into its seat as the pointer comes within reach, small marks show the connectors that will join, and it stays in that seat while the pointer moves a little, rather than flickering between two equal seats. [S29; our own design]
+- Snapping never turns a part. A part seats only in the rotation the person gave it; to seat crosswise the person turns it (R, section 5.2) and the snap runs again. [our own design]
+- The ground acts as an endless plate: with snapping on, it offers a stud at every point of the stud lattice, so a part with anti-studs on its underside stands on the ground seated on that lattice, and parts set down side by side line up stud for stud. [S29; our own design]
+- A part with no anti-studs underneath stands on the ground placed by the grid step, as `CONNECTIONS.md`, "The grid fallback", defines. [S34; our own design]
+- With snapping off, nothing seats: parts follow the pointer over surfaces and the ground in grid steps only, and may be left floating or overlapping when the overlap check is also off. [S22, S34]
+- Holding Ctrl (Cmd on macOS) while dragging turns snapping off for that drag only. [S29; our own design]
+
+### 7.4 What the grid step controls
+
+- How far a part moves for each grid step when snapping is off. [S34]
+- How far each arrow key nudge moves, whether snapping is on or off. [S34]
+- How a part with no anti-studs lines up on the ground. [S34]
+- The grid step does not change where connectors meet: a seated part is exactly seated at any step. [S34]
+
+### 7.5 Edge cases
+
+- Parts read from a file that sit off the grid keep their exact positions; nudges move them by whole steps from where they are, without first pulling them onto the grid. [our own design]
+- Hidden parts offer no connectors. [S29]
+- When several seats are possible, the one that joins the most connectors wins; then the one nearest the pointer's position; then the one on the part under the pointer; then a fixed order of placements, so the same pointer position always gives the same seat. The exact rule is in `CONNECTIONS.md`, "Choosing the seat". [our own design]
+
+### 7.6 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `snap.set` (on or off) | snap switch, S | settings [S29] |
+| `grid.step` (stud, plate or fine) | grid step control, G | settings [S34; our own design] |
+| `view.ground` (shown or hidden) | View menu | settings [S28] |
+| `snap.toggle`, `grid.next`, `overlap.toggle`, `overlap.nested_toggle`, `angle.next` | S, G, O, the Nested switch, A and their status bar buttons | settings; decided in 0.6.0: a key or a switch asks the engine to flip or step its own setting, so quick presses are taken in order and two presses end where they began [our own design] |
+
+- Snap and grid settings are stored with the model in its project file and in preferences as the default for new models. [our own design]
+- Every command that moves or places parts accepts `--snap on|off` for that call alone. [our own design]
+
+## 8. The overlap check
+
+### 8.1 What the person sees
+
+- An overlap switch in the status bar (1.1), lit when the check is on; O toggles it. [S28, S35; our own design]
+- With the check on, parts that overlap another part are drawn as wireframe in the warning colour, so the clash can be seen through. [S35]
+  Built in 0.5.0 as the nearest the instanced drawing allows: each part of a real overlap (8.2, never a nested or fitted pair) keeps its shape with its faces washed almost to the background and its edges in the warning colour, and is drawn so again whenever the model changes; turning the check off draws it as before. [our own design]
+- The tooltip on the switch says plainly that the check is a guide, not a proof that a model can be built. [S35]
+- Beside it, a "Nested" switch, also in Preferences as "Report nested pairs", chooses whether nested pairs (8.2) are reported too; off by default, the proposed default awaiting the owner's decision. Built in 0.5.0. [our own design]
+
+### 8.2 Rules
+
+- The check is off at the first start; the last state chosen is remembered. [our own design]
+- With the check on, placing, dragging and duplicating never put a part where it would overlap; the part stays at the last free place (sections 4 and 5). [S22, S35]
+- With the check off, parts may share space freely. [S35]
+- Since 0.5.0 the check compares the parts' real shapes: each part's solid, studs included, is the inside of its triangles filled into cells of 1 LDU, and two parts overlap when their solids share a region thicker than 1 LDU across its thinnest direction.
+  Parts that only touch, a stud in the hollow of the part above, and intersections 1 LDU thick or less, which is how near LDraw's own parts come to their neighbours, never count. The box and the slabs of `CONNECTIONS.md`, "The overlap check", stay as the quick first test and as the outline below. [our own design]
+- Two parts whose outlines (the box and slabs of `CONNECTIONS.md`) meet but whose solids do not overlap, and which no seated connector joins, are a nested pair: one sits in the other's hollow by design with nothing the connection model knows holding it there, as a rim in its tyre. A pin or an axle seated in its hole is joined through connectors since 0.6.0, so it is a fitted pair (below), not a nested one.
+  A nested pair is never an overlap: it never blocks placing, dragging, duplicating or turning, and it is reported apart, as its own kind, so nothing is hidden.
+  One setting, "Report nested pairs" (`overlap_nested`), chooses between reporting only real overlaps and reporting nested pairs too; off, reporting only real overlaps, is the proposed default awaiting the owner's decision. [our own design]
+- Two parts joined through seated connectors are a fitted pair: a stud in its anti-stud, a hinge half on its partner, and a clip on a bar anywhere along the bar's length (`CONNECTIONS.md`, a bar being a line and not a point), decided in 0.5.0. A fitted pair is never nested, whatever their outlines do, and is an overlap only when their solids still cut more than 1 LDU into each other, which a real joint never does. Since 0.6.0 a clip held with its own part toward the bar's part is not a seat at all, with the check on or off (`CONNECTIONS.md`, "The mate of a clip on a bar"), so the clip plate that 0.5.0 seated on a plate's handle with its own plate inside the other is no longer offered; a fitted pair whose solids still cut in some other way is refused with the check on and reported by it. Where either part has no solid (a part the library lacks), a fitted pair is never reported. [our own design]
+- The check looks only at the parts being placed or moved against their neighbours, so its cost does not grow with the size of the model. [S35; our own design]
+- Turning the check on looks once over the whole model and marks any overlaps already there; it does not move anything. [our own design]
+
+### 8.3 Edge cases
+
+- A solid is only as good as the part's triangles: a part whose surface is not closed, or one drawn with its inside parts overlapping (some electric and figure assemblies), can show an overlap that is there by design, and an overlap 1 LDU deep or less is never shown.
+  Where a part is missing from the library, the outline of `CONNECTIONS.md` answers alone and every hit counts as an overlap. Turning the check off places a part anyway (the drag override of section 7.3 turns off snapping, not this check). [S35; our own design]
+- Hidden parts take part in the check, because hiding is only a view. [our own design]
+- If the check cannot keep up while a large selection is dragged, the drag carries on and the check runs when the selection is put down, marking any overlap. [S35; our own design]
+
+### 8.4 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `overlap.set` (on or off) | overlap switch, O | settings [S35] |
+| `overlap.check` (parts, or the whole model; nested pairs listed or not) | Model menu, "Show Overlaps", which selects the parts of each pair listed and says the counts in the status bar (0.5.0) | reads only; lists overlapping pairs [our own design] |
+| `overlap.nested` (on or off) | "Report nested pairs" in the status bar and in preferences | settings, built in 0.5.0 [our own design] |
+
+- `overlap.check` gives agents a way to confirm a build: it answers each overlapping pair of placement ids with the depth of the overlap in LDU and the volume shared in cubic LDU, and how many nested pairs there are. It lists the nested pairs, marked as their own kind, when its `nested` argument is true or, without the argument, when the setting is on. [our own design]
+
+## 9. Hiding and showing
+
+### 9.1 What the person can do
+
+- H hides the selected parts. [S28, S36]
+- Shift+H shows every hidden part again. [S28, S36]
+- Alt+H (Option+H on macOS) hides everything except the selection, to work on one area alone. [S15; our own design]
+- The hide tool hides each part it is clicked on, or every part a dragged box touches, without selecting first. [S36]
+- Built in 0.7.0: K starts the hide tool and K again, V or Esc ends it; it is also in Search Commands and in the viewport's context menu (18.5). While it is on, a left drag never moves a part: from a part or from empty space it draws a box, and every part the box touches is hidden, in whichever direction it was drawn. Shift or Ctrl with a click still selects, as with the brush. Starting the stamp, the brush, the sampler or the pivot tool ends it, and starting it ends them. While a ghost is held, a click drops the ghost as always. [S36; our own design]
+- While the hide tool is on, a sign at the top centre of the viewport says so and how to stop, and the pointer is a crosshair over the view. [our own design]
+- Each row of the model tree and the steps panel has an eye; clicking it hides or shows that part, that use of a submodel, or every part of that step. [S33, S36]
+- "Show selected" in the model tree brings back the hidden rows selected there. [S21]
+
+### 9.2 What the person sees
+
+- While anything is hidden, a "Show all" button sits in the top right corner of the viewport with the number of hidden items. [S36]
+- Decided in 0.7.0: the number counts every hidden item of the whole model, in every submodel, because "Show all" brings back every one of them; it is the same number `part.hidden` answers. [our own design]
+- A use of a submodel counts as one item. [S36]
+- Hidden rows in the model tree and steps panel are drawn dimmed with a crossed eye. [our own design]
+
+### 9.3 Rules
+
+- Hiding changes only what is drawn: hidden parts stay in the model, in the parts list and in the overlap check. [S36; our own design]
+- Hidden parts cannot be selected in the viewport, offer no connectors, and are left out of saved pictures. [S29; our own design]
+- Hiding and showing are undoable, like changes to the model. [S21]
+- Which parts are hidden is saved in the project file and is not written into LDraw files. [our own design]
+- Decided in 0.7.0, from the rules above: in the catalogue hiding and showing are changes, not view switches. Each is one undo step labelled with what it did ("Hide 3 parts"); undoing it brings back the selection that went with it; it marks the model as changed, since the project file keeps it; a hide or show that changes nothing makes no undo step. So an outside agent's hide or show waits for the person in the window like every change, and an agent in a dock tab does not wait, while the step shown and the selection, which are not undo steps, never wait. [S21; our own design]
+- Hiding parts takes them out of the selection, since hidden parts cannot be selected. [our own design]
+- Hiding a part while editing a submodel hides it in every use of that submodel. [S36]
+
+### 9.4 Edge cases
+
+- Hiding every part leaves the viewport showing the ground and the "Show all" button; fit (section 15) then frames the hidden parts' place so the person is not lost. [our own design]
+- Walking through steps (section 11) never shows a part the person has hidden. [our own design]
+
+### 9.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `hide.set` (parts, steps or submodel uses; hidden or shown) | H, hide tool, eyes | view change, undoable [S21, S36] |
+| `hide.others` | Alt+H | view change, undoable [S15; our own design] |
+| `hide.show_all` | Shift+H, "Show all" button | view change, undoable [S36] |
+| `hide.list` | "Show all" button count | reads only, built in 0.7.0 as `part.hidden` [our own design] |
+| `hide.tool` (on or off) | K, Search Commands, context menu | a tool of the window, no command of the engine: each part it hides is `hide.set` [our own design] |
+
+## 10. Submodels
+
+### 10.1 Packing and unpacking
+
+- Ctrl+G (Cmd+G) packs the selection into a new submodel: the person is asked for a name, and the selected parts are replaced by one use of the new submodel in exactly the same place. [S28, S30]
+- The name offered is "Submodel" followed by the next free number; names must be unique in the model. [our own design]
+- The new submodel's origin is the centre of the selection's footprint at its lowest point, moved to the grid, so a use of it can be stood on the ground and turned about its middle. [our own design]
+- Inside the new submodel the parts keep the order of the steps they came from, one step for each; the use goes into the earliest of those steps in the parent. [our own design]
+- Ctrl+Shift+G unpacks a selected use: its parts come back into the parent at the same places, in the step the use was in. The submodel stays in the model while other uses remain. [S28, S30; our own design]
+
+### 10.2 Uses are linked
+
+- Every use of a submodel shows the same contents: a change made inside the submodel shows in all of its uses at once. [S30]
+- "Make independent" on a use copies the submodel under a new name for that use alone, so it can be changed without touching the others. [our own design]
+- Duplicating a use (section 5.4) makes another linked use, not a copy. [S30]
+- A use can be placed again by dragging the submodel's row from the model tree into the viewport, where it behaves like a part from the palette. [our own design]
+
+### 10.3 Editing in place and viewing alone
+
+- Double-clicking a use, pressing Enter with a use selected, or choosing "Edit" on its row in the model tree enters the submodel in place: its parts can be selected and changed, and the rest of the model stays drawn but faded and cannot be picked. [S21, S32; our own design]
+- A path at the top left of the viewport shows where the person is, for example "Main model › Wall › Window"; clicking a name goes back to that level. [S32; our own design]
+- Esc with nothing selected, or a double click on empty space, leaves to the level above. [S32]
+- "Open alone" on a submodel's row shows that submodel by itself in the viewport, with its own steps in the steps panel, as if it were the main model. [S32, S33]
+- Built in 0.9.0: while a submodel is edited in place, Show Submodel Alone (Shift+O) hides the faded rest of the model and fits the view to the submodel's uses; it ends when the person leaves the submodel. `picture.save` and `picture.steps` take `alone` to draw the same way, and `see`, a list of placement ids drawn see-through, as an instruction booklet shows a part behind or inside the new ones. [our own design]
+- New parts, packing, steps and hiding all act on the submodel being edited. [S33; our own design]
+
+### 10.4 Rules
+
+- Submodels may hold submodels to any depth. [S2]
+- A submodel can never contain a use of itself, however deep; such a pack or placement is refused with a message. [our own design]
+- In an LDraw file each submodel is a `0 FILE` block whose name is the submodel's name with `.ldr` added; the main model is the first block. [S2, S12]
+- Renaming a submodel renames every reference to it. [our own design]
+- Parts inside a submodel drawn in colour 16 take the colour of each use. [S1]
+
+### 10.5 Edge cases
+
+- A file whose block has the same name as a library part shadows that part: the format sets no order between the two, and GritBricks looks a reference up among the file's own blocks before the library (`LDRAW.md`, "Looking a file up"). On opening, GritBricks keeps it as a submodel and says which part it hides. [S2; our own design]
+- A submodel with no uses left is listed as unused in the model tree and is still saved, until the person deletes it. [our own design]
+- Unpacking a use that was turned or recoloured carries the turn to each part and gives the use's colour to the parts that were in colour 16. [S1; our own design]
+
+### 10.6 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `submodel.pack` (parts, name) | Ctrl+G | changes the model [S30] |
+| `submodel.unpack` (use) | Ctrl+Shift+G | changes the model [S30] |
+| `submodel.independent` (use, new name) | "Make independent" | changes the model [our own design] |
+| `submodel.new` (name), `submodel.rename`, `submodel.delete` | model tree | changes the model [our own design] |
+| `submodel.enter` (submodel or use), `submodel.leave` | double click, Enter, Esc, path | view only [S32] |
+| `submodel.list` | model tree | reads only [our own design] |
+
+- `part.place` accepts a submodel name wherever it accepts a part number, so placing a use is the same command as placing a part. [our own design]
+- From the command line and for agents, every command that changes parts takes `--submodel` to say which submodel it acts in, so nothing depends on which submodel the window has entered. [our own design]
+
+## 11. Building steps and walking through them
+
+### 11.1 What the person sees
+
+- The Steps tab in the right column lists the steps of the submodel being edited, numbered from 1, each with an optional name. [S33]
+- A step row opens to show the parts added in it, each with a small thumbnail, description and colour; a use of a submodel shows its name. [S21, S33]
+- A search box over the list narrows the rows to parts whose description, number or colour matches. [S33]
+- The step strip under the viewport (1.1) holds the step controls: first, previous, next and last, "Step 4 of 12", a chip for each step and the New Step button. [S14, S15; our own design]
+
+### 11.2 Walking
+
+- Showing step k draws every part of steps 1 to k and hides every later part. [S14]
+- The parts added in step k are drawn normally and the parts of earlier steps a little faded, so what is new stands out; a preference turns the fading off. [S37; our own design]
+- Comma and full stop show the previous and next step; Home and End the first and last, when the viewport has the keyboard. [S14, S15; our own design]
+- Clicking a step row shows that step. [S33; our own design]
+- The step shown is also where work goes: parts placed while step k is shown are added to step k (section 4.3). [our own design]
+- Opening a model shows its last step, so the whole model is visible. [our own design]
+
+### 11.3 Changing steps
+
+- Ctrl+Enter (Cmd+Enter) adds a new empty step right after the step shown and shows it. [S28, S33]
+- "Move to previous step" and "Move to next step" (Shift+comma, Shift+full stop) move the selected parts one step back or on. [S21; our own design]
+- "Move to new step" puts the selected parts in a new step right after the step shown. [S21]
+- Part rows can be dragged from one step row to another. [S14]
+- Added in 0.6.0: a step row can be dragged onto another step row to give it that number, the steps between closing up, and Alt+Up and Alt+Down on a focused step or part row move it one step; the step shown stays the same step. This is `step.reorder` (step, to); "Move to new step" is `step.move_to_new` (parts), since `step.move_parts` starts a new step only at the end. [our own design]
+- Deleting a step moves its parts into the next step, or into the step before it when it is the last. [S33; our own design]
+- A step's name is typed on its row; it is kept in the file as one line of GritBricks' own at the start of the step, as `LDRAW.md`, "Step names", sets out. [S33; our own design]
+- Each of these is one undoable change. [our own design]
+
+### 11.4 Rules
+
+- Every placement is in exactly one step; the order of placements within a step is the order they were added and has no meaning for walking. [S1; our own design]
+- Each submodel has its own steps; a use of a submodel is one row of one step of its parent. [S30, S33]
+- In an LDraw file, steps are separated by `0 STEP` lines. [S1, S12]
+
+### 11.5 Edge cases
+
+- A file with no `0 STEP` lines opens as a single step. [S1]
+- Empty steps are kept, shown as empty, and saved. [our own design]
+- A part the person has hidden stays hidden whatever step is shown (section 9.4). [our own design]
+
+### 11.6 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `step.list` (submodel) | Steps tab | reads only [S33] |
+| `step.show` (number, or first, previous, next, last) | step controls, keys, rows | view only [S14, S15] |
+| `step.add` (after) | Ctrl+Enter | changes the model [S33] |
+| `step.delete` (number) | step row | changes the model [S33] |
+| `step.move_parts` (parts, to step, or "new") | move commands, dragging rows | changes the model [S21] |
+| `step.rename` (number, name) | step row | changes the model [S33; our own design] |
+
+- Agents and scripts give the step explicitly: `part.place --step 3`, or `--step new` to start a new step with the placed part. [our own design]
+
+## 12. The model tree
+
+### 12.1 What the person sees
+
+- The Model tab in the right column shows the open model as a tree: the main model at the top, and under it each placement, part or use of a submodel, in step order. [S33; our own design]
+- A row shows a small thumbnail, the description, the part number or submodel name, a colour swatch and the step number. [S33; our own design]
+- A use of a submodel opens to show the submodel's own contents, drawn dimmed to say they are changed by editing the submodel, not here. [S33]
+- Below the tree, a "Submodels" list names every submodel in the model with how many times it is used; unused ones are marked. [our own design]
+- A filter box over the tree narrows it to rows whose description, number, name or colour matches. [S33]
+
+### 12.2 What the person can do from a row
+
+- Click to select; Shift and Ctrl (Cmd) clicks add and toggle, as in the viewport. [S31]
+- The eye hides or shows the row's part or use. [S33, S36]
+- On a use or a submodel: Edit (enter in place), Open alone, Rename, Make independent. [S32, S33; our own design]
+- Delete removes the row's placement; on the Submodels list it removes a submodel that has no uses, and asks first when it still has uses. [S33; our own design]
+- Dragging a submodel's row into the viewport places a new use of it. [our own design]
+
+### 12.3 Rules
+
+- The tree and the viewport always agree: selecting in one selects in the other, and a selected row is scrolled into view. [S31; our own design]
+- The tree shows the submodel being edited at its top while one is entered, with the path of section 10.3 above it. [S32; our own design]
+- Which rows are open is remembered for the model in its project file. [our own design]
+
+### 12.4 Edge cases
+
+- With thousands of rows, only the rows in sight are drawn; scrolling stays smooth. [our own design]
+- A part missing from the library is listed with a warning mark and "not in this library". [our own design]
+
+### 12.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `model.tree` (submodel, depth) | Model tab | reads only; answers placements with id, part, colour, position, rotation, step and hidden state [our own design] |
+| `placement.get` (placement) | details panel | reads only [our own design] |
+
+- Every action on a row is one of the commands already listed (selection, hide, submodel, delete); the tree adds no commands of its own. [our own design]
+
+## 13. Model information and the parts list
+
+### 13.1 Model information
+
+- The parts list is a tab, Parts, in the right column beside Model and Steps; it is not a panel over the viewport. [S38; our own design]
+- Decided in 0.5.0, model information is a fourth tab, Info, after Parts in the right column's tab section. The tab section is the part of the column that grows (1.2), so the panel has room for every value without taking rows from the palette or the details panel; a section of its own would take height from the lists all the time for facts read now and then, and a dialog would hide the view and have to be opened again to see a count change. The About GritBricks dialog stays about the app, not the model. [our own design]
+- Model information shows the model's name (its main model's `Name:`), its description (the title line an LDraw file starts with) and its author, which the person can edit in place where the file carries them, which is every kind of file GritBricks writes; and, read only, the file it was opened from and its format, the library update it was last saved with and the one in use. Enter or leaving a field changes it as one undo step, Esc puts the field back: the name through `submodel.rename`, which keeps every use right, the description and author through `model.set_info`. [S12; our own design]
+- It also gives counts: placements as written, parts in all through every use, different parts, colours, submodels, steps of the main model, parts missing from the library, and overlapping pairs as `overlap.check` counts them. [S21, S38; our own design]
+- It names each part the library lacks by its number, with how many the model needs. [our own design]
+- It gives the model's size across, deep and high in studs, studs and bricks, and in millimetres (an LDU is 0.4 mm). [S1, S21]
+- Every value is counted by the engine (`model.info`); the window only shows them. Each value has its place from the first frame, and a change to the model rewrites the values that changed where they stand. [our own design]
+- The model's licence line can be left empty or set to a Creative Commons licence; it is written into the file's header. [S10, S12; our own design]
+
+### 13.2 The parts list
+
+- The Parts list tab is a table: part number, description, colour (swatch, name and number) and count. [S38, S39; our own design]
+- The table can be sorted by any column and grouped by part or by colour. [our own design]
+- Counts take submodels apart: a submodel used three times counts each of its parts three times, so the list is what would be needed to build the whole model. [our own design]
+- The list can be limited to the submodel being edited, or to the parts up to the step shown. [our own design]
+- Printed parts are listed apart from the plain part they are printed on. [S31]
+- Parts missing from the library are listed first, marked, with the number the file gives them. [our own design]
+- Hidden parts are counted like any other. [our own design]
+
+### 13.3 Saving the parts list
+
+- "Save parts list" writes the table as a CSV file: a header row, then one row per part and colour with part number, description, colour number, colour name and count. [S21, S39, S40]
+- The file is UTF-8 with commas between fields, and a field holding a comma or a quote is quoted. A tab separated file can be chosen instead. [S40; our own design]
+- Decided in 0.7.0: the file and the copied text are in the table's order, which the engine decides once for both: the column sorted by and its direction, colours by name, rows that tie by part number in natural order and then colour number, parts missing from the library first. [our own design]
+- In 0.x the list is saved with LDraw part and colour numbers only; a list in another catalogue's numbers waits until an openly licensed mapping is found. [our own design]
+
+### 13.4 Edge cases
+
+- An empty model shows zero counts and an empty table with a note, and its parts list file has the header row only. [our own design]
+- Alias parts are counted under the number the model uses, not merged with the part they stand for. [S9; our own design]
+
+### 13.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `model.info` (`table` false leaves out the parts list) | Info tab | reads only [S21, S38] |
+| `model.set_info` (title, which is the description, author, licence; the name is `submodel.rename`) | Info tab | changes the model [S12; our own design] |
+| `parts.list` (scope: `model`, `submodel`, `step` for up to the step shown, or `this_step` for the step shown alone; group by; `sort`: `number`, `description`, `colour` or `count`, and `reverse`; `submodels`: `expand` or `row`; `text`) | Parts tab | reads only [S38, S39] |
+| `parts.list_save` (path, comma or tab) | "Save parts list" | writes a file [S21, S40] |
+
+- `./gritbricks cli parts list model.ldr --csv out.csv` reads a model file and writes its parts list without opening a window. [S21; our own design]
+- `submodels` is `expand` (the default: a submodel's parts counted once for each use) or `row` (each use of a submodel is one row of its own). `text` true makes the answer also hold the list as tab separated text with a header row. `parts.list_save` takes the same `scope`, `group` and `submodels`. [our own design]
+
+## 14. Files
+
+### 14.1 The kinds of file
+
+- The project file is `.fblk`: the model written exactly as an LDraw multi-part document, plus GritBricks' own state (camera, step shown, hidden parts, snap and grid, current colour, open tree rows, library update used) in META lines of GritBricks' own that other LDraw programs treat as commands they do not know. The exact lines, and what happens to them in another program, are in `LDRAW.md`, "GritBricks' own lines". [S1, S2; our own design]
+- Step names are part of the model, not of GritBricks' state: they are written in `.fblk` files and in exported LDraw files alike (`LDRAW.md`, "Step names"). [our own design]
+- LDraw files are `.ldr` and `.mpd` for models, and `.dat` for parts. [S1]
+- A `.ldr` file may hold the multi-part structure too, so GritBricks reads `.ldr` and `.mpd` the same way. [S40]
+
+### 14.2 New, open, save
+
+- Ctrl+N (Cmd+N) starts a new model named "Untitled" with one empty step. [S28; our own design]
+- Ctrl+O opens a `.fblk`, `.ldr`, `.mpd` or `.dat` file; dropping such a file on the window opens it too. A `.dat` file opens as a new model holding one placement of that part, by reference, so a saved model never contains a library part's own lines. [S1, S28, S54; our own design]
+- Ctrl+S saves to the file the model came from when it is a `.fblk`; a model opened from an LDraw file, or never saved, is saved as a new `.fblk` and the person is asked where. [S28; our own design]
+- Ctrl+Shift+S saves as a new `.fblk` under a new name. [S28]
+- Saving writes a new file beside the old one and then puts it in the old one's place, so a crash during a save never leaves a half-written file. [S41; our own design]
+- Closing the window, opening another model or starting a new one with unsaved changes asks: save, discard or cancel. [our own design]
+
+### 14.3 LDraw export and import
+
+- "Export LDraw" (Ctrl+E) writes the model as `.ldr` when it has no submodels and as `.mpd` when it has, unless the person picks the other; GritBricks' own state is left out. [S2, S40; our own design]
+- Exported files are UTF-8 without a byte order mark, with CR LF line ends, a title line, a name line, an author line and, when set, a licence line. [S1, S12]
+- Opening an LDraw file brings in every part reference with its colour, position, rotation and step, every submodel, and every step. [S1, S2]
+- "Insert LDraw model" brings another LDraw file into the open model as a new submodel and places one use of it as a ghost. [our own design]
+- Lines GritBricks does not use (comments, meta commands it does not know, and loose lines, triangles and quads in a model) are kept with the step they were in and written back in the same place. [S1; our own design]
+- A model opened and saved without changes keeps the same number of placements, and each keeps its part, colour, position and rotation exactly. [our own design]
+
+### 14.4 Recent files
+
+- File, Open recent lists the last ten files opened or saved, newest first; the start card shows the same list. [S15; our own design]
+- A recent file that no longer exists is shown greyed; choosing it offers to remove it from the list. [our own design]
+
+### 14.5 Safety copies and recovery
+
+- While there are unsaved changes, a safety copy of the model is written every two minutes to GritBricks' own data folder, never over the person's file. [S21; our own design]
+- After a clean save or close, the model's safety copy is removed. [our own design]
+- When GritBricks starts after it was stopped with unsaved changes, it offers each safety copy it finds, with the model's name and the time of the copy: open it, or throw it away. [S41; our own design]
+- An opened safety copy is a model with unsaved changes and no file, so the person chooses where it is saved. [S41; our own design]
+- Safety copies that were neither opened nor thrown away are removed after fourteen days. [our own design]
+- The interval can be changed or safety copies turned off in preferences. [S21; our own design]
+
+### 14.6 Edge cases
+
+- A reference to a part the library does not have is kept, drawn as a box in the warning colour with the part's name on it, and saved unchanged. [our own design]
+- A file that is not UTF-8 is read with code page 1252, as the format allows, and saved as UTF-8; the person is told once. [S1]
+- A line that cannot be read (too few numbers, an unknown line type) is kept as it is and listed in a report the person can open; the rest of the file opens. [S1; our own design]
+- A file that cannot be written (a locked or read-only place) is not changed; the person is told and offered Save as. [our own design]
+- A file larger than 64 MB is refused before it is read, with a sentence that says so; the open model stays as it was. [our own design, decided in 0.7.0]
+- A file holding more than 25,000 part lines (type 1 lines, every submodel counted) is not refused: before it is read the window says how many it holds, that opening it may take minutes and much of the computer's memory and that the view may be slow, and offers Open anyway or Cancel; Cancel leaves the open model as it was. `model.open` without `large` true answers with that sentence, so an agent asks again with `large` true. Such a file opened in 0.6.0 and still opens. [our own design, decided in 0.7.0]
+- An empty file, or one holding only blank lines, opens as an empty model named after the file; saved or exported, it is given a title line, its name without the extension, as every model is. [our own design, decided in 0.7.0]
+- A submodel that uses itself, directly or through other submodels, opens: the use that closes the loop is kept and saved unchanged, drawn as a marked box, and listed in the open report with what to do. [our own design, decided in 0.7.0]
+- Every refusal to open or save is one sentence that names the file and says what to do next, and leaves the open model and the file on disk as they were. [our own design, decided in 0.7.0]
+- A model opened from a `.fblk` built with an older library update opens normally; parts the newer library has changed are drawn in their new shape. [S6; our own design]
+
+### 14.7 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `file.new` | Ctrl+N | changes files and the open model [our own design] |
+| `file.open` (path) | Ctrl+O, drop, recent | changes the open model [S1, S2] |
+| `file.save` (path) | Ctrl+S, Ctrl+Shift+S | writes a file [our own design] |
+| `file.export_ldraw` (path, ldr or mpd) | Ctrl+E | writes a file [S2, S40] |
+| `file.insert_ldraw` (path) | File menu | changes the model [our own design] |
+| `file.recent` | Open recent, start card | reads only [S15] |
+| `file.recovery` (list, open or discard) | start-up offer | reads, or changes files [S41; our own design] |
+| `file.close` (save, discard) | closing | changes the open model [our own design] |
+
+- `./gritbricks model.ldr` starts the window with that model open; `./gritbricks cli file convert in.mpd out.fblk` and back convert without a window. [our own design]
+- MCP tools that write a file outside the folder of the open model ask the person first, every time. [our own design]
+
+## 15. The camera
+
+### 15.1 Orbit, pan, zoom
+
+- Dragging with the right button orbits the camera around its focus point; Alt+left drag (Option on macOS) from empty space does the same for a one-button mouse or a trackpad (Alt+left drag on a part copies it, 5.1). [S14, S42]
+- Dragging with the middle button pans; Shift+right drag and Shift+Alt+left drag also pan. [S14, S42]
+- The wheel zooms towards the point under the pointer; Ctrl+= and Ctrl+minus (Cmd on macOS) zoom in and out at the centre. [S28, S42; our own design]
+- On a trackpad, a two-finger drag orbits, a two-finger drag with Shift pans, and a pinch zooms. [our own design]
+- A middle click without dragging moves the focus point to the spot under the pointer, so the next orbit turns around it. [S42; our own design]
+- A right click without dragging opens the context menu for what is under the pointer; a right drag never does. [our own design]
+
+### 15.2 Fit and preset views
+
+- F fits the camera to every visible part; Shift+F fits it to the selection. [S42; our own design]
+- Alt+1 to Alt+6 show the model from the front, back, left, right, top and bottom; Alt+0 returns to the corner view, looking down at the front left corner. [S37, S42; our own design]
+- P switches between perspective and orthographic projection; the status bar says which is on. [S37, S42]
+- A small view menu in the bottom right corner of the viewport offers the same views, fit, and the projection switch. [S42; our own design]
+- Moving to a preset view or fitting slides the camera over a fifth of a second; with reduced motion set in the system or in preferences, it jumps. [our own design]
+
+### 15.3 Rules
+
+- The front view looks from the negative Z side towards positive Z, with -Y up on the screen; the other views follow from it. [S1; our own design]
+- The camera never changes the model and is not an undo step. [our own design]
+- The camera's place, focus point and projection are saved in the project file and restored when it opens; an LDraw file opens in the corner view fitted to the model. [our own design]
+- Near and far clipping follow the model's size, so neither a single brick nor a model of thousands of parts is cut off. [our own design]
+
+### 15.4 Edge cases
+
+- Fitting an empty model, or one whose parts are all hidden, frames the area around the origin as if a 32 by 32 stud plate stood there. [our own design]
+- The camera may orbit below the ground; the ground is then drawn faintly from beneath so the model stays in view. [our own design]
+- Zooming stops before the camera passes through the focus point. [our own design]
+
+### 15.5 Saved views
+
+- "Save this view" in the view menu keeps the camera as it is (place, focus point, up direction, field of view and projection) under a name, "View 1", "View 2" and so on until the person renames it; the command line and agents may give the name. [S37; our own design]
+- The view menu lists the saved views in their order; choosing one slides the camera to it, as a preset view does. "Rename a saved view" and "Delete a saved view" in the same menu open the command's form, which asks for the name; the order is changed with `views.move` from the command palette, the command line or an agent. [our own design]
+- A name is 1 to 80 characters, kept as typed and trimmed, with runs of spaces made one and characters that print nothing left out; two saved views never share a name, compared without regard to capitals. A model holds at most 100 saved views. [our own design]
+- Saved views belong to the model: they are written in the project file and come back when it opens (`LDRAW.md`, "The project file `.fblk`"). "Export LDraw" leaves them out, as it leaves out the camera, and an `.ldr` or `.mpd` file never holds them. [our own design]
+- Saving, renaming, deleting or moving a saved view changes the project, so it is one undo step named for what it did (for example "Save view View 2") and marks the model unsaved; an outside agent's such change asks the person first, like any change. Going to a saved view only moves the camera: it is a view change, never an undo step, and never asks. Undo and redo of a saved view's change leave the camera where it is. [our own design]
+- `picture.save` and `picture.steps` take `saved` (a saved view's name) to draw from that view instead of the camera as the person left it or a preset view; `view` and `saved` are not given together. [our own design]
+
+### 15.6 The view menu
+
+- The view menu is one small button at the bottom right of the viewport, clear of the path, the "Show all" button and the angle box, which stand at the top and the bottom centre. It is in its place from the first frame and opening it moves nothing. [our own design]
+- It lists, in this order: the corner view and the six preset views with their keys; fit all and fit the selection; perspective or orthographic, the one on marked; the saved views, "Save this view" and the two forms of 15.5; and the view switches that exist (snapping, the overlap check, fading earlier steps), each marked on or off from the engine's own state at the moment the menu opens. [S42; our own design]
+- It opens with a click, or with Enter or Space on its button; the arrow keys, Home and End move between its items, Enter chooses, and Esc or Tab closes it and gives the focus back to the button. [our own design]
+
+### 15.6a The view cube and the layouts (decided in 0.8.0)
+
+- A view cube stands at the top right of every view: a small cube turned as the camera is turned, its faces named Front, Back, Left, Right, Top and Bottom. Each face is cut into nine cells: the middle cell looks straight at that face, an edge cell looks along the edge between two faces, and a corner cell looks at the corner where three faces meet. Clicking a cell slides that view's camera there, fitted to the model, as a preset view does. The cube is a pointer tool only; the keys of 15.2 do the same from the keyboard. The "Show all" button stands left of it. [our own design]
+- The viewport shows one view, four views, or two views one above the other or side by side: Single View (Alt+7), Quad View (Alt+8), Split Horizontal (Alt+9) and Split Vertical, from four buttons beside the view menu and from the view menu. The first view is the one the person works in, with the camera the engine knows (15.7); the others are drawn flat (orthographic) from Top, Front and Right in a quad, and from Top in a split, and fit the model whenever it changes until the person works in them. [our own design]
+- Exactly one view takes the pointer at a time, outlined in the accent colour. Clicking another view makes it the one worked in: it takes the pointer, the keys, the ghost, the dial and the move handles, and its camera becomes the camera the engine knows; the view left keeps its camera and is drawn as it was. Changing the layout first makes the first view the one worked in again, so the new layout starts from the first view's camera; the other views start from their presets. [our own design]
+- The layout is the person's, kept in the window between starts, not in the model or the project file, and it changes nothing an agent sees: `camera.*` always answer for the view worked in. [our own design]
+
+### 15.6b Display (decided in 0.9.0)
+
+- A Display button at the bottom right of the viewport, above the view menu button, and D, open a panel that sets how the viewport draws: the style (Edges, the shaded look with edge lines; Shaded, without them; Flat, even light with edge lines as printed instructions look; Wireframe, the edge lines alone, each in its part's colour; See-through, every part partly transparent), the background (the theme's, white, a solid colour, or a gradient from a colour down to near black), the selection highlight (Tint, the part washed in the accent colour; Outline, its edge lines alone in the accent colour; Off, no mark, and no hover mark either), the lighting (Studio, Bright, Dramatic) and whether the ground grid and the axis lines are drawn. W, X and E switch Wireframe, See-through and the edge lines without the panel. [our own design]
+- The display is the person's setting (`display` in the settings file), not the model's: it is the same for every model and is kept between starts. `view.display`, `view.display_get` and `view.display_reset` read and change it, as view commands, so an outside agent is never asked. [our own design]
+- With the edge lines off, an Outline highlight would show nothing, so the window tints the selection instead until edges come back. Pictures follow the style, the lighting and the highlight; their background stays their own `background`. [our own design]
+
+### 15.6c Step cameras (decided in 0.9.0)
+
+- A step may have a camera of its own: Set Step Camera (Shift+C) keeps the camera as it is for the step shown, and `step.camera_set` does the same or takes a position and focus. Showing that step, by the step strip, the Steps tab, a key or `step.goto`, moves the camera there; a step without one leaves the camera where it is. `step.camera_clear` takes it away. Both are changes to the model, one undo step each. [our own design]
+- The camera is written as `0 !GRITBRICKS STEPCAMERA` with the projection, the field of view and nine numbers (position, focus, up, in LDraw axes), right after the step's name line, in `.fblk`, `.ldr` and `.mpd` files alike; another program skips the line. `step.list` and `model.tree` answer each step's `camera` or null. [our own design]
+- `picture.save` and `picture.steps` take `view: "step"` to draw each step from its own camera (the camera as it is for a step without one). [our own design]
+
+### 15.6d Building with an agent: plan, parts bin, see-through joins (decided in 0.10.0)
+
+- A model may carry a building plan: title, goal, builder, footprint in studs, height in bricks, colour codes, sections, sub-assemblies, a step outline, notes and whether the person agreed. `plan.get` reads it, `plan.set` changes only the fields given (any field but `notes` sets `agreed` back to false unless `agreed` is given), `plan.clear` removes it; the Info tab shows it under Plan. It is project state, written as one `0 !GRITBRICKS PLAN` line of JSON in `.fblk` only. [our own design]
+- A model may carry a parts bin: part and colour with a count, gathered before building. `bin.add`, `bin.remove`, `bin.fill` (exactly what the model uses), `bin.clear` change it; `bin.list` answers each row with `placed` and `left`, the rows that are `short`, the parts used `outside` the bin and the `names`. The parts palette's This build tab lists the bin's parts. Written as `0 !GRITBRICKS BIN colour count part` lines in `.fblk` only. [our own design]
+- `step.covering` answers the earlier placements joined to a step's new parts that stand on the line from the step's camera (or the corner view) to a new part's middle, for `picture.save` `see`. [our own design]
+- Showing a submodel alone shows one use of it, the first, and pictures with `alone` are framed to it. [our own design]
+- The optional shadow library of connection data is `spec/CONNECTIONS.md`, "The optional shadow library". `shadow.status` reads it; only the person fetches, chooses or removes it. [our own design]
+
+### 15.6e Export, lights and Send to GritRender (decided in 0.11.0)
+
+- `model.export` writes the whole model, hidden parts left out, as `.glb` (glTF 2.0 binary: the main model's placements as nodes, a use of a submodel as a node with its own children, one mesh per part and colour shared by every placement of it, one material per LDraw colour and sidedness with its value, transparency as blend and its finish as metal and roughness, the saved views and step cameras as glTF cameras, the model's lights through `KHR_lights_punctual`; metres, +Y up, 1 LDU = 0.4 mm), `.obj` with a `.mtl` of the same name (metres, +Y up), or `.stl` (binary, millimetres, +Z up, as slicers expect). Parts the library lacks are left out and named in the answer. The window's Export Model (Ctrl+E) asks for the path. [our own design]
+- A model may carry lights: name, kind (`point`, `spot`, `sun`), position and target in LDraw units, intensity in glTF's units (candela, or lux for the sun), colour and a spot's cone. `lights.list`, `lights.add`, `lights.set`, `lights.remove`; each change is one undo step. Written as `0 !GRITBRICKS LIGHT kind intensity #RRGGBB x y z tx ty tz angle name`. [our own design]
+- Saved views (`0 !GRITBRICKS VIEW`) and lights are written into `.ldr` and `.mpd` files as well as `.fblk`, so another renderer reading the LDraw file finds them; the plan, the bin and the rest of the project state stay in `.fblk` only. [our own design]
+- `gritrender.send` writes the model as a GLB into Grit Studio's GoF hand-off folder (`GRITSCULPT_GOF`, else `GritSculpt/GoF` in the home folder) as `gritbricks-{title}.glb`, adds or replaces its entry in `gof.json` (target `gritrender`, app `gritbricks`, units `m`, its revision and counts) keeping every other app's entries, and starts GritRender with the file (the `gritrender_path` setting, `GRITRENDER_APP`, `gritrender` on the path, or the installed app). A `gof.json` that cannot be read is never overwritten. With `sync` true the model is sent again 1.5 seconds after the last of a run of changes, without starting GritRender, until `sync` false or the engine stops. `gritrender.status` reads the folder, whether GritRender was found and the sync state. The window's Send to GritRender is Ctrl+Shift+E. [our own design]
+
+### 15.7 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `camera.get` | none | reads only; answers position, focus, up, field of view and projection [S37; our own design] |
+| `camera.set` (position, focus, up, field of view) | none | view only [S37] |
+| `camera.orbit`, `camera.pan`, `camera.zoom` (amounts) | mouse, trackpad, keys | view only [S42] |
+| `camera.fit` (all or selection) | F, Shift+F | view only [S42; our own design] |
+| `camera.view` (front, back, left, right, top, bottom, corner) | Alt+digits, view menu | view only [S37, S42] |
+| `camera.projection` (perspective or orthographic) | P | view only [S37, S42] |
+
+- Camera commands from the command line or MCP act on the running window when there is one, and otherwise on the camera stored with the model, which is the one used for saved pictures (section 19). [our own design]
+- Built in 0.7.0: the engine holds the open model's camera as numbers and the window follows it. `camera.get` (read) answers `projection`, `fov` in degrees, `position`, `focus`, `up` and `distance` in LDraw's axes and LDU, whether the camera is `stored` (set by the window, a command or the project file) or only the corner view the engine worked out, and the same pose in the window's scene axes under `scene`. `camera.set` takes `position` and `focus` (both, 4 to 200000 LDU apart), `up` (any direction not along the line of sight; -Y when left out, or the camera's own up when it looks straight up or down), `fov` (10 to 100 degrees) and `projection`, each kept as it was when left out, and `axes`: `ldraw` (the default) or `scene`, the window's axes, as for a pointer ray (0.2).
+  `camera.view` (`corner`, `front`, `back`, `left`, `right`, `top` or `bottom`) and `camera.fit` (`all` or `selection`) frame the parts drawn in the step shown; `camera.orbit` (`yaw` about the up axis and `pitch` up or down, in degrees), `camera.zoom` (`factor`: 2 halves the distance to the focus point, 0.5 doubles it) and `camera.pan` (`right` and `up` in LDU on the screen) move it by an amount; `camera.projection` switches it. [our own design]
+- Every camera command is of kind `view`: an outside agent's camera move changes only what is shown, so by the rule of 0.3 it never asks, like a selection or a step shown, and is never an undo step. A camera change does not move the model's revision or mark it unsaved, as for a setting; it is kept with the open model, written into the project file at the next save, and announced to the window, which slides to it. The window reports a camera the person moved once it has stood still for a moment, not on every frame, and does not follow its own report back. [our own design]
+- Built in 0.7.0: `views.list` (read), `views.goto` (view), `views.save` (`name`, optional; `replace` to overwrite a saved view of that name), `views.rename` (`name`, `to`), `views.delete` (`name`) and `views.move` (`name`, `to`, a place from 1) are the commands of the saved views of 15.5; the last four are of kind `change`. [our own design]
+
+## 16. Undo and redo
+
+### 16.1 What the person can do
+
+- Ctrl+Z (Cmd+Z) undoes the last change; Ctrl+Shift+Z or Ctrl+Y redoes it. [S28]
+- The Edit menu names what will be undone and redone, for example "Undo move 3 parts". [our own design]
+- "History" in the Edit menu lists the changes made since the model was opened, newest first; choosing one undoes back to just after it. [our own design]
+
+### 16.2 Rules
+
+- Every command marked "changes the model" in this specification is one undo step, however many parts it touches; so are hiding and showing. [S21; our own design]
+- Selection, camera moves, settings and walking through steps are not undo steps. [our own design]
+- Undoing a change brings back the selection that went with it and shows the step and submodel where it was made, so the person sees what came back. [S21; our own design]
+- A new change after an undo clears the redo list. [our own design]
+- The history holds the last thousand changes; older ones drop off the end. [our own design]
+- Saving does not clear the history. When undo or redo brings the model back to its saved state, the unsaved mark goes away. [our own design]
+- Opening a model or starting a new one starts a new history. [our own design]
+- Changes made by the command line or an agent to the model open in the window go into the same history, labelled with where they came from, and can be undone by the person like any other. [our own design]
+
+### 16.3 Edge cases
+
+- Ctrl+Z during a drag or while a ghost is held cancels the drag or the pick; it does not undo an earlier change. [our own design]
+- A change that failed was never made, so it leaves nothing to undo. [our own design]
+
+### 16.4 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `edit.undo`, `edit.redo` | Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y | changes the model [S28] |
+| `edit.history` | Edit, History | reads only [our own design] |
+
+- Every change command answers an undo label, so an agent can tell the person exactly what to undo. [our own design]
+
+## 17. Preferences
+
+### 17.1 How they are reached
+
+- Ctrl+comma (Cmd+comma on macOS) opens the preferences panel; it is also in the app menu on macOS and the Edit menu elsewhere. [our own design]
+- The panel has a search box and six pages: General, Building, Appearance, Camera, Keys, Library and agents. [our own design]
+- A change takes effect at once; there is no OK button. Each page has "Reset this page". [our own design]
+
+### 17.2 The pages
+
+| Page | Setting | First value | Source |
+| --- | --- | --- | --- |
+| General | Another copy waits under the pointer after a drop | on | [S22] |
+| General | Snap, grid step and overlap check for new models | on, Stud, off | [S29, S34, S35; our own design] |
+| General | Safety copy interval | every 2 minutes; can be off | [S21; our own design] |
+| Building | Angle step, which took the place of the fine rotation angle in 0.5.0 (5.2); also the status bar button beside the grid step | 90 degrees; 45, 22.5, 15, 5 or 1 | [S21, S24, S25; our own design] |
+| Building | Strict seating: refuse a seat that would leave a stud standing under a wall (`CONNECTIONS.md`, "Choosing the seat") | on | [our own design] |
+| Building | Fade earlier steps while walking | on | [S37; our own design] |
+| Appearance | Theme | dark; light, or follow the system | [S21; our own design] |
+| Appearance | Edge lines on parts | on | [S1; our own design] |
+| Appearance | Ground shown | on | [S28] |
+| Appearance | Reduced motion | follow the system | [our own design] |
+| Appearance | Thumbnail size | middle of three | [S16] |
+| Camera | Field of view for perspective | 30 degrees | [our own design] |
+| Camera | Wheel direction | towards the pointer zooms in | [our own design] |
+| Keys | A key for every command | the map of section 18 | [S21, S24, S42] |
+| Library and agents | Library folder, update name, attribution; "Check for an update" and "Use another folder" | the folder found or fetched | [S6, S7, S11; our own design] |
+| Library and agents | MCP tools on or off, and whether agents' changes ask first | on; each change or file command from an outside agent asks, with deny, allow once and always allow for that agent, until the person chooses always allow or allows or blocks every outside agent (0.3; decided in 0.3.0 for what was built, replacing "ask once per session") | [our own design] |
+
+### 17.3 Rules
+
+- Preferences belong to the person on this computer and are kept in GritBricks' own settings file, never in a model. [our own design]
+- Changing a key warns when the key is already used and offers to swap or cancel. [S21]
+- The library is never fetched or checked for updates over the network unless the person asks, on the library card or with "Check for an update"; this is GritBricks' only network use. [S6, S7; our own design]
+
+### 17.4 Edge cases
+
+- A settings file that cannot be read is set aside under a new name and the first values are used; the person is told once. [our own design]
+- A library folder that has gone missing brings back the library card of section 1.3 at the next start. [our own design]
+
+### 17.5 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `prefs.get` (name, or all) | preferences panel | reads only [our own design] |
+| `prefs.set` (name, value) | preferences panel | settings [our own design] |
+| `prefs.reset` (page, or all) | "Reset this page" | settings [our own design] |
+| `keys.list`, `keys.set` (command, keys, swap), `keys.reset` (command, or all) | Keys page | reads only; settings [S21, S24] |
+| `library.status`, `library.locate` (folder), `library.fetch` (consent), `library.check_update` | Library page, library card | reads only; changes files and uses the network after consent [S6, S7, S8] |
+
+- `library.fetch` refuses to run without an explicit consent argument naming the address and the licence it will accept; agents cannot give that consent, only the person in the window or at the command line can. [S8, S11; our own design]
+- The keys commands, decided in 0.7.0: the window tells the engine each command's first keys when it starts, and the engine keeps that list in its data folder, so `keys.list` answers with no window open from the last list a window gave. `keys.set` gives a window command the keys listed (an empty list is no key) and is refused, with a sentence naming the other command, when a key belongs to another command, unless `swap` is true, which gives the other command this one's present key in its place, as the Keys page's Swap does; the keys the Mac keeps, Tab, Shift+Tab, Shift+F10, the Menu key, Ctrl+J and the reload and developer keys are refused as on the page.
+  `keys.reset` puts one command's first keys back, refused when another command now has one of them, or every command's with no command named. Like the other settings commands (`snap.set`, `grid.step`, `angle.step`), they change only the person's settings, never the model or a file, so an outside agent's call is not asked about; the window applies a change at once and the Keys page shows it. [our own design]
+
+## 18. Keyboard and mouse conventions
+
+### 18.1 Rules
+
+- Ctrl in this specification is Cmd on macOS, and Alt is Option. [S28]
+- Single-letter keys act only when the keyboard is not in a text field; in a text field they type. [our own design]
+- Letters are matched by the character the key types, so the map works on other keyboard layouts; digits use the digit row. [our own design]
+- Esc steps back one level at a time: it cancels a drag or a held ghost, then clears the selection, then leaves the submodel being edited, then returns to the select tool. [S22, S27, S32; our own design]
+- Every menu item and every button of the top bar, the status bar and the step strip shows its key in its tooltip or beside its label. [S15]
+- Every key can be changed on the Keys page of preferences (section 17). [S21, S24, S42]
+- Mouse buttons 4 and 5 show the previous and next step. [S21]
+
+### 18.2 The default key map
+
+| Key | Action | Source |
+| --- | --- | --- |
+| Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Shift+S | new, open, save, save as | [S28] |
+| Ctrl+E | export LDraw | [our own design] |
+| Ctrl+Shift+P | save a picture of the view | [our own design] |
+| Ctrl+Z; Ctrl+Shift+Z or Ctrl+Y | undo; redo | [S28] |
+| Ctrl+X, Ctrl+C, Ctrl+V | cut, copy, paste as a ghost | [S28] |
+| Ctrl+D | duplicate as a ghost | [our own design] |
+| Delete (Backspace on macOS) | delete the selection | [S28] |
+| Ctrl+comma | preferences | [our own design] |
+| Ctrl+F | search parts | [S19] |
+| Ctrl+backslash | hide or bring back the side panels | [S28; our own design] |
+| V | select tool | [S28] |
+| Q | cycle the select tool's pick modes | [S31; our own design] |
+| C | stamp tool | [S27] |
+| J | pivot tool | [our own design] |
+| B | brush | [our own design] |
+| I | sampler | [our own design] |
+| K | hide tool, decided in 0.7.0 (9.1) | [S36; our own design] |
+| Context menu key, Shift+F10 | the viewport's context menu, built in 0.7.0 (18.5) | [our own design] |
+| M | show or hide move handles | [our own design] |
+| Ctrl+A, Esc, Ctrl+I | select all, select none, invert | [S28, S31; our own design] |
+| R, T, Y (Shift reverses, Alt turns by the angle step, 5.2) | turn, tip, roll | [S24; our own design] |
+| A | next angle step: 90, 45, 22.5, 15, 5, 1 degrees (decided in 0.5.0) | [our own design] |
+| Arrow keys; Shift+Up, Shift+Down (Alt for one LDU) | nudge across; nudge up and down | [S14, S26; our own design] |
+| Ctrl with an arrow; Ctrl+Shift with an arrow | turn or tip a quarter turn; turn or tip 45 degrees (decided in 0.8.0, 5.3; swapped with the nudges by "Arrow keys turn parts") | [our own design] |
+| Space | drop the held ghost | [S22] |
+| S | snap on or off | [S29; our own design] |
+| G | next grid step | [S34; our own design] |
+| O | overlap check on or off | [S35; our own design] |
+| H, Shift+H, Alt+H | hide selection, show all, hide all but the selection | [S28, S36; our own design] |
+| Ctrl+G, Ctrl+Shift+G | pack into a submodel, unpack | [S28, S30] |
+| Enter | enter the selected submodel | [S32; our own design] |
+| Comma, full stop, Home, End | previous, next, first, last step | [S14, S15; our own design] |
+| Shift+comma, Shift+full stop | move the selection to the previous or next step | [S21; our own design] |
+| Ctrl+Enter | new step after the one shown | [S28, S33; our own design] |
+| F, Shift+F | fit all, fit selection | [S42; our own design] |
+| Alt+1 to Alt+6, Alt+0 | front, back, left, right, top, bottom; corner view | [S42; our own design] |
+| P | perspective or orthographic | [S42; our own design] |
+| Ctrl+=, Ctrl+minus | zoom in, zoom out | [S28] |
+
+### 18.3 The default mouse map
+
+| Gesture | Action | Source |
+| --- | --- | --- |
+| Left click on a part, on empty space | select it; clear the selection | [S31] |
+| Shift+left click, Ctrl+left click | add to the selection; toggle in the selection | [S31; our own design] |
+| Left drag from empty space | box selection, direction decides wholly inside or touching | [S31; our own design] |
+| Left drag on a part | move the selection | [S24] |
+| Alt+left drag on a part | copy the selection, decided in 0.4.0 (5.1) | [our own design] |
+| Left drag on a ring of the pivot dial; with Shift | turn the selection in angle steps; in whole degrees, decided in 0.5.0 (5.2) | [S25; our own design] |
+| Double click on a use of a submodel; on empty space | enter it; leave to the level above | [S32] |
+| Right drag; Alt+left drag from empty space | orbit | [S14, S42] |
+| Middle drag; Shift+right drag; Shift+Alt+left drag | pan | [S14, S42] |
+| Wheel | zoom towards the pointer | [S42; our own design] |
+| Middle click | set the focus point under the pointer | [S42; our own design] |
+| Right click | context menu for what is under the pointer | [our own design] |
+| Two-finger drag, Shift+two-finger drag, pinch | orbit, pan, zoom on a trackpad | [our own design] |
+
+### 18.4 Commands
+
+- Keys and gestures are not commands themselves: each one calls a command listed in the sections above, which is how the command line and MCP tools reach the same actions without a keyboard. `keys.list` answers the current map. [our own design]
+
+### 18.5 The context menu in the viewport
+
+- Built in 0.7.0. A right click on a part selects it first when it is not already selected, then opens the context menu for the selection; a right click on a part of a larger selection keeps the selection. The menu holds copy, cut, paste here, duplicate, delete, hide, hide others, select attached, select same part and colour, take its colour, and Details, which opens the Details panel; for one use of a submodel it adds Edit Submodel. Each action names its key where it has one. [our own design]
+- A right click on empty space opens the menu for the view: paste here, Show all (with the number hidden, unavailable when nothing is), select all, fit, the corner view and the six preset views, the hide tool, and leaving the submodel being edited when one is. It keeps the selection. [our own design]
+- The context menu key and Shift+F10 open the same menu with the keyboard while the viewport or nothing has the focus: for the selection, beside its centre on the screen, or for the view at the viewport's centre. The arrow keys, Home and End move between its items, Enter chooses, and Esc or Tab closes it and gives the focus back. [our own design]
+- It closes on Esc, on a click or a right press anywhere outside it, on the wheel, on a move of the camera and when the window changes size. It is drawn above every panel and always fits inside the window, moved in from any edge it would cross; opening and closing it moves nothing else. [our own design]
+- It never opens from a right drag, which orbits or pans, nor while a ghost or held copies wait, when a right click lets them go (4.3, 5.4). Hidden parts are passed through, so a right click over one answers for what is behind it. [our own design]
+- Every action is a command already listed in this specification, so the menu adds no command of the engine; the window's own command to open it is `view.contextMenu`, Context Menu in Search Commands (the context menu key, Shift+F10), and the hide tool's is `edit.hideTool` (K). [our own design]
+
+## 19. Saving a picture of the view
+
+### 19.1 What the person can do
+
+- "Save picture" in the File menu (Ctrl+Shift+P) opens a small panel and outlines in the viewport the frame the picture will have. [S21, S39; our own design]
+- The panel offers: size in pixels (the viewport's own size, or 1920 by 1080, 1080 by 1080, 3840 by 2160, or typed), background (the theme's, white, or transparent), whether the ground is drawn, and which step (the one shown, or the whole model). [S37; our own design]
+- "Save" asks where to put the PNG file; "Copy" puts the picture on the clipboard instead. [S39; our own design]
+
+### 19.2 What the picture shows
+
+- The picture is what the viewport shows, from the same camera and projection, with the same colours and edge lines. [S37, S39]
+- Selection outlines, the ghost, move handles, the pivot dial, the path and the "Show all" button are never in the picture. [our own design]
+- Hidden parts are not in the picture. [our own design]
+- When the picture's shape differs from the viewport's, the camera keeps its height of view and the picture shows more or less at the sides. [our own design]
+- When a step is chosen, the picture follows section 11.2: later parts left out, earlier ones faded if fading is on. [S37]
+
+### 19.3 Rules and edge cases
+
+- PNG is the only format in 0.x. [S39; our own design]
+- Each side may be from 16 to 8192 pixels; a size outside that is refused before anything is drawn. [our own design]
+- Saving a picture changes nothing in the model and is not an undo step. [our own design]
+- A picture of an empty model is the ground alone, or an empty transparent image, as chosen. [our own design]
+
+### 19.4 Commands
+
+| Id | Window | Kind |
+| --- | --- | --- |
+| `picture.save` (path, width, height, scale, background, ground, step, view, fade) | Save picture, Save | writes a file [S37, S39] |
+| `picture.steps` (folder, name, and the same size and look) | Save picture, Each Step | writes a file for each step [our own design] |
+| none: the window alone | Save picture, Copy | clipboard [our own design] |
+
+- A picture is drawn by the open window: the engine has no renderer of its own. `./gritbricks cli run picture.save path=out.png width=1600 height=1200 view=corner step=5 background=transparent` asks the running window to draw the open model and writes the PNG. With no window open it is refused with a message saying so, and nothing is written; the command line does not open a hidden window. [our own design]
+- Built in 0.4.0: `picture.save` takes `path`, `step` (`shown`, `all` or a number), `width` and `height` (both or neither), `scale` (1, 2 or 4 times the view), `background`, `ground`, `view` (`current` or a named view fitted to the model) and `fade`; `picture.steps` writes one picture per step as `name-01.png`, `name-02.png` and so on into an existing folder. Copy to the clipboard is a button of the window only, not a command. [our own design]
+- An agent can call `picture.save` to look at its own work, which is how an agent checks a build visually. [our own design]
+
+## 20. Later, described but not in this plan
+
+These are outside GritBricks 0.x. Each is described here so a later plan can pick it up from the same public sources; none of it is built in this pass. Each would be new commands in the same catalogue, reaching the window, the command line and the MCP tools together. [our own design]
+
+### 20.1 Instruction pages
+
+- A builder of printable instructions lays the model's steps out as pages: each step drawn from a chosen camera, with the parts it adds pictured and counted beside it, submodels built on their own pages before the step that uses them, a parts list at the end, and page numbers; pages are saved as PDF or as a set of pictures. The steps of section 11 and the pictures of section 19 are what it would build on. [S13, S33, S37, S46]
+
+### 20.2 Photoreal rendering
+
+- A renderer that traces light to make a realistic picture: soft shadows on a ground, reflective and transparent materials from the colour finishes, a choice of lighting, a quality setting that trades time for noise, sizes and formats, and a queue of pictures that render in turn. It would run as a separate, cancellable job that never blocks building. [S3, S43, S46]
+
+### 20.3 Stability analysis
+
+- A check of whether a model would hold together and stand: parts with too little clutch marked from mild to serious, groups of parts that would fall marked under them, and a summary. It needs a measure of how firmly each connection holds, which the connection model of `CONNECTIONS.md` would have to grow. [S44]
+
+### 20.4 A part designer
+
+- A tool to make a part that is not in the library, or a printed version of one: shapes built from primitives or imported, decorations placed on faces, saved as an LDraw part file in the person's own parts folder, and kept apart from the official library. [S1, S18, S46]
+
+### 20.5 Further connection kinds
+
+- Connections beyond stud to anti-stud: pins and the holes that take them, axles that slide and turn in holes in fixed steps, clips on bars, hinges with a turning axis, ball joints, and the turning point of a turntable. Each would be a connector kind registered with the connection model and found from part geometry first, as `CONNECTIONS.md` does for studs, with the pivot tool of section 5.2 turning parts about the joints they make. [S25, S29, S46]
+
+### 20.6 Flexible parts
+
+- Hoses, strings, chains and other parts that bend: the person places the two ends and the part is drawn along a curve between them, with a way to shape the curve, and the result saved so that other LDraw programs show the same bent shape. [S45, S46]
+
+## 21. The command catalogue at a glance
+
+### 21.1 How the command line and MCP tools reach a command
+
+- `./gritbricks cli run <area>.<verb> [name=value ...]` runs one command and prints its answer as JSON, one object, indented; `--compact` prints it on one line. The parameters are `name=value` words, each value read as JSON when it is JSON (`colour=4`, `position=[0,-24,0]`, `snap=false`) and as text otherwise, or one JSON object. A relative `path` is read from the folder the person ran the command in. `./gritbricks cli commands [FILTER]` prints the catalogue. JSON is the default because agents and scripts read the command line too; the few subcommands that print lists for people (`parts search`) take `--lines` for one line per item. [our own design]
+- Beside `run`, the command line has subcommands of its own for what is not a catalogue command or needs no running model: `doc`, `undo`, `redo`, `mcp`, `parts search`, `parts show` and `parts list` (13.5), `part-mesh`, `library status`, `library use`, `library fetch --i-consent`, `library check-update` and `colours`. [our own design]
+- When a GritBricks engine is running, the command acts on the model open in it, and the window shows the result at once; with none it runs in the command line's own process on the same data folder, so the same open model and its undo history carry across runs. Acting on a file without opening it (`--file <path>`, written back with `--save`) is not built in 0.2.0. [our own design]
+- The command line exits 0 when the command did what was asked, 1 when it failed or was refused (and changed nothing), for example for want of consent, and 2 for a usage mistake, with a sentence on standard error. [our own design]
+- Each command is also an MCP tool named `cmd_<area>_<verb>` (`part.place` is `cmd_part_place`) with the same arguments; the tool's description says its kind: reads only, changes the view, changes the model (one undo step), or opens or writes files. Beside them the server offers six fixed tools, each named `gritbricks_` and a word: `gritbricks_status` (call it first), `gritbricks_list_commands`, `gritbricks_get_doc`, `gritbricks_execute` (any command by its id), `gritbricks_undo` and `gritbricks_redo`. [our own design]
+- Placements have short ids (for example `p12`) that stay the same for the life of the open model, including across undo and redo, so an agent can refer to the parts it placed. [our own design]
+- Agents get the same answers a person sees: every change answers what changed, the new ids, the connectors joined and the undo label. [our own design]
+
+### 21.2 The areas
+
+The ids the engine's catalogue holds in 0.2.0 are the authority. The command tables of the sections above were written before the catalogue and use the plan's ids; where the two differ, the catalogue's id is the one every surface uses, and the section's id is given beside it here. [our own design]
+
+| Area | Commands in the catalogue (kind) | The sections' ids they answer | Section |
+| --- | --- | --- | --- |
+| `model` | `new` (file), `open` (file), `save` (file), `save_as` (file), `insert` (change), `recent` (read), `report` (read), `tree` (read), `info` (read), `set_info` (change) | `file.new`, `file.open`, `file.save`, `file.export_ldraw` (`save_as` with an `.ldr` or `.mpd` path), `file.insert_ldraw`, `file.recent`, the open report of 14.6, `model.tree`, `model.info`, `model.set_info` (title, author, licence; the name is `submodel.rename`) | 12, 13, 14 [our own design] |
+| `part` | `place` (change), `place_at_ray` (change), `fit` (read), `pick` (read), `connectors` (read), `pivot` (read, 0.5.0: what the pivot dial turns about), `move`, `move_at_ray`, `set_transform`, `rotate`, `recolour`, `duplicate`, `duplicate_at_ray`, `delete`, `hide`, `hide_others`, `show` (change), `hidden` (read, 0.7.0) | `part.place`, the drop of 4.3 from the pointer's ray in the window's scene axes, `part.fit`, picking the placement under the pointer, `selection.move`, putting a dragged selection down from the pointer's ray (5.1), `placement.set`, `selection.rotate`, `selection.recolour` and `placement.colour`, `selection.duplicate` (by an offset, or as a ghost dropped from the pointer's ray, 5.4), `selection.delete`, `hide.set`, `hide.others`, `hide.show_all` (`show` with no ids), `hide.list` | 3, 4, 5, 6, 9 [our own design] |
+| `select` | `get` (read), `set`, `add`, `remove`, `all`, `clear`, `invert`, `by_colour`, `by_part` (view) | `selection.get`, `selection.set`, `selection.add`, `selection.remove`, `selection.all`, `selection.none`, `selection.invert`, `selection.by_colour`, `selection.by_part` | 6 [our own design] |
+| `step` | `list` (read), `goto` (view), `break_after`, `delete`, `move_parts`, `rename` (change) | `step.list`, `step.show`, `step.add`, `step.delete`, `step.move_parts`, `step.rename` | 11 [our own design] |
+| `submodel` | `list` (read), `enter`, `leave` (view), `create`, `dissolve`, `independent`, `rename`, `delete` (change) | `submodel.list`, `submodel.enter`, `submodel.leave`, `submodel.pack`, `submodel.unpack`, `submodel.independent`, `submodel.rename`, `submodel.delete` | 10 [our own design] |
+| `overlap` | `check` (read), `set` (view), `nested` (view, 0.5.0) | `overlap.check`, `overlap.set`, `overlap.nested` | 8 [our own design] |
+| `snap`, `grid` | `snap.set`, `grid.step` (view) | `snap.set`, `grid.step`; the kind "settings" of 7.6 is registered as view: no undo step, no model change | 7 [our own design] |
+| `angle` | `angle.step` (view), built in 0.5.0 | the angle step of 5.2 and 17.2, registered as view like `grid.step` | 5, 17 [our own design] |
+| `parts` | `search`, `show`, `list` (read), `list_save` (file) | `parts.search`, `parts.info`, `parts.list`, `parts.list_save` | 2, 13 [our own design] |
+| `colours` | `list`, `used` (read), `current` (view) | `colours.list`, `colours.used`, `colours.current`; the kind "settings" of 3.4 is registered as view, as for the switches | 3 [our own design] |
+| `library` | `status` (read) | `library.status` | 17 [our own design] |
+| `picture` | `save`, `steps` (file), built in 0.4.0 | `picture.save`, `picture.steps` | 19 [our own design] |
+| `camera` | `get` (read), `set`, `view`, `fit`, `orbit`, `zoom`, `pan`, `projection` (view), built in 0.7.0 | the `camera.*` ids of 15.7, the same names | 15 [our own design] |
+| `views` | `list` (read), `goto` (view), `save`, `rename`, `delete`, `move` (change), built in 0.7.0 | the saved views of 15.5 | 15 [our own design] |
+
+Undo, redo and the history are not catalogue commands: they are the MCP tools `gritbricks_undo` and `gritbricks_redo`, the command line's `undo` and `redo`, and the engine's history route (`edit.undo`, `edit.redo`, `edit.history` of 16.4). Fetching the library, using another library folder and checking for an update are the engine's library routes and the command line's `library fetch`, `library use` and `library check-update`, never catalogue commands, so no agent tool can start a fetch (17.5). [our own design]
+
+Not yet in the catalogue, under the names they will take when built, in the catalogue's style: `select.by_part_colour`, `select.attached`, `select.box`; `submodel.new`; `model.recovery`, `model.close`, `model.convert`; `parts.categories`, `parts.thumbnail`, `parts.favourite`, `parts.recent`, `parts.hide`, `parts.category_order`; `colours.favourite`; `clipboard.copy`, `clipboard.cut`, `clipboard.paste`; `app.state`; `view.panel`, `view.clear`, `view.layout_reset`, `view.ground`; `prefs.get`, `prefs.set`, `prefs.reset`; `picture.copy`, which stays a button of the window (19). [our own design]
+
+- A command added later is added to this section in the same change, with its kind. An id, once released, is not renamed: agents and saved scripts call it. [our own design]

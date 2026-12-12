@@ -1,0 +1,418 @@
+# Changelog
+
+Every release of GritAvatar, newest first. Each section is the release notes formcompiler publishes: what changed for the person using the app, then what changed for developers.
+
+## 0.16.1
+
+For the person using it:
+
+- Fixed: on Windows, GritAvatar could refuse to start after it was closed, saying it was "already running" with an engine process number, because the first window's engine had not ended with it. The engine now ends when its window closes, and a start that finds an engine left behind by a closed window ends it and opens normally. A GritAvatar that is really still open is still refused, as before.
+
+## 0.16.0
+
+The Grit Studio suite release: Grok as the fifth agent, Install buttons, safer agent starts on Windows, the interface size, the family's 26 themes, and the AppImage on Wayland and in the applications menu.
+
+For the person using it:
+
+- Added: Grok (Grok Build) is the fifth agent program, beside Claude Code, Codex, Cursor and Antigravity: in the agent dock, its More agents row, Home and Preferences, connected to the open character like the others.
+- Added: Install buttons. A program that is not on this computer gets an Install button in the dock; one click runs its maker's own installer in a new terminal tab, with the command shown, and opens the program when it is done. The palette has Install Claude Code, Codex, Cursor, Antigravity and Grok.
+- Added: the dock opens on Claude Code when it is installed and nothing else is open.
+- Added: Interface size in Preferences, Appearance, with 75, 90, 100, 110, 125 and 150% and any size from 50 to 200%, and Interface Zoom In, Zoom Out and Actual Size in the View menu. Ctrl or Cmd with = - 0 still zoom the Stage.
+- Added: Grit Studio's 26 themes, with Grit Black, Paper, Mist, Sage and Blossom new, and Grit Black and the GritAvatar pink accent as the start for new users. If you already chose a theme or an accent, you keep it, and you can switch at any time in Preferences, Appearance. Ember, Violet Haze, Slate, Mono Ink, Deep Ocean, Rose Noir, Terminal Green and High Contrast leave the picker but stay applied for anyone who has one.
+- Added: on Linux, the AppImage adds itself to your applications menu with its icon, says so once with a Remove button, and Preferences, Appearance can turn it off at any time.
+- Added: the Home side panel opens with GritAvatar by GRIT.
+- Changed: the engine now listens on 8420, was 8320, so GritAvatar and GritBoard can run at the same time. The window stays on 6320. The desktop app is not affected; nothing you saved holds the old port.
+- Changed: AMOLED Black is true black on every surface; text drawn on the accent turns black or white, whichever reads.
+- Fixed: Linux AppImage no longer crashes at start on Wayland desktops; it uses the system's Wayland libraries when present; GRITAVATAR_BUNDLED_WAYLAND=1 keeps the AppImage's own copies; deb, rpm and Flatpak are not affected.
+- Fixed: the Windows installer ends a running GritAvatar engine before it replaces or removes its files, instead of stopping with a file in use.
+- Fixed: on Windows, Claude Code, Codex and Chat start when the command interpreter would refuse their words: the connection settings and the note go in private files, spaced paths are given by their short names, and a first prompt it would refuse is typed into the tab when Claude Code is ready.
+- Fixed: on Windows, the terminal tab starts your shell when COMSPEC is quoted or names a missing file.
+- Fixed: a prompt sent to a Claude Code tab that is already running arrives whole, even over several lines; an Install tab no longer counts toward the next terminal's number.
+
+For developers:
+
+- Security: the shared agent finder is 1.2.0. 1.0.1 started any `.cmd` or `.bat` through cmd.exe with no check of its words; 1.2.0 starts npm, pnpm and bun shims without the interpreter and lets another batch file through only with words cmd.exe passes unchanged. `agents check` holds it to the hash of its version, and the engine's own `batch_words.py` guard is retired in its favour.
+- The shared dock is module 2.3.0, recorded and checked; `grok` is in the recorded tab list and the engine reports contract 2.3.0. `POST /api/agents/install` opens an install tab (window key only).
+- A Grok tab gets the `gritavatar_tab` entry in a `.mcp.json` of its own folder, mode 0600, taken out when it closes. `./gritavatar grok` starts Grok with the stdio server in the caller's `.mcp.json`.
+- The MCP connection of a Claude Code tab, Chat and `./gritavatar claude` is a private 0600 file, never inline JSON on the command line. Chat already sent every message on standard input as stream-json.
+- The shell's `system_wayland.rs`, `desktop_entry.rs` and `ui_scale.rs` are the family's modules; `windows/hooks.nsh` stops `gritavatar-engine.exe`.
+- The README has the family's Live status badge, a version site from now on.
+
+## 0.15.3
+
+The README's badge row. Nothing in the app changed.
+
+For developers:
+
+- The README no longer has a Rust badge at the top.
+
+## 0.15.2
+
+The README for a released app. Nothing in the app changed.
+
+For developers:
+
+- The README shows the icon for dark and light, the release badge instead of pre-release and a released status note, and its hero and feature pictures are new captures of Lan, catchlight's CC0 sample character, each in dark and light.
+
+## 0.15.1
+
+GritAvatar's first public release, with the owners' final icon.
+
+For the person using it:
+
+- GritAvatar has its final icon: a head and shoulders drawn as one pink to violet ribbon. It shows in the Dock or taskbar, on the splash, on Home, in About and as the window's mark.
+
+For developers:
+
+- `docs/brand` holds the six final originals under the same names; `src-tauri/icons`, the favicon, `frontend/public/brand` and `assets/` are made again from them (see `src-tauri/HASHOUT_LOG.md`).
+- `apps/gritavatar.json` is in state `live` and `apps/products-row.json` in status `available`, as formcompiler's and the site's copies are for the launch.
+
+## 0.15.0
+
+Grit Studio's repository setup and README, the items 0.14.0 left open, part swaps between characters, an ease per key, and three offline demos.
+
+For the person using it:
+
+- Layers shows a thumbnail of each part's own picture, loaded as rows come into view.
+- A part's blend mode, opacity and Edit in GritPhoto are in Properties, under Layer, beside its name and colour, instead of a bar above Layers.
+- While a part's mesh is edited, its picture lies under the triangles at its true place and the rest of the character fades, so the mesh can follow the drawing's edge. The Picture button in the Mesh panel turns it off and on.
+- The status bar has a zoom group (out, a percent to type, in, fit) and the Stage's five view toggles, and says the character's parts, clip, rate and length.
+- Every side panel's title bar has minimize and close. A minimized panel folds to its title (or double-click the title) and gives its room to the rest; the layout keeps it.
+- Swap: in Properties, pick another open character and one of its groups or parts, and Swap in replaces the picked layer with a copy, in the same place, with its pictures, looks and the bindings whose params this character has too. Undo takes it back.
+- Ease per key: select keys on the Timeline and choose Ease Keys In, Out, In and Out, with Overshoot, or Clear Key Ease from the Character menu. E eases in and out, Shift+E clears. The span after each key runs to its lane's next key, or between two selected keys on a lane, whatever the lane's own ease.
+- Space plays and pauses when it is let go, and not at all when it was held to pan or zoom the Stage.
+- Home's header carries the GritAvatar icon.
+- Three offline demos that open from `file://` with no install: Perform (`demo/`), Animate with an ease per key (`demos/animate/`) and Voice with lip sync (`demos/voice/`), all on the real catchlight player.
+
+For developers:
+
+- New commands: `character.swap_group` (another tab's group or part in place of one here; physics on it is left out), `character.part_image` (a part's own picture as a small PNG), `mesh.texture` (the draft part's picture with where its corners lie) and `clip.ease_keys` (in, out, in_out, back, none). `character.tree` takes a `tab` to list another open character's nodes.
+- catchlight's lanes interpolate per lane, so `clip.ease_keys` writes an eased span as a key a frame; a run of keys one frame apart is found again as one span, so easing again replaces it and none clears it.
+- A clip edit no longer reloads the Stage's character; the window plays clips from `clip.table` and samples the pose at the playhead in place.
+- `native/favatar-core/src/swap.rs` copies a subtree between models: parts are rebuilt from their shared mesh with their look, textures added afresh, the source's ids kept where free, and deform and scalar bindings copied cell by cell.
+- `image` 0.25.10 (PNG and TGA, already in the tree through catchlight) is a direct dependency for `part_image` and `mesh_texture`.
+- The repository has the family's setup: `.github/CODEOWNERS`, the wiki workflow and `.docs/wiki`, `.docs/BRANCHING.md`, `assets/app-icon`, and a README in the family's structure with screenshots in `docs/images`.
+- `scripts/demo_packs.py` writes the demos' data packs; `node demo/build.mjs` builds the three pages with the window's own Vite.
+- Studied from the family (spec/PROVENANCE.md B22): GritPhoto's README structure and wiki workflow, GritFX's demo build.
+
+## 0.14.0
+
+Export that opens every time, playback that resumes where it paused, a key for every command you can change, and GritAvatar's own icon.
+
+For the person using it:
+
+- Export opens every time. After a file format such as MP4 or a .clm copy had been chosen once, Export did not open again, even after a restart. Export Again (Ctrl or Cmd with Shift and E) repeats the last export without the dialog.
+- Pause, then Play, goes on from where it paused instead of starting over. Play from the end starts at the loop's start. A speed button (0.25x to 2x) sits beside the time, and the loop range has grips on the ruler to drag.
+- Keys for everything: Ctrl or Cmd with S saves, O opens, Shift and O opens a character, Shift and N rigs, Alt and N makes a clip, D duplicates it, E exports; Space plays and pauses; Home and End go to the start and end; comma and full stop step a frame, with Shift a key; Alt with 1 to 4 switches workspace. Every menu, the macOS menu bar and Search Commands show them.
+- Change any key: Help, Keyboard Shortcuts (Ctrl or Cmd with /) or Preferences, Keyboard. Find a command, click its key, press the new one; a key another command had is moved and said; put one key or every key back.
+- GritAvatar's own icon in the Dock and task bar, the title bar, the starting window and About.
+- Mesh: Alt-drag draws a lasso round vertices; a double-click on an edge adds the vertex on it; Delete and the other draft keys act only on the Stage and the Mesh panel; vertex marks size to the mesh; more than 65,536 vertices is refused with a sentence.
+- Timeline: dragged keys snap to the playhead and to other keys (Alt drags freely); Alt with the wheel zooms; the wheel over the ruler scrolls a zoomed clip.
+- Fixed: moving a colour's strength in Character, before choosing a colour, painted that part black; layer names are read whole in a narrow column; on a short window the timeline leaves the panels above it their rows; Play pressed while a character is still being drawn starts when it is.
+
+For developers:
+
+- New command: `clip.table`, every frame of a clip as the Stage plays it (at most 60 rows a second), which the window plays from by its own clock, because the web player's `play()` cannot start mid-clip.
+- `ui/keymap.ts` holds default keys for window (`w:`) and engine (`e:`) commands under the person's own; read keys with `commands.keysOf` or `keysFor`. `ui/shortcut-editor.ts` edits them.
+- `character.gpu()` keeps its first good answer. The native `mesh_op` refuses a step past 65,536 vertices and takes it back.
+- Studied from the family (spec/PROVENANCE.md B21): GritFX's keys and shortcut editor.
+
+## 0.13.0
+
+Grit Studio's dock, look and menus, file pickers, a Layers and Mesh workspace with mesh editing, real arm and head movement, character looks, a stronger timeline, and a voice that installs on any computer.
+
+For the person using it:
+
+- The local voice installs on every Mac, Linux and Windows computer: GritAvatar looks for a Python 3.10 to 3.13 by version and, when there is none (a Mac often has only 3.9 or 3.14), downloads a checked standalone Python 3.12 as part of Install. A failed install from 0.12.0 heals on the next press.
+- Panels live in GritFX's dock: tab groups you can drag, split, maximize and put back. Four workspaces switch from the top right: Animate, Layers and Mesh, Character and Voice.
+- Layers and Mesh: pick a part and Edit the mesh. Drag vertices on the Stage, drag a box to pick, Shift to add, double-click to add a vertex, Delete to remove, E to join two with an edge, Contour or Grid automesh, undo and redo inside the draft, then Apply (one undo step; the part's faces and clips follow the new mesh) or Cancel. Properties shows the picked layer and colours one part.
+- Movement: Add arm movement gives a character rigged without it a raise and a swing on each arm. Nine motions (idle, nod, shake, look around, wave, arms up, shrug, talk, jump) write keys into the clip at the playhead with a strength.
+- Character: eight built-in looks and your own saved ones; recolour hair, eyes, skin, brows and each garment keeping their shading; head size and width, eye size and body width.
+- The timeline colours lanes by group, draws runs of keys as bars, and selects keys by click, Shift and box; drag moves them, Delete removes them, Ctrl or Cmd with C and V copies and pastes them.
+- Every path is chosen: the system's Open and Save dialogs in the app, a file browser in a browser, Choose buttons in every form; drop a file on the window to open or import it.
+- On a Mac the menus are in the global menu bar; on Linux and Windows the in-window bar keeps under the title bar, to three quarters of the window, with a more-below hint. A Help menu has Keyboard Shortcuts (Ctrl or Cmd with /) and About.
+- The family's look: GritPhoto's thirty appearances including AMOLED Black, GritSlides's icons, the document's name centred in the title bar.
+
+For developers:
+
+- New commands: `rig.add_arms`, `motion.list`, `motion.add`, `look.read`, `look.color`, `look.shape`, `look.apply`, `look.save`, `character.set_tint`, `character.tint`, `mesh.begin`, `mesh.state`, `mesh.move`, `mesh.add`, `mesh.delete`, `mesh.edge`, `mesh.auto`, `mesh.undo`, `mesh.redo`, `mesh.apply`, `mesh.cancel`, `clip.move_keys`, `clip.remove_keys`, `clip.paste_keys`. Routes `/api/fs/roots` and `/api/fs/list`, window key only.
+- Native module: `add_motion_param`, `rest_bounds`, `set_tints`, `tint`, and mesh drafts (`meshedit.rs`) on catchlight-editor-core's `MeshDraft` with `set_mesh_with_refit` on Apply.
+- Taken from the family with credit (spec/PROVENANCE.md B19): GritFX's dock, file dialog and native menu, GritPhoto's theme table, GritSlides's icons. `side-dock.ts` is gone.
+- Skills: the driving pack gains movement-and-looks and meshes; the harness pack covers the dock, pickers, the global menu and mesh drafts.
+
+## 0.12.0
+
+A voice built in, the family's title bar, Back to the Stage, and GritPhoto's navigation on the Stage.
+
+For the person using it:
+
+- Speak works with no voice server: the local voice (Kokoro-82M, the same voice GritCut uses, 54 voices in nine languages) runs on this computer. Install it once from Preferences, Voice, or the Voice panel (about 350 MB from GitHub, each file checked against its pinned checksum), or with `./gritavatar install`. Remove gives the disk back. A voice server on this computer is still a choice in Preferences.
+- Each voice reads in its own language, and the Voice panel lists them by language. Speak says why it waits while the voice is missing or installing.
+- The title bar is the family's: the brand opens Home; File, Edit, View, Character, Window and Commands menus; undo, redo, the palette, Export, the agent dock and Preferences as title tools.
+- Back to the character stands above every Home page, and Alt+Left goes back to the Stage.
+- The Stage moves as GritPhoto's canvas does: the wheel and two fingers pan; Ctrl or Cmd with the wheel and a trackpad pinch zoom at the pointer; two fingers on a touch screen zoom and pan; Space or the middle button pans; Ctrl or Cmd with Space, dragged, zooms. Mod+= and Mod+- zoom, Mod+0 fits, Mod+1 is 100%, Mod+Backslash folds the side panels. The zoom readout is a button, and a double click with Pan fits.
+- Preferences, Navigation: the mouse wheel pans or zooms.
+
+For developers:
+
+- `backend/app/voice/local.py` (from GritCut, B18): pinned download, the voice runtime in the data folder, in-process speech in a checkout that has kokoro-onnx. eSpeak NG (GPL-3.0) never enters the engine or the frozen app; `freeze_backend` excludes its modules.
+- `voice.local`, `voice.install_local` and `voice.remove_local` (the last two from the window only); `voice.speak` takes `language`; `voice.voices` gives each local voice's language; `prefs.voice` takes `engine`; `prefs.wheel`.
+- `./gritavatar install` installs the local voice unless `--lite`; `install-voice` installs it alone; doctor and the self-check report it.
+- `ui/menu.ts` is a menu bar built from `MENUS`; the Stage's `zoomAt`, `zoomStep`, `fitView` and `panBy` serve every input.
+
+## 0.11.0
+
+Grit Studio's last controls and panels, several characters open at once, and the template's example notes gone.
+
+For the person using it:
+
+- Open several characters at once, one per tab in the character's head, each with its own undo. Opening a character adds a tab, or goes back to the tab that already has it. A dot marks unsaved edits, and closing such a tab asks first. Next and Previous Character are Mod+Alt+Right and Left; Home lists the other open characters beside Back.
+- Every list is the family's dropdown: a button and a rounded list with a tick on the chosen item, the same in the desktop app as in a browser. Typing letters jumps to the option.
+- Notices show as toasts over the Stage instead of in the status bar.
+- Menus show shortcuts as key caps, and the Stage tools show their name and key beside the rail.
+- The side column folds to a strip of icons to give the Stage room; an icon opens its panel. Its panels move: drag a group's grip to put Layers above Pose, or a tab along its row. Preferences, Appearance, Put the panels back undoes it.
+- Preferences, Voice, Lip sync: read voices with catchlight's fitted shapes (the default) or by rule from the vowels' formants, for Bake and the Stage.
+
+For developers:
+
+- The template's notes document and the `note.*` commands are removed. `gritavatar_get_doc` returns the open character's state, summary and clips; `gritavatar_undo` and `gritavatar_redo` step the character's edits; `gritavatar_status` names the open character; the CLI's `doc`, `undo` and `redo` follow.
+- `character.tabs` and `character.switch`; `character.close` takes a `tab`. The service rebinds `_open` and `_steps` to the active tab; exports and Speak hold the character they were asked for.
+- `prefs.lip_sync`; the native `listen` takes `reader`.
+- `mcp_smoke.py` opens Lan, renames and undoes, then opens a second character and switches back.
+- The design inventory reads 31 of 32: the dialog recipe is in place through `--scrim-filter`, which the probe does not follow.
+
+## 0.10.0
+
+Desktop readiness: the Linux desktop app is built and run with the network off, projects open from the file manager, the window is checked in the desktop's WebKit, and a character can get its mouths and blink from your own drawings.
+
+For the person using it:
+
+- Open a `.fav` project from the file manager, or give it to GritAvatar on the command line: it opens in the window, and in the window already open when GritAvatar is running. The app is listed under Graphics and Design.
+- Rig takes two drawings beside the layers, under Drawn expressions: a mouth sheet (nine mouths on white, three by three) and the eyes closed. The character gets its mouth shapes for lip sync and its blink from them, and Rig Again uses them again. The mouth chart says how to draw the sheet.
+- Edit in GritPhoto: select a part of a character rigged from GritPhoto and the button in Layers' bar opens the document and names the layer to change. A part the rigger made itself is refused with a sentence that says so.
+- The window fits narrow and short windows: the timeline's head gives way word by word and then folds its clip buttons into one Clip menu, the Export dialog lays its formats out beside the options, and the Stage still draws at the smallest window.
+- Selects, number fields and the folding sections look the same in the desktop app as in a browser.
+- The app carries a plain stand-in icon until the owners' icon arrives.
+
+For developers:
+
+- `src-tauri`: `open_files.rs` hands `.fav` paths from the launch, a second launch and the Mac's Open event to the window; `fileAssociations`, the GraphicsAndDesign category, and the Vulkan loader as a `.deb` and `.rpm` dependency; `rustfmt.toml` at the shell's width. Built as deb, rpm and AppImage on Linux and run with no network; macOS and Windows not run.
+- `native/favatar-core`: `rig_layers` and `rig_psd` take `mouth_sheet` and `closed_eyes` (the auto-rigger's `ExpressionArt`).
+- Engine: `rig.gritphoto`, `rig.psd` and `rig.folder` take `mouth_sheet` and `closed_eyes`, kept in the project's source; `rig.open_in_gritphoto` takes a `node`. An unmade thumbnail answers 204. The self-check passes from source without a built window and still fails a frozen engine that lacks the web player (CI's engine job failed on it).
+- CI: a `shell` job runs `cargo fmt --check` and `clippy -D warnings` over the desktop shell.
+- A third skill pack, `gritavatar-rigging`; the harness pack's `desktop-build` sub-skill; `EVALS.json` in each pack.
+- `docs/REVIEW.md` answers the clauses `formapp validate` leaves to the owners.
+
+## 0.9.0
+
+Export: GritAvatar now sends a character to GritFX and GritCut, and exports it as video, frames, a still, a .clm file or a web page.
+
+For the person using it:
+
+- Export (Mod+E, or the Export button in the character's head) leads with the Grit apps. GritFX gets an alpha PNG sequence with its voice, imported into the open composition as one sequence. GritCut gets a ProRes 4444 movie with alpha and sound, imported into its media library. Each app asks you to allow GritAvatar first. When it is not running, the files wait in the exports folder and the message says how to bring them in. The cards show which app is running.
+- Files, after the family: MP4 (H.264, on a background colour), WebM (VP9 with alpha), MOV (ProRes 4444 with alpha), an animated GIF, a folder of PNG frames with alpha and voice.wav, a PNG still of the pose, a copy of the character as .clm, and a web page that plays the character with catchlight's player.
+- Choose the clip, the whole clip or its loop range, a size (portrait, square, landscape or your own), a transparent or coloured background, and whether the voice placed on the clip comes along; the choices are kept.
+- A running export shows in the status bar with its frame count, a bar and a stop button; when it finishes, a button shows it in its folder.
+- The Stage has a still button that saves the pose as a PNG with alpha, and a Mesh toggle on the rail (W) that draws the selected part's triangles over the drawing.
+- Preferences, Export: the GPU that renders, the FFmpeg that encodes, and the exports folder.
+- Frames are drawn by the GPU on your computer and framed once for the whole clip, so the character stays in frame. Video uses an FFmpeg you already have; GritAvatar never downloads one.
+- Not yet: editing one part in GritPhoto, the mouth sheet, a managed voice install and one GPU device for the whole page; they move to 0.10.0.
+
+For developers:
+
+- `native/favatar-core`: `src/render.rs` (`Render` over catchlight-wgpu's headless `RenderContext`, following catchlight's command-line frame loop; `gpu()`) and `src/mesh.rs` (`mesh(node)`); 44 methods; capabilities name `renders`. catchlight-wgpu 0.8.0 without its profiler and wgpu 30.0.2 join the tree, all permissive.
+- `backend/app/export/`: `jobs.py` (one export at a time, `export` events, cancel), `ffmpeg.py` (found, never bundled), `render.py` (formats, framing options, `.part` files moved into place), `audio.py` (the placed takes mixed to the picture's length), `files.py` (`.clm`, web page, reveal) and `handoff.py` (GritFX's `file.import` and GritCut's `media.import`, loopback only, no proxy, no redirects). Commands `export.formats`, `family`, `send`, `video`, `frames`, `still`, `clm`, `web`, `status` (with `wait`), `jobs`, `show`, `cancel` and `character.mesh`; 100 commands, 106 MCP tools.
+- Commands take null for an optional parameter as left out, and say "an integer".
+- Fixed: Bake left the mouth as the take's last moment had it, open, until the clip's next key; it now closes the mouth a frame before and after the take (since 0.8.0, found by checking the export of a 10-second clip).
+- The window: `ui/export-dialog.ts`, `ui/export-progress.ts`, the overlay and still button in `ui/stage.ts`, `styles/export.css`; the build copies `@catchlight/player` into `dist/embed-player`.
+- doctor names the GPU and FFmpeg; CI renders a frame on Mesa's lavapipe.
+- The skill packs reach 0.9.0 with the driving pack's `exporting` and the harness pack's `export-and-handoff` sub-skills.
+
+## 0.8.0
+
+Voice and lip sync: GritAvatar now gives a character a voice, lip syncs it live on the Stage and bakes the lip sync into keys.
+
+For the person using it:
+
+- A Voice tab beside Pose, Faces and Motion. Type a line, pick a voice and a speed, and Speak (Ctrl or Cmd and Enter, or S to jump there): a voice server on this computer, GritAnimate's or Kokoro run beside GritAvatar, says it as a take, placed at the playhead when a clip is open. Import a WAV from GritAnimate or any recorder, or let the mouth follow the microphone.
+- Play a take and the Stage lip syncs it live. Double-click a take's name to rename it.
+- A placed take shows as a voice row with its waveform under the timeline's ruler: drag it to move it, drag its edges to trim it, and it plays with the clip.
+- Bake turns a take into keys on the four standard visemes (or on mouth open, when the character has no visemes), only within the take's span, so the rest of the clip is kept.
+- A graph editor: click a lane's name to see its curve and drag its keys up and down.
+- The mouth chart shows the eight mouths to draw, the visemes each covers and which the character has, and adds catchlight's standard visemes in one undoable step.
+- Preferences, Voice: the server (on this computer only), model and voice, and a button that tests the server. Rigging from GritPhoto takes an optional flat drawing of the whole character, which helps place parts hidden behind others.
+- Takes are kept in the project, and a project with unsaved take edits says so.
+- Not yet: the mesh overlay, editing one part in GritPhoto, the mouth sheet, and a managed voice install; they move to 0.9.0.
+
+For developers:
+
+- `native/favatar-core`: `src/voice.rs` (catchlight's lip sync reader over a take, the GIL released; standard visemes kept where present) and `sample_lane` in `src/clips.rs`; 43 methods; the capabilities name `lip_sync_visemes`.
+- `backend/app/voice/`: `takes.py` (WAV read with the standard library, peaks, trim, the project's `takes` key), `speak.py` (an OpenAI-compatible `/audio/speech` client, loopback only, no proxy) and `bake.py` (keys reduced to a 0.03 tolerance, written in one `set_clip`). Commands `take.list`, `import`, `rename`, `remove`, `place`, `trim`, `peaks`, `bake`, `voice.voices`, `voice.speak`, `character.add_standard_visemes`, `clip.curve` and `prefs.voice`; 87 commands, 93 MCP tools. `GET /api/takes/[id]` serves a take's audio.
+- The `.fav` file carries `takes/[id].wav`; its format version stays 1.
+- The window: `ui/voice-panel.ts`, `ui/tl-audio.ts`, `ui/tl-graph.ts`, `ui/mouth-chart.ts`, `ui/bake.ts` and `io/takes.ts`; the Stage's `listen` uses the player's `startLipSync`.
+- The skill packs reach 0.8.0 with the driving pack's `voice` and the harness pack's `voice-and-lipsync` sub-skills.
+
+## 0.7.0
+
+The timeline: GritAvatar now animates a character in clips, plays and scrubs them on the Stage, and records a take.
+
+For the person using it:
+
+- A timeline under the Stage, after GritFX: choose a clip, make, duplicate, rename or remove one, and set its length, rate and loop range. Each lane (a control, a param or an expression) shows its keys and its ease (Cubic, Linear, Stepped, Nearest).
+- Play (P) runs the clip on the Stage at its own rate and loops it if you want; drag on the track to scrub to any frame, snapping to keys if you want; the arrow keys step a frame (ten with Shift); zoom in with the buttons or Ctrl and the wheel.
+- Key the pose (K) keys every control you moved at the playhead. Double-click a lane to add a key there; click a key to go to it and Delete to remove it. Faces keys an expression at the playhead, fading in.
+- Record (R): arm it, play, and drag the Pose sliders; on pause the take is kept as a handful of keys and the status bar says how many.
+- Layers: the selected part's blend mode and opacity above the list; a lock on each row; drag a row among its siblings to change its order.
+- Motion: every moving part (hair, cloth) with its period and damping to tune, and a button to pause them.
+- Not yet: the graph editor, the mesh overlay, editing one part in GritPhoto, and the optional drawing, head and mouth sheet; they move to 0.8.0.
+
+For developers:
+
+- `native/favatar-core`: `src/clips.rs` (clips as JSON through serde_json, checked before they are stored, sampled with catchlight's own sampler) and `src/parts.rs` (opacity, blend, moving parts, sibling order); 41 methods.
+- `backend/app/clip/`: every clip edit, `key_pose`, and a take reduced to fewer than one key in three frames; commands `clip.list`, `get`, `new`, `duplicate`, `rename`, `remove`, `set_timing`, `set_key`, `key_pose`, `remove_key`, `remove_lane`, `set_ease`, `sample`, `record`; and `character.set_opacity`, `blend_modes`, `set_blend`, `move_node`, `lock_node`, `locks`, `motion`, `set_motion`. Locks are kept in the project. Commands may take an array. 74 commands, 80 MCP tools.
+- Fixed: a bad `character.pose_controls` crashed instead of refusing (a missing import, since 0.6.0).
+- The window: `ui/timeline.ts` with `ui/tl-track.ts`, `tl-transport.ts`, `tl-keys.ts`, `tl-layout.ts`, `tl-clock.ts`; `io/clips.ts`, `ui/take.ts`, `ui/layer-tools.ts`, `ui/motion-panel.ts`, `styles/timeline.css`.
+- The skill packs reach 0.7.0 with animating, layers-and-motion and timeline sub-skills.
+
+## 0.6.0
+
+Posing and Grit Studio's look: GritAvatar now poses a character by its standard controls, keeps expressions, and looks like the rest of the Grit apps.
+
+For the person using it:
+
+- The window wears GritPhoto's Studio Dark: the orange accent, black panel heads with raised tabs, hairline cards, glass menus, a white primary button, no scrollbars. Preferences, Appearance offers the family's fourteen appearances, eight accent colours and the accent strength; the choice is on screen before the first frame of the next start.
+- The character view is laid out like GritPhoto: a tool rail on the left, the Stage on a dotted pasteboard with a glass tool pill (Whole or Head, zoom, fit), and Pose and Faces over Layers on the right, with a splitter between them.
+- A rigged character arrives with its standard controls mapped (head, body, eyes, brows, mouth) and its head and body zones marked, so its head turns from the Head Yaw slider.
+- Pose: drag a control and the Stage follows as you drag; letting go keeps one step, which Undo takes back and Redo puts again. Params shows every param for what no control reaches. Reset returns to rest. Map standard controls appears for a character that maps none.
+- Faces: play an expression and it fades in over the time you set; Neutral fades back. Keep pose saves the current pose as a new expression; remove one from its row.
+- The rail: Pick or Pan (or hold Space, or drag with the middle button), eyes that follow the pointer, blinking, swaying hair and cloth, and the hit zones drawn over the Stage. Each has a key.
+- Not yet: Layers' opacity, blend modes, locks and reordering, editing the moving parts' period and damping, per-part edit in GritPhoto, and the optional drawing, head and mouth sheet; they move to 0.7.0.
+
+For developers:
+
+- `native/favatar-core` adds `src/humanoid.rs`: `map_standard` (the 35 standard controls by name or alias, the head and full_body zones), `map_control`, `unmap_control`, `pose_control`, `control_values`, `add_expression`, `remove_expression`, `zones`; the rigger's output is mapped before it opens.
+- The engine keeps a pose as an undo step beside the native edits; new commands `character.control_values`, `pose_controls`, `pose_params`, `map_standard`, `map_control`, `unmap_control`, `add_expression`, `remove_expression`, `zones`. Commands may take an object. 52 commands, 58 MCP tools.
+- The window: `ui/profiles.ts` (GritPhoto's appearances), the theme boot in `index.html`, the Studio Dark tokens, `styles/groups.css`, `styles/rail.css`, `styles/pose.css`; `ui/tool-rail.ts` replaces the commands list (every command stays in the palette); `io/pose.ts`, `ui/pose-panel.ts`, `ui/faces-panel.ts`. The suite's design audit reads 0 FAIL (3 before) and its recipe inventory 25 of 32 (7 before).
+- PROVENANCE B14; the skill packs reach 0.6.0 with a posing sub-skill and a family-look sub-skill.
+
+## 0.5.0
+
+Rigging and the Stage: GritAvatar now rigs a character from a GritPhoto document and draws it.
+
+For the person using it:
+
+- Rig a character from a GritPhoto document, one layer for each part that moves: Home's Rig a GritPhoto document, or Rig a Character in the menu. Preview first to see the parts it will use, what it leaves out, and anything to fix in GritPhoto (a rotated layer, two layers with one name). Rigging takes a few seconds; the status line says when it is done and how long it took.
+- After GritPhoto, under Other ways in: a layered PSD, or a folder of part pictures with an info.json.
+- The Stage draws the open character beside its Layers. Whole and Head framing, zoom in and out; a pose shows at once; a change redraws without a flash. Click a part on the Stage to find it in Layers.
+- Open in GritPhoto opens the document the character came from, to change a part there; Rig Again rebuilds from it.
+- Home's cards show each character: the demo characters, and every project when it is saved.
+- A rigged character does not have its standard controls mapped yet; those come with 0.6.0. Preferences says the renderer choice is kept but not yet applied: the Stage picks WebGPU, else WebGL2.
+
+For developers:
+
+- `native/favatar-core` adds catchlight-auto-rig 0.8.0 (default features off, so no network client) with `rig_layers` and `rig_psd`, which catch the rigger's panics and release the GIL.
+- `backend/app/rig/` reads a GritPhoto document into the rigger's part list in memory and refuses problems by layer; `rig.preview_gritphoto`, `rig.gritphoto`, `rig.psd`, `rig.folder`, `rig.again`, `rig.open_in_gritphoto`. 43 commands, 49 MCP tools.
+- Routes for the window: `GET /api/character/clm`, `GET /api/character/sample/[name]`, `GET` and `PUT /api/thumbnails/[key]`.
+- The window adds `@catchlight/player` 0.8.0; `ui/stage.ts`, `io/runtime.ts`, `io/thumbnails.ts`, `ui/rig-dialog.ts`. Fixed on the way: a canvas hidden with display none framed nothing; reusing a disposed player's canvas panicked the runtime on WebGL2; thumbnails drawn at once lost one.
+- The desktop policy allows compiling WebAssembly and blob pictures.
+- PROVENANCE B12 and B13; the skill packs reach 0.5.0 with a rigging sub-skill and a stage-and-rig sub-skill.
+
+## 0.4.0
+
+Home and Preferences: GritAvatar opens on Home, keeps your recent projects, and its menus and Preferences take Grit Studio's shape.
+
+For the person using it:
+
+- Home, with a side panel: Start, Recent avatars, Characters, Trash, the agents and Preferences, and Local only to say your work stays on this computer. Start offers Open project, the way in from GritPhoto (rigging arrives in 0.5.0, from GritPhoto first and from a layered PSD or a folder of layers too), your recent projects and the demo characters. The side panel can be resized or hidden, and stays that way.
+- Recent avatars lists the projects you opened or saved, pinned ones first, and says when a file is no longer where it was. A card's menu, from its corner button or a right-click, opens it, pins it or removes it from Recent.
+- Trash holds what you removed from Recent; restore it, or empty Trash to forget it. No file is ever deleted.
+- Opening a character shows it; Home (in the top bar, or Mod+Shift+H) goes back with the character still open, and Home offers a way back to it. The window opens on the right one from the start, without a flash, and the page title names the open character.
+- Preferences (Mod+, or Home's side panel), in Grit Studio's shape: a rail of sections beside the panel, joined to it by a wire. Sections: Appearance, Rendering, Voice (from 0.8.0), Agents, Data folder and Network.
+- Menus stay under the top bar, take at most three quarters of the window, scroll the rest and show a small hint while more is below. Home and End reach the first and last rows.
+- GritAvatar's texts now say what it does: the Grit apps (GritPhoto, GritAnimate, GritFX, GritCut) are the default way in and out, and other formats are welcome after them.
+
+For developers:
+
+- `backend/app/library/` keeps Recent and Trash in `library.json`, with `library.recent`, `remove`, `restore`, `empty_trash` and `pin`; opening or saving a project puts it on Recent. `backend/app/prefs/` keeps `preferences.json`, with `prefs.read` and `prefs.rendering`. 37 commands and 43 MCP tools in all.
+- `frontend/src/ui/home.ts`, `views.ts`, `point-menu.ts`, `menu-fit.ts` and the rebuilt `preferences.ts`; `holdReveal` lets a view hold the first paint until its data is in.
+- FORM-MENU-OVERLAP-FIX 1.2.0 ported from GritSlides 0.49.0 and Preferences from GritPhoto 2.10.0, both Apache-2.0, with NOTICE rows and PROVENANCE B10 and B11. Fixed: the menu covered the top bar by two pixels.
+- `CLAUDE.md`, `AGENTS.md` and the skill packs say Grit Studio is the default and other formats are secondary, replacing 0.2.1's rule that only a GritPhoto document may come in.
+- The skill packs reach 0.4.0: the driving pack gains home-and-preferences, the harness pack window-views.
+
+## 0.3.0
+
+Editing and the project file: the window lists the open character's parts, you rename them and show or hide them in place, every edit undoes, and a character is kept as a GritAvatar project, a `.fav` file.
+
+For the person using it:
+
+- The window's main area is now the character: its name, where it came from (a project, a file or a demo) and whether it has unsaved edits, then its parts in drawing order, indented under the groups that hold them. With no character open it offers the three demo characters.
+- Double-click a part's name, or press F2 on its row, to rename it in place: Enter keeps the name, Escape puts the old one back. The eye beside it shows or hides the part.
+- Every edit undoes with Mod+Z and redoes with Mod+Shift+Z, or with the buttons at the top of the list, and undoing back to the last save reads as saved again. The status bar counts the edits there are to undo.
+- Projects: save the open character as a `.fav` file and open it again later, with its edits. A `.fav` holds the character and the project's name and dates, and later the GritPhoto document the character was made from. GritAvatar never replaces another file when it saves.
+- An agent's changes still wait for you: the question names the edit, and the part changes in the list as soon as you allow it.
+
+For developers:
+
+- The native module gains catchlight-editor-core 0.8.0 (and six permissive crates) for a branching edit history; `Character` gains `rename_node`, `show_node`, `set_depth`, `rename_param`, `set_default`, `undo`, `redo`, `history` and `node`. An edit is recorded only when it changes something; ids never change.
+- Nine more `character.*` commands and three `project.*` commands (open, save, status): 30 commands and 36 MCP tools in all; every changing one asks the person when an outside agent calls it.
+- `backend/app/project/` reads and writes `.fav`: format `io.grittech.gritavatar.project` version 1, refusing other formats and versions; `.fav` is in the registry entry and the portal row. The self-check names the project format.
+- The window's `character-view.ts` and `io/character.ts` replace the notes view: rows keyed by node id, patched in place; checked in Chrome under 4x CPU and network throttling.
+- Fixed: `./gritavatar mcp` trusted a port file left by an engine that had exited and refused every change as if the app were closed; it now checks that the engine is alive (not on Windows).
+- The skill packs reach 0.3.0: the driving pack covers edits and gains a projects sub-skill; the harness pack says how to add an undoable edit and gains a project-file sub-skill.
+
+## 0.2.1
+
+A correction to how GritAvatar describes itself: characters are made layer by layer in GritPhoto, Grit Studio's image editor, and GritAvatar rigs them from the GritPhoto document. It never takes a PSD or another program's layer export. Nothing the app does changed.
+
+For the person using it:
+
+- The help line, the desktop app's descriptions, the README and the registry entry say characters are made in GritPhoto.
+- The README gains a Part of Grit Studio section: GritPhoto makes the character, GritAnimate will give it a voice, GritFX will place it on a timeline and GritCut will edit its takes. None of these connections exist yet.
+
+For developers:
+
+- `CLAUDE.md` and `AGENTS.md` record that GritAvatar's input is the GritPhoto document (`.fvd`) and that it connects to the family, not to outside tools.
+- `spec/PROVENANCE.md` adds source S5, GritPhoto's project format, and narrows S2 (See-through) to the part names a rig is read from.
+
+## 0.2.0
+
+The character core: GritAvatar now opens, reads, poses, checks and saves 2.5D characters. Agents and the command line reach all of it; the window does not draw a character yet, which arrives with editing.
+
+For the person using it:
+
+- Three demo characters come with the app (Han Chuan, Lan and Tang Yue), free to use and change (CC0).
+- Open a `.clm` character file, or a demo character, and read what it is made of: its parts in drawing order, its params with their ranges, the standard controls it answers to (head turn, gaze, blink and others), its expressions, its mouth shapes and its animation clips.
+- Pose it one param at a time; a value outside a param's range is moved to its nearest end, and you are told the value set. Reset returns every param to its default.
+- Check a character for problems, and save it back. A character opened and saved unchanged is written back byte for byte. Saving never replaces another existing file.
+- An agent's changes to the open character (opening, posing, resetting, saving, closing) wait for you to allow them, like every other change.
+- Installing now needs Rust (through rustup), because the character module is built on your computer.
+
+For developers:
+
+- `native/favatar-core`, a Rust module built with maturin 1.15.0 and PyO3 0.29.3 on its own pinned toolchain (Rust 1.100.1), exporting `favatar_core`. It wraps catchlight-core and its humanoid, expressions and animations extensions at `=0.8.0`, registers them when it loads, and offers a `Character` with summary, tree, params, pose, pose_many, value, reset, tick, save, check, controls, expressions and clips, plus `capabilities()` and `is_character()`. Unsafe code is forbidden and clippy denies unwrap, expect and panic.
+- `./gritavatar install-native [--dev]` builds it (`setup/build_native`, adapted from GritFX); `install` runs it after the engine's install; `doctor` reports it; `freeze` refuses to run without it and collects it; `clean` removes its build output.
+- The engine's `backend/app/character/` keeps one open character and imports the module lazily, so the engine starts without it; `--selfcheck` reports the module and file format and fails when it is missing.
+- Fifteen `character.*` commands, so fifteen `cmd_character_*` MCP tools. Commands can now be `own_state`: they keep their own state and leave the document and its undo alone.
+- Each change publishes a `character` event with the new state.
+- CI installs Rust, builds the module for the engine's checks, and adds a `native` job running `cargo fmt --check` and `cargo clippy -D warnings`.
+- `NOTICE.md` credits catchlight and every crate the module pulls in (all permissive), the three CC0 characters and maturin; catchlight's third-party notices and MIT licence are carried in `LICENSES/` and bundled with the desktop app. `spec/PROVENANCE.md` adds the borrowed parts B1 to B8.
+- The skill packs reach 0.2.0: the harness pack gains a native-module sub-skill, the driving pack a characters sub-skill, and both pass the skill validator.
+
+## 0.1.0
+
+The first version: GritAvatar's foundation, made from Grit Studio's app template. It has no character work yet; that arrives from 0.2.0.
+
+For the person using it:
+
+- A desktop window that keeps a list of notes, the template's example document: add a note, remove one, clear the list. The engine on your computer holds the notes; the window shows them.
+- An agent dock in the window, and an MCP server, so an agent program can read and change the same list.
+- Nothing is sent over the network.
+
+For developers:
+
+- Made with the Form App Contract kit's maker from the kit's app template (kit of FormAnything 0.10.0): id `gritavatar`, identifier `io.grittech.gritavatar`, kind `avatar`, Apache-2.0, ports 6320, 6321 and 8320.
+- `CLAUDE.md` records the owner's ruling that catchlight's permissive code may be used with its notices, and fixes the commit identity; `spec/PROVENANCE.md` lists the sources the character work will stand on.
+- `./gritavatar` boots the engine on 127.0.0.1:8320 and the window on http://localhost:6320; `install`, `install-desktop`, `desktop dev`, `desktop build`, `doctor`, `mcp`, `cli`, `agents`, `build`, `serve`, `freeze`, `clean` and `version` work on macOS, Linux and Windows (`gritavatar.bat`).
+- One command catalogue in the engine feeds the MCP tools, the command line and the driving skill pack's reference; `./gritavatar agents sync` writes `agents/manifest.json` and the mirrors, and `agents check` fails on drift.
+- `ci.yml` type-checks and builds the window, compiles, self-checks and probes the engine, checks the scripts and runs `agents check`.
+- `apps/gritavatar.json` and `apps/products-row.json` propose the registry entry and the portal row.

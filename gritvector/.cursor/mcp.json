@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritvector": {
+      "command": "${workspaceFolder}/gritvector",
+      "args": ["mcp"]
+    }
+  }
+}

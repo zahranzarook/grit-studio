@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITLAYOUT_ROOT/native"
+exe="$(fd_exe)"
+if command -v cargo >/dev/null 2>&1; then
+  fd_say "building gritlayout-core (the first build compiles the layout engine: a few minutes)"
+  cargo build --release -p gritlayout-core
+  fd_say "layout core ready: native/target/release/gritlayout-core$exe"
+  exit 0
+fi
+fd_die "the layout core is built from source and cargo was not found: install Rust from https://rustup.rs and rerun ./gritlayout install-core (GritLayout does not download a prebuilt core)"

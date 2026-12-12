@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fs_rust_env
+triple="$(fs_target_triple)" || fs_die "rustc not found; run ./grittexture install-desktop"
+[ -x "$GRITTEXTURE_ROOT/src-tauri/binaries/grittexture-engine-${triple}$(fs_exe)" ] || "$GRITTEXTURE_ROOT/setup/freeze_backend"
+cd "$GRITTEXTURE_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

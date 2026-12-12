@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate використовує мікрофон лише тоді, коли ви записуєте закадровий голос або звук у фільм.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate зберігає у вашу фотобібліотеку фільми й зображення, які ви експортуєте, коли ви цього захочете.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate використовує розпізнавання мовлення на цьому iPad лише тоді, коли ви просите створити субтитри зі звуку. Звук залишається на цьому iPad.";
+"NSLocalNetworkUsageDescription" = "GritAnimate використовує вашу локальну мережу лише для зв’язку з мовним сервером, який ви вказали для Голосу ШІ.";

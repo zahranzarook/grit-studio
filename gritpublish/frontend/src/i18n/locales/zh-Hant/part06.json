@@ -1,0 +1,5 @@
+{
+  "Keep GritSite's model files": "保留 GritSite 的模型檔案",
+  "Hosts do not need them, so site.gritsite.json and asset-access.json are left out unless you tick this.": "代管服務不需要這些檔案，因此除非勾選此項，否則會排除 site.gritsite.json 和 asset-access.json。",
+  "Left out: {0}": "已排除：{0}"
+}

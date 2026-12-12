@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$FFB_ROOT"
+ffb_window_claim "http://localhost:${FFB_FRONTEND_PORT:-5380}"
+pids=()
+( cd backend && ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+stop_tree() {
+  local child
+  for child in $(pgrep -P "$1" 2>/dev/null); do stop_tree "$child"; done
+  kill "$1" 2>/dev/null || true
+}
+trap 'for pid in "${pids[@]}"; do stop_tree "$pid"; done' EXIT INT TERM
+ffb_say "frontend http://localhost:${FFB_FRONTEND_PORT:-5380} · backend http://127.0.0.1:${FFB_PORT:-8380}"
+wait

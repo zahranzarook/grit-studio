@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+py="$GRITSITE_ROOT/backend/venv/bin/python"
+[ -x "$py" ] || py="$GRITSITE_PYTHON"
+"$py" -c 'import PyInstaller' 2>/dev/null || { fw_say 'PyInstaller is missing; run setup/install_desktop' >&2; exit 1; }
+triple="${GRITSITE_TARGET:-$(rustc -vV 2>/dev/null | awk '/^host:/ {print $2}')}"
+[ -n "$triple" ] || { fw_say 'rustc not found; install Rust or set GRITSITE_TARGET' >&2; exit 1; }
+core="$GRITSITE_ROOT/native/target/release/gritsite-core"
+[ -x "$core" ] || "$GRITSITE_ROOT/setup/install_core"
+[ -f "$GRITSITE_ROOT/frontend/dist/index.html" ] || ( cd "$GRITSITE_ROOT/frontend" && npm run build )
+cd "$GRITSITE_ROOT/backend"
+rm -rf build/pyinstaller dist-engine
+"$py" -m PyInstaller --noconfirm --clean --onefile --name gritsite-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller --paths "$GRITSITE_ROOT/backend" \
+  --add-data "$GRITSITE_ROOT/frontend/dist:frontend_dist" \
+  --add-data "$GRITSITE_ROOT/backend/app/stock:app/stock" \
+  --add-data "$GRITSITE_ROOT/library:library" \
+  --add-data "$GRITSITE_ROOT/THIRD-PARTY-NOTICES.txt:." \
+  --add-binary "$core:bin" \
+  --collect-submodules app --collect-submodules uvicorn --collect-data mcp --exclude-module mcp.cli \
+  --collect-submodules keyring --copy-metadata keyring \
+  "$GRITSITE_ROOT/backend/gritsite_engine.py"
+dist-engine/gritsite-engine --selfcheck || { fw_say 'the frozen engine failed its selfcheck; nothing was copied to src-tauri/binaries' >&2; exit 1; }
+mkdir -p "$GRITSITE_ROOT/src-tauri/binaries"
+rm -f "$GRITSITE_ROOT/src-tauri/binaries/gritsite-engine-$triple"
+cp dist-engine/gritsite-engine "$GRITSITE_ROOT/src-tauri/binaries/gritsite-engine-$triple"
+fw_say "sidecar ready: src-tauri/binaries/gritsite-engine-$triple"

@@ -1,0 +1,81 @@
+/* Text card: the glass card for Text content (popover shell comes from .fm-pop). */
+.fm-tc { max-height: calc(100vh - var(--cv-status-h, 28px) - 16px); overflow-y: auto; }
+.fm-tc-grab { cursor: grab; touch-action: none; }
+.fm-tc-grab:active { cursor: grabbing; }
+/* Both panes share one grid cell so the card keeps one height on either tab. */
+.fm-tc-panes { display: grid; }
+.fm-tc-panes > .fm-tc-pane { grid-area: 1 / 1; align-content: start; }
+.fm-tc-panes > .fm-tc-pane[hidden] { display: grid; visibility: hidden; pointer-events: none; }
+.fm-tc-body { display: grid; gap: var(--space-3); padding: var(--space-3); }
+.fm-tc-text {
+  width: 100%;
+  min-height: 72px;
+  max-height: 200px;
+  resize: vertical;
+  padding: var(--space-2);
+  box-sizing: border-box;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.4;
+}
+.fm-tc-text:focus, .fm-tc-select:focus, .fm-tc-num:focus { outline: none; border-color: var(--accent-color); }
+.fm-tc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); color: var(--text-muted); font-size: var(--fs-12); }
+.fm-tc-row > :nth-child(2):last-child { grid-column: 2 / 4; }
+.fm-tc-select, .fm-tc-num {
+  height: var(--ctl-md);
+  min-width: 0;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: var(--fs-14);
+}
+.fm-tc-select option { background: var(--bg-secondary); color: var(--text-primary); font-size: 15px; }
+.fm-tc-num { width: 64px; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.fm-tc-range { --fm-pct: 20%; min-width: 0; }
+.fm-tc-swatch { position: relative; display: block; width: 40px; height: 24px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-light); }
+button.fm-tc-swatch { padding: 0; cursor: pointer; background: none; }
+.fm-tc-chip { position: absolute; inset: 0; background: var(--c, var(--ink-default)); }
+.fm-tc-swatch input { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); padding: 0; border: 0; background: none; cursor: pointer; }
+.fm-tc-hex { grid-column: 3; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.fm-tc-row:has(.fm-tc-swatch) { grid-template-columns: 56px 40px minmax(0, 1fr); }
+.fm-tc-row:has(.fm-tc-swatch) .fm-tc-hex { grid-column: 3; }
+.fm-tc-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-md); background: var(--bg-input); justify-self: start; grid-column: 2 / 4; }
+.fm-tc-seg-btn { display: grid; place-items: center; width: 36px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.fm-tc-seg-btn:hover { background: var(--accent-soft); color: var(--text-primary); }
+.fm-tc-seg-btn.is-on { background: var(--accent-color); color: var(--text-on-accent); }
+.fm-tc-seg-btn:disabled { opacity: 0.4; cursor: default; }
+.fm-tc-seg-btn { font-size: var(--fs-14); }
+.fm-tc-seg-wide .fm-tc-seg-btn { width: auto; padding: 0 var(--space-3); font-size: var(--fs-12); }
+.fm-tc-b { font-weight: 800; }
+.fm-tc-i { font-style: italic; font-family: var(--font-ui); }
+.fm-tc-u { text-decoration: underline; }
+.fm-tc-s { text-decoration: line-through; }
+.fm-tc-sc { font-size: 0.82em; font-variant-caps: all-small-caps; }
+.fm-tc-tabs { display: flex; gap: 2px; padding: 2px; border-radius: var(--radius-md); background: var(--bg-input); }
+.fm-tc-tab { flex: 1; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: var(--fs-12); cursor: pointer; }
+.fm-tc-tab:hover { color: var(--text-primary); }
+.fm-tc-tab.is-on { background: var(--bg-tertiary); color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--accent-color); }
+.fm-tc-pane { display: grid; gap: var(--space-3); }
+.fm-tc-pane[hidden] { display: none; }
+.fm-tc-fonts { max-height: 188px; overflow-y: auto; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-input); padding: var(--space-1); }
+.fm-tc-group { padding: var(--space-2) var(--space-2) var(--space-1); color: var(--text-muted); font-size: var(--fs-11, 11px); letter-spacing: 0.04em; text-transform: uppercase; }
+.fm-tc-group[hidden] { display: none; }
+.fm-tc-face { display: block; width: 100%; text-align: left; padding: 5px var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font-size: 17px; line-height: 1.25; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-tc-face:hover { background: var(--accent-soft); }
+.fm-tc-face.is-on { background: var(--accent-color); color: var(--text-on-accent); }
+.fm-tc-wide { width: 100%; box-sizing: border-box; }
+.fm-tc-mini { height: var(--ctl-md); padding: 0 var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-secondary); font-size: var(--fs-12); cursor: pointer; }
+.fm-tc-mini:hover:not(:disabled) { border-color: var(--accent-color); color: var(--text-primary); }
+.fm-tc-mini:disabled { opacity: 0.4; cursor: default; }
+
+/* Inline Text editor on the Stage: transparent letters over the drawn text, a visible caret and selection */
+.fm-ted { position: absolute; left: 0; top: 0; transform-origin: 0 0; z-index: var(--z-raised); margin: 0; padding: 0; border: 0; resize: none; overflow: hidden; background: transparent; color: transparent; white-space: pre-wrap; overflow-wrap: break-word; outline: 1px dashed var(--accent-color); outline-offset: 4px; box-sizing: border-box; }
+.fm-ted[hidden] { display: none; }
+.fm-ted::selection { background: color-mix(in srgb, var(--accent-color) 45%, transparent); color: transparent; }
+.fm-ted:focus { outline: 1px solid var(--accent-color); }
+.fm-box-w { fill: var(--bg-secondary); stroke: var(--accent-color); stroke-width: 1.5; pointer-events: all; cursor: ew-resize; }

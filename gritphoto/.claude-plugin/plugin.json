@@ -1,0 +1,14 @@
+{
+  "name": "gritphoto",
+  "description": "Edit pictures in gritphoto, the layered image editor, in plain language: the gritphoto MCP server and the skills that drive it.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "keywords": ["image editor", "photo", "layers", "retouch", "mcp"],
+  "skills": ["./.claude/skills/gritphoto-driving", "./.claude/skills/gritphoto-colour-science"],
+  "mcpServers": {
+    "gritphoto": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/gritphoto",
+      "args": ["mcp"]
+    }
+  }
+}

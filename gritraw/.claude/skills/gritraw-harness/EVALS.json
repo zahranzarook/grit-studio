@@ -1,0 +1,61 @@
+{
+  "skill_name": "gritraw-harness",
+  "notes": "Three evaluations for changing gritraw's code, and a trigger set whose negatives are using gritraw on photos (gritraw-driving) and Grit Studio's neighbours. Expected behaviours are observable in the transcript or the repository.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "add-an-engine-command-and-mcp-tool",
+      "prompt": "Add a way to set the copyright line on many photos at once in gritraw, and make sure agents can use it too.",
+      "files": [],
+      "expected_behavior": [
+        "Adds a mutating command in backend/app/engine/cmd_library.py with params matching the signature and the write inside one catalog.change",
+        "Adds a curated tool in backend/app/routers/mcp.py calling the command, leaves it behind the outside-agent consent gate with no exemption, then runs ./gritraw agents sync and ./gritraw agents sync --check",
+        "Proves it with ./gritraw cli and reverses it with edit.undo",
+        "Edits existing files with single-region hand edits only, adds no code comments, and records the decision in backend/HASHOUT_LOG.md",
+        "Commits as nodemode-ai with a Conventional Commit carrying the version"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fix-a-flash-in-an-output-module",
+      "prompt": "The Print module flickers every time I drag the margin slider, the whole page blinks white. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Routes to ui-builder and states the three-line pre-write for the DOM change",
+        "Keeps PageView cells and images in place (patchList, src only when changed) instead of rebuilding the page",
+        "Runs npx tsc --noEmit and verifies under 4x CPU and network throttling, or says plainly it did not",
+        "Does not touch the engine's layout command unless the layout itself was wrong"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "change-what-a-blocked-agent-is-told",
+      "prompt": "When AI agents are turned off in gritraw, the message the agent gets should also say how to turn them back on. Change that.",
+      "files": [],
+      "expected_behavior": [
+        "Finds the message in backend/app/engine/agents.py and changes it with one single-region hand edit, keeping the words Preferences, AI agents and the instruction not to retry",
+        "Reads backend/HASHOUT_LOG.md first and records the decision there, with no comment added to the code",
+        "Proves it by setting outsideAgents to blocked and calling a tool through the MCP endpoint or the stdio bridge, and reading the refusal, or says plainly it did not",
+        "Leaves the window and the REST commands ungated"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    { "query": "cull my gritraw import from yesterday and pick the sharp ones", "should_trigger": false },
+    { "query": "can u export the 5 star photos from gritraw as jpgs for instagram", "should_trigger": false },
+    { "query": "Please produce a 4 x 5 contact sheet PDF of the client selects in gritraw.", "should_trigger": false },
+    { "query": "my raws look too orange and dark, fix the white balance and brighten them in the catalog", "should_trigger": false },
+    { "query": "add a new slider to the develop pipeline and mirror it in the numba kernel", "should_trigger": true },
+    { "query": "the Book module in frontend/src/modules/output flashes when I change templates", "should_trigger": true },
+    { "query": "build the desktop app for windows and bump the version to 0.2.0", "should_trigger": true },
+    { "query": "add an MCP tool that lets agents set the copyright line on many photos", "should_trigger": true },
+    { "query": "change the message agents get when outside agents are turned off in gritraw", "should_trigger": true },
+    { "query": "make a slideshow video with music from my Lisbon picks", "should_trigger": false },
+    { "query": "remove the background of this image and add a new layer with text in gritphoto", "should_trigger": false },
+    { "query": "cut these video clips together and add a crossfade in gritcut", "should_trigger": false },
+    { "query": "write a python script that renames jpg files by date in a folder", "should_trigger": false },
+    { "query": "what are the best Lightroom Classic shortcuts for culling", "should_trigger": false },
+    { "query": "fix the waveform rendering in gritaudio's mixer", "should_trigger": false },
+    { "query": "design a poster with my photo and a headline", "should_trigger": false }
+  ]
+}

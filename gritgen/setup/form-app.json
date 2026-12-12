@@ -1,0 +1,15 @@
+{
+  "format": "form-app",
+  "format_version": 2,
+  "id": "gritgen",
+  "app": "gritgen",
+  "name": "GritGen",
+  "version": "0.13.1",
+  "agents": {
+    "mcp": {
+      "available": true,
+      "binary": "gritgen",
+      "args": ["mcp"]
+    }
+  }
+}

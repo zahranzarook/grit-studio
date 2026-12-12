@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# GritLibrary - macOS/Linux launcher for the local browser build. Banner, install (idempotent), boot.
+# Every step lives in setup/; this file only sequences them.
+set -e
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+if [ "${1:-}" = desktop ] && [ "${2:-}" = build ]; then
+  shift 2
+  exec ./build_app "$@"
+fi
+
+chmod +x setup/GritLibrary_banner setup/GritLibrary_oc_install setup/GritLibrary_boot 2>/dev/null || true
+
+# Boot banner. Never allowed to fail the launch: cosmetics do not gate startup.
+bash setup/GritLibrary_banner || true
+
+setup/GritLibrary_oc_install
+exec setup/GritLibrary_boot

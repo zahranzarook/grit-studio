@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.grittech.gritchem</id>
+  <name>GritChem</name>
+  <summary>Chemical structure drawing</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="ai.nodemode">
+    <name>NodeAgentc, Inc.</name>
+  </developer>
+  <description>
+    <p>GritChem is the structure drawing suite of Grit Studio: draw molecules and reactions, keep them in its own .fchem documents and .fcdb structure databases, and open common chemistry files such as MOL, SDF, RXN, ChemDraw CDXML and CDX, SMILES, PDB, CIF and mmCIF, and JCAMP-DX spectra.</p>
+  </description>
+  <launchable type="desktop-id">io.grittech.gritchem.desktop</launchable>
+  <provides>
+    <mediatype>application/x-gritchem</mediatype>
+    <mediatype>application/x-gritchem-database</mediatype>
+    <mediatype>chemical/x-mdl-molfile</mediatype>
+    <mediatype>chemical/x-mdl-sdfile</mediatype>
+    <mediatype>chemical/x-mdl-rxnfile</mediatype>
+    <mediatype>chemical/x-cdxml</mediatype>
+    <mediatype>chemical/x-cdx</mediatype>
+    <mediatype>chemical/x-daylight-smiles</mediatype>
+    <mediatype>chemical/x-pdb</mediatype>
+    <mediatype>chemical/x-cif</mediatype>
+    <mediatype>chemical/x-mmcif</mediatype>
+    <mediatype>chemical/x-jcamp-dx</mediatype>
+  </provides>
+  <url type="homepage">https://grittech.io/download/?utm_source=github</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.16.0" date="2026-12-10"/>
+    <release version="0.15.0" date="2026-12-09"/>
+    <release version="0.14.1" date="2026-12-06"/>
+    <release version="0.14.0" date="2026-12-06"/>
+    <release version="0.13.0" date="2026-12-06"/>
+    <release version="0.12.0" date="2026-12-05"/>
+    <release version="0.11.0" date="2026-12-05"/>
+    <release version="0.10.0" date="2026-12-03"/>
+    <release version="0.9.0" date="2026-12-03"/>
+    <release version="0.8.0" date="2026-12-03"/>
+    <release version="0.7.0" date="2026-12-03"/>
+    <release version="0.6.0" date="2026-12-03"/>
+    <release version="0.5.0" date="2026-12-03"/>
+    <release version="0.4.0" date="2026-12-02"/>
+    <release version="0.3.0" date="2026-12-02"/>
+    <release version="0.2.0" date="2026-12-02"/>
+    <release version="0.1.0" date="2026-12-02"/>
+  </releases>
+</component>

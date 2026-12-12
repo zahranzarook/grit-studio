@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+sign_engine() {
+  local ent="$GRITGEN_ROOT/src-tauri/entitlements.plist" f info signed=0 kept=0
+  local files=()
+  [ -f "$ent" ] || fc_die "APPLE_SIGNING_IDENTITY is set but src-tauri/entitlements.plist is missing"
+  while IFS= read -r f; do
+    if file -b "$f" | grep -Eq 'Mach-O.*(executable|shared library|bundle)'; then files+=("$f"); fi
+  done < <(find "$1" -type f | awk -F/ '{print NF "\t" $0}' | sort -rn | cut -f2-)
+  for f in "${files[@]}"; do
+    info="$(codesign -d --verbose=4 "$f" 2>&1 || true)"
+    if printf '%s\n' "$info" | grep -q '^Timestamp=' \
+      && printf '%s\n' "$info" | grep -Eq '^CodeDirectory .*flags=[^ ]*runtime' \
+      && ! printf '%s\n' "$info" | grep -q '^Signature=adhoc' \
+      && codesign -d --entitlements - "$f" 2>/dev/null | grep -q 'com.apple.security.cs.disable-library-validation'; then
+      kept=$((kept + 1))
+      continue
+    fi
+    codesign --force --timestamp --options runtime --entitlements "$ent" --sign "$APPLE_SIGNING_IDENTITY" "$f"
+    signed=$((signed + 1))
+  done
+  for f in "${files[@]}"; do codesign --verify "$f" || fc_die "engine file failed its signature check: $f"; done
+  fc_say "engine signed: ${#files[@]} Mach-O files, $signed signed here, $kept already signed by PyInstaller"
+}
+flatten_engine() {
+  local dir="$1" fw="$1/_internal/Python.framework" lib="$1/_internal/Python" link f
+  if [ -d "$fw" ]; then
+    [ -f "$fw/Python" ] || fc_die "Python.framework has no Python library: $fw"
+    rm -f "$lib"
+    cp "$fw/Python" "$lib"
+    rm -rf "$fw"
+    codesign --force --sign - "$lib"
+  fi
+  while IFS= read -r link; do
+    cp -RL "$link" "$link.flat" && rm -f "$link" && mv "$link.flat" "$link"
+  done < <(find "$dir" -type l)
+  [ -z "$(find "$dir" -type l | head -1)" ] || fc_die "engine still holds symbolic links after flattening: $dir"
+  f="$(find "$dir" -name '*.framework' | head -1)"
+  [ -z "$f" ] || fc_die "engine holds a .framework that cannot ship as Tauri resources: $f"
+  while IFS= read -r f; do
+    [ "$f" = "$lib" ] && continue
+    if file -b "$f" | grep -q 'Mach-O' && otool -L "$f" | grep -q 'Python.framework'; then fc_die "$f links Python.framework, which the engine no longer ships"; fi
+  done < <(find "$dir" -type f)
+}
+mcp_smoke() {
+  local d reply
+  d="$(mktemp -d)"
+  reply="$(printf '{"jsonrpc":"2.0","id":1,"method":"ping"}\n' | "$1" mcp --user-data-dir "$d" | head -n 1)" || true
+  rm -rf "$d"
+  case "$reply" in
+    '{'*'"id"'*) fc_say "engine mcp mode answered a ping" ;;
+    *) fc_die "engine mcp mode did not answer a ping: $reply" ;;
+  esac
+}
+fc_cargo_path
+fc_venv_activate
+python -c "import PyInstaller" 2>/dev/null || fc_die "PyInstaller missing, run ./gritgen install-desktop"
+[ -f "$GRITGEN_ROOT/backend/$GRITGEN_ENGINE_ENTRY" ] || fc_die "backend/$GRITGEN_ENGINE_ENTRY not found"
+[ -f "$GRITGEN_ROOT/frontend/dist/index.html" ] || "$GRITGEN_ROOT/setup/build_frontend"
+if [ -n "$(find "$GRITGEN_ROOT/frontend/dist" -name '*.map' | head -1)" ]; then "$GRITGEN_ROOT/setup/build_frontend"; fi
+[ -z "$(find "$GRITGEN_ROOT/frontend/dist" -name '*.map' | head -1)" ] || fc_die "frontend/dist still holds source maps, which the engine must not ship"
+os="$(fc_os)"
+triple=""
+if [ "$os" != macos ]; then
+  triple="$(fc_target_triple)" || fc_die "rustc not found; install Rust or set GRITGEN_TARGET"
+fi
+cd "$GRITGEN_ROOT/backend"
+sep=":"
+if [ "$os" = windows ]; then sep=";"; fi
+ext="$(fc_exe)"
+src="$(fc_native_path "$GRITGEN_ROOT")"
+extra=()
+if [ -d "$GRITGEN_ROOT/backend/app/data" ]; then extra+=(--add-data "$src/backend/app/data${sep}data"); fi
+if [ -f "$GRITGEN_ROOT/setup/mcp_stdio.py" ]; then extra+=(--add-data "$src/setup/mcp_stdio.py${sep}."); fi
+if [ -n "${GRITGEN_PYI_ARCH:-}" ]; then extra+=(--target-arch "$GRITGEN_PYI_ARCH"); fi
+if [ "$os" = windows ]; then extra+=(--collect-all winpty --collect-submodules win32ctypes); fi
+mode=--onefile
+if [ "$os" = macos ]; then
+  mode=--onedir
+  if [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
+    extra+=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$GRITGEN_ROOT/src-tauri/entitlements.plist")
+  fi
+fi
+for p in build/pyinstaller dist-engine; do rm -rf "$p"; done
+pyinstaller --noconfirm --clean "$mode" --name "$GRITGEN_ENGINE_NAME" \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$src/frontend/dist${sep}frontend_dist" \
+  --add-data "$src/backend/app/catalogue/data${sep}app/catalogue/data" \
+  --add-data "$src/backend/app/pack${sep}app/pack" \
+  --add-data "$src/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring --copy-metadata keyring \
+  "${extra[@]}" \
+  "$src/backend/$GRITGEN_ENGINE_ENTRY"
+if [ "$mode" = --onedir ]; then
+  out="$GRITGEN_ROOT/src-tauri/engine"
+  rm -rf "$out"
+  cp -R "dist-engine/$GRITGEN_ENGINE_NAME" "$out"
+  flatten_engine "$out"
+  if [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then sign_engine "$out"; fi
+  "$out/$GRITGEN_ENGINE_NAME" --selfcheck
+  mcp_smoke "$out/$GRITGEN_ENGINE_NAME"
+  fc_say "engine folder ready: $out"
+  exit 0
+fi
+mkdir -p "$GRITGEN_ROOT/src-tauri/binaries"
+out="$GRITGEN_ROOT/src-tauri/binaries/${GRITGEN_ENGINE_NAME}-${triple}${ext}"
+cp "dist-engine/${GRITGEN_ENGINE_NAME}${ext}" "$out"
+"$out" --selfcheck
+mcp_smoke "$out"
+fc_say "sidecar ready: $out"

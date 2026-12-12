@@ -1,0 +1,41 @@
+[package]
+name = "gritencode"
+version = "0.16.0"
+description = "gritencode desktop shell"
+authors = ["NodeAgentc, Inc."]
+license = "Apache-2.0"
+edition = "2021"
+rust-version = "1.77.2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSWindow", "NSView", "NSResponder", "objc2-core-foundation", "NSColor"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = false
+
+# Cargo strips build scripts and procedural macros with the rest, and on macOS 27
+# with rustc 1.97.1 a stripped procedural macro cannot be loaded ("can't find
+# crate"). Build-time crates stay unstripped, and so does the shell binary, since
+# macOS builds fail on a stripped one.
+[profile.release.build-override]
+strip = false

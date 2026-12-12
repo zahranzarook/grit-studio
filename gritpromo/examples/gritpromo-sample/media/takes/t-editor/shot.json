@@ -1,0 +1,80 @@
+{
+ "name": "t-editor",
+ "size": [
+  1280,
+  720
+ ],
+ "length_s": 7.2,
+ "events": [
+  {
+   "t": 1.1,
+   "kind": "click",
+   "x": 182,
+   "y": 318,
+   "label": "a scene"
+  },
+  {
+   "t": 2.3,
+   "kind": "click",
+   "x": 1072,
+   "y": 206,
+   "label": "Cut"
+  },
+  {
+   "t": 3.5,
+   "kind": "click",
+   "x": 182,
+   "y": 358,
+   "label": "a scene"
+  },
+  {
+   "t": 4.7,
+   "kind": "click",
+   "x": 1149,
+   "y": 206,
+   "label": "Scene"
+  }
+ ],
+ "frames": [
+  {
+   "file": "00000.jpg",
+   "t": 0,
+   "dur": 1.2,
+   "x": 640,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00001.jpg",
+   "t": 1.2,
+   "dur": 1.2,
+   "x": 182,
+   "y": 318,
+   "kind": "arrow"
+  },
+  {
+   "file": "00002.jpg",
+   "t": 2.4,
+   "dur": 1.2,
+   "x": 1072,
+   "y": 206,
+   "kind": "arrow"
+  },
+  {
+   "file": "00003.jpg",
+   "t": 3.6,
+   "dur": 1.2,
+   "x": 182,
+   "y": 358,
+   "kind": "arrow"
+  },
+  {
+   "file": "00004.jpg",
+   "t": 4.8,
+   "dur": 2.4,
+   "x": 1149,
+   "y": 206,
+   "kind": "arrow"
+  }
+ ]
+}

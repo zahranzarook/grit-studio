@@ -1,0 +1,505 @@
+import { openOutsideAgents } from '../dock-outside';
+import { api, type GridStep, type ShadowStatus } from '../io/api';
+import { library } from '../io/library';
+import { GRID_STEPS, settings } from '../io/settings';
+import { chordsOf, comboOf, commands, keyLabel, keySpoken, systemKey, type KeyMap, type WindowCommand } from './commands';
+import { entryNow, entryStatus, setEntry } from './desktop-entry';
+import { Dialog } from './dialogs';
+import { arrowTurnKeys } from './edit-keys';
+import { el, isMac, patchList, q, setAttr, setClass, setHidden, setText, setTitle } from './dom';
+import { icon } from './icons';
+import { notice, noticeError } from './notice';
+import { keepHolding, setKeepHolding } from './placing';
+import { roving, settleRoving } from './roving';
+import { runCommand } from './run';
+import { fadeOn, onFade, setFade } from './step-strip';
+import { S, fill } from './strings';
+import { ACCENTS, accentHex, DEFAULT_ACCENT, DEFAULT_THEME, THEMES } from './theme-list';
+import { currentAccent, currentTheme, onTheme, setAccent, setTheme, type Theme } from './themes';
+import { readScale, setScale, UI_SCALE_EVENT, UI_SCALE_MAX, UI_SCALE_MIN, UI_SCALE_PRESETS } from './ui-scale';
+
+const T = S.prefs;
+
+type Page = 'general' | 'building' | 'appearance' | 'keys' | 'library';
+const PAGES: Page[] = ['general', 'building', 'appearance', 'keys', 'library'];
+const ANGLES = ['90', '45', '22.5', '15', '5', '1'] as const;
+const WINDOW_KEYS = new Set(['Tab', 'Shift+Tab', 'Mod+J', 'Shift+F10', 'ContextMenu', 'Mod+R', 'Mod+Shift+R', 'F5', 'F12']);
+
+const named = (c: WindowCommand | undefined): string => (c?.title ?? '').replace(/(\.\.\.|…)$/, '');
+
+const keyMapOf = (v: unknown): KeyMap => (v && typeof v === 'object' && !Array.isArray(v) ? v as KeyMap : {});
+
+settings.onChange((s) => commands.setKeys(keyMapOf(s['keys'])));
+settings.onNotice((text) => notice(text, 'info'));
+
+export function tellFirstKeys(): void {
+  const list = commands.all().map((c) => ({ id: c.id, title: named(c), keys: commands.firstKeys(c.id) }));
+  void api.put('/api/settings/window-keys', { commands: list }).catch(() => undefined);
+}
+
+commands.onKeys(() => {
+  for (const b of Array.from(document.querySelectorAll<HTMLElement>('[data-cmd][title]'))) {
+    const c = commands.get(b.dataset.cmd ?? '');
+    if (c && (b.title === c.title || b.title.startsWith(`${c.title} · `))) setTitle(b, c.keys ? `${c.title} · ${keyLabel(c.keys)}` : c.title);
+  }
+});
+
+function row(words: string, label: string, note: string, control: HTMLElement): HTMLElement {
+  const r = el(`<div class="ui-pref-row"><div class="ui-pref-text"><div class="ui-pref-label"></div><div class="ui-note ui-pref-note"></div></div><div class="ui-pref-control"></div></div>`);
+  r.dataset.words = `${words} ${label} ${note}`.toLowerCase();
+  setText(q(r, '.ui-pref-label'), label);
+  setText(q(r, '.ui-pref-note'), note);
+  setHidden(q(r, '.ui-pref-note'), !note);
+  q(r, '.ui-pref-control').append(control);
+  return r;
+}
+
+function toggle(label: string): HTMLInputElement {
+  const box = el<HTMLInputElement>('<input class="ui-pref-switch" type="checkbox" role="switch">');
+  box.setAttribute('aria-label', label);
+  return box;
+}
+
+function choice<V extends string>(label: string, options: Array<[V, string]>): HTMLSelectElement {
+  const sel = el<HTMLSelectElement>('<select class="ui-input ui-pref-select"></select>');
+  sel.setAttribute('aria-label', label);
+  for (const [value, text] of options) {
+    const o = document.createElement('option');
+    o.value = value;
+    o.textContent = text;
+    sel.append(o);
+  }
+  return sel;
+}
+
+class Preferences extends Dialog {
+  private readonly search = el<HTMLInputElement>(`<input class="ui-input ui-pref-search" type="search" spellcheck="false" autocomplete="off" placeholder="${T.search}" aria-label="${T.search}">`);
+  private readonly nav = el('<nav class="ui-pref-nav" role="tablist"></nav>');
+  private readonly pages = new Map<Page, HTMLElement>();
+  private readonly tabs = new Map<Page, HTMLButtonElement>();
+  private page: Page = 'general';
+
+  constructor() {
+    super(T.title, 'prefs');
+    const layout = el('<div class="ui-pref-layout"><div class="ui-pref-pages"></div></div>');
+    layout.prepend(this.nav);
+    const holder = q(layout, '.ui-pref-pages');
+    for (const p of PAGES) {
+      const tab = el<HTMLButtonElement>(`<button class="ui-pref-tab" type="button" role="tab" id="ui-pref-tab-${p}" aria-controls="ui-pref-page-${p}">${T.pages[p]}</button>`);
+      tab.addEventListener('click', () => this.show(p));
+      this.nav.append(tab);
+      this.tabs.set(p, tab);
+      const page = el(`<section class="ui-pref-page" role="tabpanel" id="ui-pref-page-${p}" aria-labelledby="ui-pref-tab-${p}"><div class="ui-pref-rows"></div><div class="ui-pref-foot"></div></section>`);
+      holder.append(page);
+      this.pages.set(p, page);
+    }
+    this.body.append(this.search, layout);
+    this.nav.setAttribute('aria-orientation', 'vertical');
+    roving(this.nav, () => [...this.tabs.values()], (tab) => tab.click());
+    this.search.addEventListener('input', () => this.filter());
+    this.general();
+    this.building();
+    this.appearance();
+    this.keys();
+    this.library();
+    this.show('general');
+  }
+
+  private rows(p: Page): HTMLElement { return q(this.pages.get(p) as HTMLElement, '.ui-pref-rows'); }
+
+  private reset(p: Page, run: () => void): void {
+    const b = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${T.reset}</button>`);
+    b.addEventListener('click', run);
+    q(this.pages.get(p) as HTMLElement, '.ui-pref-foot').append(b);
+  }
+
+  private general(): void {
+    const keep = toggle(T.keep.label);
+    keep.addEventListener('change', () => setKeepHolding(keep.checked));
+    const snap = toggle(T.snap.label);
+    snap.addEventListener('change', () => { void runCommand('snap.set', { on: snap.checked }).then(() => settings.refresh()); });
+    const grid = choice<GridStep>(T.grid.label, GRID_STEPS.map((g) => [g, S.status.gridSteps[g] ?? g]));
+    grid.addEventListener('change', () => { void runCommand('grid.step', { step: grid.value }).then(() => settings.refresh()); });
+    const overlap = toggle(T.overlap.label);
+    overlap.addEventListener('change', () => { void runCommand('overlap.set', { on: overlap.checked }).then(() => settings.refresh()); });
+    const nested = toggle(T.nested.label);
+    nested.addEventListener('change', () => { void runCommand('overlap.nested', { on: nested.checked }).then(() => settings.refresh()); });
+    this.rows('general').append(
+      row('drop', T.keep.label, T.keep.note, keep),
+      row('snap', T.snap.label, T.snap.note, snap),
+      row('grid', T.grid.label, T.grid.note, grid),
+      row('overlap', T.overlap.label, T.overlap.note, overlap),
+      row('overlap nested hollow', T.nested.label, T.nested.note, nested),
+    );
+    const menuEntry = toggle(T.menuEntry.label);
+    const menuRow = row('applications menu desktop entry appimage launcher', T.menuEntry.label, T.menuEntry.note, menuEntry);
+    this.rows('general').append(menuRow);
+    const paintEntry = (): void => {
+      const s = entryNow();
+      menuRow.dataset.off = String(!s?.appimage);
+      setHidden(menuRow, !s?.appimage);
+      menuEntry.checked = !!s?.enabled;
+    };
+    menuEntry.addEventListener('change', () => { void setEntry(menuEntry.checked).then((ok) => { if (!ok) notice(S.desktopEntry.failed, 'error'); paintEntry(); }); });
+    paintEntry();
+    void entryStatus().then(paintEntry);
+    const paint = (): void => {
+      keep.checked = keepHolding();
+      snap.checked = settings.value.snap;
+      grid.value = settings.value.grid_step;
+      overlap.checked = settings.value.overlap;
+      nested.checked = settings.value.overlap_nested === true;
+    };
+    settings.onChange(paint);
+    paint();
+    this.reset('general', () => {
+      setKeepHolding(true);
+      void Promise.all([runCommand('snap.set', { on: true }), runCommand('grid.step', { step: 'stud' }), runCommand('overlap.set', { on: false }), runCommand('overlap.nested', { on: false })]).then(() => settings.refresh());
+      paint();
+    });
+  }
+
+  private building(): void {
+    const angle = choice<string>(T.angle.label, ANGLES.map((a) => [a, fill(T.angle.value, { n: a })]));
+    angle.addEventListener('change', () => { void runCommand('angle.step', { step: Number(angle.value) }).then(() => settings.refresh()); });
+    const fade = toggle(T.fade.label);
+    fade.addEventListener('change', () => setFade(fade.checked));
+    this.rows('building').append(
+      row('angle step turn rotate degrees', T.angle.label, T.angle.note, angle),
+      row('fade dim earlier steps walk', T.fade.label, T.fade.note, fade),
+    );
+    const paint = (): void => {
+      const v = String(settings.value['angle_step'] ?? 90);
+      angle.value = ANGLES.find((a) => Number(a) === Number(v)) ?? '90';
+      fade.checked = fadeOn();
+    };
+    settings.onChange(paint);
+    onFade(paint);
+    paint();
+    this.reset('building', () => {
+      setFade(true);
+      void runCommand('angle.step', { step: 90 }).then(() => settings.refresh());
+      paint();
+    });
+  }
+
+  private appearance(): void {
+    const theme = choice<Theme>(T.theme.label, THEMES.map((t): [string, string] => [t.id, t.label]));
+    theme.addEventListener('change', () => setTheme(theme.value));
+    this.rows('appearance').append(row(`theme colours dark light amoled ${THEMES.map((t) => t.label).join(' ')}`, T.theme.label, T.theme.note, theme));
+    const accent = choice<string>(T.accent.label, [...ACCENTS, ['custom', T.accent.custom]]);
+    const accentPick = el<HTMLInputElement>('<input class="ui-pref-accent" type="color">');
+    accentPick.setAttribute('aria-label', T.accent.customLabel);
+    const accentBox = el('<div class="ui-pref-size-box"></div>');
+    accentBox.append(accent, accentPick);
+    this.rows('appearance').append(row('accent colour color highlight orange', T.accent.label, T.accent.note, accentBox));
+    const paintAccent = (): void => {
+      const now = currentAccent();
+      accent.value = ACCENTS.some(([v]) => v === now) ? now : 'custom';
+      accentPick.value = accentHex(now, currentTheme());
+    };
+    accent.addEventListener('change', () => { if (accent.value !== 'custom') setAccent(accent.value); else accentPick.click(); });
+    accentPick.addEventListener('input', () => setAccent(accentPick.value.toLowerCase()));
+    onTheme(paintAccent);
+    paintAccent();
+    const presets = UI_SCALE_PRESETS.map((p) => String(Math.round(p * 100)));
+    const size = choice<string>(T.size.label, [...presets.map((p): [string, string] => [p, fill(T.size.value, { n: p })]), ['custom', T.size.custom]]);
+    const custom = el<HTMLInputElement>(`<input class="ui-input ui-pref-size" type="number" min="${UI_SCALE_MIN * 100}" max="${UI_SCALE_MAX * 100}" step="5" inputmode="numeric">`);
+    custom.setAttribute('aria-label', T.size.customLabel);
+    const sizeBox = el('<div class="ui-pref-size-box"></div>');
+    sizeBox.append(size, custom);
+    this.rows('appearance').append(row('interface size scale zoom larger smaller percent', T.size.label, T.size.note, sizeBox));
+    const paintSize = (): void => {
+      const n = String(Math.round(readScale() * 100));
+      size.value = presets.includes(n) ? n : 'custom';
+      if (document.activeElement !== custom) custom.value = n;
+    };
+    size.addEventListener('change', () => { if (size.value !== 'custom') void setScale(Number(size.value) / 100).then(paintSize); else custom.focus(); });
+    custom.addEventListener('change', () => { const n = Number(custom.value); if (Number.isFinite(n) && custom.value !== '') void setScale(n / 100).then(() => { custom.value = String(Math.round(readScale() * 100)); paintSize(); }); });
+    document.addEventListener(UI_SCALE_EVENT, paintSize);
+    paintSize();
+    const paint = (t: Theme): void => { theme.value = t; };
+    onTheme(paint);
+    paint(currentTheme());
+    this.reset('appearance', () => { setTheme(DEFAULT_THEME); setAccent(DEFAULT_ACCENT); void setScale(1).then(paintSize); });
+  }
+
+  private keys(): void {
+    const K = T.keyEdit;
+    const list = el('<div class="ui-pref-keys"></div>');
+    const keyRow = (): HTMLElement => el(`<div class="ui-pref-key"><span class="ui-pref-key-name"></span><button class="ui-pref-key-combo" type="button" data-act="change"></button><button class="ui-icon-btn ui-pref-key-reset" type="button" data-act="reset">${icon('undo')}</button></div>`);
+    const dock = keyRow();
+    dock.dataset.words = `${T.dockKey} ${keyLabel('Mod+J')}`.toLowerCase();
+    setText(q(dock, '.ui-pref-key-name'), T.dockKey);
+    setText(q(dock, '.ui-pref-key-combo'), keyLabel('Mod+J'));
+    setAttr(q(dock, '.ui-pref-key-combo'), 'aria-label', `${keySpoken('Mod+J')}, ${K.dock}`);
+    setTitle(q(dock, '.ui-pref-key-combo'), K.dock);
+    q<HTMLButtonElement>(dock, '.ui-pref-key-combo').disabled = true;
+    q<HTMLButtonElement>(dock, '.ui-pref-key-reset').disabled = true;
+    const say = el(`<div class="ui-pref-key-say" aria-live="polite"><span class="ui-note ui-pref-key-say-text"></span><span class="ui-pref-key-say-acts" hidden><button class="ui-btn ui-btn-primary" type="button" data-act="swap">${K.swap}</button><button class="ui-btn" type="button" data-act="cancel">${K.cancel}</button></span></div>`);
+    const sayText = q(say, '.ui-pref-key-say-text');
+    const sayActs = q(say, '.ui-pref-key-say-acts');
+    const mod = keyLabel('Mod');
+    const arrows = toggle(T.arrows.label);
+    const arrowsOn = (): boolean => {
+      const now = commands.changedKeys();
+      return Object.entries(arrowTurnKeys()).every(([id, chords]) => JSON.stringify(now[id]) === JSON.stringify(chords));
+    };
+    arrows.addEventListener('change', () => {
+      const preset = arrowTurnKeys();
+      const next = { ...commands.changedKeys() };
+      for (const id of Object.keys(preset)) {
+        if (arrows.checked) next[id] = preset[id] as string[];
+        else delete next[id];
+      }
+      offer = null;
+      waiting = null;
+      save(next, fill(arrows.checked ? T.arrows.on : T.arrows.off, { mod }));
+    });
+    commands.onKeys(() => { arrows.checked = arrowsOn(); });
+    arrows.checked = arrowsOn();
+    this.rows('keys').append(el(`<p class="ui-note ui-pref-lead">${isMac ? `${T.keysLead} ${T.keysMac}` : T.keysLead}</p>`), row('arrow keys turn rotate nudge', T.arrows.label, fill(T.arrows.note, { mod }), arrows), say, dock, list);
+    let waiting: WindowCommand | null = null;
+    let offer: { c: WindowCommand; combo: string; other: WindowCommand } | null = null;
+    const tell = (text: string, ask = false): void => {
+      setText(sayText, text);
+      setHidden(sayActs, !ask);
+    };
+    const words = (c: WindowCommand): string => chordsOf(c).map(keyLabel).join(' · ') || K.none;
+    const save = (map: KeyMap, done: string): void => {
+      void settings.set({ keys: map }).then((ok) => { if (ok) tell(done); });
+    };
+    const keep = (map: KeyMap, id: string, chords: string[]): KeyMap => {
+      const next = { ...map };
+      if (JSON.stringify(chords) === JSON.stringify(commands.firstKeys(id))) delete next[id];
+      else next[id] = chords;
+      return next;
+    };
+    const focusRow = (c: WindowCommand): void => q<HTMLButtonElement>(list, `[data-key="${CSS.escape(c.id)}"] [data-act="change"]`).focus();
+    const stopWaiting = (): void => {
+      if (!waiting) return;
+      const was = waiting;
+      waiting = null;
+      paint();
+      focusRow(was);
+    };
+    const give = (c: WindowCommand, combo: string): void => {
+      save(keep(commands.changedKeys(), c.id, [combo]), fill(K.set, { name: named(c), key: keyLabel(combo) }));
+    };
+    const swap = (): void => {
+      if (!offer) return;
+      const { c, combo, other } = offer;
+      offer = null;
+      focusRow(c);
+      const old = c.keys;
+      const theirs = chordsOf(other).flatMap((k) => (k === combo ? (old ? [old] : []) : [k]));
+      save(keep(keep(commands.changedKeys(), other.id, theirs), c.id, [combo]), fill(K.swapped, { name: named(c), key: keyLabel(combo), other: named(other), old: old ? keyLabel(old) : K.none }));
+    };
+    q(say, '[data-act="swap"]').addEventListener('click', swap);
+    q(say, '[data-act="cancel"]').addEventListener('click', () => { if (offer) focusRow(offer.c); offer = null; tell(K.cancelled); });
+    const resetOne = (c: WindowCommand): void => {
+      const taken = commands.firstKeys(c.id).map((k) => [k, commands.holder(k)] as const).find(([, h]) => h && h.id !== c.id);
+      if (taken) { tell(fill(K.resetTaken, { key: keyLabel(taken[0]), name: named(c), other: named(taken[1]) })); return; }
+      const next = { ...commands.changedKeys() };
+      delete next[c.id];
+      focusRow(c);
+      save(next, fill(K.resetDone, { name: named(c), key: commands.firstKeys(c.id).map(keyLabel).join(' · ') || K.none }));
+    };
+    const press = (e: KeyboardEvent): void => {
+      if (!waiting || e.isComposing || ['Shift', 'Control', 'Alt', 'Meta', 'OS', 'AltGraph', 'CapsLock'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const c = waiting;
+      const combo = comboOf(e);
+      if (combo === 'Escape') { tell(K.stopped); stopWaiting(); return; }
+      if (combo.startsWith('Other+')) { tell(fill(K.other, { mod: isMac ? K.control : K.superKey, main: keyLabel('Mod'), alt: keyLabel('Alt') })); return; }
+      if (systemKey(combo)) { tell(fill(K.system, { key: keyLabel(combo) })); return; }
+      const other = commands.holder(combo);
+      if (WINDOW_KEYS.has(combo) && other?.id !== c.id) { tell(fill(K.window, { key: keyLabel(combo) })); return; }
+      stopWaiting();
+      if (other?.id === c.id) { tell(fill(K.same, { name: named(c), key: keyLabel(combo) })); return; }
+      if (other) {
+        offer = { c, combo, other };
+        tell(fill(c.keys ? K.clash : K.clashNone, { key: keyLabel(combo), other: named(other), old: c.keys ? keyLabel(c.keys) : '' }), true);
+        q<HTMLButtonElement>(say, '[data-act="swap"]').focus();
+        return;
+      }
+      give(c, combo);
+    };
+    this.frame.addEventListener('keydown', press, true);
+    list.addEventListener('click', (e) => {
+      const b = e.target instanceof Element ? e.target.closest<HTMLButtonElement>('[data-act]') : null;
+      const c = commands.get(b?.closest<HTMLElement>('.ui-pref-key')?.dataset.key ?? '');
+      if (!b || !c) return;
+      offer = null;
+      if (b.dataset.act === 'reset') { resetOne(c); return; }
+      waiting = c;
+      paint();
+      tell(fill(K.press, { name: named(c) }));
+    });
+    const paint = (): void => {
+      patchList(list, commands.all(), {
+        key: (c) => c.id,
+        create: keyRow,
+        update: (node, c) => {
+          const now = waiting?.id === c.id;
+          const own = c.id in commands.changedKeys();
+          node.dataset.words = `${c.title} ${c.group} ${words(c)}`.toLowerCase();
+          setText(q(node, '.ui-pref-key-name'), c.title);
+          setText(q(node, '.ui-pref-key-combo'), now ? K.waiting : words(c));
+          setAttr(q(node, '.ui-pref-key-combo'), 'aria-label', fill(K.changeFor, { name: c.title, key: now ? K.waiting : chordsOf(c).map(keySpoken).join(', ') || K.none }));
+          setTitle(q(node, '.ui-pref-key-combo'), K.change);
+          setClass(node, 'is-waiting', now);
+          setClass(node, 'is-changed', own);
+          setClass(node, 'is-none', !chordsOf(c).length);
+          setAttr(q(node, '.ui-pref-key-reset'), 'aria-label', fill(K.resetFor, { name: c.title }));
+          setTitle(q(node, '.ui-pref-key-reset'), K.reset);
+          q<HTMLButtonElement>(node, '.ui-pref-key-reset').disabled = !own;
+        },
+      });
+    };
+    commands.onKeys(() => { if (this.isOpen) { paint(); this.filter(); } });
+    this.reset('keys', () => {
+      const taken = Object.keys(commands.changedKeys()).length;
+      offer = null;
+      waiting = null;
+      if (!taken) { tell(K.allFirst); paint(); return; }
+      save({}, K.allReset);
+    });
+    this.paintKeys = () => { waiting = null; offer = null; tell(''); paint(); };
+  }
+
+  private paintKeys: () => void = () => undefined;
+
+  private library(): void {
+    const where = el('<div class="ui-pref-value"></div>');
+    const attribution = el<HTMLParagraphElement>('<p class="ui-note ui-about-attribution"></p>');
+    const folder = el<HTMLInputElement>(`<input class="ui-input ui-pref-path" type="text" spellcheck="false" autocomplete="off" placeholder="${S.library.findPlaceholder}" aria-label="${T.folder.label}">`);
+    const use = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${S.library.use}</button>`);
+    const check = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${T.check.button}</button>`);
+    const agents = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${T.agents.button}</button>`);
+    agents.addEventListener('click', () => { this.close(); openOutsideAgents(); });
+    const useBox = el('<div class="ui-card-row"></div>');
+    useBox.append(folder, use);
+    use.addEventListener('click', () => {
+      const path = folder.value.trim();
+      if (!path) { folder.focus(); return; }
+      void api.libraryUse(path).then(() => { notice(S.library.found, 'ok'); void library.refresh(); }, noticeError);
+    });
+    folder.addEventListener('keydown', (e) => { if (e.key === 'Enter') use.click(); });
+    check.addEventListener('click', () => {
+      check.disabled = true;
+      void api.libraryCheck()
+        .then((a) => notice(fill(a.available ? T.check.newer : T.check.same, { reason: a.reason }), 'ok'), noticeError)
+        .finally(() => { check.disabled = false; });
+    });
+    this.rows('library').append(
+      row('library folder update', T.inUse.label, '', where),
+      row('attribution licence authors', T.attribution, '', attribution),
+      row('library folder another', T.folder.label, T.folder.note, useBox),
+      row('update check network', T.check.label, T.check.note, check),
+      row('agents outside ask allowed blocked', T.agents.label, T.agents.note, agents),
+    );
+    const paint = (): void => {
+      const s = library.status;
+      setText(where, s?.found ? fill(T.inUse.value, { update: s.update, folder: s.folder ?? '' }) : S.about.noLibrary);
+      setText(attribution, s?.card.attribution ?? '');
+    };
+    library.onChange(paint);
+    paint();
+    this.shadow();
+  }
+
+  private shadow(): void {
+    const W = T.shadow;
+    const state = el('<div class="ui-pref-value"></div>');
+    const caution = el<HTMLParagraphElement>('<p class="ui-note ui-pref-caution"></p>');
+    const shadowFolder = el<HTMLInputElement>(`<input class="ui-input ui-pref-path" type="text" spellcheck="false" autocomplete="off" aria-label="${W.folderLabel}">`);
+    const shadowUse = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${S.library.use}</button>`);
+    const fetchBtn = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${W.fetch}</button>`);
+    const remove = el<HTMLButtonElement>(`<button class="ui-btn" type="button">${W.remove}</button>`);
+    const useBox = el('<div class="ui-card-row"></div>');
+    useBox.append(shadowFolder, shadowUse);
+    const what = row('shadow library optional connections third party', W.label, '', state);
+    const fetchRow = row('shadow library fetch download consent', W.fetchLabel, '', fetchBtn);
+    this.rows('library').append(
+      what,
+      row('shadow library lags third party warranty', W.cautionLabel, '', caution),
+      row('shadow library folder', W.folderLabel, W.folderNote, useBox),
+      fetchRow,
+      row('shadow library remove', W.removeLabel, W.removeNote, remove),
+    );
+    let status: ShadowStatus | null = null;
+    let timer = 0;
+    const paint = (s: ShadowStatus): void => {
+      status = s;
+      setText(state, s.installed ? fill(W.inUse, { files: String(s.files), folder: s.folder ?? '' }) : s.fetch.running ? W.fetching : s.fetch.error ? fill(W.failed, { why: s.fetch.error }) : W.none);
+      setText(q(what, '.ui-pref-note'), s.card.what);
+      setHidden(q(what, '.ui-pref-note'), false);
+      setText(caution, `${s.card.caution} ${s.card.attribution}`);
+      setText(q(fetchRow, '.ui-pref-note'), `${s.card.consent} ${s.card.address} (${s.card.licence})`);
+      setHidden(q(fetchRow, '.ui-pref-note'), false);
+      fetchBtn.disabled = s.fetch.running;
+      remove.disabled = !s.installed || s.fetch.running;
+      window.clearTimeout(timer);
+      if (s.fetch.running) timer = window.setTimeout(refresh, 1000);
+    };
+    const refresh = (): void => { void api.shadow().then(paint, () => undefined); };
+    shadowUse.addEventListener('click', () => {
+      const path = shadowFolder.value.trim();
+      if (!path) { shadowFolder.focus(); return; }
+      void api.shadowUse(path).then((s) => { notice(W.found, 'ok'); paint(s); }, noticeError);
+    });
+    shadowFolder.addEventListener('keydown', (e) => { if (e.key === 'Enter') shadowUse.click(); });
+    fetchBtn.addEventListener('click', () => {
+      const s = status;
+      if (!s) return;
+      fetchBtn.disabled = true;
+      void api.shadowFetch(s.card.address, s.card.licence).then(refresh, (err: unknown) => { noticeError(err); fetchBtn.disabled = false; });
+    });
+    remove.addEventListener('click', () => { void api.shadowRemove().then((s) => { notice(W.removed, 'ok'); paint(s); }, noticeError); });
+    refresh();
+  }
+
+  private filter(): void {
+    const words = this.search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const p of PAGES) {
+      const page = this.pages.get(p) as HTMLElement;
+      let any = false;
+      for (const r of Array.from(page.querySelectorAll<HTMLElement>('.ui-pref-row, .ui-pref-key'))) {
+        const hit = r.dataset.off !== 'true' && words.every((w) => (r.dataset.words ?? '').includes(w));
+        setHidden(r, !hit);
+        any ||= hit;
+      }
+      setHidden(page, words.length ? !any : p !== this.page);
+      setHidden(this.tabs.get(p) as HTMLElement, words.length > 0 && !any);
+    }
+  }
+
+  show(p: Page): void {
+    this.page = p;
+    for (const [name, tab] of this.tabs) tab.setAttribute('aria-selected', String(name === p));
+    settleRoving([...this.tabs.values()], this.tabs.get(p));
+    this.filter();
+  }
+
+  openAt(): void {
+    this.paintKeys();
+    void library.refresh();
+    this.search.value = '';
+    this.show(this.page);
+    this.open(this.search);
+  }
+}
+
+let prefs: Preferences | null = null;
+
+commands.add({
+  id: 'prefs.open',
+  title: T.cmd.title,
+  summary: T.cmd.summary,
+  icon: 'gear',
+  group: S.group.edit,
+  keys: 'Mod+,',
+  run: () => { prefs ??= new Preferences(); prefs.openAt(); },
+});

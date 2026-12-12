@@ -1,0 +1,85 @@
+# Notices
+
+FormBlocks
+Copyright 2026 NodeAgentc, Inc.
+https://github.com/nodemode-dev/formblocks
+
+This product is licensed under the Apache License 2.0 (see `LICENSE`, SPDX `Apache-2.0`).
+
+## Third-party works
+
+Every dependency, binary, font or asset gets a row here before it lands, with its licence and where it is used.
+
+The licence texts and copyright lines of everything the installers ship are in `src-tauri/licenses/` (`python.txt` for the engine, `npm.txt` for the window, `rust.txt` for the desktop shell), and every installer carries that folder beside this file. `setup/collect_licenses.py` writes them from the installed packages and the cargo registry; run it with the engine's venv after a dependency changes.
+
+### Adapted from the Form family
+
+FormBlocks was made from FormAnything's app template, which is FormCAD's skeleton with everything about drafting and modelling taken out. Every file it adapts comes from an Apache-2.0 family app.
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| FormCAD 0.31.0 (nodemode-dev/formCAD): the launcher, the setup scripts and their batch twins, the agents kit (`setup/agents.py`), the check workflow, the engine's entry, core layout and command registry, the root documents | Apache-2.0, Copyright 2026 NodeAgentc, Inc. | `formblocks`, `formblocks.bat`, `formblocks_oc_install`, `build_app`, `setup/`, `.github/workflows/ci.yml`, `backend/`, the root `.md` files |
+| FormVis (nodemode-dev/formvis): the design tokens, theme boot, shell, splash and window state | Apache-2.0, Copyright 2026 NodeAgentc, Inc. | `frontend/`, `src-tauri/` |
+| The family's shared agent dock module, copied unchanged and listed file by file in its `MANIFEST.json` | Apache-2.0, Copyright 2026 NodeAgentc, Inc. | `frontend/src/dock/` |
+
+### Window (frontend)
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| @fontsource/inter 5.3.0, @fontsource/jetbrains-mono 5.3.0 | OFL-1.1 (fonts), MIT (package) | `frontend/package.json` |
+| @tauri-apps/api 2.12.5 | Apache-2.0 OR MIT | `frontend/package.json` |
+| @xterm/xterm 6.0.0, @xterm/addon-fit 0.11.0 | MIT, Copyright (c) 2017-2019 The xterm.js authors and others; the agent dock's terminal, loaded only when a tab opens | `frontend/package.json` |
+| three 0.186.1 | MIT, Copyright 2010-2026 three.js authors; the 3D viewport and the part thumbnails | `frontend/package.json`, `frontend/src/view/` |
+| @types/three 0.186.0 | MIT, from the DefinitelyTyped project; type declarations for three, development only and erased by the build | `frontend/package.json` (development) |
+| @tauri-apps/cli 2.12.5, typescript 7.0.2, vite 8.3.5 | Apache-2.0 OR MIT, Apache-2.0, MIT | build tools, not shipped |
+
+### Engine (backend)
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| fastapi 0.141.1 (with starlette and pydantic) | MIT (fastapi, pydantic), BSD-3-Clause (starlette) | `backend/requirements.txt` |
+| uvicorn 0.53.0 with its standard extra (uvloop, httptools, watchfiles, websockets, python-dotenv, PyYAML) | BSD-3-Clause (uvicorn, websockets, python-dotenv), MIT OR Apache-2.0 (uvloop), MIT (httptools, watchfiles, PyYAML) | `backend/requirements.txt` |
+| pytest 9.2.0 and httpx 0.29.0 (with httpcore, iniconfig, pluggy, packaging), for the check workflow's tests only, never in a build | MIT (pytest, iniconfig, pluggy); BSD-3-Clause (httpx, httpcore); Apache-2.0 OR BSD-2-Clause (packaging) | `backend/requirements-dev.txt` |
+| ptyprocess 0.7.0 | ISC; pure Python, the agent dock's pseudo-terminals on macOS and Linux | `backend/requirements.txt` (macOS and Linux only) |
+| pywinpty 3.0.5 | MIT; the agent dock's pseudo-terminals on Windows | `backend/requirements.txt` (Windows only) |
+| numpy 2.5.4 | BSD-3-Clause; its Linux wheel carries OpenBLAS (BSD-3-Clause), libgfortran (GPL-3.0 with the GCC Runtime Library Exception) and libquadmath (LGPL-2.1) as separate, unmodified shared libraries in `numpy.libs`, replaceable by the user | `backend/requirements.txt`, the part meshes in `backend/app/mesh/` |
+| Python, the interpreter and standard library the freeze carries (3.12 in formcompiler's build, by `toolchain.python` in `apps/formblocks.json`) | PSF-2.0 (Python Software Foundation License); its text is the first entry of `src-tauri/licenses/python.txt` | the frozen engine in `src-tauri/engine/` |
+| PyInstaller 6.22.3 | GPL-2.0-or-later with the bootloader exception | build tool only; the exception covers the bootloader inside the frozen engine |
+
+### Desktop shell
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| tauri 2.12.5, tauri-plugin-shell 2.6.0, tauri-plugin-single-instance 2.5.5, regex 1.13.1, serde 1.0.229, serde_json 1.0.154 | MIT OR Apache-2.0 | `src-tauri/Cargo.toml`, the versions as `src-tauri/Cargo.lock` holds them |
+| tauri-plugin-dialog 2.8.4 | MIT OR Apache-2.0; the desktop's file dialogs for open, save and choosing a library folder, allowed to the window by `dialog:allow-open` and `dialog:allow-save` and called through `@tauri-apps/api` without its own JavaScript package | `src-tauri/Cargo.toml`, `src-tauri/capabilities/default.json`, `frontend/src/io/dialog.ts` |
+| tauri-build 2.7.4 | MIT OR Apache-2.0; the shell's build script, not shipped | `src-tauri/Cargo.toml` (build dependency), exact version in `src-tauri/Cargo.lock` |
+| windows-sys 0.61.2 (Windows) | MIT OR Apache-2.0 | `src-tauri/Cargo.toml` |
+| objc2 0.6.5, objc2-app-kit 0.3.2 (macOS) | MIT (objc2), Zlib OR Apache-2.0 OR MIT (objc2-app-kit) | `src-tauri/Cargo.toml`, the versions as `src-tauri/Cargo.lock` holds them |
+
+### The app's own art
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| The FormBlocks icon and mark, drawn by the owner: the six originals as sent, and every size made from them by resampling, nothing redrawn | the owner's own work, Copyright 2026 NodeAgentc, Inc. | `assets/formblocks_icon.png`, `assets/app-icon/`, `src-tauri/icons/`, `frontend/public/favicon.png`, `favicon.ico`, `apple-touch-icon.png`, `mark.png` |
+| A picture of the FormBlocks window with a small model, taken from the running app; the parts in it are drawn from the LDraw Parts Library, by its many authors, from library.ldraw.org, under CC BY 2.0 and CC BY 4.0 | the window: Apache-2.0 like the app; the parts drawn: CC BY 2.0 and CC BY 4.0 | `assets/screenshot.png` |
+
+### Data fetched by the person, never bundled
+
+| Work | Licence | Where |
+| --- | --- | --- |
+| The LDraw Parts Library, by its many authors, from `https://library.ldraw.org/library/updates/complete.zip` | CC BY 2.0 and CC BY 4.0; each file's `!LICENSE` line says which applies, and `CAreadme.txt`, `CAlicense.txt` and `CAlicense4.txt` come with the library | fetched by the person on first run, after the consent the library card shows, into FormBlocks' data folder, or read in place from a folder the person already has; never in this repository, an installer or a release |
+
+| The optional shadow library of connection data, by its authors, from `https://github.com/RolandMelkert/LDCadShadowLibrary/archive/HEAD.zip` | CC BY-SA 4.0, as its authors give it | only when the person fetches it after the consent its card shows, or chooses a folder of theirs; read unchanged, never passed on, never in this repository, an installer or a release. Third-party data that may lag behind the parts library or stop being maintained; FormBlocks gives no warranty for it |
+
+FormBlocks shows this attribution in the About box and beside the download consent:
+
+> Parts and colours: the LDraw Parts Library, by its many authors, from library.ldraw.org. Licensed under CC BY 2.0 and CC BY 4.0 (creativecommons.org/licenses/by/2.0 and creativecommons.org/licenses/by/4.0); each part's author and licence are in its own file, and CAreadme.txt is included with the library. FormBlocks draws the parts from these files and does not change them. LDraw is a trademark owned and licensed by the Estate of James Jessiman. FormBlocks is not made or endorsed by LDraw.org.
+
+## Trademarks
+
+LEGO, BrickLink and BrickLink Studio are either registered trademarks or trademarks of the LEGO Group in the United States and/or other countries. LDraw is a trademark owned and licensed by the Estate of James Jessiman. FormBlocks is not affiliated with or endorsed by the LEGO Group or by LDraw.org; the names describe file formats and compatibility only. They appear only in this file, the README's "instead of" line, `spec/PROVENANCE.md` (to name the public pages read) and the `alt_of` field of `apps/products-row.json` (what FormPortal shows the app is offered instead of), never in its code, commands or window.
+
+
+Modified in 2026 by GRIT Technologies FZE LLC as GritBricks.
+- Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
+  SIL Open Font License 1.1. Shipped as frontend/public/fonts/manrope/*.woff2 with OFL.txt beside it.

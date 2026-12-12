@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+act=venv/bin/activate
+[ -f "$act" ] || act=venv/Scripts/activate
+[ -f "$act" ] || { echo "[gritwriter] backend venv missing, run ./gritwriter install" >&2; exit 1; }
+# shellcheck disable=SC1090
+source "$act"
+exec uvicorn app.main:app --reload --host "${GRITWRITER_HOST:-127.0.0.1}" --port "${GRITWRITER_ENGINE_PORT:-8210}"

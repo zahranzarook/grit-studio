@@ -1,0 +1,78 @@
+/* iPad windows (phase 59): Split View halves and thirds, Stage Manager windows down to about 500 pt, the system's safe
+   areas and the on-screen keyboard. Everything is a width query or an env() value that is 0 on a desktop window, so a
+   window of 720 px or more reads exactly as before. Selectors lead with `html` so this sheet wins over the stylesheets
+   that load after it. Tokens only. */
+
+/* Safe areas: a zero on the desktop. The shell's page sets viewport-fit=cover, so the system's insets (the status bar,
+   a Stage Manager window's rounded corners and window controls, the home indicator) arrive here and the app is
+   padded clear of them. */
+html.is-ipad body {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* The on-screen keyboard (platform/ipad-shell.ts sets --fm-kb-inset): a dialog is centered in what is left above it. */
+html.fm-kb-open .cv-scrim { padding-bottom: var(--fm-kb-inset, 0px); box-sizing: border-box; }
+html.fm-kb-open .cv-dialog { max-height: calc(100vh - 64px - var(--fm-kb-inset, 0px)); }
+
+/* The Build panel, the scene strip and the cards of 0.32.0 to 0.37.0 size their controls from the --ctl tokens: on
+   iPad those read as a finger's target inside them, as gestures.css does for the older controls. */
+html.is-ipad :is(.fm-build, .fm-scenes, .fm-aiv, .fm-sub, .fm-ms-trks, .fm-ms-bg) {
+  --ctl-sm: var(--touch-target);
+  --ctl-md: var(--touch-target);
+  --ctl: var(--touch-target);
+}
+html.is-ipad .fm-props-chip { min-inline-size: var(--touch-target); }
+/* the Character Builder's view switch and Flip above its preview */
+html.is-ipad .fm-cb-viewbar { block-size: auto; min-block-size: var(--touch-target); }
+html.is-ipad :is(.fm-cb-views button, .fm-cb-flip) { justify-content: center; min-inline-size: var(--touch-target); min-block-size: var(--touch-target); }
+html.is-ipad :is(.fm-aiv-x, .fm-sub-x) { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--touch-target); min-block-size: var(--touch-target); }
+html.is-ipad .fm-aiv-link { min-block-size: var(--touch-target); }
+/* with 44 px rows the AI Voice card outgrows a landscape iPad's room above its bottom edge: it scrolls inside that room,
+   as the Subtitles card does */
+html.is-ipad .fm-aiv { max-block-size: calc(100vh - var(--space-4) * 2 - var(--cv-row-h) * 5.5); }
+/* the AI Voice and Subtitles cards stand above the on-screen keyboard while it is up */
+html.fm-kb-open.is-ipad :is(.fm-aiv, .fm-sub) { inset-block-end: calc(var(--fm-kb-inset, 0px) + var(--space-2)); max-block-size: calc(100vh - var(--fm-kb-inset, 0px) - var(--space-6)); }
+
+/* The Timeline's head row with 44 px buttons runs out of room before the window is compact (an upright iPad): the
+   side columns take what they need and the level meter goes, as under 720 px. The Timeline is measured, not the
+   window, so an open Build panel counts. */
+html.is-ipad .fm-timeline { container: fm-tl / inline-size; }
+@container fm-tl (max-width: 979px) {
+  html.is-ipad .fm-transport { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html.is-ipad .fm-transport-mid { justify-content: center; }
+  html.is-ipad .fm-master-meter { display: none; }
+  html.is-ipad .fm-frame-readout { min-inline-size: 0; }
+}
+
+/* The compact windows: under 720 px the layout in shell.css already turns the panels into sheets; this keeps the
+   Timeline's bars and the status bar from running into each other. */
+@media (max-width: 719px) {
+  html.is-ipad .cv-status { gap: var(--space-2); padding: 0 var(--space-3); }
+  html.is-ipad .cv-st-dims { flex: none; min-width: 0; }
+  html.is-ipad .cv-st-hint { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  html.is-ipad .cv-st-engine { flex: none; }
+
+  html.is-ipad .fm-transport { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 var(--space-2); }
+  html.is-ipad .fm-transport-mid { justify-content: center; }
+  html.is-ipad .fm-master-meter { display: none; }
+  html.is-ipad .fm-frame-readout { min-width: 0; }
+
+  /* the mode switch sits in the head row (glyphs only at this width): it keeps its size while the row's left group gives way */
+  html.is-ipad .fm-transport-left { gap: var(--space-1); }
+  html.is-ipad .fm-modes { margin-inline-start: 0; }
+  /* no room for the two step buttons beside Play and Preview: the arrow keys and the ruler step frames */
+  html.is-ipad .fm-transport-mid .fm-ghost-btn { display: none; }
+
+  /* the timecode sits over the picture, which fills a narrow window: it gets a ground so a white picture cannot hide it */
+  html.is-ipad .fm-timecode { min-width: 0; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg-primary) 72%, transparent); text-shadow: none; }
+}
+
+@media (max-width: 559px) {
+  html.is-ipad .fm-transport-left, html.is-ipad .fm-transport-right { gap: var(--space-1); }
+  html.is-ipad .fm-pill-btn { padding: 0 var(--space-3); }
+  /* the frame readout gives way to Play and Preview: the timecode over the picture still tells the time */
+  html.is-ipad .fm-frame-readout { display: none; }
+  /* the Theater word goes before the modes do: the arrow and its name in aria-label and title remain */
+  html.is-ipad .fm-home-btn { font-size: 0; gap: 0; padding: 0 var(--space-2); }
+}

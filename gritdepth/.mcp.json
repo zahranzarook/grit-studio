@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritdepth": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritdepth",
+      "args": ["mcp"]
+    }
+  }
+}

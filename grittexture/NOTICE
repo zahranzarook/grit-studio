@@ -1,0 +1,63 @@
+FormSurface
+Copyright 2026 NodeAgentc, Inc.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This file is the human list of what is bundled and why. THIRD-PARTY-NOTICES.txt holds the full licence texts (copyright lines, conditions and disclaimers) of everything the app ships: the Python packages frozen into the engine and the PyInstaller bootloader, the npm packages built into the window, and the Rust crates in the desktop shell and the WebAssembly engine. `setup/notices.py` writes it and `setup/notices.py --check` (CI) fails when it misses something that ships. It is in every installer beside this file, frozen into the engine, and shown in Help > About FormSurface > Third-Party Notices. FormSurface downloads no third-party binaries.
+
+Third-party components: wgpu, naga, wasm-bindgen, js-sys, web-sys, bytemuck, serde, serde_json (MIT or Apache-2.0); three.js (MIT); Pyodide (MPL-2.0, loaded unmodified from its npm package for the embedded Python console); FastAPI (MIT); Uvicorn (BSD-3-Clause); python-multipart (Apache-2.0); OpenColorIO with its built-in ACES configs (BSD-3-Clause, used through the opencolorio Python package in the service); xterm.js and its fit addon (MIT) for the terminal dock; Inter and JetBrains Mono through Fontsource (SIL Open Font License 1.1); ptyprocess (ISC) and pywinpty (MIT) for terminal sessions; Tauri, its JavaScript API package (`@tauri-apps/api`) and its shell, dialog, updater and single-instance plugins (MIT or Apache-2.0) for the desktop app; on Linux tauri-plugin-single-instance finds the running app through zbus (MIT). PyInstaller (GPL-2.0 with its bootloader exception) is a build tool only: it packs the service into the desktop sidecar and its license allows distributing the frozen result under FormSurface's own terms. The chat pane, command registry and menu code follow formlit and formvis, sibling nodemode-ai projects under the same Apache-2.0 license. The agent dock module in `frontend/src/dock` (2.2.1) and the agent program finder `backend/app/agent/agent_lookup.py` (1.1.0) are copied unchanged from formvis, and `backend/app/agent/agent_programs.py` and `setup/agents.py` are ported from formtxt, sibling nodemode-ai projects under the same Apache-2.0 license. The Home screen, its toast and the project library routes follow formdeck, and Home's two "show Home" preferences and Esc rule follow formvis, sibling nodemode-ai projects under the same Apache-2.0 license; the Home icons added to `frontend/src/shell/icons.ts` are drawn for the family. The template previews in `frontend/public/home/templates` are FormSurface's own viewport captures of meshes it generates itself; no third-party model, texture or picture is bundled for Home.
+Projection painting follows the published approach of rasterizing the mesh in UV space and testing texels in world space (Schaerfig and Hormann, VMV 2010); no third-party painting code is copied.
+
+Trademarks: Adobe, Substance 3D Painter and Photoshop are either registered trademarks or trademarks of Adobe in the United States and/or other countries. Unreal Engine is a trademark of Epic Games, Inc.; Unity is a trademark of Unity Technologies; Blender is a registered trademark of the Blender Foundation; Godot is a trademark of the Godot Foundation; Arnold is a trademark of Autodesk, Inc.; Redshift is a trademark of Maxon Computer GmbH; Sketchfab is a trademark of Epic Games, Inc. Other names are the property of their owners. They are used only to describe compatibility, export templates and file formats; FormSurface is not affiliated with or endorsed by them. FormSurface's features carry its own names (Intelligent Materials, Intelligent Masks), and no other product's materials, masks, presets, icons or sample files are bundled.
+
+Components in detail (licences read from the package metadata or licence file of the pinned version on 2026-10-23; the repository holds no installed environment, so PyPI and npm metadata were used):
+
+| Component | Licence | Notes |
+| --- | --- | --- |
+| PyOpenColorIO (the `opencolorio` 2.6.0 wheel; libOpenColorIO and its Python binding) | BSD-3-Clause | the wheel's `LICENSE` file is the three-clause BSD text ("Copyright Contributors to the OpenColorIO Project"); the PyPI licence field gives only the copyright line. Frozen into the service with `--collect-all PyOpenColorIO` |
+| mcp 2.3.0 (Model Context Protocol Python SDK) | MIT | the MCP server in `mcp/server.py`; frozen with `--collect-submodules mcp.server`, `mcp.shared` and `mcp_types` |
+| PyInstaller 6.16.0 | GPL-2.0-or-later with the PyInstaller exception that permits distributing the frozen program under another licence | packs the service into the desktop sidecar; its bootloader is the executable stub of the frozen engine, so it is in the distributed file |
+| Pyodide 314.0.7 (`pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.wasm`, `pyodide-lock.json`, copied by `frontend/vite.config.ts` into the build) | MPL-2.0 (npm package metadata), unmodified | the embedded Python console, loaded in the browser from the app's own files; source at https://github.com/pyodide/pyodide |
+| pytest 9.1.1 (with iniconfig, packaging, pluggy, pygments) | MIT (pytest, iniconfig, pluggy), Apache-2.0 OR BSD-2-Clause (packaging), BSD-2-Clause (pygments) | runs `backend/tests` in CI (`backend/requirements-test.txt`); development only, never installed in the app |
+| Playwright for Python 1.63.0 | Apache-2.0 | drives Chromium for the window smoke in `frontend/tests/window` in CI; development only, never installed in the app |
+| CPython 3.14.2 standard library (`python_stdlib.zip` in the Pyodide package, and the interpreter compiled into `pyodide.asm.wasm`; version from `pyodide-lock.json`) | PSF-2.0 | runs the console. Other libraries compiled into `pyodide.asm.wasm` (the Emscripten runtime and C libraries): licence to confirm, not read from Pyodide's package |
+
+## Python packages frozen into the engine, beyond the paragraph above
+
+The service is frozen with PyInstaller `--onefile` (`setup/freeze_backend`). These are the packages in `backend/requirements.txt` and the dependencies pip resolves for fastapi, uvicorn, httpx and mcp, which the freeze collects. "Frozen in" is inferred from the freeze flags and imports, not from a built bundle. Direct pins are read from the pinned version's PyPI metadata; transitive packages float, so their entries are read from the latest release on 2026-10-23 and should be re-read from the installed environment at build time.
+
+| Package | Licence |
+| --- | --- |
+| CPython runtime and standard library | PSF-2.0 |
+| typing-extensions | PSF-2.0 |
+| certifi (a dependency of httpx) | MPL-2.0 (cacert.pem unedited) |
+| websockets 17.2, uvicorn 0.54.0, httpx 0.28.1, httpcore, idna, click, starlette, sse-starlette, httpx2, pycparser | BSD-3-Clause |
+| python-multipart 0.0.32 | Apache-2.0 |
+| fastapi 0.143.0, mcp-types 2.3.0, pydantic, pydantic-core, annotated-types, annotated-doc, typing-inspection, anyio, h11, jsonschema, jsonschema-specifications, referencing, rpds-py, attrs, PyJWT | MIT |
+| opentelemetry-api | Apache-2.0 |
+| cryptography (a dependency of PyJWT[crypto]) | Apache-2.0 OR BSD-3-Clause |
+| cffi | MIT-0 |
+| ptyprocess 0.7.0 (macOS, Linux) | ISC |
+| pywinpty 3.0.5 (Windows) | MIT |
+| pywin32 (Windows, a dependency of mcp) | PSF-2.0 |
+| truststore, httpcore2 (dependencies of httpx2) | MIT (truststore), BSD-3-Clause (httpcore2) |
+
+## Desktop shell: crates under other licences
+
+Tauri links these crates unedited (no `[patch]` and no vendored copy):
+
+| Crate | Licence | Why it is there |
+| --- | --- | --- |
+| cssparser, selectors, dtoa-short, option-ext | MPL-2.0 | Tauri's HTML handling (tauri-utils); used unmodified, source at crates.io |
+| ring | Apache-2.0 AND ISC | TLS for the updater (rustls) |
+| webpki-root-certs | CDLA-Permissive-2.0 | root certificates for the updater's TLS |
+| r-efi | MIT OR Apache-2.0 OR LGPL-2.1-or-later | used under MIT |
+
+tauri-plugin-single-instance 2.5.5 (Apache-2.0 OR MIT) brings, for Linux, zbus 5.19.0 with zbus_macros, zbus_names, zvariant, zvariant_derive, zvariant_utils, zcheapstr and endi (MIT) and their async runtime crates (async-broadcast, async-channel, async-executor, async-io, async-lock, async-process, async-recursion, async-signal, async-task, async-trait, blocking, concurrent-queue, enumflags2, event-listener, futures-lite, ordered-stream, parking, piper, polling, signal-hook-registry; MIT OR Apache-2.0), and for Windows uds_windows (MIT). Licences read from each crate's `Cargo.toml` at the version in `src-tauri/Cargo.lock` on 2026-11-15.
+
+The Linux AppImage also carries the build machine's WebKitGTK, GTK and GLib (LGPL-2.1-or-later) as separate shared libraries.
+
+
+Modified in 2026 by GRIT Technologies FZE LLC as GritTexture.
+- Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
+  SIL Open Font License 1.1. Shipped as frontend/public/fonts/manrope/*.woff2 with OFL.txt beside it.

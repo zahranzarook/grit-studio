@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fs_venv
+[ -f "$GRITTEXTURE_ROOT/frontend/dist/index.html" ] || "$GRITTEXTURE_ROOT/setup/build_frontend"
+cd "$GRITTEXTURE_ROOT/backend"
+export GRITTEXTURE_WINDOW_URL="http://127.0.0.1:${GRITTEXTURE_PORT:-8766}"
+fs_say "the service prints the window's claim link below"
+exec uvicorn app.main:app --host 127.0.0.1 --port "${GRITTEXTURE_PORT:-8766}"

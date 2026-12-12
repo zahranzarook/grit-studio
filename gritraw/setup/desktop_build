@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+"$GRITRAW_ROOT/setup/build_frontend"
+"$GRITRAW_ROOT/setup/freeze_backend"
+cd "$GRITRAW_ROOT"
+[ -f src-tauri/icons/icon.icns ] || frontend/node_modules/.bin/tauri icon assets/gritraw_icon.png
+frontend/node_modules/.bin/tauri build "$@"
+fl_say "bundles are in src-tauri/target/release/bundle"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(fd_target_triple)" || fd_die "rustc not found; run ./gritlayout install-desktop"
+[ -x "$GRITLAYOUT_ROOT/src-tauri/binaries/gritlayout-engine-${triple}$(fd_exe)" ] || "$GRITLAYOUT_ROOT/setup/freeze_backend"
+cd "$GRITLAYOUT_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

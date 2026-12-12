@@ -1,0 +1,184 @@
+<p align="center"><img src="assets/app-icon/GritConnect-256.png" width="128" height="128" alt="GritConnect icon: a folded orange and violet ribbon shaped like the letters M and C on a dark tile"></p>
+
+<h1 align="center">GritConnect</h1>
+
+<p align="center">
+  <b>Agent gateway; one MCP connection from Claude Code, Codex, Cursor, Antigravity and Grok to Grit Studio.</b><br>
+  Every Grit app in one short list, an app's own tools loaded only when a task needs them,<br>
+  and it never installs anything. Local, and yours.
+</p>
+
+<p align="center">
+  <img alt="Status: Live - v0.16.1" src="https://img.shields.io/badge/status-Live%20--%20v0.16.1-2ea043?style=flat-square">
+  <img alt="version 0.16.1" src="https://img.shields.io/badge/version-0.16.1-eef0f4?style=flat-square">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-B7410E?style=flat-square&logo=rust&logoColor=white">
+  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square">
+  <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
+  <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-3a3a3a?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://gritconnect.grittech.io/"><b>Download GritConnect on grittech.io</b></a> ·
+  <a href="#run-it-from-source">Run it from source</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/gritconnect-hero.png" alt="The GritConnect window in the browser demo: Claude Code, Codex, Cursor and Antigravity connected, an HTTP bar, cards for the Grit apps with per-agent switches, and an Activity log of sessions and family_apps and suggest_app calls" width="100%">
+  <br><sub>The window, as the offline browser demo shows it: Grit Studio as agents see it, with a live log of the sessions and calls from four agents.</sub>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> · <a href="#everything-in-the-box">In the box</a> · <a href="#built-for-agents">Agents</a> · <a href="#under-the-hood">Under the hood</a> · <a href="#download">Download</a> · <a href="#run-it-from-source">Run from source</a>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><h3>Cheap on context</h3>One line per app and no app's tools, so the family list stays small instead of loading every app's tools up front.</td>
+    <td width="25%" valign="top"><h3>You choose what each agent gets</h3>Turn an app or a single tool off for Claude Code, Codex, Cursor, Antigravity or Grok, and share the setup as a named profile.</td>
+    <td width="25%" valign="top"><h3>Safe by default</h3>Secrets live in the system keychain, results are scrubbed, and an installed app whose files changed is refused.</td>
+    <td width="25%" valign="top"><h3>Agent-ready</h3>The same engine runs the window, a command line and an MCP server over stdio or local HTTP.</td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritconnect-agents.webp" alt="The GritConnect window with Codex selected and one app switched off for Codex" width="100%">
+      <br><sub>Apps per agent: one app is turned off for Codex only.</sub>
+      <h3>Per-agent control</h3>
+      Off apps leave that agent's lists and are refused with the reason. Changes apply from the next request.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritconnect-safety.png" alt="The Safety panel with keychain secrets, hide-secrets and file-check switches, before and after hooks and a tracing field" width="100%">
+      <br><sub>The Safety panel: secrets, hooks and tracing.</sub>
+      <h3>Safety you can see</h3>
+      Hooks can allow or refuse each call, and tracing sends names and outcomes, never arguments, to an OpenTelemetry collector.
+    </td>
+  </tr>
+</table>
+
+## Everything in the box
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><h4>11 MCP tools</h4>family_apps · suggest_app · app_tools · call_app · app_resources · read_app_resource · app_prompts · get_app_prompt · extensions_list · extension_command · demo_open</td>
+    <td width="33%" valign="top"><h4>Controls</h4>Apps per agent · single tools · profiles · start policies · hooks · secrets · tracing · activity log · 26 themes · interface size</td>
+    <td width="33%" valign="top"><h4>Transports</h4>stdio · local HTTP at <code>127.0.0.1:5625/mcp</code> with an access token · Claude Code, Codex, Cursor, Antigravity and Grok</td>
+  </tr>
+</table>
+
+## Built for agents
+
+GritConnect suggests; Grit Studio installs. The agent sees one short list and loads one app's own tools on demand.
+
+```sh
+./gritconnect cli apps                        # the family list as JSON
+./gritconnect cli reach                       # how each app's server would be started on this computer
+./gritconnect cli agents install              # add GritConnect to Claude Code, Codex, Cursor, Antigravity and Grok
+./gritconnect mcp                             # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+```
+
+`.mcp.json` (read by Claude Code and Grok), `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. See [`AGENTS.md`](AGENTS.md).
+
+## Extensions
+
+GritConnect loads extensions made to the Grit Extension Contract (API 1): Grit Studio installs them, GritPlugins runs one from a folder. The Extensions button in the filter row lists their commands, opens the Extensions panel and reloads the list; each extension runs in a sandboxed frame, asks once per version for what it needs, and changes GritConnect's settings only through the window's own commands, as one step you can undo. Agents reach them with `extensions_list` and `extension_command` (`./gritconnect cli extensions`). What an extension can read and change is in [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md).
+
+## Under the hood
+
+- **Headless first:** the engine and the MCP server need no window, and the installed app answers `gritconnect mcp` without opening one.
+- **Family list:** the signed family catalogue over a list generated from the family spec, and every answer says which was used.
+- **Pass-through:** `call_app` returns an app's own result unchanged, so the tools are always the running app's.
+- **Window:** vanilla TypeScript and Vite with zero runtime dependencies, painted complete in its first frame.
+- **Local only:** HTTP binds 127.0.0.1, checks Host and Origin, and needs a token on every request.
+- **Tested:** 75 Rust tests (family list and its generator, catalogue keys, reach, the MCP server over stdio and HTTP, the agents' files, finding Claude Code).
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritConnect for macOS](https://grittech.io/get/gritconnect/macos) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
+| Windows | [Download GritConnect for Windows](https://grittech.io/get/gritconnect/windows) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
+| Linux | [Download GritConnect for Linux](https://grittech.io/get/gritconnect/linux) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
+
+All GritConnect builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+**Updates come through Grit Studio.** GritConnect does not update itself: install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritConnect up to date, or download the new version from the links above.
+
+## Demo
+
+Three demos open in a browser by double-click, with no server or install, and each runs the real GritConnect window on the real family list. Nothing is installed or sent anywhere, and they link to each other.
+
+The app opens the same three demos itself: the Demos button at the top right of the window lists them, and on macOS the Help menu has one item per demo. Each opens in its own window, a sandboxed GritConnect in a prepared state that has no access to the app's commands, so it never changes your settings, your agents' files, the keychain or any app; close the window to leave. Agents can open one with the MCP tool `demo_open` (`window`, `connect` or `safety`) while GritConnect's window is open.
+
+- [`demo/index.html`](demo/index.html), demo 1: rank apps for a task with `suggest_app`, run the MCP tools in a console, hide secrets in results, and save, import and export profiles. See [`demo/README.md`](demo/README.md).
+- [`demos/connect/index.html`](demos/connect/index.html), demo 2, connecting agents: the config GritConnect writes for Claude Code, Codex, Cursor, Antigravity and Grok, HTTP mode with its token and refusals, and what each agent sees under a profile. See [`demos/connect/README.md`](demos/connect/README.md).
+- [`demos/safety/index.html`](demos/safety/index.html), demo 3, safety and activity: secret hiding, hooks, tracing and the file check on a replayable log of agent calls. See [`demos/safety/README.md`](demos/safety/README.md).
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the web UI straight from this repo.
+
+**Requires:** Rust stable, Node 20.19 or newer. On Linux, `libdbus-1-dev` and `pkg-config` for the keychain, and WebKitGTK 4.1 for the window.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd GritConnect
+./gritconnect_oc_install   # checks the tools and installs the window's packages
+./gritconnect              # the window at http://localhost:5620
+```
+
+On Windows run `gritconnect_oc_install.bat`, then `gritconnect.bat`. Grit app checkouts in the folder beside this one are found on their own.
+
+| Service | URL | Notes |
+|---|---|---|
+| Window (Vite) | http://localhost:5620 | localhost only; preview is on 5621 |
+| MCP over HTTP | http://127.0.0.1:5625/mcp | while the window or `gritconnect serve` runs; `GRITCONNECT_HTTP_PORT` changes it |
+
+| Variable | Purpose |
+|---|---|
+| `GRITCONNECT_DEV_ROOTS` | Folders holding Grit app checkouts (empty turns the search off) |
+| `GRITCONNECT_CATALOG` | Catalogue address to read instead of the public store |
+| `GRITCONNECT_HOME` | Where settings, the activity log and the access token are kept |
+
+> [!IMPORTANT]
+> **Status:** live. GritConnect is built and released for macOS, Windows and Linux. In a plain browser the window shows the family list only; its live panels need the desktop shell. See [`.docs/wiki/Architecture.md`](.docs/wiki/Architecture.md).
+
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+
+## Repository
+
+| Path | What it is |
+|---|---|
+| `core/` | the engine: family list, reach, running apps, the MCP server and the safety parts |
+| `cli/` | `gritconnect-cli`, the command line and MCP server |
+| `src-tauri/` | the Tauri 2 shell: the window, and `gritconnect mcp` with no window |
+| `frontend/` | the window: tokens, layers, one list |
+| `setup/` | `family.py`, which generates the family list from the family spec |
+
+Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritConnect is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+
+<sub>Claude Code is a product of Anthropic, Codex of OpenAI, Cursor of Anysphere, Antigravity of Google and Grok of xAI; they are named only as the agent clients GritConnect connects to. GritConnect is not affiliated with or endorsed by them.</sub>

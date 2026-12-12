@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritAccounts",
+  "mainBinaryName": "gritaccounts-desktop",
+  "version": "0.18.0",
+  "identifier": "io.grittech.gritaccounts",
+  "build": { "frontendDist": "splash" },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritAccounts",
+        "url": "index.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "GritAccounts desktop app",
+    "longDescription": "The GritAccounts desktop app runs a private GritAccounts server on this computer and keeps its data in the GritAccounts folder in your home folder.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritaccounts-server"],
+    "resources": { "../NOTICE.md": "NOTICE.md", "../LICENSE": "LICENSE" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "minimumSystemVersion": "12.0", "hardenedRuntime": true, "entitlements": "entitlements.plist" },
+    "windows": { "nsis": { "installerHooks": "./windows/hooks.nsh" } },
+    "linux": {
+      "deb": { "section": "office" }
+    }
+  }
+}

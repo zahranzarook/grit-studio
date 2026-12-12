@@ -1,0 +1,171 @@
+import json
+import threading
+import time
+from pathlib import Path
+
+from app.character import service as character
+from app.cmd.registry import CommandError
+from app.doc import events
+from app.rig import gritphoto
+
+PSD_SUFFIX = ".psd"
+MAX_PSD = 1024 * 1024 * 1024
+_busy = threading.Lock()
+
+
+def _public(read: dict) -> dict:
+    return {k: v for k, v in read.items() if k not in ("info", "images")}
+
+
+def _refuse_problems(read: dict) -> None:
+    problems = read["problems"]
+    if not problems:
+        return
+    first = "; ".join("%s: %s" % (p["layer"], p["why"]) for p in problems[:3])
+    more = " and %d more" % (len(problems) - 3) if len(problems) > 3 else ""
+    raise CommandError("%s cannot be rigged yet: %s%s. Fix these in GritPhoto, save, and rig again." % (Path(read["path"]).name, first, more))
+
+
+def _rig(kind: str, name: str, source: dict, build) -> dict:
+    if not _busy.acquire(blocking=False):
+        raise CommandError("A character is already being rigged. Wait for it to finish, then try again.")
+    try:
+        events.publish({"type": "rig", "change": "started", "kind": kind, "name": name})
+        began = time.monotonic()
+        try:
+            built = character.native_call(build)
+        except CommandError as exc:
+            events.publish({"type": "rig", "change": "failed", "kind": kind, "name": name, "why": str(exc)})
+            raise
+        seconds = round(time.monotonic() - began, 1)
+        events.publish({"type": "rig", "change": "finished", "kind": kind, "name": name, "seconds": seconds})
+        return {**character.open_rigged(built, name, source), "seconds": seconds}
+    finally:
+        _busy.release()
+
+
+def rig_psd(path: str, mouth_sheet: str | None = None, closed_eyes: str | None = None) -> dict:
+    file = Path(path).expanduser()
+    if not file.is_absolute():
+        raise CommandError("Give the PSD's full path, such as /Users/you/art/lan.psd.")
+    if file.suffix.lower() != PSD_SUFFIX:
+        raise CommandError("%s is not a .psd file." % file.name)
+    if not file.is_file():
+        raise CommandError("There is no file at %s." % file)
+    if file.stat().st_size > MAX_PSD:
+        raise CommandError("%s is larger than the 1 GB a PSD may be here." % file.name)
+    data = file.read_bytes()
+    mouths, eyes, kept = _art(mouth_sheet, closed_eyes)
+    native = character._native()
+    return _rig("psd", file.stem, {"gritphoto": None, "psd": str(file), **kept}, lambda: native.rig_psd(data, None, mouths, eyes))
+
+
+def rig_folder(path: str, mouth_sheet: str | None = None, closed_eyes: str | None = None) -> dict:
+    folder = Path(path).expanduser()
+    if not folder.is_absolute():
+        raise CommandError("Give the layer folder's full path.")
+    info_file = folder / "info.json"
+    if not info_file.is_file():
+        raise CommandError("%s has no info.json, so it is not a layer folder." % folder)
+    info = info_file.read_bytes()
+    try:
+        parts = json.loads(info).get("parts") or {}
+    except (ValueError, AttributeError) as exc:
+        raise CommandError("%s's info.json is not readable JSON." % folder) from exc
+    images = {}
+    for name in parts:
+        png = folder / ("%s.png" % name)
+        if "/" in name or "\\" in name or not png.is_file():
+            raise CommandError("The layer folder is missing %s.png, named in its info.json." % name)
+        images[name] = png.read_bytes()
+    mouths, eyes, kept = _art(mouth_sheet, closed_eyes)
+    native = character._native()
+    return _rig("folder", folder.name, {"gritphoto": None, "folder": str(folder), **kept}, lambda: native.rig_layers(info, images, None, mouths, eyes))
+
+
+def rig_again() -> dict:
+    src = character.source()
+    art = {"mouth_sheet": src.get("mouth_sheet"), "closed_eyes": src.get("closed_eyes")}
+    if src.get("gritphoto"):
+        return rig_gritphoto(src["gritphoto"], src.get("drawing"), **art)
+    if src.get("psd"):
+        return rig_psd(src["psd"], **art)
+    if src.get("folder"):
+        return rig_folder(src["folder"], **art)
+    raise CommandError("The open character was not rigged here, so there is no source to rig again. Rig it from a GritPhoto document first.")
+
+
+def open_in_gritphoto(node: str | None = None) -> dict:
+    src = character.source().get("gritphoto")
+    if not src:
+        raise CommandError("The open character was not rigged from a GritPhoto document, so there is nothing to open in GritPhoto.")
+    layer = None
+    if node:
+        part = dict(character.native_call(character.current().node, node))
+        if part.get("kind") != "part":
+            raise CommandError("%s is not a drawn part, so it has no layer in GritPhoto to edit." % (part.get("name") or node))
+        layer = part.get("name")
+        drawn = {p["name"] for p in gritphoto.read(src)["parts"]}
+        if layer not in drawn:
+            raise CommandError("%s was made by the rigger from the layers around it, not drawn as a layer; change the layer it comes from in GritPhoto (Open in GritPhoto with no part), then Rig Again." % layer)
+    file = Path(src)
+    if file.suffix.lower() != ".fvd":
+        raise CommandError("The recorded source %s is not a GritPhoto document (.fvd), so it was not opened." % file.name)
+    if not file.is_file():
+        raise CommandError("The GritPhoto document %s is not there any more." % file)
+    import os
+    import subprocess
+    import sys
+
+    try:
+        if os.name == "nt":
+            os.startfile(str(file))
+        else:
+            opener = "open" if sys.platform == "darwin" else "xdg-open"
+            done = subprocess.run([opener, str(file)], capture_output=True, timeout=15, check=False)
+            if done.returncode != 0:
+                raise CommandError("This computer has no program set to open %s files, so GritPhoto did not open. Open %s in GritPhoto yourself." % (file.suffix, file))
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CommandError("This computer could not open %s: %s. Open it in GritPhoto yourself." % (file.name, getattr(exc, "strerror", None) or exc)) from exc
+    if layer:
+        return {"opened": str(file), "layer": layer, "next": "In GritPhoto, change the layer %s, save, then Rig Again here." % layer}
+    return {"opened": str(file)}
+
+
+def preview_gritphoto(path: str) -> dict:
+    return _public(gritphoto.read(path))
+
+
+def _png(path: str | None, what: str) -> bytes | None:
+    if not path:
+        return None
+    file = Path(path).expanduser()
+    if not file.is_absolute() or file.suffix.lower() != ".png" or not file.is_file():
+        raise CommandError("The %s is a .png file given by its full path; %s is not one." % (what, path))
+    data = file.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) > 64 * 1024 * 1024:
+        raise CommandError("%s is not a PNG of at most 64 MB." % file.name)
+    return data
+
+
+def _drawing(path: str | None) -> bytes | None:
+    return _png(path, "drawing")
+
+
+def _art(mouth_sheet: str | None, closed_eyes: str | None) -> tuple:
+    mouths = _png(mouth_sheet, "mouth sheet")
+    eyes = _png(closed_eyes, "closed-eyes drawing")
+    kept = {k: str(Path(v).expanduser()) for k, v in (("mouth_sheet", mouth_sheet), ("closed_eyes", closed_eyes)) if v}
+    return mouths, eyes, kept
+
+
+def rig_gritphoto(path: str, drawing: str | None = None, mouth_sheet: str | None = None, closed_eyes: str | None = None) -> dict:
+    read = gritphoto.read(path)
+    _refuse_problems(read)
+    if not read["parts"]:
+        raise CommandError("%s has no visible layers with pixels to rig." % Path(read["path"]).name)
+    picture = _drawing(drawing)
+    mouths, eyes, kept = _art(mouth_sheet, closed_eyes)
+    native = character._native()
+    source = {"gritphoto": read["path"], **({"drawing": str(Path(drawing).expanduser())} if drawing else {}), **kept}
+    return {**_rig("gritphoto", read["name"], source, lambda: native.rig_layers(read["info"], read["images"], picture, mouths, eyes)), "skipped": read["skipped"], "notes": read["notes"]}

@@ -1,0 +1,314 @@
+.picker-layer {
+  --picker-row: 32px;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-context);
+  pointer-events: none;
+}
+
+.picker__list {
+  position: fixed;
+  max-block-size: calc(var(--picker-row) * 9);
+  overflow: hidden;
+  padding: var(--space-1) 0;
+  background: var(--surface, Canvas);
+  border: 1px solid var(--border, GrayText);
+  border-radius: var(--radius-sm, 4px);
+  box-shadow: var(--shadow-md, 0 4px 16px rgb(0 0 0 / 0.2));
+  pointer-events: auto;
+}
+
+.picker__list[hidden],
+.picker__row[hidden],
+.picker__empty[hidden] {
+  display: none;
+}
+
+.picker__row,
+.picker__empty {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  block-size: var(--picker-row);
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.picker__row {
+  cursor: pointer;
+}
+
+.picker__row.is-active,
+.picker__row:hover {
+  background: var(--hover, Highlight);
+}
+
+.picker__code {
+  flex: none;
+  min-inline-size: 6ch;
+  color: var(--text-muted, GrayText);
+  font-variant-numeric: tabular-nums;
+}
+
+.picker__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.picker__empty {
+  color: var(--text-muted, GrayText);
+}
+
+.picker--bare .picker__input {
+  inline-size: 100%;
+}
+
+.grid {
+  --grid-row: var(--row);
+  --grid-err: var(--space-4);
+  --grid-c-item: 168px;
+  --grid-c-desc: 96px;
+  --grid-c-qty: 80px;
+  --grid-c-price: 112px;
+  --grid-c-tax: 136px;
+  --grid-c-num: 120px;
+  --grid-c-rm: var(--control);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.grid__scroll {
+  flex: 1 1 0;
+  min-block-size: calc(var(--grid-row) * 5 + var(--grid-err));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.grid__table {
+  inline-size: 100%;
+  min-inline-size: calc(var(--grid-c-item) + var(--grid-c-desc) + var(--grid-c-qty) + var(--grid-c-price) + var(--grid-c-tax) + var(--grid-c-num) + var(--grid-c-rm) + var(--space-1) * 10);
+}
+
+.grid__row {
+  display: grid;
+  grid-template-columns:
+    var(--grid-c-item) minmax(var(--grid-c-desc), 1fr) var(--grid-c-qty) var(--grid-c-price) var(--grid-c-tax)
+    0 0 var(--grid-c-num) var(--grid-c-rm);
+  column-gap: var(--space-1);
+  align-items: center;
+  padding-inline: var(--space-1);
+}
+
+.grid__row > :nth-child(6),
+.grid__row > :nth-child(7) {
+  visibility: hidden;
+  padding: 0;
+}
+
+.grid__head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  block-size: var(--grid-row);
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+}
+
+.grid__th {
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid__th:nth-child(n + 3):nth-child(-n + 4),
+.grid__th:nth-child(n + 6):nth-child(-n + 8) {
+  text-align: end;
+}
+
+.grid__line {
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+  block-size: var(--grid-row);
+  border-block-end: 1px solid var(--border-subtle, transparent);
+}
+
+.grid__line:focus-within {
+  background: var(--hover);
+}
+
+.grid__input:focus,
+.grid__line .picker__input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.grid__c-item .picker__input {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.grid[data-readonly] .grid__input,
+.grid[data-readonly] .picker__input {
+  border-color: transparent;
+  background: transparent;
+}
+
+.grid[data-readonly] .grid__rm,
+.grid[data-readonly] .grid__add,
+.grid[data-readonly] .grid__line.is-idle {
+  visibility: hidden;
+}
+
+.grid__rm {
+  color: var(--text-faint);
+  opacity: 0;
+}
+
+.grid__line:hover .grid__rm,
+.grid__line:focus-within .grid__rm,
+.grid__rm:focus-visible {
+  opacity: 1;
+}
+
+.grid__rm:hover {
+  color: var(--danger);
+}
+
+.grid__td {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.grid__input {
+  inline-size: 100%;
+}
+
+.grid__num,
+.grid__sum-value {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid__input.is-invalid,
+.grid__line.needs-item .grid__c-item .picker__input {
+  outline: 1px solid var(--danger);
+}
+
+.grid__c-num {
+  padding: 0 var(--space-2);
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid__c-total {
+  font-weight: var(--weight-medium);
+}
+
+.grid__c-rm {
+  display: grid;
+  place-items: center;
+}
+
+.grid__err {
+  position: absolute;
+  inset-block-start: calc(100% - var(--space-1));
+  inset-inline-start: calc(var(--space-1) + var(--space-2));
+  z-index: var(--z-raised);
+  max-inline-size: calc(100% - var(--space-4));
+  block-size: var(--grid-err);
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  color: var(--danger, red);
+  background: var(--surface);
+  border: 1px solid var(--danger, red);
+  border-radius: var(--radius-sm, 4px);
+  font-size: var(--text-xs);
+  line-height: calc(var(--grid-err) - 2px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.grid__err:empty {
+  visibility: hidden;
+}
+
+.grid__foot {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-inline: var(--space-1) calc(var(--space-1) * 2 + var(--grid-c-rm) + 1px);
+}
+
+.grid__add {
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--space-1);
+}
+
+.grid__totals {
+  display: grid;
+  grid-template-columns: var(--grid-c-num) var(--grid-c-num);
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: 0;
+}
+
+.grid__totals dt {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: end;
+}
+
+.grid__totals dd {
+  margin: 0;
+  padding-inline-end: var(--space-2);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid__totals dt:last-of-type {
+  padding-block-start: var(--space-1);
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+}
+
+.grid__totals dd:last-of-type {
+  padding-block-start: var(--space-1);
+  border-block-start: 1px solid var(--border);
+}
+
+.grid__sum-value--total {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+@container df (max-width: 799px) {
+  .grid {
+    --grid-c-item: 112px;
+    --grid-c-qty: 64px;
+    --grid-c-price: 88px;
+    --grid-c-tax: 96px;
+    --grid-c-num: 96px;
+  }
+}

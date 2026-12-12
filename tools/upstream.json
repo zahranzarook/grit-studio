@@ -1,0 +1,227 @@
+{
+  "gritaccounts": {
+    "repo": "nodemode-dev/formledger",
+    "commit": "80b1f848265771f6b5d91c161cbcba2bdda6037d",
+    "name": "GritAccounts"
+  },
+  "gritanimate": {
+    "repo": "nodemode-dev/formmorpheus",
+    "commit": "8f985aac62329d88ccc69339e0d33f8dde0aab32",
+    "name": "GritAnimate"
+  },
+  "gritaudio": {
+    "repo": "nodemode-dev/formwav",
+    "commit": "837ffe32815e982d8e9c73c26309e7ed3dcf2a37",
+    "name": "GritAudio"
+  },
+  "gritavatar": {
+    "repo": "nodemode-dev/formavatar",
+    "commit": "7f24db6a0c0694ec69da63a8df1a5d9c5e8a5d14",
+    "name": "GritAvatar"
+  },
+  "gritboard": {
+    "repo": "nodemode-dev/formref",
+    "commit": "c0e273d4854d8ab90f78827f4b57132ca1561079",
+    "name": "GritBoard"
+  },
+  "gritbricks": {
+    "repo": "nodemode-dev/formblocks",
+    "commit": "050fc3d5ed857e946d13170aa0a8eaf43d180037",
+    "name": "GritBricks"
+  },
+  "gritbridge": {
+    "repo": "nodemode-dev/Comfy-FormBridge-Suite",
+    "commit": "04bfc606eb9bf025602a512b0396e1e0a7541345",
+    "name": "GritBridge"
+  },
+  "gritcad": {
+    "repo": "nodemode-dev/formCAD",
+    "commit": "2dede1122c05de6070cec2f3ab0d0695d74b8812",
+    "name": "GritCAD"
+  },
+  "gritchat": {
+    "repo": "nodemode-dev/formAT",
+    "commit": "f8223761ff58beeefd4102d9af5cc2ded4ecf526",
+    "name": "GritChat"
+  },
+  "gritchem": {
+    "repo": "nodemode-dev/formchem",
+    "commit": "3dae6ae5ccd025f7bef15fff51793337ac80e929",
+    "name": "GritChem"
+  },
+  "gritcite": {
+    "repo": "nodemode-dev/formcite",
+    "commit": "ad035ab79290d549f0ee1cf9a955a504e008af9e",
+    "name": "GritCite"
+  },
+  "gritcode": {
+    "repo": "nodemode-dev/formsubstrate",
+    "commit": "0739a4247b9dd6b5238a8cc03e0cae0100ebdba2",
+    "name": "GritCode"
+  },
+  "gritconnect": {
+    "repo": "nodemode-dev/formMCP",
+    "commit": "8f39df3457be04eb021d01016e2e4d17fb7ab4c6",
+    "name": "GritConnect"
+  },
+  "gritconvert": {
+    "repo": "nodemode-dev/formtools",
+    "commit": "7e738f07afc9978fbb4fcd1e3f56deafa216270f",
+    "name": "GritConvert"
+  },
+  "gritcut": {
+    "repo": "nodemode-dev/formcut",
+    "commit": "27d252c880b0b41d12b4dd0d28e38bdf36f2ebe7",
+    "name": "GritCut"
+  },
+  "gritdepth": {
+    "repo": "nodemode-dev/formdepth",
+    "commit": "0f4271459fdac5482231ab026ac4dc9f4f1d6723",
+    "name": "GritDepth"
+  },
+  "gritdock": {
+    "repo": "nodemode-dev/formtray",
+    "commit": "851f6b6ffd156c080fe1ff8c8640c7947f6bdc10",
+    "name": "GritDock"
+  },
+  "gritencode": {
+    "repo": "nodemode-dev/formencoder",
+    "commit": "fa3d5f530c31e6db5c9a7169d71b86ae8a165719",
+    "name": "GritEncode"
+  },
+  "gritfx": {
+    "repo": "nodemode-dev/formVFX",
+    "commit": "4ec05969d7f962f8bf7b54a11d2e9abbfb529093",
+    "name": "GritFX"
+  },
+  "gritgen": {
+    "repo": "nodemode-dev/formcraft",
+    "commit": "a66e31dc7dff6c8e9b4927077ba91c559b704191",
+    "name": "GritGen"
+  },
+  "gritlayout": {
+    "repo": "nodemode-dev/formdesign",
+    "commit": "47713c885e896e585cef858330073ee99948fc69",
+    "name": "GritLayout"
+  },
+  "gritlibrary": {
+    "repo": "nodemode-dev/formDAM",
+    "commit": "5e8cf2bd64654aa9cbc063391a279256f8edfdaa",
+    "name": "GritLibrary"
+  },
+  "gritmemory": {
+    "repo": "nodemode-dev/formslot",
+    "commit": "842f6d9f62c5da6d62ebe618bfe579eb677faafb",
+    "name": "GritMemory"
+  },
+  "gritnetwork": {
+    "repo": "nodemode-dev/formNET",
+    "commit": "d1d37fa07ac23c5ca91087c0dbd07733127b6fed",
+    "name": "GritNetwork"
+  },
+  "gritpdf": {
+    "repo": "nodemode-dev/formPDF",
+    "commit": "f3b21508f0ad786b2c44eb090fef4196d5f04a06",
+    "name": "GritPDF"
+  },
+  "gritphoto": {
+    "repo": "nodemode-dev/formvis",
+    "commit": "c6d543da3b57c1a0b52695f41fc50b3bba01d5d0",
+    "name": "GritPhoto"
+  },
+  "gritplugins": {
+    "repo": "nodemode-dev/form.ext",
+    "commit": "274eefc38ba212ceb6a7c1ecde015ebaaed59a51",
+    "name": "GritPlugins"
+  },
+  "gritpromo": {
+    "repo": "nodemode-dev/formpromo",
+    "commit": "97f2ca9fcd7f73fad88a0e552ce6ecc1935111fe",
+    "name": "GritPromo"
+  },
+  "gritpublish": {
+    "repo": "nodemode-dev/formpublisher",
+    "commit": "fbc0669e226bd6aa999133af16bd3664b75c3160",
+    "name": "GritPublish"
+  },
+  "gritraw": {
+    "repo": "nodemode-dev/formlit",
+    "commit": "f74746b10068f4a7380eaea2853710cf5021e52f",
+    "name": "GritRaw"
+  },
+  "gritrecord": {
+    "repo": "nodemode-dev/formREC",
+    "commit": "43b2824f11886ad9b8e8dfe062f6d07b6176589e",
+    "name": "GritRecord"
+  },
+  "gritrender": {
+    "repo": "nodemode-dev/formshot",
+    "commit": "92775b113d8ba1c7b75f74702bbd89a5f7d9d338",
+    "name": "GritRender"
+  },
+  "gritrig": {
+    "repo": "nodemode-dev/formrig",
+    "commit": "685083ed117c165d69a1fbdc154b361378cd7166",
+    "name": "GritRig"
+  },
+  "gritsculpt": {
+    "repo": "nodemode-dev/formsculpt",
+    "commit": "8d1940e4adaf5ffd9ede42959fd78e9c0f70095c",
+    "name": "GritSculpt"
+  },
+  "gritsheets": {
+    "repo": "nodemode-dev/formcel",
+    "commit": "c1ac84b14f445c6afe99609a87c987aa5a396fa7",
+    "name": "GritSheets"
+  },
+  "gritsite": {
+    "repo": "nodemode-dev/formweb",
+    "commit": "fc5eeec0cfb72894a8fa61476f4eb98861160610",
+    "name": "GritSite"
+  },
+  "gritskills": {
+    "repo": "nodemode-dev/formskills",
+    "commit": "fbb721a8b039ba7020081f4024590504b1f9f032",
+    "name": "GritSkills"
+  },
+  "gritslides": {
+    "repo": "nodemode-dev/formdeck",
+    "commit": "d3b016782064655c6c2bd608d22e6978bdfed8a1",
+    "name": "GritSlides"
+  },
+  "gritsocial": {
+    "repo": "nodemode-dev/formsocial",
+    "commit": "da0ed1aafde77ea9acc10be4c7093f46e0914cdd",
+    "name": "GritSocial"
+  },
+  "gritspace": {
+    "repo": "nodemode-dev/form.md",
+    "commit": "11196e4ff752096b5ada28aae781d3d447f9180d",
+    "name": "GritSpace"
+  },
+  "gritstudio": {
+    "repo": "nodemode-dev/formportal",
+    "commit": "6700e4beec43b816ed2f7f3392245d6a2a6fad11",
+    "name": "Grit Studio"
+  },
+  "grittailor": {
+    "repo": "nodemode-dev/formfabric",
+    "commit": "ea9936d54e1350efcc8b4920f5ccfffc6e6e4762",
+    "name": "GritTailor"
+  },
+  "grittexture": {
+    "repo": "nodemode-dev/formsurface",
+    "commit": "919429a951afead817af774cdb4dcb2f6bcc6ac7",
+    "name": "GritTexture"
+  },
+  "gritvector": {
+    "repo": "nodemode-dev/formpath",
+    "commit": "5d3e4c86dba16b9e713e4c0cbe42cf5d299f0ada",
+    "name": "GritVector"
+  },
+  "gritwriter": {
+    "repo": "nodemode-dev/formtxt",
+    "commit": "db98478dc9f4c4e525d6f74f5fe7cccfca8b2204",
+    "name": "GritWriter"
+  }
+}

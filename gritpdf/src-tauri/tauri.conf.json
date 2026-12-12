@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritPDF",
+  "version": "0.71.0",
+  "identifier": "io.grittech.gritpdf",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritPDF",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "A PDF editor",
+    "longDescription": "gritpdf is a PDF editor in the Grit Studio design system: read, comment, fill and sign, build forms, organize, split and merge, add headers, footers and Bates numbers, find and redact, protect, compress and export to Word or PowerPoint, with agent automation that edits the open PDF live.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritpdf-engine"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE.md": "NOTICE.md",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    },
+    "fileAssociations": [
+      { "ext": ["pdf"], "name": "PDF Document", "description": "PDF document", "role": "Editor", "rank": "Alternate", "mimeType": "application/pdf" }
+    ],
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://github.com/nodemode-ai/formcompiler/releases/download/gritpdf-updates/latest.json"]
+    }
+  }
+}

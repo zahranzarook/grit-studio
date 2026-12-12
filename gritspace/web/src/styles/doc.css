@@ -1,0 +1,18 @@
+:root[data-home="back"] [data-when="new"],
+:root:not([data-home="back"]) [data-when="back"] {
+  display: none;
+}
+
+.home-offline {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.home-offline[hidden] {
+  display: none;
+}
+

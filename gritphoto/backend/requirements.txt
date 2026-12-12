@@ -1,0 +1,18 @@
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+python-multipart==0.0.32
+pillow==12.3.0
+pillow-heif==1.8.1   # HEIC and HEIF decoding; BSD-3-Clause. Its PyPI wheels link GPL x265, so the desktop engine builds it from source on a decode-only LGPL libheif (setup/heif_decode.py)
+rawpy==0.27.1
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+keyring==25.7.0   # API keys in the system's password store (1.52.5); MIT
+httpx==0.28.1   # local generation's pinned model downloads (1.52.9); BSD-3-Clause
+onnxruntime==1.30.0   # the local models (SAM 2.1, LaMa, Real-ESRGAN) with nothing extra to install (1.53.4); MIT
+onnx==1.23.1          # the style presets' fixed 224 by 224 input made dynamic in memory (1.55.1); Apache-2.0
+psd-tools==1.23.0     # CMYK PSD read and written with its layers (1.56.1); MIT
+tifffile==2026.3.3    # 16-bit CMYK and Lab TIFF, which Pillow does not write (1.57.8); BSD-3-Clause
+OpenEXR==3.5.2   # multi-part OpenEXR read part by part, in the contained child only (DEV_PLAN 36.15); BSD-3-Clause
+ptyprocess==0.7.0; sys_platform != "win32"   # the window's terminal on macOS and Linux (28.5); ISC
+pywinpty==3.0.5; sys_platform == "win32"   # the window's terminal on Windows (28.5); MIT
+pyspellchecker==0.9.1   # Check Spelling in type layers (1.70.4); MIT

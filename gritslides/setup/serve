@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITSLIDES_ROOT/frontend/dist/index.html" ] || "$GRITSLIDES_ROOT/setup/build_frontend"
+fd_venv
+cd "$GRITSLIDES_ROOT/backend"
+export GRITSLIDES_DIST="$GRITSLIDES_ROOT/frontend/dist"
+fd_say "serving http://${GRITSLIDES_HOST:-127.0.0.1}:${GRITSLIDES_PORT:-8197}"
+exec uvicorn app.main:app --host "${GRITSLIDES_HOST:-127.0.0.1}" --port "${GRITSLIDES_PORT:-8197}"

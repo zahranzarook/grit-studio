@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+# Every venv comes from setup/lib.sh's fl_python: 3.12 to 3.14, and 3.12 to 3.13 on Intel Macs.
+source ../setup/lib.sh
+PY="$(fl_python)" || fl_die "Python 3.12 or newer is required (3.12 or 3.13 on Intel Macs)"
+if [ -d venv ] && [ -x venv/bin/python ] && ! fl_python_ok venv/bin/python; then
+  fl_say "backend/venv uses $(venv/bin/python -V 2>&1), which this machine cannot install into; recreating it with $("$PY" -V 2>&1)"
+  rm -rf venv
+fi
+[ -d venv ] || "$PY" -m venv venv
+# shellcheck disable=SC1091
+source venv/bin/activate
+python -m pip install --upgrade pip
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  pip install -r requirements_macos.txt
+else
+  pip install -r requirements.txt
+fi

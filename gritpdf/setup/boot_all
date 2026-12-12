@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITPDF_ROOT"
+GRITPDF_WINDOW_URL="${GRITPDF_WINDOW_URL:-http://localhost:5198}"
+export GRITPDF_WINDOW_URL
+pids=()
+( cd backend && ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fp_say "open the window at the address the backend prints (gritpdf window: open ...) · backend http://127.0.0.1:${GRITPDF_PORT:-8198}"
+wait

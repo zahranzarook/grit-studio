@@ -1,0 +1,5 @@
+{
+  "Keep GritSite's model files": "Modelldateien von GritSite behalten",
+  "Hosts do not need them, so site.gritsite.json and asset-access.json are left out unless you tick this.": "Hosts brauchen sie nicht, daher werden site.gritsite.json und asset-access.json ausgelassen, außer Sie setzen hier ein Häkchen.",
+  "Left out: {0}": "Ausgelassen: {0}"
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f venv/bin/activate ] || { echo "[gritrig] backend venv missing, run backend/oc_install" >&2; exit 1; }
+# shellcheck disable=SC1091
+source venv/bin/activate
+export GRITRIG_PORT="${GRITRIG_PORT:-8370}"
+exec python gritrig_engine.py

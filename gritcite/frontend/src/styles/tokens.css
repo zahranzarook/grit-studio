@@ -1,0 +1,254 @@
+/* Grit Studio type: Manrope, as on grittech.io (SIL OFL 1.1, fonts/manrope/OFL.txt). */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #08080a;
+  --ground-dot: rgba(255, 255, 255, 0.05);
+  --sheet: #0f0f12;
+  --surface: #141418;
+  --surface-2: #1b1b21;
+  --hover: rgba(255, 255, 255, 0.05);
+  --active: rgba(255, 255, 255, 0.085);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #e6e6e9;
+  --text-muted: #8d8d95;
+  --text-faint: #5d5d66;
+  --accent: #9a8cff;
+  --accent-wash: color-mix(in srgb, var(--accent) 14%, transparent);
+  --on-accent: #0c0b14;
+  --accent-contrast: var(--on-accent);
+  --focus: color-mix(in srgb, var(--accent) 60%, transparent);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-strong);
+  --shadow-sheet: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --sheet-highlight: rgba(255, 255, 255, 0.035);
+  --radius-sheet: 14px;
+  --text-2xs: 10.5px;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 22px;
+  --text-nav: 13.5px;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --control: 28px;
+  --row: 28px;
+  --sidebar-w: 264px;
+  --topbar-h: 44px;
+  --icon: 16px;
+
+  --accent-color: var(--accent);
+  --accent-color-dim: var(--accent-wash);
+  --accent-color-hover: color-mix(in srgb, var(--accent) 82%, #ffffff);
+
+  --bg-primary: var(--sheet);
+  --bg-secondary: var(--surface);
+  --bg-tertiary: var(--surface-2);
+  --bg-node: var(--surface);
+  --border-color: var(--border);
+  --border-light: var(--border-strong);
+  --text-primary: var(--text);
+  --text-secondary: color-mix(in srgb, var(--text) 50%, var(--text-muted));
+  --canvas-bg: var(--ground);
+  --grid-color: var(--ground-dot);
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-window: 0 24px 60px rgba(0,0,0,0.6);
+  --shadow-inset-hl: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --space-0: 2px;
+  --space-1: 4px;
+  --space-1h: 6px;
+  --space-2: 8px;
+  --space-2h: 10px;
+  --space-3: 12px;
+  --space-3h: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  --radius-hair: 2px;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+
+  --font-ui: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --fs-9: 9px;
+  --fs-10: 10px;
+  --fs-11: var(--text-xs);
+  --fs-12: var(--text-sm);
+  --fs-13: var(--text-nav);
+  --fs-14: var(--text-md);
+  --fs-16: var(--text-lg);
+  --fs-18: 18px;
+
+  --ctl-sm: 24px;
+  --ctl-md: 28px;
+  --ctl: 32px;
+  --ctl-lg: 36px;
+  --ctl-xl: 40px;
+  --size-dot: 8px;
+  --size-icon-sm: 14px;
+  --size-icon: 16px;
+  --size-row-sm: 18px;
+  --size-pane-min: 240px;
+  --size-toast-w: 360px;
+  --size-st-engine: 260px;
+  --size-st-count: 220px;
+
+  --fc-titlebar-h: 40px;
+  --fc-traffic-w: 78px;
+  --fc-status-h: 24px;
+  --fc-pane-head-h: 36px;
+  --fc-section-head-h: 32px;
+  --fc-side-w: 240px;
+  --fc-detail-w: clamp(320px, 30vw, 420px);
+  --fc-conn-row-h: 104px;
+
+  --bg-hover: var(--hover);
+  --text-on-accent: var(--on-accent);
+  --border-soft: var(--border);
+
+  --surface-0: var(--sheet);
+  --surface-1: var(--surface);
+  --surface-raised: var(--surface-2);
+  --line-0: var(--border);
+  --line-1: var(--border);
+  --line-2: var(--border-strong);
+  --line-3: color-mix(in srgb, var(--border-strong) 60%, var(--text-muted));
+
+  --bg-input: var(--surface-2);
+  --bg-scrim: rgba(0, 0, 0, 0.6);
+  --surface-field: var(--bg-input);
+  --group-head: color-mix(in srgb, var(--sheet) 30%, #000000);
+  --ease-glass: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --accent-intensity: 1;
+  --accent-tint: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-tint-strong: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, var(--surface-2));
+  --accent-line: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
+  --accent-glow: color-mix(in srgb, var(--accent) 30%, var(--surface-2));
+  --accent-ink: color-mix(in srgb, var(--accent) 80%, var(--text));
+
+  --glass-bg: color-mix(in srgb, var(--surface-2) 82%, transparent);
+  --glass-border: color-mix(in srgb, var(--text) 16%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--text) 12%, transparent);
+  --glass-filter: blur(40px) saturate(1.8);
+  --glass-shadow: 0 22px 56px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+
+  --ok: #4ade80;
+  --ok-soft: #86efac;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --danger-soft: #f87171;
+  --danger-text: #fca5a5;
+  --danger-fill: #dc2626;
+  --danger-fill-hover: #b91c1c;
+  --success-fill: #059669;
+  --success-fill-hover: #047857;
+
+  --z-under: -1;
+  --z-base: 0;
+  --z-raised: 100;
+  --z-sticky: 200;
+  --z-chrome: 300;
+  --z-dock: 350;
+  --z-dropdown: 400;
+  --z-menu: var(--z-dropdown);
+  --z-scrim: 500;
+  --z-overlay: 600;
+  --z-modal: var(--z-overlay);
+  --z-popover: 700;
+  --z-context: var(--z-popover);
+  --z-toast: 800;
+  --z-tooltip: 900;
+  --z-debug: 1000;
+}
+
+:root[data-oled] {
+  --bg-hover: rgba(255, 255, 255, 0.1);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --surface-1: var(--bg-primary);
+  --line-0: var(--border-color);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f3f1ed;
+  --ground-dot: rgba(0, 0, 0, 0.07);
+  --sheet: #fdfcfa;
+  --surface: #f6f4f0;
+  --surface-2: #eeebe5;
+  --hover: rgba(0, 0, 0, 0.045);
+  --active: rgba(0, 0, 0, 0.075);
+  --border: rgba(0, 0, 0, 0.085);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --text: #1d1c1a;
+  --text-muted: #6c6963;
+  --text-faint: #9c988f;
+  --accent: #5a46e0;
+  --accent-wash: color-mix(in srgb, var(--accent) 10%, transparent);
+  --on-accent: #ffffff;
+  --accent-color-hover: color-mix(in srgb, var(--accent) 82%, #000000);
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #c2410c;
+  --danger-soft: #c2410c;
+  --danger-text: #b42318;
+  --shadow-pop: 0 16px 40px rgba(40, 30, 10, 0.16), 0 0 0 1px var(--border-strong);
+  --shadow-sheet: 0 1px 2px rgba(40, 30, 10, 0.05), 0 10px 30px rgba(40, 30, 10, 0.06);
+  --sheet-highlight: rgba(255, 255, 255, 0.8);
+  --shadow-sm: 0 1px 3px rgba(40, 30, 10, 0.08);
+  --shadow-md: 0 4px 12px rgba(40, 30, 10, 0.1);
+  --shadow-lg: 0 4px 14px rgba(40, 30, 10, 0.14);
+  --shadow-window: 0 18px 44px rgba(40, 30, 10, 0.18);
+  --shadow-inset-hl: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-ui);
+  background: var(--ground);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+button, [role="button"] { user-select: none; }
+input, textarea, select { user-select: text; font-family: inherit; }
+button { font-family: inherit; }
+a { color: inherit; }
+
+.icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.icon svg { width: 100%; height: 100%; }
+
+body.animations-disabled * { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

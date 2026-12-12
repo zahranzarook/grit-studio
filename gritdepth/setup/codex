@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+export GRITDEPTH_CALLER_DIR="${GRITDEPTH_CALLER_DIR:-$PWD}"
+source "$(dirname "$0")/lib.sh"
+app_venv
+cd "$GRITDEPTH_ROOT"
+exec python setup/agent_launch.py codex "$@"

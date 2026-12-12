@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritraw": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritraw",
+      "args": ["mcp"]
+    }
+  }
+}

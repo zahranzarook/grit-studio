@@ -1,0 +1,33 @@
+@echo off
+setlocal
+cd /d "%~dp0.."
+set "ROOT=%cd%"
+if not exist backend\venv\Scripts\activate.bat ( echo [gritcite] backend venv missing, run gritcite.bat install & exit /b 1 )
+call backend\venv\Scripts\activate.bat
+python -c "import PyInstaller" 2>nul || ( echo [gritcite] PyInstaller missing, run setup\install_desktop.bat & exit /b 1 )
+if not exist frontend\dist\index.html call setup\build_frontend.bat || exit /b 1
+for /f "tokens=2" %%T in ('rustc -vV ^| findstr /b "host:"') do set "TRIPLE=%%T"
+if "%TRIPLE%"=="" ( echo [gritcite] rustc not found, install Rust from https://rustup.rs & exit /b 1 )
+if not "%GRITCITE_STYLE_KEEP%"=="1" call setup\build_style.bat --wheel || exit /b 1
+call backend\venv\Scripts\activate.bat
+python -c "import gritcite_style" 2>nul || ( echo [gritcite] error: the style engine module is not in backend\venv; the frozen engine would answer 503 on every format: run setup\build_style.bat --wheel & exit /b 1 )
+cd backend
+if exist build\pyinstaller rmdir /s /q build\pyinstaller
+if exist dist-engine rmdir /s /q dist-engine
+set "WINDOWED=--noconsole"
+if "%GRITCITE_ENGINE_WINDOWED%"=="0" set "WINDOWED="
+set "PYTHONPATH=%ROOT%\backend"
+pyinstaller --noconfirm --clean --onefile %WINDOWED% --name gritcite-engine --distpath dist-engine --workpath build\pyinstaller --specpath build\pyinstaller ^
+  --add-data "%ROOT%\frontend\dist;frontend_dist" ^
+  --collect-submodules app --collect-data app --collect-submodules uvicorn ^
+  --hidden-import gritcite_style --collect-data tzdata ^
+  --hidden-import certifi --collect-data certifi ^
+  --hidden-import winpty --collect-all winpty --collect-submodules websockets ^
+  --hidden-import uvicorn.protocols.websockets.websockets_impl ^
+  --hidden-import uvicorn.protocols.websockets.websockets_sansio_impl ^
+  --hidden-import uvicorn.protocols.websockets.wsproto_impl ^
+  "%ROOT%\backend\gritcite_engine.py" || exit /b 1
+if not exist "%ROOT%\src-tauri\binaries" mkdir "%ROOT%\src-tauri\binaries"
+copy /y dist-engine\gritcite-engine.exe "%ROOT%\src-tauri\binaries\gritcite-engine-%TRIPLE%.exe" >nul || exit /b 1
+"%ROOT%\src-tauri\binaries\gritcite-engine-%TRIPLE%.exe" --selfcheck || exit /b 1
+echo [gritcite] sidecar ready: src-tauri\binaries\gritcite-engine-%TRIPLE%.exe

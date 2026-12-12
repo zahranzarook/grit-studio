@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritAudio",
+  "version": "2.45.0",
+  "identifier": "io.grittech.gritaudio",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritAudio",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/icon.png", "icons/GritAudio.icon"],
+    "externalBin": ["binaries/gritaudio-engine", "binaries/fwhost", "binaries/fwnyq", "binaries/fwvamp", "binaries/fwlv2"],
+    "resources": { "../LICENSE": "LICENSE", "../NOTICE": "NOTICE", "../LICENSES.md": "LICENSES.md", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt" },
+    "category": "Music",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "shortDescription": "Audio editor",
+    "fileAssociations": [
+      {
+        "ext": ["fmw"],
+        "name": "gritaudio session",
+        "description": "A gritaudio session",
+        "role": "Editor",
+        "mimeType": "application/x-gritaudio-session"
+      }
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libsndfile1", "libportaudio2", "liblilv-0-0", "libasound2t64 | libasound2"],
+        "recommends": ["gstreamer1.0-plugins-base", "gstreamer1.0-plugins-good", "gstreamer1.0-libav"]
+      },
+      "rpm": {
+        "depends": ["libsndfile", "portaudio", "lilv-libs", "alsa-lib"],
+        "recommends": ["gstreamer1-plugins-base", "gstreamer1-plugins-good"]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    }
+  }
+}

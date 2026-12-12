@@ -1,0 +1,14 @@
+{
+  "name": "gritvector",
+  "description": "Draw in gritvector, the vector illustration editor, in plain language: the gritvector MCP server and the skill that drives it.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "keywords": ["vector", "illustration", "svg", "drawing", "mcp"],
+  "skills": ["./.claude/skills/gritvector-harness"],
+  "mcpServers": {
+    "gritvector": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/gritvector",
+      "args": ["mcp"]
+    }
+  }
+}

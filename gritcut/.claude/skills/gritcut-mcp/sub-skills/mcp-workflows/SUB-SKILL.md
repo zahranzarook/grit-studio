@@ -67,7 +67,7 @@ A video package is a stack of gritcut's own effects and grades, run by the same 
 
 ## Workflow 5: run an extension's command
 
-Extensions (Form Extension Contract, API 1) run in the gritcut window, not in the engine, so these two tools need the window open. They reach it through the engine's HTTP RPC; `python -m app.cli` cannot run extension commands.
+Extensions (Grit Extension Contract, API 1) run in the gritcut window, not in the engine, so these two tools need the window open. They reach it through the engine's HTTP RPC; `python -m app.cli` cannot run extension commands.
 
 1. `gritcut_extensions_list`: each extension's id, version, source, state and commands. A row in state `refused` carries the reason (wrong product, newer API, `minimum_app`); it cannot run. With the window closed the list still comes back, marked as such, without permission state.
 2. `gritcut_extension_command` with the id and command from that list, and `args` if the command takes any. The first run of an extension version shows gritcut's consent dialog to the person; the call waits for them, and Not Now fails it with code -32001. Say so to the user instead of retrying.

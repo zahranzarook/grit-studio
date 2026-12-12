@@ -1,0 +1,51 @@
+# Agents and MCP
+
+While GritChat runs it is an MCP server, so coding agents can use it: ask Claude in GritChat, publish artifacts, read chats, run terminals and every other engine command.
+
+| Transport | Address |
+| --- | --- |
+| stdio | `./format mcp` (a bridge to the running engine; what this repository's agent files use) |
+| Streamable HTTP | `http://127.0.0.1:8490/mcp`, with the header `x-format-agent-key` |
+
+## The agent key
+
+Each time GritChat starts it makes a new agent key and writes it to `agent.key` in its data folder, readable only by your user. `./format mcp` and `./format cli` read it and send it for you; an agent that speaks HTTP to `/mcp` itself must send it in the `x-format-agent-key` header (or set `FORMAT_AGENT_KEY` for the bridge when the data folder is elsewhere). Without it, `/mcp` and the command route refuse the call. The agent key reaches only `/mcp` and the command route; the window has its own key, kept in memory, and only the window can answer GritChat's questions or change who may use it.
+
+Tools are named for agents (`send_message`, `wait_for_reply`, `publish_artifact`, `list_conversations`, `open_in_browser`, `add_plugin` and so on) and each says when to use it. `run_command` runs any command by its id. Chats and artifacts are resources; three prompts cover asking Claude, publishing a page and summarizing a chat.
+
+## Consent
+
+GritChat's window asks before an outside agent does anything. The choice is in Settings, Outside agents, and has three values: **Ask me** (the default), **Allowed** and **Blocked**.
+
+- Under Ask me, every call from an outside agent waits, reads included, and the window asks about that one call. It names the tool, shows its arguments (keys and tokens hidden) and the name the agent gave for itself, which the agent chose and GritChat cannot check. Answer Deny, Allow once, or Always allow this tool, which lets that tool run without asking until GritChat restarts or you change the choice in Settings. A call with no answer after 90 seconds fails, and so does a call made while the window is closed; the agent can try again.
+- Under Allowed, calls run without asking, except the tools that can do the most: every terminal tool, API keys (set, clear), settings, approving Claude's tool calls or answering its questions, allowing every tool or a connector in a chat, installing the built-in browser, and every change to connectors, plugins, marketplaces, skills and scheduled tasks. These ask every time, under Ask me too, show their arguments in full, and never offer Always.
+- At most four questions wait at once; further calls are refused until you answer.
+- The question always shows the whole call. A call whose arguments are too long to show (over 20000 characters) is refused instead of asked. Calls through `run_command` or `./format cli` can name any command, so their questions never offer Always.
+- Under Blocked, every call from an outside agent is refused.
+- Outside agents cannot name a folder on this computer for `plugin.add` or `marketplace.add`; add those from the window.
+- The agent key and GritChat's settings live in its data folder, which any program running as you can read. The questions protect you from agents that act through GritChat's MCP tools; an agent that also has its own shell on this computer is not held back by them.
+- Only the window can change the choice or answer a question. An agent that asks for the choice to be changed, over MCP or with `settings.set`, is refused.
+- The command line counts as an outside agent: `./format cli ...`, and any other command call to the engine that does not come from the GritChat window, follow the same choice.
+- If the saved choice is edited by hand, or was saved by an older version, GritChat reads it as Ask me and says so in Settings.
+
+## Setting up an agent
+
+- **Claude Code**: this repository's `.mcp.json` adds the server (Claude Code asks once before using a project server); `.claude/skills/format-driving` teaches it to use GritChat.
+- **Codex**: `.codex/config.toml` (read once you trust the project) and the skills in `.agents/skills`.
+- **Cursor**: `.cursor/mcp.json`.
+- **Antigravity** (Google's `agy` program): `.agents/mcp_config.json` in this repository. Antigravity asks you itself before it uses a tool it has no rule for; GritChat's own question is separate.
+- **Grok** (xAI's `grok` program, Grok Build): it reads this repository's `.mcp.json`, the same file as Claude Code.
+- **Everywhere**: `./format agents install --user` adds GritChat to your user configuration for Claude Code (when it is installed), Codex, Antigravity (`~/.gemini/config/mcp_config.json`) and Grok Build (`~/.grok/config.toml`, or `$GROK_HOME/config.toml` when GROK_HOME is set, as one `[mcp_servers.format]` table); other servers and settings in those files are kept, and an entry named `format` that GritChat did not write is left alone. Before Grok's file is changed, its old contents are kept beside it as `config.toml.format-backup`. `./format agents status` shows which of the four user files list GritChat, and `./format agents uninstall` takes GritChat out of them again (only the entries GritChat wrote). Cursor uses this repository's `.cursor/mcp.json`.
+
+GritChat looks for five agent programs on your computer: Claude Code, Codex, Cursor, Antigravity and Grok. It finds them however it was started (it also reads the PATH of your login shell), and the `claudecode.status` command says for each whether it runs, where it is and which version. Chats can be answered through Claude Code; the other four use GritChat as an MCP server.
+
+## The command line
+
+Every action is also a command for `./format cli`. The command line is an outside agent (see Consent above): before a script runs these, open Settings, Outside agents in the GritChat window and choose Allowed, or answer Allow when the window asks. A script cannot make that choice itself; until it is Allowed, running a command (`list` and `describe` only read the catalogue) waits for the window, and fails after 90 seconds.
+
+```bash
+./format cli list                          # every command
+./format cli describe chat.send            # one command's parameters
+./format cli chat.send text="Summarize the release notes"
+./format cli chat.wait conversationId=...
+```

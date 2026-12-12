@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["crates/gritsheets-core", "crates/gritsheets-wasm", "crates/gritsheets-py"]
+
+[workspace.package]
+version = "0.50.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["nodemode-ai <mackin@nodemode.ai>"]
+repository = "https://github.com/nodemode-ai/gritsheets"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = false
+
+[profile.release.build-override]
+strip = false

@@ -1,0 +1,15 @@
+{
+  "id": "gritavatar",
+  "name": "GritAvatar",
+  "group": "other",
+  "status": "available",
+  "kind": "avatar",
+  "summary": "2.5D character avatars made layer by layer in GritPhoto: rig, animate and give them a voice, on your own computer.",
+  "identifier": "io.grittech.gritavatar",
+  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritavatar",
+  "licence": "Apache-2.0",
+  "project_extensions": [".fav"],
+  "minimum_os": {
+    "macos": "macOS 14"
+  }
+}

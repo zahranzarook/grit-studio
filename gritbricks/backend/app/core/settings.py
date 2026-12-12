@@ -1,0 +1,363 @@
+import json
+import os
+import re
+import threading
+import time
+from pathlib import Path
+
+from app.core import config
+
+FILE_NAME = "settings.json"
+FORMAT = 1
+QUALITIES = ("standard", "low", "high")
+GRID_STEPS = ("stud", "plate", "fine")
+RECENT_LIMIT = 30
+RECENT_COLOURS = 12
+LIST_LIMIT = 2000
+TEXT_LIMIT = 200
+NOT_SWATCHES = (16, 24)
+
+DEFAULTS: dict = {
+    "library_folder": None,
+    "shadow_folder": None,
+    "gritrender_path": None,
+    "quality": "standard",
+    "category_order": [],
+    "starred_categories": [],
+    "favourite_parts": [],
+    "hidden_parts": [],
+    "recent_parts": [],
+    "pinned_parts": [],
+    "favourite_colours": [],
+    "current_colour": 4,
+    "recent_colours": [],
+    "grid_step": "stud",
+    "snap": True,
+    "overlap": False,
+    "overlap_nested": False,
+    "angle_step": 90,
+}
+
+ANGLE_STEPS = (90, 45, 22.5, 15, 5, 1)
+
+
+def _angle(name: str, value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value not in ANGLE_STEPS:
+        raise SettingsError(f"{name} is one of {', '.join(str(v) for v in ANGLE_STEPS)} degrees.")
+    return int(value) if float(value).is_integer() else float(value)
+
+
+class SettingsError(ValueError):
+    pass
+
+
+def _texts(name: str, value, limit: int = LIST_LIMIT) -> list[str]:
+    if not isinstance(value, list):
+        raise SettingsError(f"{name} is a list of names.")
+    if len(value) > limit:
+        raise SettingsError(f"{name} holds at most {limit} names.")
+    seen: set[str] = set()
+    kept: list[str] = []
+    for item in value:
+        if not isinstance(item, str) or not item.strip() or len(item) > TEXT_LIMIT:
+            raise SettingsError(f"Each name in {name} is text of 1 to {TEXT_LIMIT} characters.")
+        text = item.strip()
+        if text.lower() not in seen:
+            seen.add(text.lower())
+            kept.append(text)
+    return kept
+
+
+def _colour(name: str, value) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value in NOT_SWATCHES:
+        raise SettingsError(f"{name} is a colour number, 0 or more, and not 16 or 24, which are not colours of their own.")
+    return value
+
+
+def _codes(name: str, value, limit: int = LIST_LIMIT) -> list[int]:
+    if not isinstance(value, list) or len(value) > limit:
+        raise SettingsError(f"{name} is a list of at most {limit} colour numbers.")
+    kept: list[int] = []
+    for item in value:
+        if isinstance(item, bool) or not isinstance(item, int) or item < 0:
+            raise SettingsError(f"Each entry of {name} is a colour number, 0 or more.")
+        if item not in kept:
+            kept.append(item)
+    return kept
+
+
+def _choice(name: str, value, allowed: tuple[str, ...]) -> str:
+    if not isinstance(value, str) or value.lower() not in allowed:
+        raise SettingsError(f"{name} is one of {', '.join(allowed)}.")
+    return value.lower()
+
+
+def _switch(name: str, value) -> bool:
+    if not isinstance(value, bool):
+        raise SettingsError(f"{name} is true or false.")
+    return value
+
+
+def _folder(name: str, value) -> str | None:
+    if value is None or value == "":
+        return None
+    if not isinstance(value, str) or len(value) > 4096:
+        raise SettingsError(f"{name} is a folder path or null.")
+    return str(Path(value).expanduser())
+
+
+CHECKS = {
+    "library_folder": _folder,
+    "shadow_folder": _folder,
+    "gritrender_path": _folder,
+    "quality": lambda n, v: _choice(n, v, QUALITIES),
+    "category_order": _texts,
+    "starred_categories": _texts,
+    "favourite_parts": _texts,
+    "hidden_parts": _texts,
+    "recent_parts": lambda n, v: _texts(n, v, RECENT_LIMIT),
+    "pinned_parts": lambda n, v: _texts(n, v, RECENT_LIMIT),
+    "favourite_colours": _codes,
+    "current_colour": _colour,
+    "recent_colours": lambda n, v: _codes(n, v, RECENT_COLOURS),
+    "grid_step": lambda n, v: _choice(n, v, GRID_STEPS),
+    "snap": _switch,
+    "overlap": _switch,
+    "overlap_nested": _switch,
+    "angle_step": _angle,
+}
+
+COLUMN_SECTIONS = ("colours", "tabs", "details")
+COLUMN_TABS = ("model", "steps", "parts", "info")
+COLUMN_SIZE_MAX = 4000
+
+
+def _column(name: str, value) -> dict:
+    if not isinstance(value, dict) or set(value) - {"colours", "details", "closed", "tab"}:
+        raise SettingsError(f"{name} is an object with colours, details, closed and tab.")
+    kept = {"colours": None, "details": None, "closed": [], "tab": None}
+    for size in ("colours", "details"):
+        given = value.get(size)
+        if given is not None and (isinstance(given, bool) or not isinstance(given, int) or not 0 < given <= COLUMN_SIZE_MAX):
+            raise SettingsError(f"{name}.{size} is a height in pixels from 1 to {COLUMN_SIZE_MAX}, or null for the window's own.")
+        kept[size] = given
+    closed = value.get("closed", [])
+    if not isinstance(closed, list) or any(c not in COLUMN_SECTIONS for c in closed):
+        raise SettingsError(f"{name}.closed lists sections of {', '.join(COLUMN_SECTIONS)}.")
+    kept["closed"] = [c for c in COLUMN_SECTIONS if c in closed]
+    tab = value.get("tab")
+    if tab is not None and tab not in COLUMN_TABS:
+        raise SettingsError(f"{name}.tab is one of {', '.join(COLUMN_TABS)}, or null.")
+    kept["tab"] = tab
+    return kept
+
+
+DEFAULTS["right_column"] = {"colours": None, "details": None, "closed": [], "tab": None}
+CHECKS["right_column"] = _column
+
+DISPLAY_CHOICES = {
+    "background": ("theme", "white", "solid", "gradient"),
+    "style": ("edges", "shaded", "flat", "wireframe", "xray"),
+    "highlight": ("tint", "outline", "off"),
+    "lighting": ("studio", "bright", "dramatic"),
+}
+DISPLAY_SWITCHES = ("grid", "axes")
+HEX_COLOUR = re.compile(r"^#[0-9a-fA-F]{6}$")
+DISPLAY_DEFAULT = {"background": "theme", "colour": "#2a2d33", "style": "edges", "highlight": "tint", "lighting": "studio", "grid": True, "axes": True}
+
+
+def _display(name: str, value) -> dict:
+    if not isinstance(value, dict) or set(value) - set(DISPLAY_DEFAULT):
+        raise SettingsError(f"{name} is an object with {', '.join(DISPLAY_DEFAULT)}.")
+    kept = dict(DISPLAY_DEFAULT)
+    for key, allowed in DISPLAY_CHOICES.items():
+        if key in value:
+            if value[key] not in allowed:
+                raise SettingsError(f"{name}.{key} is one of {', '.join(allowed)}.")
+            kept[key] = value[key]
+    for key in DISPLAY_SWITCHES:
+        if key in value:
+            if not isinstance(value[key], bool):
+                raise SettingsError(f"{name}.{key} is true or false.")
+            kept[key] = value[key]
+    if "colour" in value:
+        if not isinstance(value["colour"], str) or not HEX_COLOUR.match(value["colour"]):
+            raise SettingsError(f"{name}.colour is a colour written #rrggbb.")
+        kept["colour"] = value["colour"].lower()
+    return kept
+
+
+DEFAULTS["display"] = dict(DISPLAY_DEFAULT)
+CHECKS["display"] = _display
+
+KEY_COMMANDS = 400
+KEYS_EACH = 4
+COMMAND_ID = re.compile(r"^[a-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
+NAMED_KEYS = {"Space", "Enter", "Escape", "Tab", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "ContextMenu", *(f"F{n}" for n in range(1, 13))}
+SYSTEM_KEYS = {"Mod+Q", "Mod+W", "Mod+H", "Mod+Alt+H", "Mod+M", "Mod+Tab", "Mod+`", "Mod+Space", "Mod+Shift+3", "Mod+Shift+4", "Mod+Shift+5"}
+
+
+def _chord(name: str, value) -> str:
+    if not isinstance(value, str):
+        raise SettingsError(f"Each key in {name} is written like Mod+Shift+S.")
+    head, plus, last = value.rpartition("+") if not value.endswith("++") else (value[:-2], "+", "+")
+    mods = head.split("+") if plus and head else []
+    key_ok = last in NAMED_KEYS or (len(last) == 1 and last.isprintable() and not last.isspace() and last == last.upper())
+    if not key_ok or mods != [m for m in ("Mod", "Alt", "Shift") if m in mods]:
+        raise SettingsError(f"{value!r} in {name} is not a key: write Mod, Alt and Shift in that order, then one key such as S, the comma itself, F2 or ArrowUp.")
+    if value in SYSTEM_KEYS:
+        raise SettingsError(f"{value} belongs to the system on a Mac and cannot be a command's key.")
+    return value
+
+
+def _keys(name: str, value) -> dict:
+    if not isinstance(value, dict) or len(value) > KEY_COMMANDS:
+        raise SettingsError(f"{name} maps at most {KEY_COMMANDS} command ids to their keys.")
+    kept: dict = {}
+    for command, chords in value.items():
+        if not isinstance(command, str) or len(command) > 80 or not COMMAND_ID.match(command):
+            raise SettingsError(f"{command!r} in {name} is not a command id such as file.save.")
+        if not isinstance(chords, list) or len(chords) > KEYS_EACH:
+            raise SettingsError(f"{name}.{command} is a list of at most {KEYS_EACH} keys; an empty list means no key.")
+        own = [_chord(f"{name}.{command}", c) for c in chords]
+        if len(set(own)) != len(own):
+            raise SettingsError(f"{name}.{command} names the same key twice.")
+        kept[command] = own
+    taken: dict = {}
+    for command, chords in kept.items():
+        for c in chords:
+            if c in taken:
+                raise SettingsError(f"{c} is given to both {taken[c]} and {command}; a key runs one command.")
+            taken[c] = command
+    return kept
+
+
+DEFAULTS["keys"] = {}
+CHECKS["keys"] = _keys
+
+FIRST_KEYS_FILE = "window-keys.json"
+FIRST_KEYS_MOST = 1000
+WINDOW_KEYS = {"Tab", "Shift+Tab", "Mod+J", "Shift+F10", "ContextMenu", "Mod+R", "Mod+Shift+R", "F5", "F12"}
+
+
+def remember_first_keys(given) -> int:
+    if not isinstance(given, list) or len(given) > FIRST_KEYS_MOST:
+        raise SettingsError(f"The window's keys are a list of at most {FIRST_KEYS_MOST} commands.")
+    kept = []
+    for entry in given:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not COMMAND_ID.match(entry["id"]) or len(entry["id"]) > 80:
+            continue
+        title, chords = entry.get("title"), entry.get("keys")
+        if not isinstance(title, str) or len(title) > TEXT_LIMIT or not isinstance(chords, list) or len(chords) > KEYS_EACH:
+            continue
+        try:
+            kept.append({"id": entry["id"], "title": title, "keys": [_chord(entry["id"], c) for c in chords]})
+        except SettingsError:
+            continue
+    path = config.data_dir() / FIRST_KEYS_FILE
+    part = path.with_name(path.name + ".part")
+    part.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(part, path)
+    return len(kept)
+
+
+def first_keys() -> list[dict]:
+    try:
+        kept = json.loads((config.data_dir() / FIRST_KEYS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return kept if isinstance(kept, list) else []
+
+
+def clean(changes: dict) -> dict:
+    if not isinstance(changes, dict):
+        raise SettingsError("Settings are given as one JSON object.")
+    unknown = sorted(set(changes) - set(CHECKS))
+    if unknown:
+        raise SettingsError(f"There is no setting called {', '.join(unknown)}.")
+    return {name: CHECKS[name](name, value) for name, value in changes.items()}
+
+
+class Store:
+    def __init__(self, data_dir: Path) -> None:
+        self.path = Path(data_dir) / FILE_NAME
+        self.lock = threading.RLock()
+        self.values: dict = {}
+        self.extra: dict = {}
+        self.notice = ""
+        self.read()
+
+    def read(self) -> None:
+        with self.lock:
+            self.values, self.extra = dict(DEFAULTS), {}
+            try:
+                raw = json.loads(self.path.read_text(encoding="utf-8"))
+                if not isinstance(raw, dict):
+                    raise ValueError("not an object")
+            except FileNotFoundError:
+                return
+            except (OSError, ValueError, UnicodeDecodeError):
+                self.set_aside()
+                return
+            for name, value in raw.items():
+                if name == "format":
+                    continue
+                if name not in CHECKS:
+                    self.extra[name] = value
+                    continue
+                try:
+                    self.values[name] = CHECKS[name](name, value)
+                except SettingsError:
+                    pass
+
+    def set_aside(self) -> None:
+        aside = self.path.with_name(f"settings.unreadable-{time.strftime('%Y%m%d-%H%M%S')}.json")
+        try:
+            os.replace(self.path, aside)
+            self.notice = f"The settings file could not be read; it was kept as {aside.name} and the first values are used."
+        except OSError:
+            self.notice = "The settings file could not be read; the first values are used."
+
+    def write(self) -> None:
+        body = {"format": FORMAT, **self.extra, **self.values}
+        part = self.path.with_name(self.path.name + ".part")
+        part.write_text(json.dumps(body, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(part, self.path)
+
+    def get(self) -> dict:
+        with self.lock:
+            return json.loads(json.dumps(self.values))
+
+    def update(self, changes: dict) -> dict:
+        checked = clean(changes)
+        with self.lock:
+            changed = sorted(name for name, value in checked.items() if self.values.get(name) != value)
+            if changed:
+                self.values.update(checked)
+                self.write()
+            now = self.get()
+        if changed:
+            from app.doc import events
+
+            events.publish({"type": "settings", "changed": changed, "settings": now})
+        return now
+
+    def reset(self, names: list[str] | None = None) -> dict:
+        chosen = list(CHECKS) if not names else names
+        unknown = sorted(set(chosen) - set(CHECKS))
+        if unknown:
+            raise SettingsError(f"There is no setting called {', '.join(unknown)}.")
+        return self.update({name: json.loads(json.dumps(DEFAULTS[name])) for name in chosen})
+
+
+_STORES: dict[str, Store] = {}
+_GUARD = threading.Lock()
+
+
+def store() -> Store:
+    folder = config.data_dir()
+    key = os.path.normcase(str(folder.resolve()))
+    with _GUARD:
+        if key not in _STORES:
+            _STORES[key] = Store(folder)
+        return _STORES[key]

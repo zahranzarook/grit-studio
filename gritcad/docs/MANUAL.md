@@ -1,0 +1,329 @@
+# GritCAD user manual
+
+This manual covers every workspace of GritCAD v0.34.0. Each chapter says what the workspace does, how to start, the main commands, and the limits, stated plainly. Command names are the ones you type at the command line of the window (case does not matter); each exists in the engine's command catalogue. `./GritCAD` is the dispatcher script at the repository root; on Windows use the `.bat` files.
+
+Where a chapter says "a first version", it means the feature works end to end on the cases it was checked against, and nothing more is promised. Where a number is an estimate, the interface labels it so.
+
+## Contents
+
+1. Conventions and first steps
+2. Drafting
+3. Blocks and layouts
+4. Plotting and interchange
+5. Automation: LISP, scripts, macros, plugins, CLI, MCP
+6. Parts
+7. Sheet metal
+8. Surfaces and forms
+9. Meshes and plastic parts
+10. Assemblies
+11. Joints and motion
+12. Drawings
+13. The graph
+14. The vault
+15. Render and animation
+16. Manufacture and print
+17. Simulation
+18. Generative design
+19. Electronics
+20. Routing: harnesses, tubes and schematics
+21. Weldments and molds
+22. Toolbox
+23. Inspection and costing
+24. Limits that apply everywhere
+
+## 1. Conventions and first steps
+
+A GritCAD project is one `.fcad` file. It holds the drawing database, the part feature trees, assemblies and every record the workspaces add (studies, setups, boards, runs). Undo and redo cover all of it: most workspace settings live in the document header, so a change you undo stays undone after saving and reopening.
+
+**Starting.** Run `./GritCAD_oc_install` once, then `./GritCAD` to boot the engine and the interface together. Run `./GritCAD install-kernel` if you want 3D: the OpenCascade worker is a separate program, and without it only 2D and mesh work run. The simulation mesher is a second separate program (`./GritCAD install-mesher`). `./GritCAD doctor` checks the toolchain, the installs and the ports.
+
+**The command line.** Press the command key, type a name, and answer the prompts. Most commands also take a JSON argument form when called from a script, a macro or an agent. `commands` through the CLI prints the catalogue.
+
+**Units.** A drawing has units. Workspaces that compute (simulation, costing, manufacturing) store SI or millimetres internally and say which they show. When an imported file's unit differs from the drawing's, you are asked to convert or keep the numbers.
+
+**Honest limits of the whole app.**
+
+- GritCAD is built and released for macOS, Windows and Linux.
+- Hardware GPU timings for rendering are not measured.
+- Dynamics (joints and motion) is unavailable on an Intel Mac, because the physics library publishes no wheel for it. Everything else works there.
+- Programs that GritCAD can talk to but never ships (a DWG converter, a flow solver, an electronics suite) are optional; each chapter that mentions one says it is off until you point GritCAD at your own install.
+
+## 2. Drafting
+
+**What it does.** The full 2D floor: lines, circles, arcs, polylines, rectangles, polygons, ellipses, splines, hatch and gradient with islands, regions, text and multiline text with right-to-left shaping, 69 dimension variables with associative dimensions, multileaders and tables with formulas.
+
+**How to start.** Open a new drawing (`new`, `qnew`) and type `line`. Object snaps, tracking, polar, ortho, isometric drafting and dynamic input are toggled from the status bar (`dsettings`, `isodraft`, `isoplane`).
+
+**Main commands.**
+
+- Draw: `line`, `circle`, `arc`, `rectang`, `pline`, `polygon`, `ellipse`, `xline`, `ray`, `spline`, `helix`, `donut`, `point`, `divide`, `measure`, `mline`, `revcloud`, `wipeout`.
+- Modify: `move`, `copy`, `rotate`, `scale`, `mirror`, `stretch`, `align`, `trim`, `extend`, `offset`, `break`, `fillet`, `chamfer`, `blend`, `join`, `lengthen`, `explode`, `pedit`, `splinedit`, `erase`, `oops`.
+- Arrays: `arrayrect`, `arraypolar`, `arraypath`, `array`, `arrayedit`.
+- Hatch: `hatch`, `gradient`, `hatchedit`.
+- Text and tables: `text`, `mtext`, `textedit`, `style`, `table`, `tabledit`, `tableexport`, `datalink`, `datalinkupdate`. A data link reads CSV, delimited text or an Excel `.xlsx` workbook (first sheet, or the sheet you name); a formula cell shows the value the workbook last saved. Old `.xls` workbooks are not read.
+- Dimensions: `dimlinear`, `dimaligned`, `dimradius`, `dimdiameter`, `dimangular`, `dimordinate`, `dimbaseline`, `dimcontinue`, `qdim`, `dimstyle`, `dimedit`, `dimregen`.
+- Leaders: `leader`, `mleader`, `mleaderedit`, `mleaderstyle`.
+- Layers and properties: `layer`, `laycur`, `layiso`, `layuniso`, `layerstate`, `properties`, `chprop`, `matchprop`, `linetype`, `lweight`, `color`.
+- Selection and inquiry: `select`, `qselect`, `find`, `list`, `dist`, `id`, `count`, `measuregeom`, `cal`.
+- Sketch constraints: `sketch`, `geomconstraint`, `dimconstraint`, `autoconstrain`, `parameters`, `constraintstatus`. Geometric relations are coincident, collinear, concentric, fix, parallel, perpendicular, horizontal, vertical, tangent, smooth, symmetric, equal and midpoint (`gcmidpoint`: a point at the middle of a line or arc). Splines take part: their control points move, their ends can be coincident with other geometry, and a coincident between a point and a spline keeps the point on the curve. Each object is coloured by its own state (under, fully or over defined), and the status bar chip gives the state and remaining freedoms of the selection, or of the whole sketch when nothing is selected.
+- Settings: `setvar`, `getvar`, `units`, `zoom`.
+
+**Limits.** Grips work in five modes; dynamic blocks are covered in the next chapter. The constraint solver is GritCAD's own and refuses a dimension that would over-define a sketch, naming the conflict. A spline's knots and weights stay as they are while it solves, and its fit points are dropped once the solver moves it. A sketch of about 200 constrained objects solves in well under a second; refusing a conflict in a much larger sketch can take about a second. Very large drawings are fine to a point; the performance fixture holds 100,000 lines and `gritcad-engine perf` times your own.
+
+## 3. Blocks and layouts
+
+**What it does.** Blocks with attributes and the Block Editor, dynamic blocks, in-place editing of blocks and references, external references with relative paths, nesting and clipping, and paper-space layouts with viewports that carry their own scale and layer overrides.
+
+**How to start.** Make a block from selected objects with `block`, place it with `insert`. For a layout, use `layout`, then `mview` to cut a viewport.
+
+**Main commands.**
+
+- Blocks: `block`, `insert`, `base`, `blockreplace`, `burst`, `blockspalette`, `bedit`, `bsave`, `bsaveas`, `bclose`, `refedit`, `refset`, `refclose`, `purge`, `wblock`.
+- Attributes: `attdef`, `attedit`, `attdisp`, `attsync`, `battman`, `dataextraction`.
+- External references: `xattach`, `xref`, `xbind`, `xopen`, `xclip`.
+- Image and PDF underlays: `imageattach` (PNG or JPEG) and `pdfattach` (one page of a PDF) place a file by insertion point, scale and rotation; `imageclip` and `pdfclip` clip to a rectangle or polygon or turn clipping on and off; `imageadjust` and `pdfadjust` set the fade; `IMAGEFRAME` and `PDFFRAME` show the frame (0 hidden, 1 shown and plotted, 2 shown and not plotted). At scale 1 an image is its pixel size at its own resolution (96 dpi when the file names none) and a PDF page is its printed size, both in the drawing's units. They are drawn beneath the drawing's lines, plot to PDF, SVG and PNG, and are kept through DXF as IMAGE and PDFUNDERLAY with their clip, fade and frame.
+- Layouts: `layout`, `pagesetup`, `mspace`, `pspace`, `mview`, `vpclip`, `vplayer`, `vpmax`, `vpmin`.
+- Annotation scale: `scalelistedit`, `objectscale`, `annoreset`, `annoupdate`.
+
+**Limits.** External references resolve through relative paths first; a missing file is reported and drawn as a placeholder, never silently dropped. An underlay whose file is missing keeps its frame and draws no picture. Underlays take PNG, JPEG and PDF; TIFF, BMP, DWF and DGN are not read, nor interlaced PNG files in plots. Contrast and brightness from another program are not applied and are set back to the defaults when saved (the open notes say so). A PDF page is shown and plotted as a picture made at plot resolution (about 300 dpi), not as lines you can snap to.
+
+## 4. Plotting and interchange
+
+**What it does.** Plot to PDF (with layers and searchable text), PNG and SVG; read and write DXF from release 12 to 2018, read SVG, exchange STEP (AP203, AP214, AP242 with semantic product manufacturing information), IGES and 3DM through the kernel, and mesh formats STL, OBJ, PLY, 3MF and GLB. DWG goes through a converter you install yourself, or through the DWG tools when they are offered in Preferences.
+
+**How to start.** `plot` opens the plot flow; `export` and `import` handle other formats; `open` and `saveas` choose the format by extension.
+
+**Main commands.** `plot`, `exportpdf`, `pngout`, `svgout`, `publish`, `preview`, `stylesmanager`, `plotstyle`, `plottermanager`, `export`, `import`, `open`, `saveas`, `info3dm`, `pmidim`, `pmitol`, `pmidatum`. Routes: `GET /api/interchange/formats`, `POST /api/interchange/inspect`, `POST /api/docs/{doc_id}/interchange/export`, `POST /api/docs/{doc_id}/plot`.
+
+**Limits.**
+
+- 3DM: curves are kept exactly. A solid or surface body is written as one polysurface with its faces trimmed and joined, so a closed solid stays closed; surfaces are written in NURBS form, and planes, cylinders, cones, spheres and tori are recognised again when a 3DM file is opened. A body made of several separate parts is written as one polysurface per part. If a body cannot be written joined, its faces are written as separate surfaces with their trim curves and a warning that says why; use STEP for that body. This needs the 3D kernel released with 0.30.0; an older kernel writes trimmed faces as surfaces plus trim curves, with a warning.
+- Mesh formats that carry no unit (STL, OBJ) produce a warning on every import and export.
+- Sheet sets: there is no sheet set manager. `publish` is the replacement: it plots layouts of the current drawing and, with `sheets` entries that name a `file`, layouts of other drawings (GritCAD, DXF or DWG files) into one PDF, in the order listed, each sheet with its own page setup or paper. Sheet numbering, sheet lists and title-block fields shared across drawings are not managed. An agent may name only files in its granted folders.
+- DWG needs a converter. Either turn DWG on and point GritCAD at a converter you installed (the ODA File Converter reads and writes every DWG version from 2000 to 2018), or install the DWG tools from Preferences when they are offered there (GNU LibreDWG, a separate GPL program GritCAD downloads and checks file by file). With the DWG tools GritCAD opens DWG files of every version and saves DWG in the 2000 format only; objects LibreDWG skips are listed in the import notes, and a drawing LibreDWG cannot convert stops the save with its message, so save it as DXF instead. Without either, DWG files are refused with a message (`GET /api/interchange/dwg`).
+- A STEP file that carries something GritCAD cannot represent is read with a report of what was dropped.
+
+## 5. Automation: LISP, scripts, macros, plugins, CLI, MCP
+
+**What it does.** Five ways to drive the engine without clicking, plus an agent protocol.
+
+- **LISP**: a dialect with 175 core functions and 14 special forms. Load with `appload`, open the console with `lispconsole`, run with `lisp`. ActiveX object access adds 193 `vla-` functions, 52 `vlax-` functions (properties, methods, variants, safe arrays and the `vlax-curve-` set) and the `vlax-for` form, so routines that start from `vlax-get-acad-object` and `vla-get-ActiveDocument` run unchanged. The objects are the application, the drawing, model and paper space, the layer, linetype, text style, dimension style, block and layout collections, the utility object, attribute references and these entities: line, circle, arc, ellipse, point, lightweight and 3D polyline, spline, ray, xline, text, mtext, attribute definition and block reference (other entities answer the common properties). Not available: other ActiveX programs (`vlax-create-object` says so), reactors (`vlr-`), `vlax-ldata-`, adding to a block definition (use `entmake` with BLOCK and ENDBLK), Save and SaveAs from LISP, and setting `ActiveSpace`. StartUndoMark and EndUndoMark are accepted and do nothing. On ellipses and splines the start and end parameters are the real ones and the parameters in between run with length.
+- **Scripts**: lists of commands as text. `script`, `rscript`, `delay`, `resume`.
+- **Macros**: record what you do (`macrorecord`, `macrostop`, `macrosave`, `macroplay`, `macrorecorder` panel). Python macros run in a separate process with a scrubbed environment, a time limit, resource limits, and a guard on files, network, subprocesses and native code. The macro talks to GritCAD through a private pipe, not the network, so without the network grant it cannot open any connection, not even to GritCAD on this computer. The system also fences the macro process in: on macOS a sandbox lets it read and write only its own folder and the folders you granted, with no network and no other programs unless granted; on Linux the same with Landlock and a system call filter where the system has them; on Windows a job object limits memory, processor time, other programs and the desktop. The result of a run says which of these were in force. Each macro's trust is bound to the hash of its source; edit it and trust is gone.
+- **Plugins**: a folder with `plugin.json` listing a hash per file, found through `gritcad.plugins` entry points or the data folder. Nothing is imported at discovery; `pluginenable` stores the manifest hash, and a plugin that changed since is not loaded. `plugins` lists them.
+- **The CLI**: `gritcad-engine info`, `convert`, `run`, `commands`, `mcp`, `perf`, `sample`, `plugin seal`, `plugin list`, `macro list`, `graph run`, `graph io`, `graph optimize`. Exit codes: 0 success, 1 a command failed, 2 usage error (graph runs add 3 missing node type, 4 timeout, 5 cancelled).
+- **MCP**: `./GritCAD mcp` serves the engine over standard input and output; an HTTP endpoint `POST /mcp` sits behind the session token. By default it lists the fixed `gritcad_*` tools and the `cmd_*` tools for the common drafting commands; every other command runs through `gritcad_execute`, and `--tools all` lists one `cmd_*` tool per command. `gritcad_status` reports whether the kernel and the mesher are installed and which folders an agent may use; a study or a toolpath run is started with `gritcad_sim_start` or `gritcad_cam_start` and followed with `gritcad_job_status`. `GET /api/automation/status` returns the exact lines to register it with your agent.
+
+**How to start.** Open the Automation panels from the Window menu, or run `./GritCAD mcp` and register it with your agent with the line the status route gives.
+
+**The trust model in one paragraph.** The window is the highest trust class: you are there, typing. Macros and MCP agents are lower. Commands and routes that read or write files, start processes or change settings are classified: some are barred outright for macros and agents (settings, material libraries, plugin enabling, vault creation and lifecycle, converter paths), some are allowed only inside folders you granted. A typed prompt that wants a file says the word file. Details are on the wiki page Automation-and-Agents.
+
+**Limits.** The Windows job-object guard for macros is written and not run, and on Windows files and the network are checked only inside the macro process. On Linux without Landlock the macro runs as a separate process with the in-process checks only. Agent callers get lower size caps than the window on every computing job. A macro cannot enable a plugin; an agent cannot either.
+
+## 6. Parts
+
+**What it does.** Parametric solid parts on the OpenCascade kernel: a feature tree with rollback, suppress and rebuild; 24 feature types besides sketches, among them modelled threads, thicken and delete face; references that survive upstream edits; multibody parts; reference geometry; configurations; design tables; materials; mass properties.
+
+**How to start.** `partworkspace` enters the part workspace, `partsketch` starts a sketch on a plane or face, `partsketchdone` finishes it, then a feature command.
+
+**Main commands.** `featextrude`, `featcut`, `featrevolve`, `featrevolvecut`, `featadd`, `features`, `featedit`, `featdelete`, `featsuppress`, `featunsuppress`, `featrollback`, `featrebuild`, `featforcerebuild`, `combine`, `splitbody`, `movecopybody`, `refgeo`, `config`, `designtable`, `material`, `materiallib`, `bodymass`, `massprop`; primitives `box`, `cylinder`, `sphere`, `cone`, `torus`, `extrude`; edge work `filletedge`, `chamferedge`, `blendedge`; booleans `boolop`, `boolcheck`.
+
+**Limits.** Needs the kernel worker. The materials that ship have cited values; where no cited value exists the table is empty and yours to fill. A failed feature is marked with its reason and later features wait; it never silently changes the model. Each side of a sketch polyline keeps its own identity through edits: move, add or remove vertices in an early sketch and fillets, chamfers and sketches on the other sides stay where they were. A reference to a side or corner you removed fails with its name rather than jumping to a neighbour; when a corner's name changed because you split a side, the reference is found again by shape and the feature shows a warning. Holes have their own router (`/api/holes`); the standard sizes they offer are described under Toolbox, and any size can be typed. Thread cuts a real ISO 60 degree thread into a cylindrical face or adds one onto it, outside a shaft or inside a hole; with no size picked, the size and pitch come from the hole table row that matches the face, or from the tapped hole that made it, and a typed pitch overrides both. Thicken turns faces of the part, or sheet bodies, into solid on one side, the other or both, added to or cut from the body. Delete Face removes faces and heals the gap by extending the neighbours, or fills it with a patch; when the neighbours cannot meet, the feature fails and says so. These three need the 3D kernel released with them; an older kernel says so when they rebuild.
+
+## 7. Sheet metal
+
+**What it does.** A rule (thickness, inside radius, bend method: K-factor, allowance, deduction or your own table), base, edge and miter flanges, hems (closed, open, teardrop, rolled), jogs, sketched bends, reliefs, conversion of a constant-thickness solid, flat patterns with bend lines and notes, and a flat DXF for cutting or bending.
+
+**How to start.** `smrule` to see or set the rule, then `smbaseflange` from a sketch.
+
+**Main commands.** `smbaseflange`, `smedgeflange`, `smmiterflange`, `smhem`, `smjog`, `smsketchbend`, `smbendrelief`, `smcornerrelief`, `smconvert`, `smrule`, `smtable`, `smcheck`, `smbends`, `flatpattern`, `flatexport`.
+
+**Limits.** Bend tables are yours; no standard table ships. Conversion finds bends in constant-thickness bodies only. Flat-pattern accuracy depends on the bend data you give; GritCAD does not claim it matches a particular press brake.
+
+## 8. Surfaces and forms
+
+**What it does.** NURBS curves (build, interpolate, fit, rebuild, blend to G3, match, offset, extend, project and pull onto surfaces, contours, isocurves), deformation of solids and surfaces (bend, flow along a curve or a surface, cage editing), surfaces (loft, sweep, network, patch, extrude, revolve, blend and match to G2, fillet, chamfer and variable fillet between surfaces, trim, untrim, shrink, split, join), analysis (zebra, curvature, draft, deviation, curvature comb, seam continuity measured to G3), a gumball, and subdivision forms with creases converted to closed solids.
+
+**How to start.** `crv` or `srfloft` for NURBS; `subdbox` for a form; `analysisramp` and `zebra` for analysis.
+
+**Main commands.**
+
+- Curves: `crv`, `crvinterp`, `crvfit`, `crvrebuild`, `crvdegree`, `crvblend`, `crvmatch`, `crvoffset`, `crvextend`, `crvcont`, `crvproject`, `crvpull`, `srfcontour`, `srfisocurve`.
+- Deform: `bend`, `flow`, `flowsrf`, `cage`, `cageedit`, `cageoff`.
+- Surfaces: `srfloft`, `srfsweep`, `srfnetwork`, `srfpatch`, `srfextrude`, `srfrevolve`, `srfplanar`, `srfedge`, `srfblend`, `srffillet`, `srfchamfer`, `srfvarfillet`, `srfmatch`, `srfextend`, `srfoffset`, `srfsplit`, `srftrim`, `srfuntrim`, `srfshrink`, `srfjoin`, `seamcheck`, `nakededges`, `surfreport`, `modeltol`.
+- Analysis: `zebra`, `curvatureanalysis`, `draftanalysis`, `deviation`, `curvaturecomb`, `analysisoff`, `analysisramp`.
+- Forms: `subdbox`, `subdcylinder`, `subdsphere`, `subdtorus`, `subdextrude`, `subdrevolve`, `subdinsertedge`, `subddivideface`, `subdcrease`, `subdbridge`, `subdfillhole`, `subdsymmetry`, `subddisplay`, `subdconvert`, `subdinfo`.
+- Gumball: `gumball`.
+
+Fillet, Chamfer and Variable Fillet between surfaces (`srffillet`, `srfchamfer`, `srfvarfillet`) work on two surfaces that share an edge or cross: select one face on each, give a radius, two distances, or radii at parameters from 0 to 1 along the fillet, and choose Join (trim both surfaces back and join everything), Trim (trim but keep three surfaces) or Surface (the fillet surface alone). The report lists the measured radius range, the tangency to both surfaces, the free edges and the stored tolerances; a joined result with no free edge becomes a closed solid.
+
+To reshape a surface by its control points, select it in the 3D view and choose Show Control Points; drag a point to move it in the plane of the view, or Shift-click several points and drag them together. The surface updates as you drag, each drag is one undo step (`srfpoints` does the same from the command line), and Escape hides the points. Turn on Show Zebra Stripes to watch the reflection stripes follow the surface while you drag. Control points work on single surfaces; a trimmed surface shows a rough edge while its points are shown.
+
+`srfuntrim` removes the trim of a surface face and gives back its whole underlying surface; choose Holes to remove only the inner loops, and keep the trim curves to leave the removed boundaries as curves. `srfshrink` cuts the underlying surface of a trimmed face down to just beyond its trim boundary; the face keeps its shape and area. On a polysurface, select the face first; the result is a new surface. A plane or an extrusion has no natural edge, so untrimming one gives the rectangle that bounds the face.
+
+`seamcheck` and the seam lines of a surface blend or match report a curvature rate gap: the largest difference along the seam in how fast the curvature changes as you cross it, in 1/mm2. A seam is G3 when it is G2 and that gap is within the tolerance shown. Surface blend builds to G2 at most, so its seams normally read G2 with a large rate gap; only the measurement goes to G3. Curve blend builds to G3.
+
+**Curves from surfaces.** Project onto Surface (`crvproject`) projects curves onto surfaces or solids along a direction you give with two points; Project Curves along View does the same along the 3D view direction. Pull onto Surface (`crvpull`) moves each curve point to its closest point on the surface, along the surface normal. Contour (`srfcontour`) cuts surfaces or solids with parallel planes from a base point, set by a spacing or a number of planes. Extract Isocurve (`srfisocurve`) gives the constant U or V curve, or both, through a picked point, or every isocurve at the surface knots, kept inside the trimmed face. Every result is a NURBS curve, and the command line reports the largest distance from the surface at its sample points against the model tolerance, and names any curve or plane that missed the object.
+
+**Deforming solids and surfaces.** Bend, Flow along Curve, Flow along Surface and Cage Edit (Modify > Deform) reshape whole solids and surfaces. Bend (`bend`) takes a spine from a start to an end and either a point the bent spine passes through or an angle with a side; with Limit, only the part along the spine bends and the rest follows rigidly. Flow along Curve (`flow`) carries objects lying along a base curve onto a target curve, keeping lengths or stretching them to the target's length. Flow along Surface (`flowsrf`) carries objects from a base surface, or a plane given by three corners, onto a target surface and keeps their distance from it. Cage (`cage`) wraps one object in a box of control points, 2 to 16 in each direction; Cage Edit (`cageedit`) moves cage points to a position or by a displacement and the object follows, and resetting the cage returns the original shape; Remove Cage (`cageoff`) keeps the shape and drops the cage. Every result is rebuilt as NURBS surfaces with the same faces, edges and trims, so a closed solid stays closed. Each command reports the largest and mean distance from the exact mapping at its sample points against the model tolerance; if a surface reaches the control point limit first, the report says how far off it is and a larger `max_points` refines it. A cage is saved with the file. The cage has no handles in the 3D view yet; its points are moved from the command line.
+
+**Limits.** Conversion of a form to a solid reports continuity and fails with a reason if the cage cannot close. Blends reach their stated continuity only within the model tolerance (`modeltol`); the badge on a seam says what was measured. Surface fillets, and the other surface operations added from 0.29.0, need the 3D kernel released with them; an older kernel says so. A face trimmed across the seam of a periodic surface must be split at the seam before it can be deformed, and a deformation is not checked for self-intersection beyond the bend radius guard.
+
+## 9. Meshes and plastic parts
+
+**What it does.** A mesh workspace (repair, self-intersection marks, reduce, remesh, plane sections, booleans, mesh to solid with flat and cylinder face merging) and plastic part rules (wall thickness, bosses, ribs, snap hooks, lips, grooves) with checks.
+
+**How to start.** `meshfromsolid` makes a mesh; `meshrepair` and `meshreport` follow. For plastic, `plasticrule` then `wallthickness`.
+
+**Main commands.** `meshfromsolid`, `meshweld`, `meshunify`, `meshfill`, `meshnaked`, `meshreport`, `meshrepair`, `meshselfx`, `meshreduce`, `meshremesh`, `meshsection`, `meshboolean`, `meshtobrep`; `plasticrule`, `plasticboss`, `plasticrib`, `snaphook`, `plasticlip`, `plasticgroove`, `plasticcheck`, `wallthickness`.
+
+**Limits.** Every mesh job has size caps checked before it starts, with lower caps for macros and agents; each has progress and Cancel. Mesh to solid on a noisy scan can produce many faces; the report says how many. Every plastic rule value names its source; where none is cited you enter your own.
+
+## 10. Assemblies
+
+**What it does.** Components that reference part files by safe relative paths, mates (18 kinds, among them symmetric, width, path, slot and cam) with degree-of-freedom counts and conflict explanations, patterns, configurations, exploded views, interference checks and a bill of materials.
+
+**How to start.** `asminsert` to place a component, `mate` to constrain it.
+
+**Main commands.** `asminsert`, `asmremove`, `asmmove`, `asmflags`, `asmreload`, `asmreplace`, `asmfind`, `asmrebase`, `asmembed`, `asmpattern`, `asmconfig`, `asmbom`, `asmsearch`, `asmrefresh`, `mate`, `mateedit`, `matedelete`, `matesolve`, `matestatus`, `matedrag`, `explodeview`, `interfere`, `interferesweep`, `matesettings`, `asmresolve`, `asmlightweight`. The file contract is in `docs/ASSEMBLY_SCHEMA.md`.
+
+Lightweight components: when you open an assembly, each part is drawn from the display copy the assembly keeps instead of being loaded from its file, so a large assembly opens in a moment; such rows carry the badge "lightweight" in the Assembly panel. The solid loads by itself as soon as a command needs it (a mate on a face, an interference check, an export, a drawing view). Load it yourself with the load button on the row, Resolve all or `asmresolve`, and go back with `asmlightweight`. A part whose file changed after its copy was stored opens in full and its status says so. `asmsearch` with `lightweight` false turns lightweight opening off.
+
+**Limits.** Interference checks grow with the number of pairs and are capped; a large assembly is checked in sweeps. Lightweight opening needs the display copies, so an assembly saved with them turned off (`asmsearch` embed cache) opens in full; resolving every component of a large assembly takes as long as opening it in full did. A component file outside the granted or document folders is refused.
+
+## 11. Joints and motion
+
+**What it does.** Joints (rigid, revolute, slider, cylindrical, pin-slot, planar, ball) with limits and drives, as-built joints, joint links, motion studies on a timeline with plots, contact sets that stop motion, and dynamics with gravity and contacts through MuJoCo in a job you can cancel.
+
+**How to start.** `joint`, then `motionstudy`.
+
+**Main commands.** `joint`, `jointedit`, `jointdelete`, `jointdrive`, `jointlink`, `jointlinkdelete`, `motionstudy`, `contactset`, `dynamics`, `motionsettings`. Routes: `GET /api/docs/{doc_id}/motion`, `POST /api/docs/{doc_id}/motion/dynamics/run`.
+
+**Limits.** Dynamics is unavailable on Intel Macs. Results are only as good as the masses and contact settings you give; GritCAD checks the cases it ships with against analytic results and says no more.
+
+## 12. Drawings
+
+**What it does.** Drawing views from 3D in first or third angle: base, projected, auxiliary, section, detail, broken and cropped views that update with the model; dimensions that follow the model; tolerance frames, datums, balloons, bills of materials, hole tables, revision tables, title blocks, center marks and section hatching.
+
+**How to start.** On a layout, `viewbase`, then `viewprojected`.
+
+**Main commands.** `viewbase`, `viewprojected`, `viewaux`, `viewsection`, `viewdetail`, `viewbroken`, `viewcrop`, `viewupdate`, `viewedit`, `viewdelete`, `viewprojection`, `viewdim`, `modelitems`, `gdtframe`, `gdtedit`, `datumsym`, `balloon`, `autoballoon`, `bomtable`, `bomupdate`, `bomexport`, `holetable`, `holetableupdate`, `revtable`, `revadd`, `revedit`, `revremove`, `titleblock`, `docprops`, `centermarks`, `sectionhatch`, `finishmark`.
+
+A hole table lists the holes seen end-on in one view: a tag per hole (one letter per size, numbered), its X and Y from the lower-left corner of the view's part (or from a view point you name) and its size, "⌀6.00 THRU", "⌀6.00 x 8.00 DEEP", a counterbore after it, or the thread ("M6x1 THRU") for a tapped hole of a Hole feature. The tags are placed beside the holes. When the part changes, the table and its tags follow with the view. A revision table lists the drawing's revisions; Add Revision takes the next letter (A to Z without I and O), today's date unless you give one, and updates every revision table and the REV field of the title blocks. A dimension placed on view geometry, by `viewdim` or by snapping to a view's corners and edges, stays on that geometry when the part changes.
+
+**Limits.** Views come from hidden line removal, not a rendering of the model; very dense models take a while and show a progress bar. Standards frames are drawn from geometry rules you can inspect; no standard's text is reproduced. A hole table finds cylindrical holes only: a countersink cone or a hole seen at an angle is not listed, and a hole in an assembly view or in a view of another file shows its diameter rather than its thread.
+
+## 13. The graph
+
+**What it does.** A node editor for building geometry from wired nodes, with data trees and matching, about 185 nodes, preview in the 3D view, bake into the drawing in one undoable step, loops, an optimizer, `.graph` files, node plugins, and headless runs.
+
+**How to start.** `graph` opens the editor. From a terminal: `gritcad-engine graph run FILE.graph --out json`.
+
+**Main commands.** `graph`, `graphrun`, `graphimport`, `graphexport`, `graphbake`, and the CLI `graph run`, `graph io`, `graph optimize`. Formats: `docs/GRAPH_FORMAT.md`; writing nodes: `docs/NODE_SDK.md`.
+
+**Limits.** Runs have a time budget and node-count caps; the optimizer runs in a cancellable job and takes a budget. A graph that uses a node type you lack opens with placeholders rather than failing.
+
+## 14. The vault
+
+**What it does.** A local, content-addressed store for your files: versions, branches, tags, diffs, merges that list every conflict with both values, check-in and check-out with locks, lifecycle states and revisions, where-used, comments pinned to the model, verify and garbage collection.
+
+**How to start.** `vaultcreate`, then `vaultcheckin` on a document.
+
+**Main commands.** `vaultcreate`, `vaultcheckin`, `vaultcheckout`, `vaultundo`, `vaultlog`, `vaultbranch`, `vaulttag`, `vaultdiff`, `vaultmerge`, `vaultlock`, `vaultstate`, `vaultrevise`, `vaultwhereused`, `vaultcomment`, `vaultpin`, `vaultverify`, `vaultgc`. Routes under `/api/vault`.
+
+**Limits.** The vault is local; it is not a server and does not sync between machines. Macros and agents cannot create a vault, change lifecycle state, revise or collect garbage.
+
+## 15. Render and animation
+
+**What it does.** Path-traced rendering in the 3D view, appearances and environments that name their sources, decals, turntables, final images up to 4K in the window, a hidden window or a headless browser, storyboards from exploded steps, drives and camera moves, five technical illustration styles, and MP4 video export.
+
+**How to start.** Switch the 3D view to render mode, set quality, press render. Storyboards are made from the Animation panel.
+
+**Main commands.** Rendering and storyboards are driven from the interface and these routes: `GET /api/render/library`, `POST /api/docs/{doc_id}/renderjobs`, `GET /api/render/jobs/{job_id}`, `GET /api/docs/{doc_id}/storyboards`, `POST /api/docs/{doc_id}/storyboards/from-explode`.
+
+**Limits.** Render speed depends on your graphics hardware; no GPU timings are claimed. Environment images are downloaded on request and carry their licences. Video export uses a muxing library under MPL-2.0 used unedited.
+
+## 16. Manufacture and print
+
+**What it does.** Setups with stock and work coordinates, a tool library of your own, feeds and speeds, 2D and 3D milling, 3+2 and simultaneous 5-axis with stock removal simulation and collision checks, turning, probing, laser, plasma, waterjet and router cutting with nesting, NC output for LinuxCNC and grbl, and GritCAD's own slicer with supports, orientation study, plate arrangement and a layer preview.
+
+**How to start.** `camsetup`, `camtool`, `camop`, then `camgenerate`. For printing, `arrangeplate`, `slice`.
+
+**Main commands.** `camsetup`, `camtool`, `camop`, `camdelete`, `camgenerate`, `camtime`, `camexport`, `camprocess`, `camnest`, `camnestexport`, `camturnprofile`, `camprobe`, `cammachine`, `slice`, `orientstudy`, `arrangeplate`, `additiveexport`.
+
+**Limits.** Posts are for LinuxCNC and grbl only; write your own template for another controller. G-code is a program for a machine that can hurt you: simulate it, and check the output on your own machine before cutting. Cycle times are estimates. Metal printing gets orientation, block supports and warnings, not a build simulation. The slicer outputs Marlin G-code.
+
+## 17. Simulation
+
+**What it does.** Studies on parts and assemblies: materials that cite their sources, loads, fixtures, contacts and mesh controls, meshed by a separate Netgen-based mesher program, then linear static, modal, thermal, thermal stress and linear buckling on second-order elements, and first versions of nonlinear statics, contact, events, fatigue and laminates. Results as contour plots, deformed shapes, animation, probes, sections and reports. Flow: laminar duct flow on GritCAD's own solver, electronics cooling and injection fill estimates, with an optional link to a flow solver you install yourself.
+
+**How to start.** `simmaterial`, `simload`, `simfixture`, then `simstudy`, `simrun`. The mesher is a separate download, like the kernel: when the Studies panel says the mesher is not installed, press Install mesher there. The app fetches it from gritstudio-binaries, checks every file against the record it ships and installs it; nothing is installed if a file differs.
+
+**Main commands.** `simmaterial`, `simload`, `simfixture`, `simcontact`, `simcontrol`, `simstudy`, `simrun`, `simreport`, `simprobe`, `toporun`, `topoapply`, `toposhape`. Routes: `POST /api/docs/{doc_id}/sim/studies/{sid}/mesh`, `.../run`, `GET /api/flow`.
+
+**Limits.** Memory is checked before a solve and the job is refused with a message if it would not fit. The nonlinear, contact, event, fatigue and laminate solvers are first versions, each checked against one published or analytic case. Injection fill, pack and warp are estimates. Without the mesher installed, meshing is unavailable. Flow with the optional solver is off until you set its path.
+
+## 18. Generative design
+
+**What it does.** From a study with preserved and obstacle regions, loads, a safety factor target and manufacturing methods (3D printing, milling, cutting, casting), it runs several searches and gives outcomes with mass and safety factor, which you can apply as mesh or solid bodies.
+
+**How to start.** Make a study of type generative (`simstudy`), then `genrun`; apply a chosen outcome with `genapply`.
+
+**Main commands.** `genrun`, `genapply`. Routes: `GET /api/docs/{doc_id}/gen/limits`, `POST /api/docs/{doc_id}/gen/studies/{sid}/run`, `GET /api/docs/{doc_id}/gen/studies/{sid}/outcomes`.
+
+**Limits.** It works on a voxel grid with a size cap (read `gen/limits`); the shapes are smoothed, not exact. A stress check keeps the outcome under your limit on the grid; it is not a certification. Manufacturing filters are simple (an overhang angle, a draw direction, a tool reach) and do not replace your own review.
+
+## 19. Electronics
+
+**What it does.** Schematic capture with symbols generated from pin counts and names, hierarchical sheets, buses and electrical rule checks; boards with layers, footprints from GritCAD's own land pattern generator, tracks, vias, copper pours with thermal reliefs, design rule checks with fabricator profiles that name their sources, and a two-layer autorouter. Outputs: Gerber X2, Excellon drill, IDF, a 3D board for assemblies, and an outline kept in step with an enclosure part.
+
+**How to start.** `POST /api/docs/{doc_id}/ecad/init` creates the electronics records; the Electronics workspace drives it. Checks: `ecaderc`, `pcbdrc`. Outputs: `gerberexport`, `drillexport`, `idfexport`, `boardstep`, `ecadsync`, `ecadpush`.
+
+**Limits.** The autorouter handles two layers and gives up on what it cannot route, listing the unrouted nets. Design rule profiles are examples with named sources; check your fabricator's own numbers. Exchange with an open electronics suite is on request and needs your own install for anything beyond writing files. Macros are refused on every export.
+
+## 20. Routing: harnesses, tubes and schematics
+
+**What it does.** Harnesses routed through clips with bend radius checks and flattened to a formboard drawing with wire lists and from-to tables; tube and pipe runs with bend tables for benders, generated fittings and cut lists; electrical schematics numbered and matched to harness wires.
+
+**How to start.** `pipespec` then `piperoute`; `harness`; `schemdevice` and `schemwire`.
+
+**Main commands.** `harness`, `harnessexport`, `pipespec`, `piperoute`, `pipecutlist`, `pipebender`, `pipefitting`, `pipeexport`, `schemdevice`, `schemwire`, `schemnumber`, `schemdraw`, `schemwirelist`, `schemexport`.
+
+**Limits.** Tube specs and bend tables are examples you edit; they are not any maker's data. Springback is a number you give.
+
+## 21. Weldments and molds
+
+**What it does.** Weldments: frames of structural members along sketch lines, joints with miters or butts, gussets, end caps, and a cut list with lengths and angles, placed as a drawing table. Molds: draft and undercut analysis, a parting line, a mold block, cavity and core with shrink.
+
+**How to start.** `weldframe`, `weldmember`; `moldsettings`, `moldsplit`.
+
+**Main commands.** `weldframe`, `weldmember`, `weldjoint`, `weldgusset`, `weldendcap`, `weldcutlist`, `weldcuttable`, `weldcutupdate`; `moldsettings`, `molddraft`, `moldparting`, `moldblock`, `moldsplit`, `moldclear`.
+
+**Limits.** Profiles are generated from the dimensions you enter; no standard profile table ships. Mold work is geometry only: no flow, cooling layout or ejector design, and a part with deep undercuts is reported, not solved.
+
+## 22. Toolbox
+
+**What it does.** Twelve generators of common hardware (screws, nuts, washers and similar) from the sizes you give, saved as part files and inserted with mates; a library file and a CSV importer for your own size lists.
+
+**How to start.** `toolboxinsert` or `toolboximport`.
+
+**Main commands.** `toolboxinsert`, `toolboximport`. Routes: `GET /api/toolbox/kinds`, `POST /api/toolbox/part`, `GET /api/toolbox/library`.
+
+**Limits.** Hex nuts (ISO 4032, M1.6 to M64) and socket head cap screws (ISO 4762, M14 to M64 only) can take a Standard size; each row names the published standard it was read from and how well it could be read. Everything else is entered by you or imported from your own CSV (2 MB and 5000 row caps; the path is checked against granted folders). A generated screw is a shape from those numbers, not a certified part.
+
+**Hole sizes.** The hole feature offers coarse thread sizes M1 to M64 with their pitch and tap drill, and clearance holes from M42 to M64, each with its source and its reading status (two sources agree, read twice, read once). A value that could not be read is empty and must be typed. Counterbore and countersink sizes do not ship: no free published source for them was found. The tables are written by `setup/hole_tables.py` from the readings it lists; `python3 setup/hole_tables.py --check` says whether the shipped files match it. Your own `hole-sizes.json` in the data folder adds or replaces rows.
+
+## 23. Inspection and costing
+
+**What it does.** Inspection: collect dimensions and tolerances into a numbered table, balloons, an inspection form and a report, import of measured values; model-based definition views that group product manufacturing information. Costing: a profile of your rates and prices, per-part cost estimates by process and batch, design-for-manufacture findings against thresholds you can edit, design checks, and an emissions estimate from factors you import.
+
+**How to start.** `inspection`, `inspectionexport`, `mbdview`. Costing is in the Costing panel; routes `GET /api/docs/{doc_id}/costing/estimate`, `.../costing/dfm`, `.../costing/sustainability`.
+
+**Limits.** No cost rates, material prices or emission factors ship; the profile is empty and yours to fill, and every number shown traces to a value you entered. DFM thresholds are starting examples with a source and a flag when only one source backs them. Macros may read costing but never write it.
+
+## 24. Limits that apply everywhere
+
+- Every file path is validated; outputs get their extension forced. Every route needs the session token.
+- Every job that computes has caps checked before it starts, and Cancel where it runs long.
+- Where data would need a standards table, GritCAD ships a formula or an empty table you fill, never a copy of a table.
+- Numbers from first-version solvers and estimates are labelled in the interface. Treat them as guidance; verify what matters by your own means.

@@ -105,7 +105,7 @@ GritCut ships an MCP server with 48 workflow tools; the interface, the JSON-RPC 
 
 ## Extensions
 
-GritCut loads extensions under the Form Extension Contract (API 1): install them with Grit Studio, or make one with GritPlugins and run it from its folder. They appear in the Extensions menu and the Extensions tab, run in a sandboxed frame, ask before they touch the project, and change it only through GritCut's own commands, one undo step per change. The API is in [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md); agents reach them with `gritcut_extensions_list` and `gritcut_extension_command`, which go through the engine's HTTP RPC to the open window.
+GritCut loads extensions under the Grit Extension Contract (API 1): install them with Grit Studio, or make one with GritPlugins and run it from its folder. They appear in the Extensions menu and the Extensions tab, run in a sandboxed frame, ask before they touch the project, and change it only through GritCut's own commands, one undo step per change. The API is in [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md); agents reach them with `gritcut_extensions_list` and `gritcut_extension_command`, which go through the engine's HTTP RPC to the open window.
 
 ## Under the hood
 

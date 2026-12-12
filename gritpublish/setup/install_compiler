@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fp_rust_env
+command -v cargo >/dev/null 2>&1 || fp_die "cargo is missing. Install Rust from https://rustup.rs and run ./setup/install_compiler again"
+src="$GRITPUBLISH_ROOT/vendor/gritsite-native"
+[ -f "$src/Cargo.toml" ] || fp_die "vendor/gritsite-native is missing"
+py="$(fp_python)" || fp_die "Python 3.12 or newer is missing, which the vendored crates check needs"
+"$py" "$GRITPUBLISH_ROOT/setup/vendor_check.py" --check || fp_die "the vendored crates are out of step (see above); nothing was built"
+ext=""
+[ "$(fp_os)" = windows ] && ext=".exe"
+fp_say "building gritsite-core (the first build takes a few minutes)"
+(cd "$src" && cargo build --release --locked -p gritsite-core)
+mkdir -p "$GRITPUBLISH_ROOT/backend/bin"
+cp "$src/target/release/gritsite-core$ext" "$GRITPUBLISH_ROOT/backend/bin/gritsite-core$ext"
+chmod +x "$GRITPUBLISH_ROOT/backend/bin/gritsite-core$ext"
+fp_say "gritsite-core ready: backend/bin/gritsite-core$ext"

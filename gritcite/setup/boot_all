@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITCITE_ROOT"
+ui_port="${GRITCITE_UI_PORT:-5330}"
+engine_port="${GRITCITE_ENGINE_PORT:-8330}"
+address="http://localhost:${ui_port}"
+launch_code=""
+if [ -z "${GRITCITE_DESKTOP:-}" ] && [ -t 1 ] && [ -t 2 ]; then
+  launch_code="$(fc_launch_code)"
+  address="${address}/#launch=${launch_code}"
+fi
+unset GRITCITE_LAUNCH_CODE
+pids=()
+( cd backend && GRITCITE_LAUNCH_CODE="${launch_code}" exec ./boot_backend ) &
+pids+=($!)
+( cd frontend && exec ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fc_say "engine http://127.0.0.1:${engine_port}"
+if [ -z "${GRITCITE_DESKTOP:-}" ]; then
+  fc_say "open the window at: ${address}"
+else
+  fc_say "window http://localhost:${ui_port}"
+fi
+wait

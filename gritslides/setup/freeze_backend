@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fd_venv
+python -c "import PyInstaller" 2>/dev/null || fd_die "PyInstaller missing, run ./gritslides install-desktop"
+triple="$(fd_target_triple)" || fd_die "rustc not found; install Rust or set GRITSLIDES_TARGET"
+[ -f "$GRITSLIDES_ROOT/frontend/dist/index.html" ] || "$GRITSLIDES_ROOT/setup/build_frontend"
+cd "$GRITSLIDES_ROOT/backend"
+sep=":"
+[ "$(fd_os)" = windows ] && sep=";"
+ext="$(fd_exe)"
+extra=()
+if [ -d "$GRITSLIDES_ROOT/backend/app/fonts" ]; then extra+=(--add-data "$GRITSLIDES_ROOT/backend/app/fonts${sep}fonts"); fi
+if [ "$(fd_os)" = windows ] && [ "${GRITSLIDES_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean --onefile --name gritslides-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$GRITSLIDES_ROOT/frontend/dist${sep}frontend_dist" \
+  --add-data "$GRITSLIDES_ROOT/addins${sep}addins" \
+  --add-data "$GRITSLIDES_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-submodules app --collect-submodules uvicorn \
+  --collect-all pptx --collect-all pdfplumber --hidden-import pypdfium2 \
+  --collect-all latex2mathml --collect-submodules keyring --collect-all onnxruntime --add-data "$GRITSLIDES_ROOT/backend/app/services/odp/presets.json${sep}app/services/odp" \
+  "${extra[@]}" \
+  "$GRITSLIDES_ROOT/backend/gritslides_engine.py"
+mkdir -p "$GRITSLIDES_ROOT/src-tauri/binaries"
+out="$GRITSLIDES_ROOT/src-tauri/binaries/gritslides-engine-${triple}${ext}"
+cp "dist-engine/gritslides-engine${ext}" "$out"
+"$out" --selfcheck
+fd_say "sidecar ready: $out"

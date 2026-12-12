@@ -1,0 +1,12 @@
+---
+description: GritDepth's rules for any agent working in this repository or driving the running app
+alwaysApply: true
+---
+
+# GritDepth
+
+Read `AGENTS.md` and `CLAUDE.md` at the root before the first change; their laws hold for every agent, whichever program it runs in.
+
+- Changing the code: the `gritdepth-harness` skill in `.agents/skills/gritdepth-harness/SKILL.md` says how the repository is built, booted and checked.
+- Using the running app: the `gritdepth` MCP server in `.cursor/mcp.json` starts `./gritdepth mcp`, which reaches the open window. The `gritdepth-driving` skill in `.agents/skills/gritdepth-driving/SKILL.md` says how to use its tools, and `gritdepth-blender` in `.agents/skills/gritdepth-blender/SKILL.md` covers Blender and GritSculpt. The person answers in the window before any change is made, and every time for downloads and sends to other apps.
+- `./gritdepth agents check` must pass after any change to the skills, the MCP configuration files or the command catalogue.

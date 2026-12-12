@@ -1,0 +1,165 @@
+#!/bin/sh
+# Builds the gritaudio macOS desktop app: the Tauri shell (src-tauri) over the gritaudio engine frozen with PyInstaller.
+# Run it ON macOS from the repo root: ./build_macos_app
+set -e
+
+say() { printf '\n== %s ==\n' "$1"; }
+
+say "Checking prerequisites"
+command -v python3 >/dev/null || { echo "python3 is required (https://python.org)"; exit 1; }
+command -v npm >/dev/null || { echo "npm is required (https://nodejs.org)"; exit 1; }
+command -v cargo >/dev/null || { echo "Rust is required: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"; exit 1; }
+xcode-select -p >/dev/null 2>&1 || { echo "Xcode command line tools are required: xcode-select --install"; exit 1; }
+# the Tauri CLI at the version of the tauri crate in src-tauri/Cargo.lock (2.12.1); installed only when it is missing or
+# another version, so a runner whose cargo bin folder is cached does not compile it again on every build
+TAURI_CLI_VERSION=2.12.1
+case "$(cargo tauri --version 2>/dev/null)" in
+  "tauri-cli $TAURI_CLI_VERSION") ;;
+  *) say "Installing tauri-cli $TAURI_CLI_VERSION"; cargo install tauri-cli --version "=$TAURI_CLI_VERSION" --locked --force ;;
+esac
+command -v ffmpeg >/dev/null || echo "Note: gritaudio reads and writes most formats through ffmpeg, which it finds on your PATH and never bundles: brew install ffmpeg"
+command -v rubberband >/dev/null || echo "Note: time-stretch and pitch features use the rubberband command on your PATH: brew install rubberband"
+# the native helpers build against Homebrew's libraries: libsndfile and portaudio (Nyquist, Vamp), lilv (LV2), found by
+# pkg-config; src-tauri/gather_macos_libs then copies them into the app, so the app itself needs no Homebrew
+command -v pkg-config >/dev/null || { echo "pkg-config is required to find the helpers' libraries: brew install pkgconf"; exit 1; }
+for lib in sndfile portaudio-2.0 lilv-0; do
+  pkg-config --exists "$lib" || { echo "The native helpers need $lib: brew install libsndfile portaudio lilv"; exit 1; }
+done
+
+say "Building the interface"
+cd frontend
+# the page's audio core (WebAssembly: playback, recording, the live instrument) is built and placed in public/core by
+# oc_install, which installs the packages too; every desktop build up to v1.92.0 skipped it, and the app answered
+# Record with "the audio core is missing (404)"
+./oc_install
+npm run build
+if [ ! -s dist/core/gritaudio_dsp.wasm ]; then
+  echo "The interface was built without its audio core (dist/core/gritaudio_dsp.wasm): stopping." >&2
+  exit 1
+fi
+echo "audio core: dist/core/gritaudio_dsp.wasm ($(wc -c < dist/core/gritaudio_dsp.wasm) bytes)"
+cd ..
+
+say "Building the engine (Python -> one binary)"
+cd backend
+python3 -m venv .venv-package
+. .venv-package/bin/activate
+pip install --upgrade pip >/dev/null
+pip install -r requirements_desktop.txt
+# python AND native: a --features flag replaces pyproject.toml's list, and with python alone every desktop build up to
+# v1.91.0 left out native audio output and MIDI input (the selfcheck below now fails without them)
+rm -rf wheels && maturin build --release -m ../native/gritaudio-dsp/Cargo.toml --features python,native -o wheels
+# --force-reinstall: at an unchanged version pip keeps the core already installed ("already installed with the same
+# version"), so a rebuilt core would not reach the app (the owner's v1.93.0 log)
+pip install --force-reinstall wheels/*.whl
+pyinstaller --clean --noconfirm --onefile --name gritaudio-engine \
+  --collect-all uvicorn --collect-all gritaudio_dsp --collect-all app --collect-all keyring \
+  --hidden-import app.main \
+  --add-data "../frontend/dist:frontend_dist" \
+  --add-data "../native/gritaudio-nyquist/runtime:nyquist_runtime" \
+  --add-data "../THIRD-PARTY-NOTICES.txt:." \
+  --add-data "app/headless.mjs:app" \
+  --add-data "app/services/ezaudio_files.json:app/services" \
+  --add-data "app/services/soulx_files.json:app/services" \
+  --add-data "app/services/cmudict:app/services/cmudict" \
+  --add-data "app/services/singers:app/services/singers" \
+  desktop_entry.py
+./dist/gritaudio-engine --selfcheck
+deactivate
+cd ..
+
+say "Placing the engine for this machine's target triple"
+TRIPLE=$(rustc -Vv | awk '/^host:/ {print $2}')
+mkdir -p src-tauri/binaries
+cp backend/dist/gritaudio-engine "src-tauri/binaries/gritaudio-engine-$TRIPLE"
+echo "sidecar: src-tauri/binaries/gritaudio-engine-$TRIPLE"
+# The plugin host runs beside the engine (one process per plugin job); the shell tells the engine where it is.
+cargo build --release --manifest-path native/gritaudio-host/Cargo.toml
+cp native/gritaudio-host/target/release/fwhost "src-tauri/binaries/fwhost-$TRIPLE"
+echo "sidecar: src-tauri/binaries/fwhost-$TRIPLE"
+# AU-28: Nyquist's runner (libnyquist, vendored); it builds against libsndfile and portaudio (brew install libsndfile
+# portaudio), which the app carries in Contents/Frameworks (below)
+native/gritaudio-nyquist/build_fwnyq
+cp native/gritaudio-nyquist/fwnyq "src-tauri/binaries/fwnyq-$TRIPLE"
+echo "sidecar: src-tauri/binaries/fwnyq-$TRIPLE"
+# AU-40: the Vamp host (the Vamp SDK's host library, vendored); plugins are found in ~/Library/Audio/Plug-Ins/Vamp and
+# /Library/Audio/Plug-Ins/Vamp, or VAMP_PATH
+native/gritaudio-vamp/build_fwvamp
+cp native/gritaudio-vamp/fwvamp "src-tauri/binaries/fwvamp-$TRIPLE"
+echo "sidecar: src-tauri/binaries/fwvamp-$TRIPLE"
+# AU-27: the LV2 host (lilv); plugins are found in ~/Library/Audio/Plug-Ins/LV2 and /Library/Audio/Plug-Ins/LV2, or LV2_PATH
+native/gritaudio-lv2/build_fwlv2
+cp native/gritaudio-lv2/fwlv2 "src-tauri/binaries/fwlv2-$TRIPLE"
+echo "sidecar: src-tauri/binaries/fwlv2-$TRIPLE"
+
+say "Placing the helpers' libraries in the app"
+# fwnyq, fwvamp and fwlv2 load libsndfile, portaudio, lilv and their own libraries from Homebrew; a signed app with the
+# hardened runtime may not load them from there, and users do not have Homebrew. Each one is copied to
+# src-tauri/Frameworks (Contents/Frameworks in the app, through bundle.macOS.frameworks below), the helpers and the copies
+# are pointed at @executable_path/../Frameworks and signed again, and nothing may be left loading from outside the app.
+src-tauri/gather_macos_libs src-tauri/binaries src-tauri/Frameworks "fwnyq-$TRIPLE" "fwvamp-$TRIPLE" "fwlv2-$TRIPLE"
+
+# the icons are committed in src-tauri/icons (regenerating them each build rewrote tracked files)
+
+# S18, signing: the Tauri build signs the app, its sidecars and the .dmg when APPLE_SIGNING_IDENTITY names a Developer
+# ID in this keychain (or APPLE_CERTIFICATE carries one, base64 .p12, with APPLE_CERTIFICATE_PASSWORD, as CI passes it),
+# and notarizes when APPLE_ID, APPLE_PASSWORD (an app-specific password) and APPLE_TEAM_ID are set too, or an App Store
+# Connect key (APPLE_API_ISSUER, APPLE_API_KEY, APPLE_API_KEY_PATH). Without them the bundle is unsigned, as before.
+SIGNED=0
+if [ -n "${APPLE_SIGNING_IDENTITY:-}" ] || [ -n "${APPLE_CERTIFICATE:-}" ]; then
+  SIGNED=1
+  echo "Signing as ${APPLE_SIGNING_IDENTITY:-the certificate in APPLE_CERTIFICATE}"
+  if [ -n "${APPLE_ID:-}${APPLE_API_ISSUER:-}" ]; then echo "and notarizing"; else echo "(not notarized: no APPLE_ID or APPLE_API_ISSUER)"; fi
+fi
+
+# formcompiler's Tauri settings (the updater, and the ad hoc seal when it has no Apple identity) arrive as
+# FORMCOMPILER_CONFIG_ARG, "--config FILE" or empty; the file path is kept whole, spaces and all
+CONFIG_FILE=""
+case "${FORMCOMPILER_CONFIG_ARG:-}" in
+  "") ;;
+  "--config "*) CONFIG_FILE=${FORMCOMPILER_CONFIG_ARG#--config } ;;
+  *) echo "FORMCOMPILER_CONFIG_ARG must be --config FILE, not: $FORMCOMPILER_CONFIG_ARG" >&2; exit 1 ;;
+esac
+# one --config for tauri build: formcompiler's file (if any) with bundle.macOS.frameworks, the libraries gathered above
+BUILD_CONFIG="$(pwd -P)/src-tauri/binaries/macos-build.conf.json"
+python3 -I - "$BUILD_CONFIG" "$CONFIG_FILE" src-tauri/Frameworks/*.dylib <<'PY'
+import json
+import os
+import sys
+
+out, base, libs = sys.argv[1], sys.argv[2], [os.path.abspath(p) for p in sys.argv[3:] if os.path.isfile(p)]
+config = {}
+if base:
+    with open(base, encoding="utf-8") as handle:
+        config = json.load(handle)
+macos = config.setdefault("bundle", {}).setdefault("macOS", {})
+macos["frameworks"] = list(macos.get("frameworks", [])) + sorted(libs)
+with open(out, "w", encoding="utf-8") as handle:
+    json.dump(config, handle, indent=2)
+print(f"tauri config: {out} ({len(libs)} libraries for Contents/Frameworks)")
+PY
+
+say "Building the app bundle (this compiles Rust; the first run takes a while)"
+cd src-tauri
+cargo tauri build --config "$BUILD_CONFIG"
+cd ..
+if [ -d src-tauri/target/release/bundle/macos/gritaudio.app/Contents/Frameworks ]; then
+  echo "frameworks: $(ls -1 src-tauri/target/release/bundle/macos/gritaudio.app/Contents/Frameworks | tr '\n' ' ')"
+fi
+
+say "Done"
+echo "App:  src-tauri/target/release/bundle/macos/gritaudio.app"
+echo "DMG:  src-tauri/target/release/bundle/dmg/"
+echo
+if [ "$SIGNED" = 1 ]; then
+  codesign --verify --deep --strict src-tauri/target/release/bundle/macos/gritaudio.app && echo "The bundle is signed (codesign --verify passes)."
+else
+  echo "The bundle is unsigned. First launch: right-click the app > Open,"
+  echo "or clear quarantine: xattr -dr com.apple.quarantine src-tauri/target/release/bundle/macos/gritaudio.app"
+fi
+echo
+echo "Your media, sessions and keys live in ~/Library/Application Support/io.grittech.gritaudio"
+echo "(put ELEVENLABS_API_KEY, FAL_KEY or ANTHROPIC_API_KEY in a .env file there)."
+echo
+echo "Intel Macs: run this same script on an Intel machine, or add the target"
+echo "(rustup target add x86_64-apple-darwin) and rebuild the engine there."

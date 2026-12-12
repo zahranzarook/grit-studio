@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritgen": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritgen",
+      "args": ["mcp"]
+    }
+  }
+}

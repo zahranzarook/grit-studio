@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITPHOTO_ROOT/frontend/dist/index.html" ] || "$GRITPHOTO_ROOT/setup/build_frontend"
+cv_venv
+cd "$GRITPHOTO_ROOT/backend"
+export GRITPHOTO_DIST="$GRITPHOTO_ROOT/frontend/dist"
+cv_say "serving http://127.0.0.1:${GRITPHOTO_PORT:-8190}"
+exec uvicorn app.main:app --host "${GRITPHOTO_HOST:-127.0.0.1}" --port "${GRITPHOTO_PORT:-8190}"

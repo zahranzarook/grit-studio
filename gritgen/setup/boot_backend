@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fc_venv_activate
+export GRITGEN_DEV="${GRITGEN_DEV:-1}"
+export GRITGEN_PORT="$GRITGEN_ENGINE_PORT"
+cd "$GRITGEN_ROOT/backend"
+exec python -m uvicorn "$GRITGEN_ASGI" --reload --reload-dir app --host 127.0.0.1 --port "$GRITGEN_ENGINE_PORT"

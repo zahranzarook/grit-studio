@@ -1,0 +1,12 @@
+{
+  "format_version": 2,
+  "id": "gritcad",
+  "version": "0.34.0",
+  "agents": {
+    "mcp": {
+      "available": true,
+      "binary": "gritcad-engine",
+      "args": ["mcp"]
+    }
+  }
+}

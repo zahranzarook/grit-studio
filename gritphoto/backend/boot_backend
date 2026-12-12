@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f venv/bin/activate ] || { echo "[gritphoto] backend venv missing, run ./gritphoto install" >&2; exit 1; }
+# shellcheck disable=SC1091
+source venv/bin/activate
+exec uvicorn app.main:app --reload --host "${GRITPHOTO_HOST:-127.0.0.1}" --port "${GRITPHOTO_PORT:-8190}"

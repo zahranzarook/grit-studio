@@ -1,0 +1,7 @@
+{
+  "Applications menu": "Anwendungsmenü",
+  "Add to the applications menu (AppImage)": "Zum Anwendungsmenü hinzufügen (AppImage)",
+  "Keeps GritPublish in your desktop's applications menu, pointing at this AppImage wherever you move it.": "Hält GritPublish im Anwendungsmenü deines Desktops und zeigt auf dieses AppImage, wohin du es auch verschiebst.",
+  "GritPublish was added to your applications menu. You can remove it now or turn this off at any time in Preferences.": "GritPublish wurde deinem Anwendungsmenü hinzugefügt. Du kannst es jetzt entfernen oder das jederzeit in den Einstellungen ausschalten.",
+  "The applications menu entry could not be changed.": "Der Eintrag im Anwendungsmenü konnte nicht geändert werden."
+}

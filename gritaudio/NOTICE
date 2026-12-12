@@ -1,0 +1,150 @@
+formwav
+Copyright 2026 NodeAgentc, Inc.
+https://github.com/nodemode-dev/formwav
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party components under their own licences:
+
+- formvis Studio Dark design language (the form family's shared look), from the
+  formai-design-lang pack v1.0.0 (formvis 1.53.9), Apache-2.0: copied unmodified,
+  frontend/src/styles/fonts.css, light-mode.css and scrollbars.css,
+  frontend/src/vendor/formvis/themes.ts, and the theme boot inlined verbatim in
+  frontend/index.html; frontend/src/styles/tokens.css is formvis's tokens.css with its
+  app block replaced by formwav's (the audio clip colours and the toast band). Since
+  v1.19.0; it replaced the NodeMode tokens, themes and boot listed below.
+- NodeMode design system: the DOM-stable helpers and an icon subset, taken from the
+  stylized-nodemode pack v1.0.0, which mirrors the NodeMode v7.1.0 frontend.
+  MIT licence. File copied unmodified: frontend/src/vendor/nodemode/dom-stable.ts
+  (its tokens.css and themes.ts were retired at v1.19.0). frontend/src/ui/icons.ts
+  carries twelve icons copied byte for byte from the NodeMode icon module, with a
+  formwav helper around them. The shell rules in frontend/src/styles/shell.css are
+  formwav's own.
+- formlit (the form family's photo app) v0.45.3, Apache-2.0: the agent, chat,
+  terminal, plus, close, refresh and send icons, copied byte for byte into
+  frontend/src/ui/icons-agent.ts, so Claude Code looks the same in both apps.
+  The vendored formvis and formcut icon sets had their sparkle icons removed
+  (the sparkle is banned in formwav).
+- Form Extension Contract kit, Apache-2.0, nodemode (API 1): copied unmodified,
+  frontend/src/vendor/formext/host-bridge.ts and
+  backend/app/services/formext_host.py.
+- The CMU Pronouncing Dictionary (cmudict.dict at commit 74790861 of
+  github.com/cmusphinx/cmudict), Copyright (C) 1993-2015 Carnegie Mellon University,
+  under its BSD-style licence, kept beside it unmodified in
+  backend/app/services/cmudict/LICENSE: the dictionary copied unmodified into
+  backend/app/services/cmudict/, read by backend/app/services/g2p.py for the
+  phonemes of sung lyrics. Shipped in the desktop app's engine, where that licence
+  file travels with it.
+- VocalSet: A Singing Voice Dataset, by Julia Wilkins, Prem Seetharaman, Alison Wahl
+  and Bryan Pardo (Northwestern University, 2018), version 1.2,
+  https://doi.org/10.5281/zenodo.1442513, licensed under the Creative Commons
+  Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/).
+  Two recordings, f1_scales_straight_a.wav and m1_scales_straight_a.wav, were
+  changed: trimmed to their first six seconds, resampled to 24 kHz mono 16-bit, and
+  given SoulX-Singer prompt metadata made by formwav (pitch, notes, phonemes); kept
+  as backend/app/services/singers/vocalset_f1 and vocalset_m1 (.wav, .json), the
+  stock singers of formwav's singing.
+- Inter and JetBrains Mono fonts, installed through @fontsource: SIL Open Font
+  License 1.1 for the fonts, MIT for the packaging. Bundled into the built interface.
+- The formwav logomark and favicons in assets/ and frontend/public/, dark and
+  light (the *-light-* files, from the form family's icon set), are the
+  project's own artwork.
+- libnyquist and XLISP (Nyquist 3.15 as vendored in the 2.4.2 libnyquist), by
+  Roger Dannenberg, Dominic Mazzoni and the Nyquist authors, under Nyquist's
+  BSD-style licence (native/formwav-nyquist/libnyquist/nyquist/license.txt): the
+  fwnyq helper and its runtime. The Vamp plug-in SDK 2.10, Copyright (c)
+  2005-2006 Chris Cannam and (c) 2006-2017 Queen Mary, University of London,
+  under its BSD-style licence (native/formwav-vamp/sdk/COPYING): the fwvamp
+  helper. lilv, serd, sord, sratom and zix (ISC) and portaudio (MIT).
+- libsndfile (LGPL-2.1-or-later), used by the three helpers as a separate shared
+  library: on Windows a DLL beside them that can be replaced, on macOS a shared
+  library in formwav.app/Contents/Frameworks (with portaudio, lilv and the
+  libraries they load) that can be replaced likewise, on Linux the copy the
+  system installs.
+- The Nyquist plug-ins are GPL-2.0 and are not part of formwav: the Nyquist list
+  offers to download the 30 of the 2.4.2 release from their publisher's
+  repository, each checked against a pinned SHA-256, into the data folder.
+- FFmpeg 7.1.5 (ffmpeg and ffprobe, LGPL-2.1-or-later, built with --disable-gpl
+  --disable-nonfree; libopus and libvpx inside it under BSD-3-Clause) is not part
+  of formwav: an ffmpeg on PATH is used, and when none is found the engine
+  downloads this build from the nodemode-dev/formai-binaries release on first
+  run, checks every file against the SHA-256 in backend/app/ffmpeg_record.py, and
+  runs it as a separate program from the data folder. Its source is attached to
+  that release. Builds made before the rename use the older address,
+  nodemode-dev/formcut-binaries, which keeps working.
+- The desktop shell links cssparser, selectors, dtoa-short and option-ext
+  (MPL-2.0) unmodified, their source at crates.io, and r-efi under MIT; the Linux
+  AppImage carries WebKitGTK, GTK and GLib (LGPL-2.1-or-later) as shared libraries.
+  LICENSES.md lists every bundled component, and THIRD-PARTY-NOTICES.txt
+  holds the full licence text of each (written by scripts/notices.py, shipped
+  beside the app and shown in Preferences > About).
+
+Every dependency, its licence and where it runs are listed in the planning
+record kept beside the repository; the ones that ship are named above.
+
+Use of formwav is set out in USE_POLICY.md. As the Apache License, Version 2.0
+provides (sections 7 and 8), formwav is provided "as is", without warranties or
+conditions of any kind, and its contributors are not liable for its use or misuse.
+AI models formwav can download at a person's request are not part of formwav,
+are not distributed with it, and remain under their publishers' own licences.
+The optional components each install from their own requirements file in
+backend/ and are never bundled: faster-whisper (transcription), Demucs (stem
+separation), the Qwen3-TTS packages (voice generation), an RNNoise model from
+GregorR/rnnoise-models fetched on first use (noise suppression), and Meta's
+SAM-Audio (Isolate sound), which is licensed under Meta's SAM License and whose
+checkpoints are gated behind a manual access request on Hugging Face. Anyone
+installing a component accepts that component's licence, not formwav's.
+
+The local models formwav installs on this machine on request (Install a model on
+this machine), each into its own runtime and never bundled, with the licences
+their install descriptors in backend/app/services record:
+- DeepFilterNet3 by Hendrik Schroeter, through its deep-filter 0.5.6 release
+  binary, checked against pinned SHA-256s (services/deepfilter.py): MIT or
+  Apache-2.0.
+- Kokoro through kokoro-onnx 0.6.1 (services/local_speech.py): Apache-2.0.
+- Pocket TTS by Kyutai (services/local_speech.py): MIT code, weights under
+  Creative Commons Attribution 4.0 (credit: Kyutai).
+- Chatterbox by Resemble AI (services/local_speech.py): MIT; every output
+  carries Resemble AI's inaudible watermark.
+- TIGER, the speech, music and effects separator (services/tiger_dnr.py): MIT
+  code, Apache-2.0 weights.
+- EzAudio (services/local_sfx.py): MIT code and weights; FLAN-T5 large,
+  Apache-2.0.
+- SoulX-Singer (services/singing.py): Apache-2.0 code and weights.
+- ACE-Step 1.5 through acestep.cpp, built from source
+  (services/acestep_local.py): MIT.
+- The English to Spanish, French, Italian and Portuguese translation models for
+  dubbing (services/local_dub.py), pinned to their SHA-256: French and
+  Portuguese are OPUS-MT models by Jörg Tiedemann and Santhosh Thottingal,
+  CC BY 4.0; Spanish and Italian state no licence (to confirm).
+- Silero VAD v6.2.3 (MIT), DNSMOS (Microsoft's DNS Challenge, CC BY 4.0) and the
+  RNNoise model bd.rnnn from GregorR/rnnoise-models (stated by its author not to
+  be subject to copyright), fetched when first used and checked against their
+  SHA-256.
+- keyring 25.7.0 (MIT), with its dependencies jaraco.classes, jaraco.context,
+  jaraco.functools, more-itertools and jeepney (MIT) and SecretStorage (BSD-3-Clause),
+  installed from PyPI into the engine (backend/requirements.txt): the cloud
+  providers' API keys are kept in the system's password store
+  (backend/app/services/secrets.py). Not modified; licences and versions are in
+  LICENSES.md.
+- The browser demo's recordings (demo/assets/media: LibriVox readings, a
+  Musopen piano performance and NASA clips, all public domain): sources,
+  licences and changes are in demo/CREDITS.md.
+- The repair demo's recordings (demos/repair/assets/media: a 1917 jazz record and
+  a 1907 Caruso shellac disc, both public domain on Wikimedia Commons): sources,
+  licences and changes are in demos/repair/CREDITS.md.
+- The produce demo's audio (demos/produce/assets/media: CC0 stems and drum loops
+  from two Internet Archive items, a Musopen piano performance and NASA clips,
+  public domain or CC0): sources, licences and changes are in
+  demos/produce/CREDITS.md.
+
+Declined features. Because of patent risk, formwav does not include and will not
+accept content-aware scale (seam carving, or any resize that removes or inserts
+low-energy paths through an image or a frame) or skin protection (detection of
+skin tones to shield regions from an edit), in any form or under any name, in its
+own code or through a dependency, plug-in or model.
+
+
+Modified in 2026 by GRIT Technologies FZE LLC as GritAudio.
+- Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
+  SIL Open Font License 1.1. Shipped as frontend/public/fonts/manrope/*.woff2 with OFL.txt beside it.

@@ -80,6 +80,7 @@ GRIT_REPO = 'https://github.com/zahranzarook/grit-studio'
 
 PROTECTED_NAME = re.compile(r'^(LICEN[CS]E|NOTICE|LICENSES|THIRD[-_]PARTY|CREDITS|USE_POLICY)', re.I)
 PROTECTED_DIRS = {'licenses', 'licence-texts', 'license-texts', 'third_party', 'vendor', 'node_modules', '.git'}
+CODE_EXT = ('.py', '.ts', '.tsx', '.js', '.mjs', '.cjs', '.rs', '.go', '.sh', '.toml', '.json', '.yml', '.yaml')
 LEGAL_LINE = re.compile(r'copyright|\(c\) 20|©|SPDX-', re.I)
 # Download hosts the apps use at run time (FFmpeg and other tools), plus the build pipeline: left as they are.
 KEEP_URL = re.compile(r'nodemode-dev/(?:formai-binaries|form[a-z]*-binaries|formcompiler|formadaptor)[^\s"\'<>)\]`]*', re.I)
@@ -101,6 +102,18 @@ APP_RE = re.compile(
 # FormAT only exactly as written (format, FORMAT and Format are ordinary words).
 AT_RE = re.compile(r'(?<![A-Za-z0-9])([Ff]orm)AT(?![A-Za-z])')
 LOOSE_RE = re.compile(r'(?<![A-Za-z0-9])([Ff][Oo][Rr][Mm](' + '|'.join(suffixes) + r'))(?=[a-zà-ž])', re.I)
+# Lowercase compounds such as formchemdocument or formrecclient: renamed only when what follows the app name is
+# made of these code words, so ordinary words that merely start the same way (Norwegian "formvisning") stay.
+TAIL_WORDS = sorted({
+    's', 'es', 'd', 'document', 'dict', 'state', 'mount', 'contract', 'dock', 'client', 'role', 'desktop', 'error',
+    'url', 'project', 'data', 'link', 'shared', 'player', 'agent', 'kind', 'video', 'exception', 'broadcast',
+    'plugin', 'perf', 'version', 'status', 'path', 'splash', 'done', 'ocr', 'engine', 'app', 'home', 'dir', 'file',
+    'files', 'config', 'cache', 'log', 'logs', 'test', 'tests', 'session', 'server', 'window', 'host', 'api', 'key',
+    'token', 'render', 'media', 'store', 'settings', 'native', 'core', 'ui', 'main', 'frame', 'events', 'event',
+    'bundle', 'sidecar', 'worker', 'export', 'import', 'share', 'demo', 'cli', 'daemon', 'film', 'grade', 'deliver',
+    'boot', 'banner', 'install', 'portable', 'mobile', 'web', 'desk', 'mcp', 'lib', 'pkg', 'types', 'model', 'models',
+}, key=len, reverse=True)
+TAIL_RE = re.compile(r'(?<![A-Za-z0-9])(form(' + '|'.join(suffixes) + r'))((?:' + '|'.join(TAIL_WORDS) + r')+)(?![a-z])')
 MD_RE = re.compile(r'(?<![A-Za-z0-9/._-])form\.md(?![A-Za-z0-9])', re.I)
 EXT_RE = re.compile(r'(?<![A-Za-z0-9/._-])form\.ext(?![A-Za-z0-9-])', re.I)
 FAMILY_RE = re.compile(r'the FormAI family of apps|the FormAI family|FormAI family|the form family|the Form family'
@@ -110,6 +123,16 @@ SITE_RE = re.compile(r'(?:media\.)?formai\.(studio|tools)', re.I)
 BUNDLE_RE = re.compile(r'\bnodemode\.form([a-z]+)\b', re.I)
 REPO_URL_RE = re.compile(r'(?:https?://)?(github\.com/|raw\.githubusercontent\.com/)?nodemode-dev/(' + '|'.join(
     re.escape(r) for r in sorted(UPSTREAM_REPO, key=len, reverse=True)) + r')(?![A-Za-z0-9-])(\.git)?(/[^\s"\'<>)\]`]*)?', re.I)
+
+
+# the family's own words for itself: "Form apps", "the Form family", "Form Extension Contract"
+FAMILY_WORDS_RE = re.compile(r'\bForm (apps?|family|Extension Contract)\b')
+UI_BRAND = [
+    ('by nodemode.ai', 'by GRIT'), ('by NodeMode.ai', 'by GRIT'),
+    ('FORM-DARK', 'Grit Black'), ('form-dark', 'grit-black'), ('Form-Dark', 'Grit Black'),
+    ('NodeMode Dark', 'Classic Dark'), ('nodemode-dark', 'classic-dark'),
+    ('NodeMode design system', 'Grit Studio design system'), ('nodemode design system', 'Grit Studio design system'),
+]
 
 
 def rebrand_text(s):
@@ -142,10 +165,17 @@ def rebrand_text(s):
     s = SITE_RE.sub('grittech.io', s)
     s = BUNDLE_RE.sub(lambda m: 'io.grittech.' + APPS.get(m.group(1).lower(), ('grit' + m.group(1).lower(),))[0], s)
     s = FAMILY_RE.sub('Grit Studio', s)
+    # Branding inside the interfaces. "NodeMode" on its own stays: in these apps it also names a separate
+    # NodeMode app they can send work to, and renaming that integration would mislabel it.
+    for a, b in UI_BRAND:
+        s = s.replace(a, b)
+    s = FAMILY_WORDS_RE.sub(lambda m: 'Grit ' + m.group(1), s)
     s = MD_RE.sub('GritSpace', s)
     s = EXT_RE.sub('GritPlugins', s)
     s = AT_RE.sub(lambda m: 'gritchat' if m.group(1) == 'form' else 'GritChat', s)
     s = APP_RE.sub(lambda m: styled(m.group(0), *APPS[m.group(1).lower()]), s)
+    s = TAIL_RE.sub(lambda m: APPS[m.group(2)][0] + (
+        '' if m.group(3) == 's' and APPS[m.group(2)][0].endswith('s') else m.group(3)), s)
     s = FORMAI_RE.sub(lambda m: {'FormAI': 'Grit Studio', 'Formai': 'Grit Studio', 'FORMAI': 'GRITSTUDIO'}.get(
         m.group(1), 'gritstudio'), s)
     for k, v in keep.items():
@@ -157,7 +187,7 @@ COPYRIGHT_RE = re.compile(r'(?:Copyright|\(c\)|©)\s*(?:\(c\)\s*|©\s*)?\d{4}(?:
 
 
 def rebrand_line(line, relaxed=False):
-    if 'SPDX-' in line or 'Based on form' in line:  # SPDX tags and Grit's own attribution lines
+    if 'SPDX-' in line or 'Based on form' in line or 'rebranded build of' in line or 'Based on Comfy-' in line:  # SPDX tags and Grit's own attribution lines
         return line
     keep = {}
 
@@ -199,7 +229,7 @@ def main():
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d.lower() not in PROTECTED_DIRS]
         for fn in filenames:
-            if PROTECTED_NAME.match(fn):
+            if PROTECTED_NAME.match(fn) and not fn.endswith(CODE_EXT):  # licence texts, not the scripts that write them
                 continue
             p = os.path.join(dirpath, fn)
             if os.path.islink(p) or is_binary(p):

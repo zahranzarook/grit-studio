@@ -1,0 +1,165 @@
+{
+  "format": "form-agent-manifest",
+  "version": 1,
+  "app": "gritfx",
+  "mcp": {
+    "tools": [
+      "status",
+      "list_commands",
+      "describe_command",
+      "execute",
+      "batch",
+      "get_comp",
+      "get_layer",
+      "get_property",
+      "set_property",
+      "set_keyframes",
+      "apply_effect",
+      "recipe_list",
+      "recipe_describe",
+      "recipe_apply",
+      "recipe_build",
+      "recipe_validate",
+      "recipe_save",
+      "proc_bind",
+      "proc_graph",
+      "proc_preview",
+      "list_effects",
+      "text_preset",
+      "shapes_from_svg",
+      "planar_track",
+      "object_matte",
+      "render_frame",
+      "contact_sheet",
+      "render",
+      "run_python",
+      "dynamic_link",
+      "project",
+      "import_files",
+      "run_script",
+      "history",
+      "ui",
+      "wait",
+      "guide",
+      "extensions_list",
+      "extension_command",
+      "comfy_status",
+      "comfy_workflows",
+      "comfy_run",
+      "comfy_job"
+    ],
+    "read_only": [
+      "status",
+      "list_commands",
+      "describe_command",
+      "get_comp",
+      "get_layer",
+      "get_property",
+      "recipe_list",
+      "recipe_describe",
+      "recipe_validate",
+      "proc_graph",
+      "proc_preview",
+      "list_effects",
+      "render_frame",
+      "contact_sheet",
+      "wait",
+      "guide",
+      "extensions_list",
+      "comfy_status",
+      "comfy_workflows",
+      "comfy_job"
+    ],
+    "approval_gated": [
+      "execute",
+      "batch",
+      "set_property",
+      "set_keyframes",
+      "apply_effect",
+      "recipe_apply",
+      "recipe_build",
+      "recipe_save",
+      "proc_bind",
+      "text_preset",
+      "shapes_from_svg",
+      "planar_track",
+      "object_matte",
+      "render",
+      "run_python",
+      "dynamic_link",
+      "project",
+      "import_files",
+      "run_script",
+      "history",
+      "ui",
+      "extension_command",
+      "comfy_run"
+    ],
+    "transports": [
+      "stdio",
+      "http"
+    ]
+  },
+  "skills": [
+    {
+      "name": "gritfx-harness",
+      "sub_skills": [
+        "animation-and-keyframes",
+        "camera-lights-3d",
+        "compositions-and-layers",
+        "effects-and-presets",
+        "expressions-and-scripting",
+        "harness-director",
+        "masks-roto-paint",
+        "recipes",
+        "render-and-export",
+        "session-and-connection",
+        "text-and-shapes",
+        "tracking-and-stabilizing",
+        "ui-automation",
+        "verification"
+      ]
+    },
+    {
+      "name": "gritfx-recipes",
+      "sub_skills": [
+        "building-graphs",
+        "editing-graphs",
+        "library-and-apply",
+        "node-catalogue",
+        "shader-nodes",
+        "token-lean"
+      ]
+    },
+    {
+      "name": "gritfx-skillset",
+      "sub_skills": [
+        "agent-substrate",
+        "desktop-and-release",
+        "engine-core",
+        "engine-service",
+        "interface",
+        "verification"
+      ]
+    }
+  ],
+  "dock": {
+    "present": true,
+    "positions": [
+      "bottom",
+      "right"
+    ],
+    "tabs": [
+      "chat",
+      "terminal",
+      "claude-code",
+      "codex",
+      "cursor",
+      "antigravity",
+      "grok"
+    ]
+  },
+  "extensions": {
+    "host_api": "1"
+  }
+}

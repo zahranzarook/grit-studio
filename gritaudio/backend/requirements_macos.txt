@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+numpy
+maturin
+pyaaf2
+httpx
+onnxruntime
+keyring

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+export GRITCHEM_CALLER_DIR="${GRITCHEM_CALLER_DIR:-$PWD}"
+fc_venv
+cd "$GRITCHEM_ROOT/backend"
+exec python -m app.cli "$@"

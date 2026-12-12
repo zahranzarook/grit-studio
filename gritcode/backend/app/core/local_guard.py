@@ -1,0 +1,102 @@
+import os
+import secrets
+from urllib.parse import urlsplit
+
+from fastapi import Header, HTTPException, Request
+
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+WINDOW_HEADER = "X-GritCode-Window"
+TOKEN_ENV = "GRITCODE_WINDOW_TOKEN"
+_given = os.environ.pop(TOKEN_ENV, "").strip()
+INJECTED = len(_given) >= 32
+WINDOW_TOKEN = _given if INJECTED else secrets.token_urlsafe(32)
+del _given
+
+
+def token_mode() -> str:
+    if INJECTED:
+        return "window token supplied by the desktop shell; POST /api/window-token answers 404"
+    return "window token minted by the engine and given to any local page with a window Origin at POST /api/window-token: a development convenience, not a security boundary"
+
+
+def _host_of(value: str) -> str:
+    value = value.strip().lower()
+    if value.startswith("["):
+        return value[1:].split("]", 1)[0]
+    return value.rsplit(":", 1)[0] if value.count(":") == 1 else value
+
+
+def _origin_key(value: str) -> tuple[str, str, int | None] | None:
+    try:
+        parts = urlsplit(value.strip())
+        port = parts.port
+    except ValueError:
+        return None
+    if not parts.scheme or not parts.hostname:
+        return None
+    if port is None:
+        port = {"http": 80, "https": 443}.get(parts.scheme)
+    return parts.scheme.lower(), parts.hostname.lower(), port
+
+
+class LocalGuard:
+    def __init__(self, app, origins: list[str]) -> None:
+        self.app = app
+        self.allowed = {key for key in (_origin_key(o) for o in origins) if key is not None}
+
+    def _permitted(self, headers: dict[str, str]) -> bool:
+        host = headers.get("host", "")
+        if _host_of(host) not in LOOPBACK:
+            return False
+        origin = headers.get("origin")
+        if origin is None:
+            return headers.get("sec-fetch-site", "").strip().lower() != "cross-site"
+        key = _origin_key(origin)
+        if key is None:
+            return False
+        if key in self.allowed:
+            return True
+        own = _origin_key(f"{key[0]}://{host}")
+        return key[0] == "http" and own is not None and own == key
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] not in ("http", "websocket"):
+            await self.app(scope, receive, send)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        if self._permitted(headers):
+            await self.app(scope, receive, send)
+            return
+        if scope["type"] == "websocket":
+            await send({"type": "websocket.close", "code": 4403})
+            return
+        body = b'{"detail":"GritCode answers this computer\'s own window and agents only"}'
+        await send({"type": "http.response.start", "status": 403, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})
+        await send({"type": "http.response.body", "body": body})
+
+
+def window_origin_ok(request: Request) -> bool:
+    from app.core import config
+
+    origin = request.headers.get("origin")
+    key = _origin_key(origin) if origin else None
+    if key is None:
+        return False
+    allowed = {k for k in (_origin_key(o) for o in config.window_origins()) if k is not None}
+    if key in allowed:
+        return True
+    own = _origin_key(f"{key[0]}://{request.headers.get('host', '')}")
+    return key[0] == "http" and own is not None and own == key
+
+
+def hand_out_token(request: Request) -> str:
+    if INJECTED:
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not window_origin_ok(request):
+        raise HTTPException(status_code=403, detail="the window token is given to the app window only")
+    return WINDOW_TOKEN
+
+
+def require_window(token: str | None = Header(default=None, alias=WINDOW_HEADER)) -> None:
+    if not token or not secrets.compare_digest(token.encode("utf-8"), WINDOW_TOKEN.encode("utf-8")):
+        raise HTTPException(status_code=403, detail="this action is for the app window only")

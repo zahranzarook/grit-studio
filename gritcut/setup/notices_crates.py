@@ -1,7 +1,7 @@
-"""The Rust crates formcut ships, read from a Cargo.lock, and their licence files from cargo metadata or the registry.
+"""The Rust crates gritcut ships, read from a Cargo.lock, and their licence files from cargo metadata or the registry.
 
 Used by setup/notices.py for the desktop shell (src-tauri) and the engine's native kernels (backend/native), which are
-compiled into the frozen engine as the formcut_native extension.
+compiled into the frozen engine as the gritcut_native extension.
 """
 
 from __future__ import annotations

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gritsocial": {
+      "serverUrl": "http://127.0.0.1:8790/mcp",
+      "headers": {
+        "Authorization": "Bearer fsl_replace_with_your_token"
+      }
+    }
+  }
+}

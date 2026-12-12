@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/lib.sh"
+py="$GRITCODE_ROOT/backend/venv/bin/python"
+[ -x "$py" ] || py="$(command -v python3 || command -v python)" || sf_die "python is required, run ./gritcode install"
+exec "$py" "$GRITCODE_ROOT/setup/agents.py" "$@"

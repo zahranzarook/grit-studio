@@ -1,0 +1,23 @@
+{
+  "format": "gritlibrary.form_apps",
+  "format_version": 1,
+  "note": "A copy of the family registry's project_extensions, plus extensions named by the apps' own open dialogs that the registry does not list yet (source proposed). Grit Studio's catalogue copy, when installed, is read on top of this.",
+  "products": [
+    {"id": "gritcut", "name": "GritCut", "identifier": "app.gritcut.desktop", "project_extensions": [".fc"], "source": "registry"},
+    {"id": "gritphoto", "name": "GritPhoto", "identifier": "ai.io.grittech.gritphoto", "project_extensions": [".fmv", ".gritphoto", ".fvd"], "source": "registry"},
+    {"id": "gritaudio", "name": "GritAudio", "identifier": "ai.io.grittech.gritaudio", "project_extensions": [".fmw"], "source": "registry"},
+    {"id": "gritsheets", "name": "GritSheets", "identifier": "ai.io.grittech.gritsheets", "project_extensions": [".fcel"], "source": "registry"},
+    {"id": "gritsculpt", "name": "GritSculpt", "identifier": "ai.io.grittech.gritsculpt", "project_extensions": [".fsc"], "source": "registry"},
+    {"id": "gritcad", "name": "GritCAD", "identifier": null, "project_extensions": [".fcad"], "source": "proposed"},
+    {"id": "gritlayout", "name": "GritLayout", "identifier": "dev.gritstudio.gritlayout", "project_extensions": [".fdoc"], "source": "proposed"},
+    {"id": "formslide", "name": "GritSlides", "identifier": "ai.io.grittech.gritslides", "project_extensions": [".fdec", ".fsld"], "source": "proposed"},
+    {"id": "gritwriter", "name": "GritWriter", "identifier": "ai.io.grittech.gritwriter", "project_extensions": [".ftxt"], "source": "proposed"},
+    {"id": "gritvector", "name": "GritVector", "identifier": "dev.gritstudio.gritvector", "project_extensions": [".fpth"], "source": "proposed"},
+    {"id": "gritrig", "name": "GritRig", "identifier": null, "project_extensions": [".frig"], "source": "proposed"},
+    {"id": "grittailor", "name": "GritTailor", "identifier": null, "project_extensions": [".ffbrc"], "source": "proposed"},
+    {"id": "gritanimate", "name": "GritAnimate", "identifier": null, "project_extensions": [".fmo"], "source": "proposed"},
+    {"id": "gritpublish", "name": "GritPublish", "identifier": null, "project_extensions": [".fpub"], "source": "proposed"},
+    {"id": "gritsite", "name": "GritSite", "identifier": "dev.gritstudio.gritsite", "project_extensions": [".fweb"], "source": "proposed"},
+    {"id": "formext", "name": "GritPlugins", "identifier": null, "project_extensions": [".formpkg"], "source": "proposed"}
+  ]
+}

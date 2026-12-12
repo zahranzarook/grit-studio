@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+if [ -f venv/bin/activate ]; then source venv/bin/activate; elif [ -f venv/Scripts/activate ]; then source venv/Scripts/activate; else echo "[gritvector] engine venv missing, run ./gritvector install" >&2; exit 1; fi
+exec uvicorn app.main:app --reload --host "${GRITVECTOR_HOST:-127.0.0.1}" --port "${GRITVECTOR_PORT:-8230}"

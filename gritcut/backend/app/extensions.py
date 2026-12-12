@@ -1,4 +1,4 @@
-"""Extensions under the Form Extension Contract, API 1: discovery, safe file serving and the window bridge.
+"""Extensions under the Grit Extension Contract, API 1: discovery, safe file serving and the window bridge.
 
 The resolver and the file checks are the contract kit's (formext_host.py, vendored unchanged). This module adds the
 routes, the system file dialogs and fetch an extension may ask for, and the bridge that lets an agent reach the

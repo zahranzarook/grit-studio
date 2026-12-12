@@ -1,0 +1,14 @@
+{
+  "name": "gritsheets",
+  "description": "Work in GritSheets, the spreadsheet app: the gritsheets MCP server and the skill that drives it.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "keywords": ["spreadsheet", "workbook", "formulas", "mcp"],
+  "skills": ["./.claude/skills/gritsheets-driving"],
+  "mcpServers": {
+    "gritsheets": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/gritsheets",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# GritPromo for Codex in this repository (trusted projects only). From any folder: ./gritpromo agents install codex.
+[mcp_servers.gritpromo]
+command = "sh"
+args = ["-c", "exec \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/gritpromo\" mcp"]
+startup_timeout_sec = 90
+tool_timeout_sec = 900

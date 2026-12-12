@@ -1,0 +1,143 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+
+	gritsocial "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+)
+
+const (
+	mcpURLVar     = "GRITSOCIAL_MCP_URL"
+	mcpTokenVar   = "GRITSOCIAL_MCP_TOKEN"
+	mcpDefaultURL = "http://127.0.0.1:8790"
+	manifestPath  = "agents/manifest.json"
+)
+
+const agentsUsage = `gritsocial agents
+
+  gritsocial agents install [--dry-run]   add GritSocial's MCP server to each agent program found on this computer
+  gritsocial agents skills [folder] [--replace] [--dry-run]
+                                          write the gritsocial-harness skills pack into a project folder (default: this one)
+  gritsocial agents manifest              write agents/manifest.json from the tool list
+  gritsocial agents manifest --check      say whether agents/manifest.json matches the tool list
+`
+
+func mcpAddress() string {
+	if v := os.Getenv(mcpURLVar); v != "" {
+		return v
+	}
+	return mcpDefaultURL
+}
+
+func serveMCP() error {
+	token := os.Getenv(mcpTokenVar)
+	if token == "" {
+		return errors.New("set " + mcpTokenVar + " to a GritSocial token first. Make one in Preferences, Agents, or with POST /api/auth/tokens while signed in")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	return mcp.ServeStdio(ctx, os.Stdin, os.Stdout, mcpAddress(), token)
+}
+
+func toolList() ([]agentkit.ToolInfo, error) {
+	svc, err := mcp.New(&app.Deps{Services: &contract.Services{}})
+	if err != nil {
+		return nil, err
+	}
+	var out []agentkit.ToolInfo
+	for _, t := range svc.Tools() {
+		out = append(out, agentkit.ToolInfo{Name: t.Name, Title: t.Title, Description: t.Description, ReadOnly: t.ReadOnly})
+	}
+	return out, nil
+}
+
+func agents(args []string) error {
+	if len(args) == 0 {
+		fmt.Print(agentsUsage)
+		return nil
+	}
+	flag := ""
+	if len(args) > 1 {
+		flag = args[1]
+	}
+	switch args[0] {
+	case "install":
+		if flag != "" && flag != "--dry-run" {
+			return fmt.Errorf("unknown option %q for agents install", flag)
+		}
+		report, err := agentkit.Install(context.Background(), agentkit.InstallOptions{URL: mcpAddress(), DryRun: flag == "--dry-run"})
+		if err != nil {
+			return err
+		}
+		if report.DryRun {
+			fmt.Println("Dry run: nothing was written.")
+		}
+		for _, r := range report.Results {
+			fmt.Printf("%-12s %-10s %s\n             %s\n", r.Title, r.Status, r.Path, r.Detail)
+		}
+		return nil
+	case "skills":
+		dest, replace, dry := ".", false, false
+		for _, a := range args[1:] {
+			switch a {
+			case "--replace":
+				replace = true
+			case "--dry-run":
+				dry = true
+			default:
+				if len(a) > 0 && a[0] == '-' {
+					return fmt.Errorf("unknown option %q for agents skills", a)
+				}
+				dest = a
+			}
+		}
+		rep, err := agentkit.WriteSkills(gritsocial.Skills(), dest, replace, dry)
+		if err != nil {
+			return err
+		}
+		if dry {
+			fmt.Println("Dry run: nothing was written.")
+		}
+		for _, f := range rep.Folders {
+			fmt.Println(f)
+		}
+		fmt.Printf("%d written, %d already the same, %d kept because they differ.\n", len(rep.Written), rep.Same, len(rep.Kept))
+		for _, k := range rep.Kept {
+			fmt.Println("  kept " + k)
+		}
+		if len(rep.Kept) > 0 {
+			fmt.Println("Run again with --replace to overwrite the kept files.")
+		}
+		return nil
+	case "manifest":
+		tools, err := toolList()
+		if err != nil {
+			return err
+		}
+		if flag == "--check" {
+			if err := agentkit.Check(manifestPath, tools); err != nil {
+				return err
+			}
+			fmt.Printf("%s matches the %d tools.\n", manifestPath, len(tools))
+			return nil
+		}
+		if flag != "" {
+			return fmt.Errorf("unknown option %q for agents manifest", flag)
+		}
+		if err := agentkit.Write(manifestPath, tools); err != nil {
+			return err
+		}
+		fmt.Printf("wrote %s with %d tools.\n", manifestPath, len(tools))
+		return nil
+	}
+	return fmt.Errorf("unknown agents command %q", args[0])
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+GRITPDF_CALLER_DIR="${GRITPDF_CALLER_DIR:-$PWD}"
+export GRITPDF_CALLER_DIR
+fp_venv
+cd "$GRITPDF_ROOT"
+exec python setup/cli.py "$@"

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritEncode",
+  "version": "0.16.0",
+  "identifier": "io.grittech.gritencode",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritEncode",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Video",
+    "shortDescription": "Media encoder",
+    "longDescription": "GritEncode is a media encoder: a queue of sources with several outputs each, 98 presets across web, social, broadcast, cinema, mezzanine, image sequence, audio, archive, proxy and ingest, AS-10, AS-11, P2 and DCP packages, watch folders, card ingest with verification, LUTs, HDR to SDR conform, overlays, Fit Tuning, loudness normalisation, captions and speech to text, metadata, Content Credentials, plug-ins and publishing, connected to gritcut, gritfx, gritaudio and gritphoto, with an agent terminal that drives every tool.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritencode-engine"],
+    "resources": { "ffmpeg/": "ffmpeg/", "tools/": "tools/", "../LICENSE": "LICENSE", "../NOTICE.md": "NOTICE.md", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "fileAssociations": [
+      { "ext": ["fequeue"], "name": "gritencode Queue", "description": "gritencode encoding queue", "role": "Editor", "mimeType": "application/x-gritencode-queue" },
+      { "ext": ["fepreset"], "name": "gritencode Preset", "description": "gritencode encoding preset", "role": "Viewer", "mimeType": "application/x-gritencode-preset" }
+    ],
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://dl.grittech.io/gritencode/updates/latest.json"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "uid": "gritrecord_crm_card",
+  "type": "card",
+  "config": {
+    "name": "GritRecord",
+    "description": "Recordings this contact watched, with links to play them, and a way to send a recording.",
+    "entrypoint": "/app/cards/GritRecordCard.jsx",
+    "location": "crm.record.tab",
+    "objectTypes": ["contacts", "deals"]
+  }
+}

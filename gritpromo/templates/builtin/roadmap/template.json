@@ -1,0 +1,126 @@
+{
+  "format": "gritpromo-template",
+  "format_version": 1,
+  "id": "roadmap",
+  "name": "Roadmap",
+  "description": "What is being built now, what comes next and what is for later, as three columns that fill with cards, the current item pulsing, and a line that says plans can change. Items come from the kit's copy list roadmap as \"now | title | detail\" lines (next and later the same way); a kit without them shows the example wording, labelled.",
+  "origin": "builtin",
+  "version": "1.0.0",
+  "wave": 5,
+  "tags": [
+    "roadmap",
+    "plan",
+    "announcement"
+  ],
+  "hosts": [
+    "preview",
+    "gritcut",
+    "gritfx"
+  ],
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "needs": {
+    "markers": [],
+    "roles": [
+      "logo"
+    ],
+    "lists": [
+      "claims"
+    ]
+  },
+  "scenes": {
+    "board": {
+      "type": "roadmap",
+      "act": "Roadmap",
+      "label": "Now, Next and Later columns filling with cards",
+      "slots": {
+        "title": {
+          "text": "Roadmap"
+        },
+        "items": {
+          "from": "info.copy.roadmap",
+          "fallback": "Now | Shared workspaces | Teams work in one place\nNow | Faster imports | Bring files in with one drop\nNext | Comments and review | Feedback on every item\nNext | Saved views | Keep your own layouts\nLater | Public API | Connect your own tools\nLater | Mobile companion | Check progress on the go"
+        },
+        "note": {
+          "text": "Plans can change."
+        }
+      },
+      "layouts": {
+        "16:9": {
+          "layout": "row"
+        },
+        "9:16": {
+          "layout": "stack"
+        },
+        "1:1": {
+          "layout": "square"
+        }
+      }
+    },
+    "end": {
+      "type": "end-card",
+      "act": "Close",
+      "label": "Logo, name, maker, address and licence",
+      "slots": {
+        "logo": {
+          "role": "logo"
+        },
+        "name": {
+          "from": "info.product.name"
+        },
+        "by": {
+          "claim": "by-maker"
+        },
+        "url": {
+          "from": "info.product.url"
+        },
+        "licence": {
+          "claim": "licence-line"
+        }
+      }
+    }
+  },
+  "cuts": [
+    {
+      "id": "rm20",
+      "label": "20-second roadmap",
+      "seconds": 20,
+      "sequence": [
+        {
+          "scene": "board",
+          "timing": {
+            "fill": 1
+          }
+        },
+        {
+          "scene": "end",
+          "timing": {
+            "bars": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rm12",
+      "label": "12-second roadmap",
+      "seconds": 12,
+      "sequence": [
+        {
+          "scene": "board",
+          "timing": {
+            "fill": 1
+          }
+        },
+        {
+          "scene": "end",
+          "timing": {
+            "bars": 1
+          }
+        }
+      ]
+    }
+  ]
+}

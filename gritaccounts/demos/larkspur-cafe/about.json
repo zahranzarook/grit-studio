@@ -1,0 +1,9 @@
+{
+  "id": "larkspur-cafe",
+  "name": "Larkspur Lane Cafe",
+  "description": "A small cafe from September to November 2026: catering and wholesale bean invoices with 8 percent sales tax, beans and mugs bought in and delivered from stock, rent and utility bills, payments in and out, one part-paid and two open invoices, and two quotes.",
+  "licence": "Apache-2.0",
+  "credit": "Invented sample data made with GritAccounts by GRIT; every company, person and address in it is fictional.",
+  "open": "GRITACCOUNTS_DATA=<a copy of the data folder> ./gritaccounts",
+  "signIn": {"email": "owner@larkspur-cafe.example", "password": "gritaccounts-demo"}
+}

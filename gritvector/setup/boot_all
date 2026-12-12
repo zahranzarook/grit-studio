@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITVECTOR_ROOT"
+GRITVECTOR_WINDOW_URL="${GRITVECTOR_WINDOW_URL:-http://localhost:5230}"
+export GRITVECTOR_WINDOW_URL
+window="${GRITVECTOR_WINDOW_URL} (no terminal: open the gritvector app instead)"
+if [ -t 1 ] && [ -t 2 ]; then
+  GRITVECTOR_WINDOW_CLAIM_CODE="${GRITVECTOR_WINDOW_CLAIM_CODE:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')}"
+  export GRITVECTOR_WINDOW_CLAIM_CODE
+  window="${GRITVECTOR_WINDOW_URL}/#claim=${GRITVECTOR_WINDOW_CLAIM_CODE}"
+fi
+pids=()
+( cd backend && ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fp_say "window ${window} · engine http://127.0.0.1:${GRITVECTOR_PORT:-8230}"
+wait

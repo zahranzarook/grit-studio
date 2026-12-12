@@ -1,0 +1,37 @@
+.ui-scrim { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: flex-start; justify-content: center; padding-top: 14vh; background: var(--scrim-bg); -webkit-backdrop-filter: var(--scrim-filter); backdrop-filter: var(--scrim-filter); }
+.ui-scrim[hidden] { display: none; }
+
+.ui-dialog { width: min(var(--dialog-w), calc(100vw - var(--space-8))); max-height: calc(100vh - 20vh); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface-2); border: var(--line-w) solid var(--line-3); border-radius: 14px; box-shadow: var(--dialog-shadow); outline: none; }
+.ui-dialog-palette { width: min(var(--palette-w), calc(100vw - var(--space-8))); }
+.ui-dialog-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; height: 44px; padding: 0 var(--space-2) 0 var(--space-4); }
+.ui-dialog-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-16); font-weight: var(--fw-bold); color: var(--text-primary); }
+.ui-dialog-body { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4); overflow-y: auto; }
+.ui-dialog-foot { display: flex; justify-content: flex-end; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
+.ui-dialog-foot .ui-btn { height: 34px; padding: 0 var(--space-4); border-radius: 9px; font-size: var(--fs-14); }
+.ui-dialog-foot:empty { display: none; }
+
+.ui-field { display: grid; gap: var(--space-1); color: var(--text-secondary); font-size: var(--fs-12); }
+.ui-field-note { color: var(--text-muted); font-size: var(--fs-11); }
+.ui-field-pick { display: flex; gap: var(--space-2); }
+.ui-field-pick > .ui-input { flex: 1; min-width: 0; }
+.ui-field-pick > .ui-btn[hidden] { display: none; }
+
+/* The built-in file browser, GritFX's (B19): places on the left, the folder's entries on the right. */
+.ui-dialog-files { width: min(760px, calc(100vw - 48px)); }
+.ui-files { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-3); height: min(460px, 60vh); }
+.ui-files-places { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.ui-files-place { display: flex; align-items: center; gap: var(--space-2); height: var(--ctl-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--fs-12); text-align: left; cursor: pointer; }
+.ui-files-place:hover { background: var(--bg-hover); color: var(--text-primary); }
+.ui-files-place span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-files-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-2); min-width: 0; }
+.ui-files-bar { display: flex; gap: var(--space-1); }
+.ui-files-path { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-12); }
+.ui-files-list { overflow-y: auto; border: var(--line-w) solid var(--line-1); border-radius: var(--radius-md); background: var(--surface-1); }
+.ui-files-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); height: 26px; padding: 0 var(--space-2); color: var(--text-secondary); font-size: var(--fs-12); cursor: default; }
+.ui-files-row:hover { background: var(--bg-hover); }
+.ui-files-row.is-selected { background: var(--accent-soft); color: var(--text-primary); }
+.ui-files-row.is-dir .ui-files-ic { color: var(--accent-ink); }
+.ui-files-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-files-s { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.ui-files-foot[hidden] { display: none; }
+.ui-answer { margin: 0; max-height: 50vh; overflow: auto; padding: var(--space-3); border: var(--line-w) solid var(--line-1); border-radius: var(--radius-md); background: var(--bg-input); color: var(--text-primary); font-family: var(--font-mono); user-select: text; -webkit-user-select: text; font-size: var(--fs-12); white-space: pre-wrap; overflow-wrap: anywhere; outline: none; }

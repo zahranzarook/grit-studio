@@ -1,0 +1,10 @@
+[package]
+name = "gritsite-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gritsite-model.workspace = true
+serde_json.workspace = true
+getrandom = "=0.4.3"

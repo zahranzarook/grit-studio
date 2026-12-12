@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritencode": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritencode",
+      "args": ["mcp", "--profile", "full"]
+    }
+  }
+}

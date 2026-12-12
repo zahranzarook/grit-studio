@@ -1,0 +1,14 @@
+{
+  "name": "grittexture",
+  "description": "Paint textures onto 3D models in grittexture, the 3D texture painting app, in plain language: the grittexture MCP server and the skill that drives it.",
+  "author": { "name": "nodemode-dev", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "keywords": ["texture painting", "3d", "pbr", "baking", "mcp"],
+  "skills": ["./.claude/skills/grittexture-painting"],
+  "mcpServers": {
+    "grittexture": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/grittexture",
+      "args": ["mcp"]
+    }
+  }
+}

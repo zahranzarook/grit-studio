@@ -1,0 +1,7 @@
+{
+  "The site loads {0} from another host: {1} references on {2}.": "El sitio carga {0} desde otro host: {1} referencias en {2}.",
+  "Choose the GritSite project to import.": "Elige el proyecto de GritSite que quieres importar.",
+  "Unsaved site": "Sitio sin guardar",
+  "Open in GritSite": "Abierto en GritSite",
+  "Saved {0}": "Guardado el {0}"
+}

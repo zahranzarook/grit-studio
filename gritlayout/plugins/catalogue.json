@@ -1,0 +1,27 @@
+{
+  "name": "GritLayout bundled catalogue",
+  "plugins": [
+    {
+      "id": "com.gritlayout.word-count",
+      "name": "Word Count",
+      "version": "1.0.0",
+      "author": "GritLayout",
+      "description": "A panel with words, characters, sentences, paragraphs and reading time for the selection or story. Read only.",
+      "minAppVersion": "0.25.0",
+      "permissions": { "document.read": true, "panel": true, "menu": true, "commands": true },
+      "download": "dist/word-count.fdplugin",
+      "sha256": "1ecc5551ec00982c440834225c65f4a9ea505f093d91f5ffe796c31b2844535a"
+    },
+    {
+      "id": "com.gritlayout.lorem-fill",
+      "name": "Lorem Fill",
+      "version": "1.0.0",
+      "author": "GritLayout",
+      "description": "A command that fills the selected empty text frames with placeholder text.",
+      "minAppVersion": "0.25.0",
+      "permissions": { "document.read": true, "document.write": true, "menu": true, "commands": true },
+      "download": "dist/lorem-fill.fdplugin",
+      "sha256": "95f5a29226c42b3d8de6527cb8d354278b16fc198f0c362a1795801457f9ac7f"
+    }
+  ]
+}

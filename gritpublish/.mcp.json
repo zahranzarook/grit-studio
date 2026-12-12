@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gritpublish": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/setup/mcp_launch.mjs"]
+    },
+    "gritconnect": {
+      "type": "stdio",
+      "command": "gritconnect",
+      "args": ["mcp"]
+    }
+  }
+}

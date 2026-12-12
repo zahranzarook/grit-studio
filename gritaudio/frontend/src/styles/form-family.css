@@ -1,0 +1,265 @@
+/* Grit Studio's look, matched to gritfx v0.47.0: panels are bordered cards on a 4 px gutter, heads are 32 px
+ * group heads with chip tabs, floating surfaces are glass, fields carry the family's chevron and accent focus, and the
+ * timeline bed and timecode take the family's track and timecode colours. Loaded last, so it sets the look over the
+ * older layers; every value is a token, so all fifteen theme profiles (light and sand included) follow it. */
+
+:root {
+  --fw-titlebar-h: 40px;
+  --fw-group-head-h: 32px;
+  --fw-gutter: var(--space-1);
+  --fw-track-bg: color-mix(in srgb, var(--bg-primary) 82%, #000);
+  --fw-ruler-bg: var(--surface-1);
+  --fw-timecode: #4d93ff;
+  --fw-scrim: rgba(8, 6, 14, 0.45);
+  --fw-scrim-filter: blur(14px) saturate(0.9);
+}
+body.theme-light {
+  --fw-track-bg: var(--bg-secondary);
+  --fw-timecode: #2f62c9;
+}
+
+.fw-shell { font-size: var(--fs-12); line-height: 1.35; background: var(--bg-primary); }
+
+/* Workspace: cards on a gutter, the resizers living in the gaps. */
+.fw-workspace { padding: var(--fw-gutter); background: var(--bg-primary); }
+.fw-pane {
+  border: 1px solid var(--line-0);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.fw-pane-media, .fw-pane-inspector { background: var(--surface-0); }
+.fw-pane-timeline { background: var(--surface-0); }
+.fw-pane:focus-within { border-color: var(--line-3); }
+.fw-pane-divider,
+.fw-pane-divider[data-side="media"],
+.fw-pane-divider[data-side="inspector"] { border: 0; background: transparent; position: relative; }
+.fw-pane-divider::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-2);
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition: background var(--transition-fast);
+}
+.fw-pane-divider:hover,
+.fw-pane-divider.is-dragging { background: transparent; }
+.fw-pane-divider:hover::after,
+.fw-pane-divider.is-dragging::after { background: var(--accent-color); }
+
+/* Group heads and chip tabs. */
+.fw-pane-header { min-block-size: var(--fw-group-head-h); gap: var(--space-1); padding: 0 var(--space-1); }
+.fw-pane-tab { block-size: 24px; padding: 0 10px; border-radius: var(--radius); }
+.fw-pane:focus-within .fw-pane-tab.is-active { border-color: var(--accent-line); }
+.fw-pane-title {
+  padding: 3px 10px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Buttons: the family's chips. */
+.fw-ibtn, .fw-tbtn { border-color: var(--line-2); background: var(--surface-1); }
+.fw-ibtn:hover:not(:disabled), .fw-tbtn:hover:not(:disabled) { background: var(--surface-raised); color: var(--text-primary); }
+.fw-ibtn:focus-visible, .fw-tbtn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+
+/* Fields: the family's line and field surface and an accent border on focus; selects keep the system's own arrow,
+ * whose room every select's width already allows for. */
+.fw-shell select,
+dialog select {
+  border-color: var(--line-2);
+  border-radius: var(--radius);
+  background-color: var(--surface-field);
+}
+.fw-shell input[type="text"]:focus,
+.fw-shell input[type="number"]:focus,
+.fw-shell input[type="search"]:focus,
+.fw-shell select:focus,
+.fw-shell textarea:focus,
+dialog input:focus,
+dialog select:focus,
+dialog textarea:focus { outline: none; border-color: var(--accent-color); }
+
+/* Floating surfaces: glass, as the family's menus and flyouts are. */
+.fw-popover,
+.fw-menu-pop,
+.fw-palette {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--surface-2) 95%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+@property --fw-menu-more { syntax: "<number>"; inherits: false; initial-value: 0; }
+.fw-menu-pop:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+.fw-menu-list { display: grid; gap: inherit; flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; --fw-menu-more: 0; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - min(88px, 40%)), rgb(0 0 0 / calc(1 - var(--fw-menu-more))) calc(100% - min(22px, 10%))); mask-image: linear-gradient(to bottom, #000 calc(100% - min(88px, 40%)), rgb(0 0 0 / calc(1 - var(--fw-menu-more))) calc(100% - min(22px, 10%))); transition: --fw-menu-more 160ms ease-out; }
+.fw-menu-more { position: absolute; inset-inline-start: 50%; inset-block-end: 6px; inline-size: 56px; block-size: 12px; margin-inline-start: -28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass-bg); color: var(--text-secondary); pointer-events: none; opacity: 0; transition: opacity 160ms ease-out; }
+.fw-menu-more svg { inline-size: 12px; block-size: 8px; }
+.fw-menu-pop.fw-has-more > .fw-menu-list { --fw-menu-more: 1; scroll-padding-block-end: min(88px, 40%); transition-duration: 490ms; }
+.fw-menu-pop.fw-has-more > .fw-menu-more { opacity: 1; transition-duration: 490ms; }
+.fw-menu-pop.fw-no-fade > :is(.fw-menu-list, .fw-menu-more) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .fw-menu-list, .fw-menu-more { transition: none; } }
+.fw-popover { padding: 6px; }
+.fw-popover-row { border-radius: 7px; }
+.fw-popover-row:hover { background: var(--accent-soft); }
+.fw-palette-input { border-color: var(--line-2); border-radius: var(--radius-md); background: var(--surface-field); }
+.fw-palette-input:focus { border-color: var(--accent-color); }
+.fw-palette-row { border-radius: 7px; }
+.fw-palette-row[aria-selected="true"] { background: var(--accent-soft); }
+
+dialog[open] {
+  border: 1px solid var(--line-3);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+body.theme-light dialog[open] { box-shadow: var(--shadow-window); }
+dialog::backdrop { background: var(--fw-scrim); backdrop-filter: var(--fw-scrim-filter); -webkit-backdrop-filter: var(--fw-scrim-filter); }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-color); }
+
+/* The title bar's tools (gritfx's .cv-tt-btn): theme toggle and command search, 28 px chips on a hairline. */
+.fw-title-tools { display: inline-flex; flex: none; align-items: center; gap: var(--space-1); }
+.fw-tt-btn { display: inline-grid; flex: none; place-items: center; inline-size: var(--ctl-md); block-size: var(--ctl-md); padding: 0; border: 1px solid var(--line-2); border-radius: 7px; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+.fw-tt-btn:hover { color: var(--text-primary); background: var(--surface-raised); }
+.fw-tt-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+
+/* Timeline: the family's ruler and track bed, and the timecode in its own colour. */
+.fw-ruler { background: var(--fw-ruler-bg); border-block-end-color: var(--line-0); }
+.fw-lanes { background: var(--fw-track-bg); }
+.fw-clock[data-mode="time"],
+.fw-status .fw-clock[data-mode="time"] { color: var(--fw-timecode); }
+.fw-status .fw-clock { font-weight: 500; }
+
+/* The agent column: a card like the others, its head a group head, its tabs chips. */
+.fw-pane-agent { border: 1px solid var(--line-0); border-radius: var(--radius-md); background: var(--surface-0); overflow: hidden; }
+.fw-pane-agent .fw-term-head { gap: var(--space-1); min-block-size: var(--fw-group-head-h); padding: 0 var(--space-1); background: var(--group-head); border-block-end: 1px solid var(--line-0); }
+.fw-pane-agent .fw-term-head > * { flex-shrink: 0; }
+.fw-pane-agent .fw-term-head > .fw-ibtn { padding: 0 8px; }
+.fw-agent-tabs { gap: var(--space-2); padding-inline-start: var(--space-1); }
+.fw-agent-tab { color: var(--text-secondary); font-size: var(--fs-12); }
+.fw-agent-tab[aria-selected="true"] { color: var(--text-primary); font-weight: 600; }
+
+/* S16: the renderer panel, a floating card of fixed size: the room from above, a pooled cell per speaker placed by
+ * the layout table (custom properties set when the layout changes), its level bar scaled in place. */
+:root { --fw-renderer-w: 264px; --fw-renderer-room: 232px; }
+.fw-renderer {
+  position: fixed;
+  inset-block-start: 96px;
+  inset-inline-end: 24px;
+  z-index: var(--z-companion);
+  box-sizing: border-box;
+  inline-size: var(--fw-renderer-w);
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-3);
+  border: 1px solid var(--line-3);
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-lg);
+}
+.fw-renderer[hidden] { display: none; }
+.fw-rend-head { display: flex; align-items: center; justify-content: space-between; block-size: var(--fw-group-head-h); font-size: var(--fs-12); font-weight: 500; color: var(--text-secondary); cursor: grab; user-select: none; touch-action: none; }
+.fw-rend-close { inline-size: 22px; block-size: 22px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted); }
+.fw-rend-close:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.fw-rend-room { position: relative; inline-size: var(--fw-renderer-room); block-size: var(--fw-renderer-room); justify-self: center; border-radius: 50%; background: var(--surface-0); }
+.fw-rend-room canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; color: var(--text-muted); }
+.fw-rend-ch { position: absolute; inset-inline-start: calc(var(--x, 0.5) * 100%); inset-block-start: calc(var(--y, 0.5) * 100%); translate: -50% -50%; display: grid; justify-items: center; gap: 1px; inline-size: 34px; font-size: var(--fs-9); color: var(--text-secondary); pointer-events: none; }
+.fw-rend-ch[hidden] { display: none; }
+.fw-rend-bar { position: relative; inline-size: 6px; block-size: 26px; overflow: hidden; border-radius: var(--radius-xs); background: var(--line-1); }
+.fw-rend-fill { position: absolute; inset: 0; background: var(--fw-meter); transform: scaleY(0); transform-origin: bottom; }
+.fw-rend-hold { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1px; background: var(--text-primary); transform: translateY(0); }
+.fw-rend-name { font-weight: 600; line-height: 1; }
+.fw-rend-db { font-family: var(--font-mono); font-variant-numeric: tabular-nums; inline-size: 4.5ch; text-align: center; line-height: 1; color: var(--text-muted); }
+.fw-rend-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-11); color: var(--text-secondary); }
+.fw-rend-layout { padding: 2px 8px; border: 1px solid var(--line-3); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--text-primary); }
+.fw-rend-note { margin: 0; block-size: 2.7em; font-size: var(--fs-11); line-height: 1.35; color: var(--text-muted); }
+.fw-rend-note[hidden] { display: block; visibility: hidden; }
+
+/* Status bar: the family's footer. */
+.fw-status { background: var(--bg-secondary); border-block-start: 1px solid var(--line-0); }
+
+/* S17: a hosted plug-in's row in a track's effects says where it plays. */
+.fw-rtfx-note { font-size: var(--fs-11); color: var(--text-muted); }
+/* Its Edit becomes Done while the editor is open: one width for both words, so the row does not move. */
+.fw-rtfx-edit { min-inline-size: 6em; }
+/* R12: the Devices dialog's notes hold a fixed number of lines (no shift as they change), counted inside the family's
+   padding: two for where to pair, three for the guest link and its address. */
+.fw-devices-where { box-sizing: content-box; block-size: 2lh; }
+.fw-devices-where.fw-devices-link { block-size: 3lh; }
+/* P2: Settings > MIDI: the clock note holds three lines (it becomes the tempo heard while following), the learned
+   controllers are rows with Remove at their end, and the list says when it is empty. */
+.fw-midi-dialog { inline-size: min(560px, calc(100vw - 32px)); }
+/* v2.38.0: the sampler's zones as a table; it scrolls inside its own box, so the dialog keeps its size */
+.fw-zones-dialog { inline-size: min(980px, calc(100vw - 32px)); }
+.fw-zones-dialog .fw-field { grid-template-columns: 7em minmax(0, 12em); }
+.fw-zones-scroll { max-block-size: min(48vh, 420px); overflow: auto; scrollbar-gutter: stable; border: 1px solid var(--border-soft); border-radius: 8px; }
+.fw-zones-table { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.fw-zones-table th { position: sticky; inset-block-start: 0; padding: var(--space-1) var(--space-2); background: var(--bg-secondary); color: var(--text-muted); font-weight: 600; text-align: start; white-space: nowrap; }
+.fw-zones-table td { padding: 2px var(--space-1); border-block-end: 1px solid var(--border-soft); white-space: nowrap; }
+.fw-zones-table input[type="number"] { inline-size: 4.2em; }
+.fw-zones-table :is([data-k="tune"], [data-k="gainDb"]) { inline-size: 5.6em; }
+.fw-zones-table :is([data-k="loopStart"], [data-k="loopEnd"]) { inline-size: 7em; }
+.fw-zones-table select { inline-size: auto; }
+.fw-zones-table select[data-k="media"] { inline-size: 10em; }
+.fw-zones-pair { display: flex; gap: 4px; }
+.fw-sampler-zones-note { align-self: center; font-size: var(--fs-12); color: var(--text-muted); }
+.fw-midi-dialog .fw-field { grid-template-columns: 9.5em minmax(0, 1fr); }
+.fw-midi-dialog .fw-cloud-list { block-size: 140px; font-size: var(--fs-13); }
+.fw-midi-map { padding: var(--space-1) var(--space-2); }
+.fw-midi-tempo { box-sizing: content-box; block-size: 3lh; margin: 0; overflow: hidden; }
+.fw-midi-sub { margin: var(--space-3) 0 var(--space-1); font-size: var(--fs-13); font-weight: 600; color: var(--text-primary); }
+.fw-midi-learn select { flex: 1 1 0; min-inline-size: 0; }
+.fw-midi-map { display: flex; align-items: center; gap: var(--space-2); }
+.fw-midi-map [data-r="what"] { flex: 1 1 auto; }
+.fw-midi-maps:empty::before { content: attr(data-empty); display: block; padding: var(--space-1) 0; font-size: var(--fs-12); color: var(--text-muted); }
+/* File > Open: a session on disk, under the saved ones */
+.fw-popover-file { inline-size: 100%; margin-block-start: var(--space-2); justify-content: center; }
+/* L1: a note's lyric typed in place, over the note, out of the panel's flow so nothing moves */
+.fw-piano { position: relative; --fw-piano-white: color-mix(in srgb, var(--text-primary) 80%, var(--surface-0)); --fw-piano-black: color-mix(in srgb, var(--bg-primary) 80%, var(--surface-0)); --fw-piano-ink: var(--surface-0); }
+body.theme-light .fw-piano { --fw-piano-white: var(--surface-raised, #fff); --fw-piano-black: color-mix(in srgb, var(--text-primary) 82%, var(--surface-0)); --fw-piano-ink: var(--text-secondary); }
+.fw-piano-probe { display: none; }
+.fw-piano-lyric { position: absolute; box-sizing: border-box; margin: 0; padding: 0 var(--space-1); border: 1px solid var(--accent-color); border-radius: var(--radius-xs); background: var(--surface-0); color: var(--text-primary); font: inherit; font-size: var(--fs-12); }
+.fw-piano-lyric[hidden] { display: none; }
+.fw-piano-lyric[aria-invalid="true"] { border-color: var(--danger, var(--accent-color)); }
+.fw-piano-lyric[data-mode="phonemes"] { font-family: var(--font-mono); }
+/* L2: the event list's timing cell, one line of phonemes and milliseconds */
+.fw-piano-timing { min-inline-size: 24ch; font-family: var(--font-mono); font-size: var(--fs-11); color: var(--text-muted); }
+.fw-piano-list input[data-f="phonemes"] { min-inline-size: 16ch; font-family: var(--font-mono); }
+/* issue #48: the track menu a right-click on a track's head opens, in the menus' glass */
+.fw-ctx-menu { position: fixed; inset-block-start: 0; inset-inline-start: 0; z-index: var(--z-context); display: grid; gap: 1px; min-inline-size: 220px; padding: 6px; border-radius: 10px; }
+.fw-ctx-menu[hidden] { display: none; }
+.fw-ctx-menu .fw-ibtn { display: flex; align-items: center; justify-content: flex-start; block-size: 28px; padding: 0 var(--space-2); border: 0; border-radius: 6px; background: transparent; color: var(--text-primary); font-size: var(--fs-13); text-align: start; }
+.fw-ctx-menu .fw-ibtn:is(:hover, :focus-visible) { background: var(--accent-soft); outline: none; }
+.fw-ctx-menu .fw-ibtn:disabled { color: var(--text-muted); background: transparent; }
+.fw-ctx-menu .fw-ibtn[aria-checked]::after { content: ""; inline-size: 8px; block-size: 8px; margin-inline-start: auto; border-radius: 50%; border: 1px solid var(--line-3); }
+.fw-ctx-menu .fw-ibtn[aria-checked="true"]::after { background: var(--accent-color); border-color: var(--accent-color); }
+.fw-ctx-title { padding: var(--space-1) var(--space-2); color: var(--text-secondary); font-size: var(--fs-11); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 260px; }
+.fw-ctx-sep { block-size: 1px; margin: var(--space-1) 0; background: var(--line-2); }
+.fw-ctx-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); }
+.fw-ctx-label { margin-inline-end: auto; color: var(--text-secondary); font-size: var(--fs-12); }
+.fw-ctx-swatch { inline-size: 18px; block-size: 18px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--swatch); cursor: pointer; }
+.fw-ctx-swatch[aria-checked="true"], .fw-ctx-swatch:focus-visible { border-color: var(--text-primary); outline: none; }
+.fw-ctx-chip { block-size: 22px; padding: 0 var(--space-2); border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: var(--fs-11); cursor: pointer; }
+/* issue #48: the beat maker (ui/beat-maker.ts), a rack of drum rows with sixteen steps in beats of four */
+.fw-beats { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--space-3); overflow: auto; }
+.fw-beats-head, .fw-beats-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.fw-beats-rack { display: grid; gap: var(--space-1); }
+.fw-beats-row { display: grid; grid-template-columns: 24px 96px 20px repeat(16, minmax(18px, 1fr)); align-items: center; gap: 3px; }
+.fw-beats-name { overflow: hidden; color: var(--text-primary); font-size: var(--fs-12); white-space: nowrap; text-overflow: ellipsis; }
+.fw-beats-mute, .fw-beats-remove { block-size: 22px; padding: 0; border: 1px solid var(--line-2); border-radius: 5px; background: transparent; color: var(--text-secondary); font-size: var(--fs-11); cursor: pointer; }
+.fw-beats-mute[aria-pressed="true"] { border-color: var(--accent-color); background: var(--accent-soft); color: var(--text-primary); }
+.fw-beats .fw-beats-step { inline-size: auto; block-size: 26px; border-radius: 5px; }
+.fw-beats .fw-beats-step[data-beat="1"]:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--accent-color) 10%, var(--bg-input)); }
+.fw-beats .fw-beats-step[data-vel="hi"] { box-shadow: inset 0 0 0 2px var(--text-primary); }
+.fw-beats .fw-beats-step[data-vel="lo"] { opacity: 0.55; }
+.fw-beats .fw-beats-step[data-now] { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+.fw-ctx-chip[aria-checked="true"] { border-color: var(--accent-color); background: var(--accent-soft); color: var(--text-primary); }

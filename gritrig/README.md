@@ -1,0 +1,187 @@
+<p align="center">
+  <img src="assets/app-icon/gritrig-256.png" width="128" height="128" alt="GritRig icon: Grit Studio rigging mark">
+</p>
+
+<h1 align="center">GritRig</h1>
+<p align="center">
+  <b>Character rigging; a rigging studio for Grit Studio.</b><br>
+  Skeleton, skin, controls, face and retargeting from any mesh, on a Rust engine with a three.js viewport,<br>
+  from Grit Studio; agents drive it over MCP. Runs locally, no account.<br>
+  Free and open-source under Apache-2.0.
+</p>
+
+<p align="center">
+  <img alt="version 0.16.1" src="https://img.shields.io/badge/version-0.16.1-eef0f4?style=flat-square">
+  <img alt="Rust" src="https://img.shields.io/badge/rust-1.99.1-f97316?style=flat-square&logo=rust&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/typescript-vite-3178c6?style=flat-square">
+  <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
+  <img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+  <img alt="Status: Live - v0.16.1" src="https://img.shields.io/badge/status-Live%20--%20v0.16.1-2ea043?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://grittech.io/"><b>Download GritRig on grittech.io</b></a> ·
+  <a href="#run-it-from-source">Run it from source</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/gritrig-hero.png" alt="GritRig with a rearing horse statue open in the viewport, its generated quadruped skeleton drawn over the model and the joint tree in the Skeleton tab on the right" width="100%">
+  <br>
+  <sub>A horse statue (CC0, Poly Haven) with a quadruped skeleton built from guessed markers.</sub>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#everything-in-the-box">In the box</a> ·
+  <a href="#built-for-agents">Agents</a> ·
+  <a href="#under-the-hood">Under the hood</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#run-it-from-source">Run from source</a>
+</p>
+
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <h3>Any mesh in</h3>
+      Open GLB, glTF, FBX, OBJ, STL, PLY or VRM, place markers or let GritRig guess them, and build a skeleton for the body at hand.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Skin that holds</h3>
+      Bind with voxel, closest bone or heat weights, then read a quality report and paint weights with layers and masks.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Local and private</h3>
+      No account and no upload. The network stays off unless you switch a cloud service on with your own key.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Agent-ready</h3>
+      The window, the palette and an MCP server call the same 178 commands from one registry.
+    </td>
+  </tr>
+</table>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritrig-skin.png" alt="The Skin tab after binding the horse, with the bind settings and a quality report scoring 100 with Binding, Bleed and Range of motion passing" width="100%">
+      <br><sub>A voxel bind and its quality report.</sub>
+      <h3>Bind and check</h3>
+      Per-part binding with four or eight influences, a report that scores the result, and range of motion cards for left and right limbs.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritrig-export.png" alt="The Export tab listing GLB, glTF, VRM, Unity Humanoid and Unreal Mannequin with axis, unit and pose options below" width="100%">
+      <br><sub>Export profiles with axis, unit and pose options.</sub>
+      <h3>Every target</h3>
+      Export GLB, glTF, FBX, VRM and BVH, plus USD with the optional OpenUSD add-on. Profiles for Unity, Unreal and Godot are provided, with a T pose or A pose output.
+    </td>
+  </tr>
+</table>
+
+## Everything in the box
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>Rig and skin</h4>
+      Humanoid · Quadruped · Bird · Multi-leg · Tentacle · Prop · Mechanical · Markers · Voxel, closest bone and heat bind · Weight paint · Delta mush · Dual quaternion
+    </td>
+    <td width="33%" valign="top">
+      <h4>Controls and motion</h4>
+      IK and FK · Space switching · Spline spines · Foot roll · Faces and ARKit shapes · Spring chains and bone grids for skirts (export to VRM today) · Lip sync · Retarget FBX and BVH motions; 11 clips are bundled and you bring your own motions
+    </td>
+    <td width="33%" valign="top">
+      <h4>Formats</h4>
+      Opens: GLB · glTF · FBX · OBJ · STL · PLY · VRM · BVH as a motion in Retarget · Saves: GLB · glTF · FBX · VRM · BVH · USD with the OpenUSD add-on · Native: <code>.frig</code>
+    </td>
+  </tr>
+</table>
+
+## Built for agents
+
+178 commands live in one registry in `native/crates/frg-commands`; the window, the palette and the MCP server all call them.
+
+```sh
+./gritrig agents install         # writes .mcp.json (Claude Code and Grok), .codex/config.toml, .cursor/mcp.json and Antigravity's ~/.gemini/config/mcp_config.json, installs the skills
+./gritrig mcp                    # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+```
+
+`.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. The `gritrig-rigging` skill rigs a character end to end. See [`AGENTS.md`](AGENTS.md).
+
+Inside the app, the agent dock opens Claude Code, Codex, Cursor, Antigravity and Grok in tabs beside the viewport, each connected to GritRig's tools. A program that is not on the computer yet has an Install button that runs its maker's official installer in a dock tab, with the command shown.
+
+## Under the hood
+
+- **Engine:** a Rust workspace with one crate per area, exposed to Python as `frg_engine` (`native/`).
+- **Window:** vanilla TypeScript and Vite with a three.js viewport, 26 themes and 30 languages (`frontend/`).
+- **Service:** a FastAPI engine service on 127.0.0.1:8370 that hosts files, jobs and the AI adapters (`backend/`).
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritRig for macOS](https://grittech.io/get/gritrig/macos) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
+| Windows | [Download GritRig for Windows](https://grittech.io/get/gritrig/windows) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
+| Linux | [Download GritRig for Linux](https://grittech.io/get/gritrig/linux) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
+
+All GritRig builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the web UI straight from this repo.
+
+**Requires:** Node 22, Python 3.12+ and Rust 1.99.1 (pinned in `rust-toolchain.toml`). Linux desktop builds also need the WebKitGTK 4.1 development packages.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd gritrig
+./gritrig_oc_install     # installs the backend, builds the engine, installs the frontend
+./gritrig                # backend on 8370, web UI at http://localhost:5370
+```
+
+`./gritrig desktop dev` opens the desktop window instead. On Windows use `gritrig_oc_install.bat` and `gritrig.bat`.
+
+| Service | URL | Notes |
+|---|---|---|
+| Frontend | http://localhost:5370 | Vite dev server, HMR on 5371, `server.host` false |
+| Backend | http://127.0.0.1:8370 | FastAPI, local only; `./gritrig serve` also serves the built interface |
+
+| Variable | Purpose |
+|---|---|
+| `GRITRIG_DATA_DIR` | where projects, models, received files and settings live (default `~/GritRig`) |
+| `GRITRIG_PORT` | the backend port (default 8370) |
+
+> [!IMPORTANT]
+> **Status:** live. GritRig is built and released for macOS, Windows and Linux. See [`CHANGELOG.md`](CHANGELOG.md).
+
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+
+## Repository
+
+| Path | What it is |
+|---|---|
+| `native/` | Rust engine workspace and the command registry |
+| `frontend/` | Vite app: shell, three.js viewport, inspector tabs |
+| `backend/` · `src-tauri/` | FastAPI engine service · Tauri 2 desktop shell with the engine as a sidecar |
+
+Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) · Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`BRANCHING.md`](BRANCHING.md)
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritRig is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE`](NOTICE), [`LICENSES.md`](LICENSES.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts).
+
+<sub>Screenshot content: a CC0 model from Poly Haven.</sub>
+
+<sub>GritRig is still being actively developed and tested.</sub>

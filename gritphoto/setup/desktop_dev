@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(cv_target_triple)" || cv_die "rustc not found; run ./gritphoto install-desktop"
+[ -x "$GRITPHOTO_ROOT/src-tauri/binaries/gritphoto-engine-${triple}$(cv_exe)" ] || [ -x "$GRITPHOTO_ROOT/src-tauri/engine/gritphoto-engine" ] || "$GRITPHOTO_ROOT/setup/freeze_backend"
+cd "$GRITPHOTO_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

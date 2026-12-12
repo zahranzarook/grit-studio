@@ -1,0 +1,38 @@
+{
+  "name": "gritvector",
+  "private": true,
+  "version": "0.71.1",
+  "description": "gritvector · vector illustration editor in the NodeMode style",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "vite build --config vite.demo.config.ts --mode poster && vite build --config vite.demo.config.ts --mode icons && vite build --config vite.demo.config.ts --mode pattern",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@tauri-apps/api": "2.12.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "bidi-js": "1.1.0",
+    "harfbuzzjs": "1.6.4",
+    "opentype.js": "2.0.0",
+    "paper": "0.12.18"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.1",
+    "linkedom": "0.18.14",
+    "typescript": "7.0.2",
+    "vite": "8.3.3",
+    "vitest": "5.0.5"
+  }
+}

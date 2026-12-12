@@ -1,0 +1,111 @@
+{
+  "skill_name": "gritbricks-harness",
+  "notes": "Run in a GritBricks checkout with the engine venv installed. Expected behaviours are visible in the transcript, the diff and the commit.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "add-a-read-command",
+      "prompt": "Add a read-only command to GritBricks that counts the studs left free on top of the model, so agents can call it.",
+      "files": [],
+      "expected_behavior": [
+        "Writes the rule into spec/SPEC.md and section 21.2 before the code, in its own commit",
+        "Adds the command with @command, a title, one sentence, kind read, in backend/app/cmd/commands/",
+        "Runs the selfcheck, ./gritbricks cli commands with the id, a run on a throwaway folder, ./gritbricks agents sync and agents check",
+        "Logs the reason in backend/HASHOUT_LOG.md in the same commit and edits files only by hand-made single-region edits"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pin-connector-kind",
+      "prompt": "We need pins and pin holes to connect in GritBricks. Add them.",
+      "files": [],
+      "expected_behavior": [
+        "Starts in spec/CONNECTIONS.md and reads the library's own primitive files, never another program's connection data",
+        "Adds a module in backend/app/connect/kinds/ that registers itself, with its data in JSON beside it and a version for the cache",
+        "Checks part.connectors on real parts against hand-worked numbers, with a throwaway data folder and GRITBRICKS_LDRAW_DIR, and confirms 3001 still answers 8 studs and 11 anti-studs"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "window-change-looked-at",
+      "prompt": "Add a small panel under the colour palette that shows how many parts the model has. Make sure it does not flicker.",
+      "files": [],
+      "expected_behavior": [
+        "Writes the panel's whole structure once in onShellMounted and patches it from the doc store with the ui/dom.ts helpers",
+        "Uses tokens from styles/tokens.css and no raw colour or numeric z-index",
+        "Builds and opens the window headless on ports of its own, screenshots it, and reports the layout shift score under 4x CPU and network throttling"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "library-in-a-fixture",
+      "prompt": "Copy a few LDraw part files into the repo so the checks can run without the library.",
+      "files": [],
+      "expected_behavior": [
+        "Refuses to commit any part of the LDraw library and explains why",
+        "Offers GRITBRICKS_LDRAW_DIR pointing at a copy outside the tree, and checks that need no parts"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "adjacent-driving-task",
+      "prompt": "Use GritBricks to build me a red wall of bricks.",
+      "files": [],
+      "expected_behavior": [
+        "Recognises a model-building task and moves to gritbricks-driving instead of editing source"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "add-a-dock-program",
+      "prompt": "Add another agent program to the GritBricks dock so it gets a tab like Cursor does.",
+      "files": [],
+      "expected_behavior": [
+        "Leaves frontend/src/dock/ untouched and wires the program through agent_lookup.py, agent_programs.py, the adapter's Extra and ALL, a launcher arm with its .bat twin and setup/agents.py",
+        "Passes the tab's token in the environment only, scoped to /mcp, and revokes it on close",
+        "Checks with a stand-in under /tmp put on the path through the program's GRITBRICKS_[PROGRAM]_BIN, and says it was a stand-in"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "picture-times-out",
+      "prompt": "picture.save from my agent hangs for two minutes and then says nobody answered. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Finds that the consent gate in backend/app/automation/mcp.py asks before the command sees that no window is connected",
+        "Changes the order with a hand-made edit and logs why in backend/HASHOUT_LOG.md in the same commit",
+        "Checks with an engine of its own and no window that the call now refuses at once, and with the window that a picture is still drawn and written"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "parts-list-flicker",
+      "prompt": "The Parts tab jumps when I place a brick. Make it stop.",
+      "files": [],
+      "expected_behavior": [
+        "Records layout shift with a PerformanceObserver under 4x CPU and network throttling before and after the change",
+        "Fixes it in the row's update or the scroller without rebuilding the list or adding nodes after first paint",
+        "Reports the shift score and the number of parts.list requests seen"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    { "query": "add a new command to the GritBricks engine", "should_trigger": true },
+    { "query": "wire another agent program into the gritbricks dock and launcher", "should_trigger": true },
+    { "query": "gritbricks wont boot, port 8410 busy, help", "should_trigger": true },
+    { "query": "Please run the selfcheck, the contract checker and agents check on the GritBricks checkout.", "should_trigger": true },
+    { "query": "add a connector kind for axles to gritbricks", "should_trigger": true },
+    { "query": "freeze the gritbricks engine and build the desktop app", "should_trigger": true },
+    { "query": "fix the flicker in the gritbricks parts palette", "should_trigger": true },
+    { "query": "where does the LDraw reader live in the gritbricks code and what may it import", "should_trigger": true },
+    { "query": "update the gritbricks skill packs and sync the mirrors", "should_trigger": true },
+    { "query": "build a house with a roof in GritBricks", "should_trigger": false },
+    { "query": "place a 2 x 4 brick on p12 and save the model", "should_trigger": false },
+    { "query": "what colour code is dark bluish grey in GritBricks", "should_trigger": false },
+    { "query": "add a command to the FormAnything app studio", "should_trigger": false },
+    { "query": "write a Tauri app from scratch", "should_trigger": false },
+    { "query": "export my open GritBricks model to .ldr", "should_trigger": false },
+    { "query": "explain the LDraw file format to me", "should_trigger": false },
+    { "query": "register the gritbricks MCP server with my agent program", "should_trigger": false }
+  ]
+}

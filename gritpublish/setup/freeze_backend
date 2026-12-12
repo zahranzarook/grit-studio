@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+say() { printf '[gritpublish] %s\n' "$*"; }
+die() { printf '[gritpublish] %s\n' "$*" >&2; exit 1; }
+case "$(uname -s 2>/dev/null)" in
+  Darwin) os=macos ;;
+  Linux) os=linux ;;
+  MINGW*|MSYS*|CYGWIN*|*_NT-*) os=windows ;;
+  *) os=unknown ;;
+esac
+ext=""
+sep=":"
+py="$ROOT/backend/venv/bin/python"
+if [ "$os" = windows ]; then ext=".exe"; sep=";"; py="$ROOT/backend/venv/Scripts/python.exe"; fi
+[ -x "$py" ] || die "backend venv missing: run ./gritpublish_oc_install once (or python3.12 -m venv backend/venv)"
+"$py" -m pip install -q --require-hashes -r "$ROOT/backend/requirements.lock"
+sign_engine() {
+  local ent="$ROOT/src-tauri/entitlements.plist" f info signed=0 kept=0
+  local files=()
+  while IFS= read -r f; do
+    if file -b "$f" | grep -Eq 'Mach-O.*(executable|shared library|bundle)'; then files+=("$f"); fi
+  done < <(find "$1" -type f | awk -F/ '{print NF "\t" $0}' | sort -rn | cut -f2-)
+  for f in "${files[@]}"; do
+    info="$(codesign -d --verbose=4 "$f" 2>&1 || true)"
+    if printf '%s\n' "$info" | grep -q '^Timestamp=' \
+      && printf '%s\n' "$info" | grep -Eq '^CodeDirectory .*flags=[^ ]*runtime' \
+      && ! printf '%s\n' "$info" | grep -q '^Signature=adhoc' \
+      && codesign -d --entitlements - "$f" 2>/dev/null | grep -q 'com.apple.security.cs.disable-library-validation'; then
+      kept=$((kept + 1))
+      continue
+    fi
+    codesign --force --timestamp --options runtime --entitlements "$ent" --sign "$APPLE_SIGNING_IDENTITY" "$f"
+    signed=$((signed + 1))
+  done
+  for f in "${files[@]}"; do codesign --verify --strict "$f" || die "engine file failed its signature check: $f"; done
+  say "engine signed: ${#files[@]} Mach-O files, $signed signed here, $kept already signed by PyInstaller"
+}
+flatten_engine() {
+  local dir="$1" fw="$1/_internal/Python.framework" lib="$1/_internal/Python" link f
+  if [ -d "$fw" ]; then
+    [ -f "$fw/Python" ] || die "Python.framework has no Python library: $fw"
+    rm -f "$lib"
+    cp "$fw/Python" "$lib"
+    rm -rf "$fw"
+    codesign --force --sign - "$lib"
+  fi
+  while IFS= read -r link; do
+    cp -RL "$link" "$link.flat" && rm -rf "$link" && mv "$link.flat" "$link"
+  done < <(find "$dir" -type l)
+  [ -z "$(find "$dir" -type l | head -1)" ] || die "engine still holds symbolic links after flattening: $dir"
+  f="$(find "$dir" -name '*.framework' | head -1)"
+  [ -z "$f" ] || die "engine holds a .framework that cannot ship as Tauri resources: $f"
+}
+if [ -n "${GRITPUBLISH_TARGET:-}" ]; then
+  triple="$GRITPUBLISH_TARGET"
+else
+  command -v rustc >/dev/null 2>&1 || die "rustc not found; install Rust or set GRITPUBLISH_TARGET"
+  triple="$(rustc -vV | awk '/^host:/ {print $2}')"
+fi
+if [ ! -f "$ROOT/frontend/dist/index.html" ]; then
+  command -v npm >/dev/null 2>&1 || die "frontend/dist missing and npm not found"
+  (cd "$ROOT/frontend" && npm run build)
+fi
+core="${GRITPUBLISH_GRITSITE_CORE:-$ROOT/backend/bin/gritsite-core${ext}}"
+if [ ! -f "$core" ]; then
+  say "gritsite-core is missing; building it with setup/install_compiler"
+  "$ROOT/setup/install_compiler" || die "gritsite-core could not be built"
+  core="$ROOT/backend/bin/gritsite-core${ext}"
+fi
+[ -f "$core" ] || die "gritsite-core not found at $core"
+[ -f "$ROOT/demo/sample-site.zip" ] || die "demo/sample-site.zip is missing"
+[ -f "$ROOT/THIRD-PARTY-NOTICES.txt" ] || die "THIRD-PARTY-NOTICES.txt is missing; run python3 setup/notices.py --fetch"
+data=(--add-data "$ROOT/frontend/dist${sep}frontend_dist" --add-data "$ROOT/backend/app/static${sep}app/static")
+data+=(--add-data "$ROOT/THIRD-PARTY-NOTICES.txt${sep}.")
+[ -d "$ROOT/docs" ] && data+=(--add-data "$ROOT/docs${sep}docs")
+data+=(--add-data "$ROOT/setup/agents.py${sep}setup")
+[ -d "$ROOT/.claude/skills" ] && data+=(--add-data "$ROOT/.claude/skills${sep}.claude/skills")
+data+=(--add-data "$ROOT/demo/sample-site.zip${sep}demo" --add-binary "$core${sep}bin")
+[ -d "$ROOT/demo/sites" ] && data+=(--add-data "$ROOT/demo/sites${sep}demo/sites")
+[ -d "$ROOT/demo/licenses" ] && data+=(--add-data "$ROOT/demo/licenses${sep}demo/licenses")
+cd "$ROOT/backend"
+extra=()
+if [ "$os" = windows ] && [ "${GRITPUBLISH_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+if [ "$os" = windows ]; then extra+=(--collect-all winpty); else extra+=(--collect-submodules ptyprocess); fi
+if [ "$os" = macos ] && [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
+  extra+=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$ROOT/src-tauri/entitlements.plist")
+fi
+while IFS= read -r lib; do
+  if [ -n "$lib" ]; then extra+=(--add-binary "$lib${sep}."); say "the engine takes cryptography's own OpenSSL first: $lib"; fi
+done < <("$py" -I "$ROOT/setup/openssl_libs.py")
+rm -rf build/pyinstaller dist-engine
+"$py" -m PyInstaller --noconfirm --clean --onedir --name gritpublish-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  "${data[@]}" \
+  --paths "$ROOT/backend" \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules websockets --collect-data mcp \
+  --collect-all playwright --collect-submodules keyring --copy-metadata keyring \
+  --exclude-module mcp.cli --exclude-module tkinter \
+  --exclude-module keyring.testing --exclude-module keyring.devpi_client --exclude-module pytest --exclude-module _pytest --exclude-module pluggy \
+  "${extra[@]}" \
+  "$ROOT/backend/gritpublish_engine.py"
+out="$ROOT/src-tauri/engine"
+mkdir -p "$out"
+find "$out" -mindepth 1 -maxdepth 1 ! -name .gitkeep -exec rm -rf {} +
+cp -R dist-engine/gritpublish-engine/. "$out/"
+if [ "$os" = macos ]; then
+  flatten_engine "$out"
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || sign_engine "$out"
+fi
+GRITPUBLISH_HOME="$(mktemp -d)" "$out/gritpublish-engine${ext}" --selfcheck || die "the frozen engine failed its self-check; see the lines above"
+find "$out" -type f | sed "s|^$out/||" | LC_ALL=C sort > "$ROOT/backend/build/engine-files.txt"
+say "engine folder ready: $out ($(wc -l < "$ROOT/backend/build/engine-files.txt" | tr -d ' ') files, listed in backend/build/engine-files.txt; built for $triple)"

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Grit Studio app icon. Matte Tactile tile (grittech.io obsidian/deep/graphite) with one angular
+       glyph per app in the signature lime. Replace the GLYPH group per app. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252A26"/>
+      <stop offset="1" stop-color="#101211"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9ECE7" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#E9ECE7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#83A94B" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#83A94B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#tile)"/>
+  <rect x="66" y="66" width="892" height="892" rx="198" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <circle cx="512" cy="512" r="330" fill="url(#glow)"/>
+  <g id="GLYPH">
+    <!-- Temporary mark "G" until the Grit icon set is drawn -->
+    <path fill="#E9ECE7" transform="translate(299.3 687.2)" d="M192.4 7.800000000000001Q157.04 7.800000000000001 125.06 -4.8100000000000005Q93.08 -17.42 68.51 -42.120000000000005Q43.940000000000005 -66.82000000000001 29.770000000000003 -103.22Q15.600000000000001 -139.62 15.600000000000001 -187.20000000000002Q15.600000000000001 -249.34 39.39 -292.89Q63.18 -336.44 103.35000000000001 -359.32Q143.52 -382.2 192.4 -382.2Q264.68 -382.2 306.02 -348.65999999999997Q347.36 -315.12 361.40000000000003 -253.76000000000002L289.12 -243.36Q278.98 -276.12 255.97000000000003 -295.75Q232.96 -315.38 197.08 -315.64Q161.46 -316.16 137.8 -300.3Q114.14 -284.44 102.31 -255.32Q90.48 -226.20000000000002 90.48 -187.20000000000002Q90.48 -148.20000000000002 102.31 -119.60000000000001Q114.14 -91.0 137.8 -75.14Q161.46 -59.28 197.08 -58.760000000000005Q221.26000000000002 -58.24 240.89 -67.08Q260.52 -75.92 274.03999999999996 -94.9Q287.56 -113.88000000000001 293.28000000000003 -143.52H234.0V-198.12H368.68Q369.2 -194.74 369.46000000000004 -186.16000000000003Q369.72 -177.58 369.72 -176.28Q369.72 -122.46000000000001 347.88 -80.86Q326.04 -39.26 286.26 -15.729999999999999Q246.48000000000002 7.800000000000001 192.4 7.800000000000001Z"/>
+    <path fill="#83A94B" d="M660 742 L742 660 L742 742 Z"/>
+  </g>
+</svg>

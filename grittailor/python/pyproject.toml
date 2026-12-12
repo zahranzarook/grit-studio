@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grittailor"
+version = "0.34.1"
+description = "Python API for grittailor, the garment pattern and cloth simulation app"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "NodeAgentc, Inc." }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/zahranzarook/grit-studio/tree/main/grittailor"
+
+[tool.setuptools]
+packages = ["grittailor", "grittailor.assist"]
+
+[tool.setuptools.package-data]
+grittailor = ["catalogue.json"]

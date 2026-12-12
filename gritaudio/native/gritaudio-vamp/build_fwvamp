@@ -1,0 +1,34 @@
+#!/bin/sh
+# Builds fwvamp (AU-40): the Vamp SDK's host library (vendored in sdk/, Vamp plugin SDK 2.10, MIT-style licence) and the
+# host itself, linked against libsndfile. Needs a C and C++ compiler and libsndfile's development files (on macOS:
+# brew install libsndfile). Output: ./fwvamp
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+build="$here/build"
+mkdir -p "$build"
+INC="-I$here/sdk"
+LIBS=""
+if command -v brew >/dev/null 2>&1; then
+  INC="$INC -I$(brew --prefix)/include"
+  LIBS="-L$(brew --prefix)/lib"
+fi
+objs=""
+for s in Files PluginHostAdapter RealTime PluginBufferingAdapter PluginChannelAdapter PluginInputDomainAdapter PluginLoader PluginSummarisingAdapter PluginWrapper host-c; do
+  o="$build/$s.o"
+  [ "$o" -nt "$here/sdk/src/vamp-hostsdk/$s.cpp" ] || ${CXX:-c++} -O2 -fPIC -w $INC -c "$here/sdk/src/vamp-hostsdk/$s.cpp" -o "$o"
+  objs="$objs $o"
+done
+[ "$build/acsymbols.o" -nt "$here/sdk/src/vamp-hostsdk/acsymbols.c" ] || ${CC:-cc} -O2 -fPIC -w $INC -c "$here/sdk/src/vamp-hostsdk/acsymbols.c" -o "$build/acsymbols.o"
+case "$(uname -s)" in
+  # Windows (MSYS2): libsndfile (LGPL-2.1) dynamic so it stays replaceable, its DLLs copied to dlls/ for the installer;
+  # no libdl (the Vamp SDK loads plugins with LoadLibrary there)
+  MINGW*|MSYS*) LINK="$(pkg-config --cflags --libs sndfile) -static-libgcc -static-libstdc++ -lpthread -lshlwapi" ;;
+  # macOS: room in the header for src-tauri/gather_macos_libs to point the libraries at the app's Frameworks
+  Darwin) LINK="$LIBS -lsndfile -ldl -Wl,-headerpad_max_install_names" ;;
+  *) LINK="$LIBS -lsndfile -ldl" ;;
+esac
+${CXX:-c++} -O2 -w $INC "$here/fwvamp.cpp" $objs "$build/acsymbols.o" $LINK -o "$here/fwvamp"
+case "$(uname -s)" in
+  MINGW*|MSYS*) mkdir -p "$here/dlls" && ldd "$here/fwvamp.exe" | awk '$3 ~ /^\/(mingw64|ucrt64|clang64)\// {print $3}' | while read -r dll; do cp "$dll" "$here/dlls/"; done ;;
+esac
+echo "fwvamp built: $here/fwvamp"

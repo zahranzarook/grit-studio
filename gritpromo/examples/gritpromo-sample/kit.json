@@ -1,0 +1,1216 @@
+{
+  "format": "gritpromo-kit",
+  "format_version": 1,
+  "sample_revision": 1,
+  "id": "gritpromo-sample",
+  "name": "GritPromo sample kit",
+  "description": "A kit about GritPromo itself, made only of assets this repository owns: the brand folder and captures of the GritPromo window. The gallery posters and the template checks are made from it.",
+  "created": "2026-10-27",
+  "info": {
+    "product": {
+      "name": "GritPromo",
+      "by": "nodemode.ai",
+      "tagline": "Promos from your own files.",
+      "url": "https://grittech.io",
+      "licence": "GPL-3.0-only",
+      "logo": "logo"
+    },
+    "claims": [
+      {
+        "id": "by-maker",
+        "text": "by GRIT",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Licence section, and the package identifier io.grittech.gritpromo in src-tauri/tauri.conf.json"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "free",
+        "text": "Free. Open source.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, License section: GPL-3.0; LICENSE; LICENSES.md line 3: GritPromo is GPL-3.0-only"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "licence-line",
+        "text": "Free and open source · GPL-3.0",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Licence section; LICENSES.md line 3"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "stat",
+        "text": "76 built-in templates",
+        "source": {
+          "kind": "measurement",
+          "ref": "Count of templates/builtin/*/template.json in this repo at v2.0.8: 76"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "results",
+        "text": "Films built per week, sample figures",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the chart scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Films built per week",
+          "points": [
+            { "label": "Week 1", "value": 4 },
+            { "label": "Week 2", "value": 7 },
+            { "label": "Week 3", "value": 12 },
+            { "label": "Week 4", "value": 18.5 }
+          ]
+        }
+      },
+      {
+        "id": "spotlight",
+        "text": "Every claim carries its source.",
+        "source": {
+          "kind": "code",
+          "ref": "contracts/promo-kit.schema.json: a claim requires id, text, source and status"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "quote",
+        "text": "A claim with no source cannot be used.",
+        "source": {
+          "kind": "doc",
+          "ref": "contracts/promo-kit.schema.json, the description of a claim"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "agents",
+        "text": "Claude Code, Codex and Cursor",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Agents: ./gritpromo agents install adds the server and skill to Claude Code, Codex and Cursor"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "consent",
+        "text": "A changing tool asks first.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Agents: a changing tool asks once per agent per session in the GritPromo window",
+          "note": "backend/app/agent/consent.py is the gate"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "tools-30",
+        "text": "30 tools for your agent.",
+        "source": {
+          "kind": "measurement",
+          "ref": "len(TOOLS) in backend/app/agent/tools.py at v1.11.0: 30"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "local",
+        "text": "On your computer. Nothing is uploaded.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Agents: the engine answers only this computer's own window and agents (loopback)"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "hosts",
+        "text": "Writes real GritCut and GritFX projects.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Command line: export gritcut writes a .fc project, export gritfx a .fvxproj"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "platforms",
+        "text": "Desktop builds for macOS, Windows and Linux.",
+        "source": {
+          "kind": "code",
+          "ref": "setup/desktop_build, setup/desktop_build.bat and src-tauri/tauri.conf.json (bundle targets: all)"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "browser",
+        "text": "Also in your browser.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Quick start: with no installed app the window opens in a Chromium-family browser, else your default browser"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "film",
+        "text": "Renders a finished MP4 itself.",
+        "source": {
+          "kind": "doc",
+          "ref": "README.md, Command line: export film renders the MP4 with GritPromo's own film renderer"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "pain",
+        "text": "One launch, four sizes, four edits.",
+        "source": {
+          "kind": "owner",
+          "ref": "Owner's framing of the problem GritPromo answers; the four sizes are the targets of the sample kit (examples/gritpromo-sample/kit.json): 16:9, 9:16, 886:1920 and 3:4"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "pain-stat",
+        "text": "4 sizes",
+        "source": {
+          "kind": "measurement",
+          "ref": "Distinct aspects among the targets of examples/gritpromo-sample/kit.json: 16:9, 9:16, 886:1920, 3:4 (4)"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "faq-kit",
+        "text": "Your images, takes, music and style in one folder.",
+        "source": {
+          "kind": "doc",
+          "ref": "contracts/promo-kit.schema.json: a kit holds assets, music, style, product information and claims; README.md, Kits"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "faq-templates",
+        "text": "Dozens of built-in templates, each with its own cuts, and you can edit them.",
+        "source": {
+          "kind": "code",
+          "ref": "templates/builtin/*/template.json (each lists its cuts); README.md: ./gritpromo template duplicate makes an editable user template"
+        },
+        "status": "verified"
+      },
+      {
+        "id": "race",
+        "text": "Finished cuts per hour, sample figures",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the bar-race scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Finished cuts per hour",
+          "points": [
+            { "label": "GritPromo", "value": 30 },
+            { "label": "Option A", "value": 8 },
+            { "label": "Option B", "value": 5 },
+            { "label": "Option C", "value": 3 }
+          ]
+        }
+      },
+      {
+        "id": "growth",
+        "text": "Built-in templates after each wave",
+        "source": {
+          "kind": "measurement",
+          "ref": "Count of templates/builtin/*/template.json grouped by their wave field, cumulative: 12, 24, 36 and 39 after waves 1 to 4 (releases v1.8.0, v1.9.0 and v1.10.0 held 12, 24 and 39); 76 after wave 5 at v2.0.8"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Built-in templates",
+          "points": [
+            { "label": "Wave 1", "value": 12 },
+            { "label": "Wave 2", "value": 24 },
+            { "label": "Wave 3", "value": 36 },
+            { "label": "Wave 4", "value": 39 },
+            { "label": "Wave 5", "value": 76 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-1",
+        "text": "Films built",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Films built",
+          "points": [
+            { "label": "P1", "value": 4 },
+            { "label": "P2", "value": 7 },
+            { "label": "P3", "value": 12 },
+            { "label": "P4", "value": 18 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-2",
+        "text": "Kits made",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Kits made",
+          "points": [
+            { "label": "P1", "value": 2 },
+            { "label": "P2", "value": 3 },
+            { "label": "P3", "value": 5 },
+            { "label": "P4", "value": 9 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-3",
+        "text": "Cuts exported",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Cuts exported",
+          "points": [
+            { "label": "P1", "value": 11 },
+            { "label": "P2", "value": 19 },
+            { "label": "P3", "value": 34 },
+            { "label": "P4", "value": 52 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-4",
+        "text": "Aspects per film",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Aspects per film",
+          "points": [
+            { "label": "P1", "value": 1 },
+            { "label": "P2", "value": 2 },
+            { "label": "P3", "value": 3 },
+            { "label": "P4", "value": 3 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-5",
+        "text": "Claims checked",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Claims checked",
+          "points": [
+            { "label": "P1", "value": 20 },
+            { "label": "P2", "value": 41 },
+            { "label": "P3", "value": 65 },
+            { "label": "P4", "value": 88 }
+          ]
+        }
+      },
+      {
+        "id": "kpi-6",
+        "text": "Minutes saved",
+        "source": {
+          "kind": "owner",
+          "ref": "Made-up figures for the sample kit, not measured; they exist to show the kpi-tiles scene"
+        },
+        "status": "verified",
+        "evidence": "sample",
+        "data": {
+          "title": "Minutes saved",
+          "unit": "min",
+          "points": [
+            { "label": "P1", "value": 30 },
+            { "label": "P2", "value": 55 },
+            { "label": "P3", "value": 90 },
+            { "label": "P4", "value": 140 }
+          ]
+        }
+      },
+      {
+        "id": "milestone",
+        "text": "76 built-in templates",
+        "source": {
+          "kind": "measurement",
+          "ref": "Count of templates/builtin/*/template.json in this repo at v2.0.8: 76"
+        },
+        "status": "verified",
+        "evidence": "measured"
+      },
+      {
+        "id": "cmp-1",
+        "text": "Every claim carries its source",
+        "source": {
+          "kind": "code",
+          "ref": "contracts/promo-kit.schema.json: a claim requires id, text, source and status; the usual way is writing the line yourself"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Every claim carries its source",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "Yes" },
+            { "label": "The usual way", "value": 0, "shown": "By hand" }
+          ]
+        }
+      },
+      {
+        "id": "cmp-2",
+        "text": "Cuts timed to the music",
+        "source": {
+          "kind": "code",
+          "ref": "contracts/README.md, Timing: steps take bars of the bed and land on its markers; the usual way is placing each cut by hand"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Cuts timed to the music",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "In bars" },
+            { "label": "The usual way", "value": 0, "shown": "By ear" }
+          ]
+        }
+      },
+      {
+        "id": "cmp-3",
+        "text": "Wide, tall and square",
+        "source": {
+          "kind": "code",
+          "ref": "templates/builtin/*/template.json: aspects 16:9, 9:16 and 1:1 are built from one kit; the usual way is re-editing for each shape"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Wide, tall and square",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "One build" },
+            { "label": "The usual way", "value": 0, "shown": "Three edits" }
+          ]
+        }
+      },
+      {
+        "id": "cmp-4",
+        "text": "Real GritCut and GritFX projects",
+        "source": {
+          "kind": "code",
+          "ref": "README.md, Command line: export gritcut writes a .fc project, export gritfx a .fvxproj; the usual way is rebuilding the film in the editor"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Real GritCut and GritFX projects",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "Written" },
+            { "label": "The usual way", "value": 0, "shown": "Rebuilt" }
+          ]
+        }
+      },
+      {
+        "id": "cmp-5",
+        "text": "Safe zones for every feed",
+        "source": {
+          "kind": "code",
+          "ref": "contracts/README.md: style.safe_area presets feed, stories, youtube and app-store keep text inside the platform's zone; the usual way is judging it by eye"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Safe zones for every feed",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "Built in" },
+            { "label": "The usual way", "value": 0, "shown": "Guessed" }
+          ]
+        }
+      },
+      {
+        "id": "cmp-6",
+        "text": "Your agent can drive it",
+        "source": {
+          "kind": "code",
+          "ref": "backend/app/agent/tools.py: TOOLS holds 34 tools at v2.0.7; the usual way is a manual editor with no agent interface"
+        },
+        "status": "verified",
+        "evidence": "measured",
+        "data": {
+          "title": "Your agent can drive it",
+          "points": [
+            { "label": "GritPromo", "value": 1, "shown": "34 tools" },
+            { "label": "The usual way", "value": 0, "shown": "Not built in" }
+          ]
+        }
+      },
+      {
+        "id": "integrations-list",
+        "text": "Works with GritCut, GritFX and GritEncode, and installs into Claude Code, Claude Desktop, Codex and Cursor.",
+        "source": {
+          "kind": "code",
+          "ref": "backend/app/agent/connect.py: CLIENTS lists claude, codex, cursor and claude-desktop; README, Command line: export gritcut, export gritfx and encode (GritEncode)"
+        },
+        "status": "verified"
+      }
+    ],
+    "copy": {
+      "meet": "Meet",
+      "agents_lead": "GritPromo works with",
+      "agents_title": "your AI agents.",
+      "agent_names": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "control_title": "You stay in control.",
+      "control_title_short": "Your agent asks first.",
+      "session_tag": "Real session, sped up",
+      "export_labels": [
+        "1:1, Instagram",
+        "16:9, X",
+        "9:16, Stories"
+      ],
+      "wall_title": "And everything else.",
+      "agent_log": "> kit_list\n> template_describe launch-film\n> build --cut c26\n> export_gritcut",
+      "agent_prompt": "Make a 15 second teaser from my GritPromo kit.",
+      "agent_reply": "Built it. Every claim in it has a source.",
+      "before_after_title": "Your files. Your promo.",
+      "bento_title": "Everything in one window.",
+      "changelog_title": "What GritPromo does.",
+      "countdown_title": "Almost here.",
+      "cta": "Get GritPromo",
+      "compare_title": "Side by side.",
+      "compare_a_label": "No kit yet",
+      "compare_b_label": "Kit picked",
+      "event_title": "Make a promo from your own files",
+      "event_when": "Any time",
+      "event_where": "On your computer",
+      "family_title": "One family.",
+      "how_title": "How it works.",
+      "location_name": "Anywhere",
+      "location_sub": "GritPromo runs on your computer.",
+      "location_coords": "0, 0",
+      "maker_name": "nodemode.ai",
+      "maker_role": "Maker of GritPromo",
+      "maker_line": "Promos from your own files, every claim sourced.",
+      "manifesto_close": "Your files. Your claims. Your promo.",
+      "milestones_title": "How GritPromo got here.",
+      "milestones": [
+        "2026-10-22 · v1.0.0 The gritphoto promo pipeline",
+        "2026-10-27 · v1.4.0 The engine",
+        "2026-10-27 · v1.5.0 The service and the agent stack",
+        "2026-10-27 · v1.7.0 Outputs, preview and GritCut",
+        "2026-10-27 · v1.8.0 Template wave 1",
+        "2026-10-27 · v1.11.0 The window"
+      ],
+      "montage_title": "GritPromo",
+      "plan_name": "Everything included",
+      "podcast_show": "GritPromo",
+      "podcast_title": "How a promo kit works",
+      "podcast_lines": "A kit holds your images, takes, music and style.\nEvery claim in it carries a source.\nA template turns the kit into a promo.",
+      "quote_by": "GritPromo's own schema",
+      "series": "GritPromo",
+      "episode_title": "Making a promo from a kit",
+      "spotlight_title": "Sourced claims.",
+      "spotlight_line": "Every sentence a promo says, with its source.",
+      "stat_label": "ready for your kit",
+      "teaser_hook": "Make a promo from your own files.",
+      "whats_new_title": "What GritPromo does.",
+      "annotate_source": "GritPromo README",
+      "available_when": "Free and open source",
+      "available_where": "macOS, Windows and Linux",
+      "boot_status": [
+        "Starting the engine",
+        "Loading kits and templates",
+        "Ready"
+      ],
+      "brand_style_title": "GritPromo brand style.",
+      "broll_title": "Promos from your own files.",
+      "chapter_names": [
+        "Make a kit.",
+        "Pick a template.",
+        "Preview it.",
+        "Export it."
+      ],
+      "choice_a": "Build every scene by hand",
+      "choice_answer": "A template. Your kit fills it.",
+      "choice_b": "Start from a template",
+      "choice_title": "How do you start a promo?",
+      "cli_demo": [
+        "./gritpromo template check launch-film | template launch-film: valid",
+        "./gritpromo lint gritpromo-sample --template launch-film --cut c26 | 0 critical, 0 high, 0 medium: no critical findings",
+        "./gritpromo build --kit gritpromo-sample --template launch-film --cut c26 | c26__sample-bed: 8 shots, 780 frames at 30 fps"
+      ],
+      "cli_result_title": "Then, in the window.",
+      "cli_title": "From the command line.",
+      "explain_highlight": "kit",
+      "explain_question": "How does a kit become a promo?",
+      "faq_answers": [
+        "Your images, takes, music and style in one folder.",
+        "Every claim carries its source, and a claim with no source cannot be used.",
+        "Dozens, each with its own cuts, and you can edit them."
+      ],
+      "faq_questions": [
+        "What goes in a kit?",
+        "Can I trust what a promo says?",
+        "How many templates are there?"
+      ],
+      "faq_title": "Questions, answered.",
+      "fast_close": [
+        "Promos from your own {}"
+      ],
+      "fast_cycle": [
+        "files",
+        "takes",
+        "music",
+        "style"
+      ],
+      "fast_highlight": "promo",
+      "fast_lines": [
+        "Pick a kit.",
+        "Pick a template.",
+        "Get a promo."
+      ],
+      "growth_label": "built-in templates",
+      "growth_notes": [
+        "Wave 1 | The first dozen",
+        "Wave 4 | Three more",
+        "Wave 5 | 37 more"
+      ],
+      "growth_title": "Built-in templates, wave by wave.",
+      "icon_line": "One set, one stroke, any colour.",
+      "install_command": "./gritpromo_oc_install && ./gritpromo",
+      "install_title": "Install and open.",
+      "integrations": [
+        "GritCut",
+        "GritFX",
+        "GritEncode",
+        "Claude Code",
+        "Claude Desktop",
+        "Codex",
+        "Cursor"
+      ],
+      "keynote_lines": [
+        "Every promo starts with your own files.",
+        "Your images. Your takes. Your music.",
+        "And every claim, with its source."
+      ],
+      "kpi_focus": "Cuts exported",
+      "kpi_title": "Numbers at a glance.",
+      "launch_line": "Promos from your own files.",
+      "milestone_label": "built-in templates",
+      "milestone_thanks": "Thank you for making with GritPromo.",
+      "pain_highlight": "four edits",
+      "pain_stat_label": "frame sizes to cut for one launch",
+      "race_source": "Made-up figures, not measured",
+      "race_takeaway": "GritPromo leads on these sample figures.",
+      "reel_hook": "Your files in. A promo out.",
+      "reel_payoff": "Every claim carries its source.",
+      "save_cta": "Save this for later",
+      "shortcuts": [
+        "Alt 1 | Kits | 1",
+        "Alt 2 | Style | 0",
+        "Alt 3 | Info and claims | 2",
+        "Alt 4 | Templates | 3",
+        "Alt 5 | Editor | 4",
+        "Alt 6 | Preview | 5",
+        "Alt 7 | Outputs | 6",
+        "Alt 8 | Agents | 7"
+      ],
+      "shortcuts_title": "Alt and a number opens a page.",
+      "showcase_title": "Inside GritPromo.",
+      "speaker_lines": [
+        "Your files, in a kit.",
+        "Images, takes, music and a style, in one folder.",
+        "Every claim carries its source.",
+        "Pick a template.",
+        "Seventy six templates.",
+        "Preview every cut, every frame.",
+        "Then export to GritCut, GritFX or an MP4."
+      ],
+      "signoff": "Thank you for watching.",
+      "table_takeaway": "One kit, every shape.",
+      "table_title": "How it compares.",
+      "tips": [
+        "Start from a kit | Your images, takes, music and style in one folder. | t-kits",
+        "Give every claim a source | A claim with no source cannot be used. | t-info",
+        "Pick a template | Choose a built-in one or make your own. | t-gallery",
+        "Preview before you render | Every cut, every frame. | t-preview",
+        "Export where you edit | GritCut, GritFX or an MP4. | t-outputs"
+      ],
+      "tips_title": "Five tips for better promos",
+      "tour_title": "A tour of GritPromo.",
+      "turn_title": "So we built GritPromo.",
+      "use_close": "One kit behind all three.",
+      "use_lines": [
+        "One film from your own files, timed to your music, every claim sourced.",
+        "The same kit cut short, in wide, tall and square.",
+        "Ask Claude Code, Codex or Cursor to build it. A changing tool asks first."
+      ],
+      "use_takes": [
+        "t-preview",
+        "t-outputs",
+        "t-agents"
+      ],
+      "use_titles": [
+        "Launch film",
+        "Social cutdown",
+        "Agent-made promo"
+      ],
+      "webinar_agenda": [
+        "A kit holds your images, takes, music and style",
+        "Every claim in it carries a source",
+        "A template turns the kit into a promo"
+      ]
+    },
+    "features": [
+      {
+        "id": "kits",
+        "title": "Kits.",
+        "sub": "Your images, takes, music and style in one folder.",
+        "take": "t-kits",
+        "cuts": {
+          "master": {
+            "ideal": 4,
+            "min": 2,
+            "drop": null,
+            "grow": 0
+          },
+          "c67": {
+            "ideal": 3,
+            "min": 2,
+            "drop": null,
+            "grow": 0
+          },
+          "c26": {
+            "ideal": 2,
+            "min": 1,
+            "drop": null,
+            "grow": 0
+          }
+        }
+      },
+      {
+        "id": "claims",
+        "title": "Claims with sources.",
+        "sub": "Every claim carries its source.",
+        "claim": "spotlight",
+        "take": "t-info",
+        "cuts": {
+          "master": {
+            "ideal": 4,
+            "min": 2,
+            "drop": null,
+            "grow": 1
+          },
+          "c67": {
+            "ideal": 3,
+            "min": 2,
+            "drop": null,
+            "grow": 1
+          },
+          "c26": {
+            "ideal": 2,
+            "min": 1,
+            "drop": null,
+            "grow": 1
+          }
+        }
+      },
+      {
+        "id": "templates",
+        "title": "76 templates.",
+        "take": "t-gallery",
+        "claim": "stat",
+        "cuts": {
+          "master": {
+            "ideal": 4,
+            "min": 2,
+            "drop": null,
+            "grow": 2
+          },
+          "c67": {
+            "ideal": 3,
+            "min": 2,
+            "drop": null,
+            "grow": 2
+          },
+          "c26": {
+            "ideal": 2,
+            "min": 1,
+            "drop": null,
+            "grow": 2
+          }
+        }
+      },
+      {
+        "id": "editor",
+        "title": "Edit a template.",
+        "sub": "Scenes, slots and timing.",
+        "take": "t-editor",
+        "cuts": {
+          "master": {
+            "ideal": 3,
+            "min": 2,
+            "drop": 3,
+            "grow": 3
+          },
+          "c67": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 3,
+            "grow": 3
+          }
+        }
+      },
+      {
+        "id": "preview",
+        "title": "Preview it.",
+        "sub": "Every cut, every frame.",
+        "take": "t-preview",
+        "cuts": {
+          "master": {
+            "ideal": 3,
+            "min": 2,
+            "drop": 2,
+            "grow": 4
+          },
+          "c67": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 2
+          },
+          "c26": {
+            "ideal": 2,
+            "min": 1,
+            "drop": null,
+            "grow": 3
+          }
+        }
+      },
+      {
+        "id": "outputs",
+        "title": "GritCut. GritFX. MP4.",
+        "claim": "hosts",
+        "take": "t-outputs",
+        "cuts": {
+          "master": {
+            "ideal": 3,
+            "min": 2,
+            "drop": 1,
+            "grow": 5
+          },
+          "c67": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 1
+          }
+        }
+      },
+      {
+        "id": "agents",
+        "title": "Your agent can drive it.",
+        "claim": "tools-30",
+        "take": "t-agents",
+        "cuts": {
+          "master": {
+            "ideal": 3,
+            "min": 2,
+            "drop": 0,
+            "grow": 6
+          },
+          "c67": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 0
+          }
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "A terminal inside.",
+        "sub": "Claude Code, Codex or Cursor in a tab.",
+        "take": "t-terminal",
+        "cuts": {
+          "master": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 4,
+            "grow": 7
+          },
+          "c67": {
+            "ideal": 2,
+            "min": 1,
+            "drop": 4
+          }
+        }
+      }
+    ],
+    "platforms": [
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "cta": {
+      "text": "Get GritPromo",
+      "url": "https://grittech.io"
+    }
+  },
+  "style": {
+    "never": [
+      "No emoji anywhere.",
+      "No clicks, ticks or whooshes in the mix.",
+      "No claim without a source.",
+      "No pointer but the white cursor."
+    ],
+    "palette": {
+      "void": "#0b090d",
+      "surface": "#19151d",
+      "text": "#f4f1f6",
+      "dim": "#80778b",
+      "accent": "#ff4f7a",
+      "paint-1": "#6aa8ff",
+      "paint-2": "#9a5cff",
+      "paint-3": "#ff4f7a",
+      "paint-4": "#ffae2b"
+    },
+    "type": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "motion": {
+      "character": "steady",
+      "max_speed": 1.4,
+      "dissolve_frames": 7
+    }
+  },
+  "assets": [
+    {
+      "id": "logo",
+      "kind": "logo",
+      "role": "logo",
+      "path": "media/brand/gritpromo_icon.webp",
+      "licence": "GritPromo brand folder (GPL-3.0-only)",
+      "sha256": "9d3f1ae2266230e9588b8f0a59ebeb6c7913155d988e84f1ff9722e67fc9e0fe",
+      "bytes": 14254
+    },
+    {
+      "id": "glyph",
+      "kind": "logo",
+      "role": "glyph",
+      "path": "media/brand/gritpromo_glyph.svg",
+      "licence": "GritPromo brand folder (GPL-3.0-only)",
+      "sha256": "f73e9e3fe6881e65c83301a1816a8fc87b81808f1e01d9cf1a63019c0275fdf3",
+      "bytes": 7232
+    },
+    {
+      "id": "intro",
+      "kind": "image",
+      "role": "intro-image",
+      "path": "media/stills/intro.jpg",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "hints": {
+        "camera": {
+          "s01": {
+            "cx": 0.5,
+            "cy": 0.45,
+            "z0": 1.0,
+            "z1": 1.06
+          },
+          "s02": {
+            "cx": 0.3904,
+            "cy": 0.5208,
+            "z": 1.8
+          }
+        },
+        "canvas_rect": [
+          219,
+          264,
+          1061,
+          597
+        ]
+      },
+      "sha256": "9dcbd05f56cebbce9a7449d594d5eed4107d6ef4f17bf81f014c8bffaf86aa4e",
+      "bytes": 183185,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "backdrop",
+      "kind": "image",
+      "role": "backdrop",
+      "path": "media/stills/backdrop.jpg",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "269b670503853f47af7fab8e0f21742435b469e086dfe4f713f5b2a25487d514",
+      "bytes": 190541,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "compare-a",
+      "kind": "image",
+      "role": "compare-a",
+      "path": "media/stills/compare-a.jpg",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "c4b10e716b81c2e50556766a0611cccf1b5152ae759cf4061d88b351ee05bf9b",
+      "bytes": 184206,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "compare-b",
+      "kind": "image",
+      "role": "compare-b",
+      "path": "media/stills/compare-b.jpg",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "269b670503853f47af7fab8e0f21742435b469e086dfe4f713f5b2a25487d514",
+      "bytes": 190541,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "agent-exports",
+      "kind": "still-set",
+      "role": "agent-exports",
+      "path": "media/stills/exports",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "3705289d8a77aa46905a9a52dfd89b4f1348c64fd8ed91261522cbcefc90a44f",
+      "bytes": 460391
+    },
+    {
+      "id": "platform-still",
+      "kind": "image",
+      "role": "platform-still",
+      "path": "media/stills/platform.jpg",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "269b670503853f47af7fab8e0f21742435b469e086dfe4f713f5b2a25487d514",
+      "bytes": 190541,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "t-kits",
+      "kind": "take",
+      "path": "media/takes/t-kits",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "1fd271f9dfddb31fd8dd8f3c5f4db295877840a86cab7a2f134622e6785d8aa0",
+      "bytes": 934097
+    },
+    {
+      "id": "t-info",
+      "kind": "take",
+      "path": "media/takes/t-info",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "role": "spotlight-take",
+      "sha256": "f9d2a9281c059c5362fd903d776afb2a56e238c1366d586f2a5e571ee53eaeb5",
+      "bytes": 453988
+    },
+    {
+      "id": "t-gallery",
+      "kind": "take",
+      "path": "media/takes/t-gallery",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "role": "opener-take",
+      "sha256": "668c1d91ec704c34e694f241f38b6a2374f9d4688f315d31e96d85e7dcdad6bd",
+      "bytes": 751441
+    },
+    {
+      "id": "t-editor",
+      "kind": "take",
+      "path": "media/takes/t-editor",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "d129d5ede6beb5174885d151d93ea8a148f489d2d88dfff194415de458642fac",
+      "bytes": 970970
+    },
+    {
+      "id": "t-preview",
+      "kind": "take",
+      "path": "media/takes/t-preview",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "0daa047140905e905a6298105a8060846258778aa8db9fe02ebd10038bca3756",
+      "bytes": 909581
+    },
+    {
+      "id": "t-outputs",
+      "kind": "take",
+      "path": "media/takes/t-outputs",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "bb2c2b9cfe751102ee397540297affcc7e108a431dcd85aaa8999395f2954d0f",
+      "bytes": 927628
+    },
+    {
+      "id": "t-agents",
+      "kind": "take",
+      "path": "media/takes/t-agents",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "sha256": "61a71f04277ca21656ebe8aa3ef017e93f7ea0684ec57a432a931cf8f8127e8c",
+      "bytes": 420508
+    },
+    {
+      "id": "t-terminal",
+      "kind": "take",
+      "path": "media/takes/t-terminal",
+      "licence": "Capture of GritPromo (GPL-3.0-only), made for this kit",
+      "role": "agent-take",
+      "sha256": "a0c8f405c248e1471533e7963c401694d7476d84b3418a675bd2c90e5ccf17db",
+      "bytes": 721128
+    },
+    {
+      "id": "sample-track",
+      "kind": "audio",
+      "path": "{audio}/gritpromo-sample/gritpromo-sample-master.wav",
+      "licence": "Generated by make_beds.py in this kit (original, synthesised, no samples), GPL-3.0-only",
+      "licence_class": "own",
+      "sha256": "ba7d6bd04dad6bb9a3d555c29952513f07a0bea41bcbfaa19db6cbd3b13f1a32",
+      "bytes": 12259844,
+      "duration": 139.0
+    },
+    {
+      "id": "sample-bed-c67",
+      "kind": "audio",
+      "path": "{audio}/gritpromo-sample/gritpromo-sample-c67.wav",
+      "licence": "Generated by make_beds.py in this kit (original, synthesised, no samples), GPL-3.0-only",
+      "sha256": "aa32dfaeac8d1a9f1b460bd7c50be9162a6dcc31624d16a1b8bbf1d747baf175",
+      "bytes": 5909444,
+      "duration": 67.0
+    },
+    {
+      "id": "sample-bed-c26",
+      "kind": "audio",
+      "path": "{audio}/gritpromo-sample/gritpromo-sample-c26.wav",
+      "licence": "Generated by make_beds.py in this kit (original, synthesised, no samples), GPL-3.0-only",
+      "sha256": "794b661b170229be69d5a770b2f3b566c1d0a2db8fb1716b5844c4ec8aabfe93",
+      "bytes": 2293244,
+      "duration": 26.0
+    }
+  ],
+  "music": [
+    {
+      "id": "sample-bed",
+      "asset": "sample-track",
+      "title": "Sample timing bed",
+      "bpm": 120.0,
+      "beds": {
+        "master": {
+          "asset": "sample-track",
+          "seconds": 139.0,
+          "bar_seconds": 2.0,
+          "markers": {
+            "drop1": 16.0,
+            "turn": 80.0,
+            "brk": 118.0,
+            "launch": 120.0,
+            "close": 126.0,
+            "outro": 126.0,
+            "hit": 136.0
+          }
+        },
+        "c67": {
+          "asset": "sample-bed-c67",
+          "seconds": 67.0,
+          "bar_seconds": 2.0,
+          "markers": {
+            "drop1": 4.0,
+            "turn": 32.0,
+            "brk": 38.0,
+            "launch": 40.0,
+            "close": 56.0,
+            "outro": 56.0,
+            "hit": 64.0
+          }
+        },
+        "c26": {
+          "asset": "sample-bed-c26",
+          "seconds": 26.0,
+          "bar_seconds": 2.0,
+          "markers": {
+            "drop1": 2.0,
+            "turn": 10.0,
+            "brk": 10.0,
+            "launch": 12.0,
+            "close": 20.0,
+            "outro": 20.0,
+            "hit": 24.0
+          }
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "launch-master",
+      "cut": "master",
+      "aspect": "16:9",
+      "track": "sample-bed"
+    },
+    {
+      "id": "launch-67",
+      "cut": "c67",
+      "aspect": "16:9",
+      "track": "sample-bed"
+    },
+    {
+      "id": "launch-26",
+      "cut": "c26",
+      "aspect": "16:9",
+      "track": "sample-bed"
+    },
+    {
+      "id": "spotlight-30",
+      "cut": "s30",
+      "aspect": "16:9"
+    },
+    {
+      "id": "spotlight-30-tall",
+      "cut": "s30",
+      "aspect": "9:16"
+    },
+    {
+      "id": "teaser-15",
+      "cut": "v15",
+      "aspect": "9:16"
+    },
+    {
+      "id": "story-15",
+      "cut": "y15",
+      "aspect": "9:16"
+    },
+    {
+      "id": "store-30-mac",
+      "cut": "q30",
+      "aspect": "16:9"
+    },
+    {
+      "id": "store-30-iphone",
+      "cut": "q30",
+      "aspect": "886:1920"
+    },
+    {
+      "id": "store-30-ipad",
+      "cut": "q30",
+      "aspect": "3:4"
+    }
+  ]
+}

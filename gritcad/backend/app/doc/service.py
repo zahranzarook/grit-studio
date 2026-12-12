@@ -1,0 +1,296 @@
+import atexit
+import json
+import os
+import threading
+import time
+
+from app.doc import container, events, templates
+from app.doc.autosave import AutoSaver
+from app.doc.document import Document
+from app.doc.model import Drawing
+from app.sysvars import registry as sv
+
+EXT = ".fcad"
+FOREIGN_EXT = (".dxf", ".dwg", ".dwt", ".svg", ".svgz", ".step", ".stp", ".iges", ".igs", ".3dm", ".stl", ".obj")
+MAX_RECENT = 30
+
+
+class DocumentFault(Exception):
+    def __init__(self, message: str, status: int = 400):
+        super().__init__(message)
+        self.message = message
+        self.status = status
+
+
+def _kind(manifest: dict) -> str:
+    kind = manifest.get("kind")
+    return kind if kind in templates.KINDS else "drawing"
+
+
+def _data_dir():
+    from app.core import config
+
+    return config.data_dir()
+
+
+def _autosave_dir():
+    raw = str(sv.session_value("SAVEFILEPATH") or "").strip()
+    if raw:
+        return os.path.expanduser(raw)
+    from app.core import config
+
+    return config.autosave_dir()
+
+
+class Service:
+    def __init__(self):
+        self.docs: dict = {}
+        self.lock = threading.RLock()
+        self.active_id = ""
+        self.counter = 0
+        self.number = 0
+        self.epoch = 0
+        self.saver = AutoSaver(_autosave_dir, lambda: list(self.docs.values()), lambda: int(sv.session_value("SAVETIME")))
+        self._started = False
+
+    def start(self) -> None:
+        with self.lock:
+            if self._started:
+                return
+            self._started = True
+        self.saver.start()
+        atexit.register(self.stop)
+
+    def stop(self) -> None:
+        if not self._started:
+            return
+        self._started = False
+        self.saver.stop(True)
+
+    def get(self, doc_id: str) -> Document:
+        doc = self.docs.get(doc_id)
+        if doc is None:
+            raise DocumentFault("No such document.", 404)
+        self.active_id = doc_id
+        return doc
+
+    def active(self):
+        return self.docs.get(self.active_id)
+
+    def summaries(self) -> list:
+        return [d.summary() for d in self.docs.values()]
+
+    def _register(self, doc: Document) -> Document:
+        self.start()
+        self.number += 1
+        doc.number = self.number
+        self.docs[doc.id] = doc
+        self.active_id = doc.id
+        self.epoch += 1
+        events.publish({"type": "docs", "reason": "open", "id": doc.id, "epoch": self.epoch})
+        return doc
+
+    def new(self, name: str = "", template: str = "") -> Document:
+        spec = templates.lookup(template)
+        if template and spec is None:
+            try:
+                loaded = templates.load_file(template)
+            except ValueError as err:
+                raise DocumentFault(str(err))
+            if loaded is None:
+                raise DocumentFault("Unknown template " + template + ".")
+            with self.lock:
+                self.counter += 1
+                tdrawing, tkind, _path = loaded
+                doc = Document(tdrawing, name.strip() or "Drawing%d" % self.counter, "", tkind, tdrawing.metric)
+                return self._register(doc)
+        if spec is None:
+            spec = {"kind": "drawing", "metric": bool(sv.session_value("MEASUREINIT")), "prefix": "Drawing"}
+        metric = bool(spec["metric"])
+        with self.lock:
+            self.counter += 1
+            title = name.strip() or "%s%d" % (spec["prefix"], self.counter)
+            drawing = Drawing(metric)
+            if "limits" in spec:
+                templates.apply(drawing, spec)
+            doc = Document(drawing, title, "", spec["kind"], metric)
+            return self._register(doc)
+
+    def open(self, path: str) -> Document:
+        if not path:
+            raise DocumentFault("A path is required.")
+        full = os.path.realpath(os.path.expanduser(path))
+        if os.path.splitext(full)[1].lower() in FOREIGN_EXT:
+            return self.open_foreign(full)
+        with self.lock:
+            for d in self.docs.values():
+                if d.path and os.path.realpath(d.path) == full:
+                    self.active_id = d.id
+                    return d
+            try:
+                drawing, manifest = container.load(full)
+            except container.ContainerError as err:
+                raise DocumentFault(err.message)
+            name = os.path.splitext(os.path.basename(full))[0]
+            doc = Document(drawing, name, full, _kind(manifest), drawing.metric)
+            doc.created = str(manifest.get("created") or doc.created)
+            from app.doc import xref
+
+            doc.xref_notes = xref.resolve_all(drawing, full)
+            self._register(doc)
+        self.add_recent(full)
+        return doc
+
+    def open_foreign(self, full: str, recover: bool = False, unit: str = "", options=None) -> Document:
+        from app.interchange import files
+        from app.interchange.errors import InterchangeError
+
+        with self.lock:
+            for d in self.docs.values():
+                if d.path and os.path.realpath(d.path) == full:
+                    self.active_id = d.id
+                    return d
+            try:
+                drawing, report, kind = files.read_any(full, recover, None, unit, None, options)
+            except InterchangeError as err:
+                raise DocumentFault(str(err))
+            name = os.path.splitext(os.path.basename(full))[0]
+            keep = full if kind in (".dxf", ".dwg") else ""
+            doc = Document(drawing, name, keep, "drawing", drawing.metric)
+            doc.import_notes = report.to_dict()
+            from app.doc import xref
+
+            doc.xref_notes = xref.resolve_all(drawing, full)
+            self._register(doc)
+        if keep:
+            self.add_recent(full)
+        return doc
+
+    def save_foreign(self, doc: Document, target: str, version: str = "", binary: bool = False) -> Document:
+        from app.interchange import files
+        from app.interchange.errors import InterchangeError
+
+        from app.doc import savecheck
+
+        with doc.lock:
+            if doc.in_tx():
+                raise DocumentFault("A command is still recording; finish it before saving.", 409)
+            if savecheck.guard(doc):
+                raise DocumentFault(savecheck.guard(doc), 409)
+            doc.undo.end_group()
+            if int(sv.session_value("ISAVEBAK")):
+                try:
+                    container.keep_backup(os.path.realpath(os.path.expanduser(target)))
+                except OSError as err:
+                    raise DocumentFault("Could not keep a backup of the file: " + str(err))
+            try:
+                report = files.save_document(doc, target, version, binary)
+            except InterchangeError as err:
+                raise DocumentFault(str(err))
+            dest = os.path.realpath(os.path.expanduser(target))
+            if os.path.splitext(dest)[1].lower() != ".dwt":
+                doc.mark_saved(dest)
+                doc.name = os.path.splitext(os.path.basename(dest))[0]
+            doc.import_notes = report.to_dict()
+            self.saver.discard(doc)
+        self.add_recent(dest)
+        events.publish({"type": "docs", "reason": "save", "id": doc.id})
+        doc.announce("save")
+        return doc
+
+    def save(self, doc: Document, path: str = "") -> Document:
+        target = (path or doc.path or "").strip()
+        if not target:
+            raise DocumentFault("The drawing has no file name yet; give a path.")
+        if path:
+            from app.core import outputs
+
+            try:
+                target = outputs.checked(target, (".fcad", ".dxf", ".dwg", ".dwt"), EXT)
+            except outputs.OutputRefused as err:
+                raise DocumentFault(str(err))
+        if os.path.splitext(target)[1].lower() in (".dxf", ".dwg", ".dwt"):
+            return self.save_foreign(doc, target)
+        if os.path.splitext(target)[1] == "":
+            target += EXT
+        from app.doc import savecheck
+
+        with doc.lock:
+            if doc.in_tx():
+                raise DocumentFault("A command is still recording; finish it before saving.", 409)
+            if savecheck.guard(doc):
+                raise DocumentFault(savecheck.guard(doc), 409)
+            doc.undo.end_group()
+            try:
+                dest = container.save(target, doc.drawing, doc.name, doc.created, bool(sv.session_value("ISAVEBAK")), doc.kind)
+            except container.ContainerError as err:
+                raise DocumentFault(err.message)
+            doc.mark_saved(dest)
+            doc.name = os.path.splitext(os.path.basename(dest))[0]
+            self.saver.discard(doc)
+        self.add_recent(dest)
+        events.publish({"type": "docs", "reason": "save", "id": doc.id})
+        doc.announce("save")
+        return doc
+
+    def close(self, doc: Document, force: bool = False) -> bool:
+        with self.lock:
+            if doc.dirty and not force:
+                return False
+            runner = doc.runner
+            if runner is not None and runner.run is not None:
+                with doc.lock:
+                    runner.cancel_run(quiet=True)
+            self.saver.discard(doc)
+            self.docs.pop(doc.id, None)
+            if self.active_id == doc.id:
+                self.active_id = next(reversed(self.docs), "") if self.docs else ""
+            self.epoch += 1
+        events.publish({"type": "docs", "reason": "close", "id": doc.id, "epoch": self.epoch})
+        return True
+
+    def recent_path(self):
+        return _data_dir() / "recent.json"
+
+    def recent(self) -> list:
+        try:
+            items = json.loads(self.recent_path().read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+        return [i for i in items if isinstance(i, str)]
+
+    def add_recent(self, path: str) -> None:
+        items = [p for p in self.recent() if p != path]
+        items.insert(0, path)
+        try:
+            container.atomic_write(str(self.recent_path()), json.dumps(items[:MAX_RECENT]).encode("utf-8"), 0o600)
+        except (OSError, ValueError):
+            pass
+
+    def recovery_list(self) -> list:
+        return self.saver.listing()
+
+    def recovery_open(self, name: str) -> Document:
+        path = self.saver.resolve(name)
+        if path is None:
+            raise DocumentFault("That recovery file is not available.", 404)
+        try:
+            drawing, manifest = container.load(path)
+        except container.ContainerError as err:
+            raise DocumentFault(err.message)
+        with self.lock:
+            title =str(manifest.get("title") or "Recovered")
+            doc = Document(drawing, title, "", _kind(manifest), drawing.metric)
+            doc.created = str(manifest.get("created") or doc.created)
+            doc.saved_state = -1
+            doc.dirty_since = time.time()
+            self._register(doc)
+            doc.autosave_file = path
+            doc.autosaved_state = doc.state_id
+        return doc
+
+    def recovery_discard(self, name: str) -> bool:
+        return self.saver.remove_listed(name)
+
+
+service = Service()

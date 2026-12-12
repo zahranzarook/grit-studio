@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+GRITSLIDES_CALLER_DIR="${GRITSLIDES_CALLER_DIR:-$PWD}"
+export GRITSLIDES_CALLER_DIR
+fd_venv
+cd "$GRITSLIDES_ROOT"
+exec python setup/templates.py "$@"

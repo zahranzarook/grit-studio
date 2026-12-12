@@ -1,0 +1,189 @@
+<p align="center">
+  <img src="assets/app-icon/GritCAD-256.png" width="128" height="128" alt="GritCAD icon">
+</p>
+
+<h1 align="center">GritCAD</h1>
+
+<p align="center">
+  <b>CAD; the CAD studio of Grit Studio.</b><br>
+  2D drafting, parametric parts, NURBS surfaces and automation on an OpenCascade engine,<br>
+  on your own computer with no account. Agents drive it over MCP.
+</p>
+
+<p align="center">
+  <img alt="version 0.34.0" src="https://img.shields.io/badge/version-0.34.0-eef0f4?style=flat-square">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Vite-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-FastAPI-3776AB?style=flat-square">
+  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-2f7bf5?style=flat-square">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+  <img alt="Status: Live - v0.34.0" src="https://img.shields.io/badge/status-Live%20--%20v0.34.0-2ea043?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://grittech.io/"><b>Download GritCAD on grittech.io</b></a> ·
+  <a href="#run-it-from-source">Run it from source</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/GritCAD-hero.png" alt="A gusseted aluminium bracket with fillets and bolt holes shaded in the 3D view, with the feature tree on the right" width="100%">
+  <br>
+  <sub>A gusseted bracket built from sketches, extrudes, fillets and cuts, with its feature tree beside the 3D view.</sub>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#everything-in-the-box">In the box</a> ·
+  <a href="#built-for-agents">Agents</a> ·
+  <a href="#under-the-hood">Under the hood</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#run-it-from-source">Run from source</a>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><h3>Drafting</h3>Every 2D command, layers, layouts, blocks and plotting to PDF, PNG and SVG in one project file.</td>
+    <td width="25%" valign="top"><h3>Parametric parts</h3>A feature tree with rollback on an OpenCascade kernel, with references that survive edits.</td>
+    <td width="25%" valign="top"><h3>NURBS surfaces</h3>Blend and match surfaces to G2, then check the seams with zebra, curvature and deviation analysis.</td>
+    <td width="25%" valign="top"><h3>Agent-ready</h3>The same engine from the window, the command line and an MCP server.</td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/GritCAD-feature-tree.png" alt="The Fillet feature panel open over the bracket, with the feature tree highlighting the edited feature" width="100%">
+      <br><sub>Editing a fillet in the feature tree.</sub><h3>Feature tree with rollback</h3>Open any feature, change its radius or depth, and the rest of the part rebuilds. A failed feature is marked with its reason and never silently changes the model.</td>
+    <td width="50%" valign="top">
+      <img src="docs/images/GritCAD-drawing.png" alt="An A3 drawing sheet with front, top, right, isometric and section views of the bracket and a title block" width="100%">
+      <br><sub>An A3 sheet with projected, isometric and section views.</sub><h3>Drawing sheets from the model</h3>Place base, projected, section and detail views in first or third angle on a layout. Views update when the part changes.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/GritCAD-graph.png" alt="The node graph editor with eight wired nodes that build a plate with bolt holes" width="100%">
+      <br><sub>A solved node graph: plate, bolt-hole ring, boolean cut, mass and section.</sub><h3>Node graph</h3>Build geometry from wired nodes with data trees, preview it, bake it into the drawing, or run the graph headless from the command line.</td>
+    <td width="50%" valign="top">
+      <img src="docs/images/GritCAD-surface.png" alt="Three NURBS surfaces joined by a G2 blend, shown with zebra stripes" width="100%">
+      <br><sub>Zebra stripes across two surfaces and their G2 blend.</sub><h3>NURBS and analysis</h3>Loft, sweep, blend and match surfaces, then read continuity at the seams with zebra, curvature, draft and deviation.</td>
+  </tr>
+</table>
+
+## Everything in the box
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><h4>2D and 3D modelling</h4>Draw and modify · Dimensions · Blocks · Layouts and plotting · Sketch constraints · Parts · Assemblies · Drawing views · Sheet metal · NURBS · Subdivision forms · Meshes</td>
+    <td width="33%" valign="top"><h4>Engineering workspaces</h4>Weldments · Molds · Toolbox · Costing · Simulation · Generative design · Electronics · Harness and pipe routing · Manufacture · 3D print slicer · Renders</td>
+    <td width="33%" valign="top"><h4>Formats</h4>Interchange: DXF, SVG, STEP, IGES, 3DM, STL, OBJ, PLY, 3MF, GLB · Plots: PDF, PNG, SVG · Native: <code>.fcad</code></td>
+  </tr>
+</table>
+
+## Built for agents
+
+758 commands live in one registry; the window, the CLI and the MCP server all call the same ones. The MCP server offers 56 tools by default and 740 with `--tools all`: the short list keeps an agent's context small, and every command is still reachable through `gritcad_execute`. `gritcad_status` tells an agent whether the 3D kernel and the mesher are installed and which folders it may use.
+
+```sh
+./GritCAD mcp                                  # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+./GritCAD agents install [--dry-run]           # register that server with all five programs for this user
+./GritCAD agents sync | check                  # mirror skills/ into .claude/skills and .agents/skills, check the kit
+python backend/gritcad_engine.py commands      # print the command catalogue as JSON
+python backend/gritcad_engine.py info FILE     # JSON summary of a drawing, headless
+python backend/gritcad_engine.py graph run FILE.graph   # solve a node graph without the interface
+```
+
+Agent rules are in [`AGENTS.md`](AGENTS.md); two skill packs live in [`skills/`](skills): `gritcad-harness` and `gritcad-driving`. A checkout already names the server for Claude Code ([`.mcp.json`](.mcp.json)), Cursor ([`.cursor/mcp.json`](.cursor/mcp.json)) and Codex ([`.codex/config.toml`](.codex/config.toml)); open the folder in any of them after `./GritCAD install`.
+
+**The agent dock** (Window, Agent Dock, or Ctrl+J; Cmd+J on a Mac) runs the real programs inside the window: a terminal, Claude Code, Codex, Cursor, Antigravity and Grok, each tab already connected to this window's engine over MCP with a token made for that tab and ended when the tab closes. A program that is not installed shows its install line and an Install button, which runs the maker's own installer in a new tab with the command shown and opens the program when it is done. The dock sits at the bottom or at the right, and stays beside the home screen when that is open.
+
+## Under the hood
+
+- **Interface:** vanilla TypeScript, Vite and three.js for the 3D view, with a WebGL2 drafting canvas.
+- **Engine:** Python and FastAPI own every document, command and piece of geometry; the interface only renders and dispatches.
+- **Kernel:** a separate OpenCascade 8 worker speaks JSON lines on stdio, so the app itself stays Apache-2.0.
+- **Desktop:** a Tauri 2 shell around the engine as a sidecar; the same UI runs in a browser.
+- **Scripting:** a LISP dialect, macros, Python macros in an isolated process and hashed plugins.
+- **Clean room:** the drafting floor comes from a functional study, never from another product's code.
+
+## What GritCAD sends over the network
+
+GritCAD collects nothing about you and has no account, no telemetry and no update check. It makes a request outside your computer in three cases only, each one started by you:
+
+- **Install kernel** and **Install mesher** download one archive each from the [gritstudio-binaries](https://github.com/nodemode-dev/formai-binaries) releases on GitHub and check every file against the record the app ships.
+- **Download** on a render environment fetches that one HDR file from Poly Haven (`dl.polyhaven.org`) and checks it against the catalogue the app ships. Three environments ship with the app and need no download.
+- **The agent dock** shows the line that installs Claude Code, Codex, Cursor, Antigravity or Grok when one is missing. GritCAD runs that line only when you press Install, in a tab that shows it; that program's own installer then contacts its maker. A program you start in a tab then talks to its own service as it always does.
+
+Nothing else is sent. The engine listens on 127.0.0.1 only.
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritCAD for macOS](https://grittech.io/get/gritcad/macos) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
+| Windows | [Download GritCAD for Windows](https://grittech.io/get/gritcad/windows) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
+| Linux | [Download GritCAD for Linux](https://grittech.io/get/gritcad/linux) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
+
+All GritCAD builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the web UI straight from this repo.
+
+**Requires:** Node 22.12+ and Python 3.12+; Rust only for the desktop shell.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd GritCAD
+./GritCAD_oc_install     # engine venv and interface packages
+./GritCAD install-kernel # the OpenCascade worker, needed for 3D
+./GritCAD                # web UI at http://localhost:5290
+```
+
+`./GritCAD desktop dev` opens the desktop window instead. On Windows use `GritCAD_oc_install.bat` and `GritCAD.bat`.
+
+| Service | URL | Notes |
+|---|---|---|
+| Frontend | http://127.0.0.1:5290 | Vite dev server, strict port |
+| Preview | http://127.0.0.1:5291 | `vite preview` of the built interface |
+| Backend | http://127.0.0.1:8290 | FastAPI engine, loopback only, per-start token and Origin check |
+
+Set `GRITCAD_DATA_DIR`, `GRITCAD_PORT` or `GRITCAD_KERNEL` in the shell to move the data folder, the engine port or the kernel worker.
+
+**Tests:** `./GritCAD test` runs them all; `./GritCAD test engine` (or `unit`, `workers`, `browser`, `scripts`) runs one layer. [`docs/TESTING.md`](docs/TESTING.md) says what each layer covers and what a test must do to be accepted.
+
+**Demos:** open any of the three in a browser, with no install and no network. Each is the real window over a recording of the engine, so you can look, pan, zoom, pick and browse the panels, and anything that would change the document says the desktop app does it. [`demo/index.html`](demo/README.md) opens a dimensioned floor plan on an A3 sheet. [`demos/part/index.html`](demos/part/README.md) opens a parametric plate with its feature tree in the 3D view. [`demos/graph/index.html`](demos/graph/README.md) opens a node graph that drives a plate with a ring of bolt holes. The same three documents open from the home screen of the app.
+
+**Status:** built and released for macOS, Windows and Linux. All 43 planned phases have landed, many as first versions.
+
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+
+## Repository
+
+`frontend/` the interface · `backend/` the engine · `kernel/` the OpenCascade worker · `mesher/` the Netgen mesher · `src-tauri/` the desktop shell · `setup/` install and boot scripts · `fixtures/` sample documents · `skills/` agent skill packs · `docs/` the manual and format contracts
+
+Docs: [`.docs/wiki`](.docs/wiki) · Manual: [`docs/MANUAL.md`](docs/MANUAL.md) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) · Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`BRANCHING.md`](BRANCHING.md) · Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · Security: [`SECURITY.md`](SECURITY.md)
+
+<br>
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritCAD is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md) (the ledger) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the full licence texts, shipped with the app).
+
+<sub>Screenshot content: a bracket and a node graph made for this README, plus a sample NURBS surface from `fixtures/`.</sub>

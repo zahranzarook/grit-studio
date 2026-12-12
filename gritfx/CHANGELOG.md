@@ -1,0 +1,175 @@
+# Changelog
+
+## 0.76.0
+
+The release that completes the upgrade plan begun in 0.67.0: the rest of Phase 2 (0.73.0), Phase 3 (0.72.0), Phase 4 (0.74.0, 0.75.0) and Phase 5 (this release).
+
+### Added
+
+- USD stages (File > Import > USD Stage, `file.importUsd`): `.usd`, `.usda`, `.usdc` and `.usdz`, with sublayers, references and payloads from the stage's own folder, variant selections, point instancers and implicit shapes composed, and the stage's cameras and lights turned into gritfx cameras and lights. `stage.prims` lists what is in a stage; `layer.usdVariant` and `layer.usdPrim` switch variants and hide prims on the stage layer.
+
+### Fixed
+
+- Path-traced frames with parallel lights, or with no lights at all, came back empty.
+
+See `docs/THREE_D.md`.
+
+## 0.75.0
+
+### Added
+
+- 3D render tiers (Composition > 3D Render Quality, `render.quality3d`): Draft is gritfx's own 3D renderer, as before; Preview and Final path-trace the 3D layers with GritRender's renderer, with transparency, reflections, soft shadows and bounce light, denoised. Compositions and older projects start in Draft.
+- Compositions as textures (Layer > Material > Composition as Texture, `material.assignComposition`): another composition's frame on a model, primitive or extrusion, lit or glowing, in every tier. Loops are refused.
+
+See `docs/THREE_D.md`.
+
+## 0.74.0
+
+### Added
+
+- FBX import, through GritRender's model reader: meshes, node transforms, materials and base colour textures.
+- Mesh recipes (Layer > Mesh Recipe, `mesh.setGraph`): Catmull-Clark or bilinear subdivision, transform, copies on points or a grid, added primitives or models, texture coordinates projected from the camera, and smooth normals, on any model or primitive layer. Recipes carry them.
+- Render passes (Composition > Save Frame As > Render Passes, `render.aov`): float EXR with depth, normals, motion, object ID and coverage, and Cryptomatte by layer name, for one frame or a range. Layer > Show Pass (`layer.aov`) and `comp.aovList` read them back; Vector Blur uses a motion pass when the footage has one.
+- Live Link `frame.exr` with a `pass` list.
+
+### Changed
+
+- The engine now builds GritRender's `fsh-io` and `fsh-scene` from a pinned revision of its repository, fetched with the system git.
+
+See `docs/THREE_D.md`.
+
+## 0.73.0
+
+### Added
+
+- Typed sockets in recipes: besides pictures, value nodes carry numbers, points, colours and paths (math, sine, remap, clamp, quantise, smooth, wiggle, random, time and timecode, audio, tables, colour mixes, paths and path offsets). A recipe binds them to node settings; a wrong type is refused with nothing applied.
+- Operators on any property (Animation > Add Operator, `proc.bind`): wiggle, sine, random, quantise, smooth, audio, table, remap or offset path on a mask, a shape group, a text animator, an effect or the transform, or a whole value graph. Remove Operator takes it off.
+- Audio bands: Convert Audio to Keyframes takes a number of frequency bands and adds a slider for each; audio value nodes read them.
+- Table sources: a data item's column drives a number or a colour over time, and two columns make a path (a line chart).
+- GLSL Shader nodes read four inputs (`iChannel0` to `iChannel3`) and name their parameters with `// @param name default min max` lines.
+- Layer > Replace Source with Procedural (`proc.replaceSource`).
+- Effect Controls shows a Procedural section with each recipe's exposed settings; Effects & Presets lists the recipe library with thumbnails (`recipe.thumbnail`); the Composition Flowchart opens a recipe in the Recipe Editor on double-click; the Recipe Editor colours sockets by type and marks driven settings.
+- Agents: a `proc_bind` tool, `recipe_build` with `values` and `binds`, and two new sub-skills in `gritfx-recipes` (node catalogue, token-lean patterns).
+
+See `docs/RECIPES.md`.
+
+## 0.72.0
+
+### Added
+
+- Layout panel (Window > Layout, `layer.layout`): align layers to the composition with a margin, to the selection or to a key layer, and space them evenly or with a fixed gap.
+- Responsive Rules (Composition, `comp.responsive`): anchor groups of layers at once, matched by layer, name or label colour. Recipes can carry an anchor, so a responsive lower-third applies in one step.
+- Vertical text (Paragraph panel > Vertical, or `direction` in `layer.setText`): columns from right to left, with Chinese, Japanese and Korean characters upright and Latin text turned sideways.
+- Gradient strokes along the stroke and across it (Gradient Stroke > Type).
+- Variable-width strokes: a Width Profile in every stroke's Taper group, such as `0:10, 0.5:100, 1:10`.
+- Mesh Gradient Fill for shape layers: nine colours blended over the shape.
+- Planar tracking: transform and stabilize modes beside corner pin, a confidence per frame with its inlier count, frames suggested for a keyframe by hand, and `track.planarAnalyze` and `track.planarApply`. Tracker Status shows the confidence over time.
+- Live Link `audio` accepts `variant`.
+
+See `docs/TYPE_AND_STROKES.md` and `docs/RESPONSIVE.md`.
+
+## 0.71.0
+
+The release that brings 0.67.0 to 0.70.0 together: plug-in hosting made solid, procedural recipes and nodes, responsive compositions, new model formats, and Python.
+
+### Added
+
+- Python: a `gritfx` package (standard library only) that drives the open project, and a `run_python` tool for agents, which runs a script in a separate process with a time limit and returns its output. See `docs/PYTHON.md`.
+- The desktop engine runs scripts with `gritfx-engine --python script.py`, with the package ready to import.
+
+## 0.70.0
+
+### Added
+
+- 3D model layers read STL (ASCII and binary), PLY (ASCII and binary, with vertex colours) and 3MF (with its base colour), beside glTF and OBJ. STL and 3MF are turned from Z-up to Y-up on import. Opening an FBX says it is not supported yet.
+
+## 0.69.0
+
+### Added
+
+- Anchor to Frame (Layer > Transform, `layer.anchorToFrame`): a layer keeps its distance to the left, right, top or bottom edge, its offset from the centre, or its relative place when the frame size changes, with a minimum margin and optional scaling with the frame. Nothing moves at the size you anchored at.
+- Aspect Variants (Composition, `comp.aspectVariants`): other sizes of the same composition, from presets (16:9, 9:16, 1:1, 4:5, 4:3) or your own, with per-variant changes to a layer's visibility, position, scale or text size.
+- Render Variants (Composition, `comp.renderVariants`): one Render Queue item per variant. `renderQueue.add` takes `variant` too.
+- Live Link: `variants` in `/api/link/info`, and `variant` on `info` and `frame.png`. GritEncode 0.16.0 queues one row per variant.
+- Vector Blur (Blur & Sharpen): blurs along the optical flow from each frame to the next, or shows the motion vectors. Extract Motion Vectors (Animation, `track.extractMotionVectors`).
+- Track Planar Surface (Animation, `track.planar`) is a registered command, so agents and scripts can use it; its answer lists the frames to key by hand.
+- A `responsive` guide topic for agents. See `docs/RESPONSIVE.md`.
+
+### Fixed
+
+- Layer > New > Procedural Layer, Effect > Apply Recipe and Effect > Effects to Recipe were registered in 0.68.0 but missing from the menus.
+- Composition Settings no longer moves anchored layers a second time when the size changes.
+
+## 0.68.0
+
+### Added
+
+- Procedural recipes: a graph of effects that sits on a layer as one effect, saves with the project and undoes in one step. Any effect is a node; new recipe nodes are Solid Colour, Transparent, Layer Input (another layer of the composition, with no precomposition), Blend Inputs, Matte From Input, Displace By Input, Transform Image and GLSL Shader. Effect > Apply Recipe applies one from a form. See `docs/RECIPES.md`.
+- Layer > New > Procedural Layer, and Effect > Effects to Recipe, which turns a layer's effects into one recipe without changing the picture.
+- The Recipe Editor panel (Window > Show Recipe Editor): the selected layer's recipe as nodes and links, wiring by clicking ports, a live preview of any node, and the recipe library with Apply. A recipe's menu in Effect Controls has Edit Recipe Graph.
+- 21 built-in recipes (backgrounds, textures, lightning, film and retro looks, glows, duotone, distortions, reveals, a shader plasma, mosaic tiles), and a recipe library of your own in `~/.gritfx/recipes` with save, export, import and compare.
+- The GLSL Shader node runs a fragment shader on the graphics card, with the layer and a second input as textures, four keyframable parameters and a colour; mistakes are reported with their line number.
+- Commands `recipe.list`, `.describe`, `.apply`, `.build`, `.validate`, `.save`, `.export`, `.import`, `.diff`, `.fromSelection`, `layer.newProcedural` and `proc.nodeKinds`, `.graph`, `.preview`, `.add`, `.remove`, `.connect`, `.disconnect`, `.set`, `.expose`.
+- Agents: MCP tools `recipe_list`, `recipe_describe`, `recipe_apply`, `recipe_build`, `recipe_validate`, `recipe_save`, `proc_graph` and `proc_preview`, a `recipes` guide topic, and the `gritfx-recipes` skill, installed with the gritfx-harness skill by `./gritfx agents install` and in the agent workspace.
+
+### Changed
+
+- The Generate effect category is now called Procedural. Effect ids are unchanged, so projects and scripts keep working.
+
+## 0.67.0
+
+### Added
+
+- OpenFX plug-ins that render with OpenGL work on Linux, macOS and Windows: gritfx opens an offscreen OpenGL context from the system's own libraries and hosts the OpenFX OpenGL render suite. Preferences, Plug-ins, OpenGL Plug-ins chooses when it is used: only when a plug-in needs it (the default), whenever a plug-in offers it, or never.
+- Check Plug-ins (Window > Extensions, `effect.plugins.check` and `effect.plugins.checkStatus`, `./gritfx plugins check [PLUGIN]`): renders every OpenFX plug-in in its own process at three sizes and with each parameter moved once, and reports what works, what fails and why, and which parameters change the picture. It runs in the background and a plug-in that crashes or hangs cannot stop gritfx.
+- OpenFX plug-ins installed at more than one version show once, at the newest; an effect remembers the major version it was made with and keeps using it, so a new major version of a plug-in does not change older projects. `effect.plugins.list` lists every installed version and what each plug-in last rendered with.
+- The Extensions panel lists OpenFX plug-ins with their versions.
+- Load Time Limit and Check Time Limit in Preferences, Plug-ins.
+
+### Fixed
+
+- Drag and drop works in the Windows desktop app again: footage into the Timeline and viewer, effects onto layers, and files from the file manager.
+- OpenFX bundles are loaded and described in a separate process with a time limit before they load in gritfx, so a bundle that hangs or crashes while loading no longer stops gritfx from starting; it is listed with the reason.
+- Plug-ins built on the OpenFX support library, such as a large set of image, text and distortion effects, loaded none of their effects (status 4); gritfx now sets the standard parameter properties they read. Shader-based plug-ins that needed a host property gritfx did not set load too.
+- A plug-in that crashes on its test render holds back only itself, not every other effect in its bundle.
+- Reasons for plug-ins that failed inside a bundle that otherwise loaded were lost; `effect.plugins.list` shows them again.
+- A Linux plug-in built for a newer system C library says which version it needs and which the computer has.
+
+## 0.66.0
+
+### Added
+
+- Interpolation modes Catmull-Rom, Cubic Spline, Horizontal, Broken Tangents and custom tangents (`keys.interpolation`), in the Timeline keyframe menu under More Interpolation.
+- Named easing presets: Sine, Quad, Cubic, Quart, Quint, Expo, Circ, Back, Elastic and Bounce, each In, Out or In and Out, with strength and, for Back and Elastic, overshoot (`keys.easingPreset`, `keys.easingInfo`). Animation > Easing Presets and the keyframe menu. A preset saves with the project and exports to Lottie as a key per frame.
+- Plug-in Library Folders in Preferences, Plug-ins: where OpenFX bundles find libraries that are not inside them.
+- `./gritfx agents install` and the Agents panel set Grok up for your account (`~/.grok/config.toml` and `~/.grok/skills`); the panel also gains Set up Antigravity.
+
+### Fixed
+
+- OpenFX bundles copied out of another program's folder load again: libraries they link into that program's `lib` folder are found there, beside the bundle, or in the new preference, and a library found nowhere is named in the error.
+- An OpenFX plug-in that crashes on its first render no longer stops gritfx: the first render is tried in a separate process, and a plug-in that dies there is refused with the reason and skipped at the next start.
+- OpenFX images go to plug-ins bottom row first, with a positive row stride, in 64-byte aligned memory, which plug-ins with aligned SIMD loops or that ignore the stride expect.
+- A plug-in that refuses to load with status 4 now says what it needed, such as OpenGL rendering, which gritfx does not host yet.
+
+## 0.65.0
+
+### Added
+
+- Grok (Grok Build's `grok` program) is the fifth agent program: a dock tab with its own MCP entry, Start Grok in the Window menu and the Agent button's menu, and the finder knows its install folders.
+- An Install button for each agent program that is not on the computer, in the dock's More agents row and in Claude Code's note, and Install commands for all five in the command palette. One click runs the maker's own installer for this system in a terminal tab with the command shown, and the program opens when the install ends.
+- The dock opens on Claude Code when it is installed (shared dock module 2.3.0; shared finder 1.2.0).
+- Interface size: 75, 90, 100, 110, 125 and 150% or a custom value from 50 to 200% in Preferences, Interface; Zoom In, Zoom Out and Actual Size under View, Interface Size, in the command palette and on Ctrl or Cmd with + - 0. The desktop app uses the window's own page zoom and applies the saved size before the window paints.
+- 26 themes: Grit Black and the light Paper, Mist, Sage and Blossom are new. New users start on Grit Black with the GritFX accent. Existing users keep their saved theme and accent and can switch at any time; themes no longer offered stay exactly as they were for anyone who chose them.
+- Text on the accent colour turns black or white by contrast, so buttons, chips and highlights stay readable with any accent.
+- Linux AppImage: GritFX adds itself to the applications menu with its icons on first start, says so once with a Remove button, and Preferences, General can turn it off at any time.
+- The Home side panel opens with the GritFX mark, its name and "by GRIT".
+
+### Fixed
+
+- Linux AppImage no longer crashes at start on Wayland desktops; it uses the system's Wayland libraries when present; GRITFX_BUNDLED_WAYLAND=1 keeps the AppImage's own copies; deb, rpm and Flatpak are not affected.
+- Windows: Claude Code and Chat start when `claude` is a batch file: the system note goes through a file, paths with spaces fall back to short or relative names, and a first prompt the command interpreter would refuse is typed into the tab when it is ready.
+- Chat sends your message to Claude Code on standard input, never as a command-line word, so quotes, `&`, `%` and brackets arrive as typed.
+- Windows: the Terminal tab starts your shell when COMSPEC is quoted or missing.
+- Windows: the installer ends a running engine before it replaces or removes its files.
+- AMOLED Black is true black on every surface.
+- Start Antigravity is translated in all 23 languages.

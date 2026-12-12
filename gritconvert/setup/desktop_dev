@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+ft_rust_env
+command -v rustc >/dev/null 2>&1 || ft_die "rustc not found; run ./gritconvert install-desktop"
+[ -x "$GRITCONVERT_ROOT/src-tauri/engine/gritconvert-engine$(ft_exe)" ] || "$GRITCONVERT_ROOT/setup/freeze_backend"
+cd "$GRITCONVERT_ROOT"
+exec "$GRITCONVERT_ROOT/frontend/node_modules/.bin/tauri" dev "$@"

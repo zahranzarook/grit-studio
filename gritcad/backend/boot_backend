@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f venv/bin/activate ] || { echo "[GritCAD] backend venv missing, run ./GritCAD install" >&2; exit 1; }
+source venv/bin/activate
+exec uvicorn app.main:app --reload --reload-dir app --host "${GRITCAD_HOST:-127.0.0.1}" --port "${GRITCAD_PORT:-8290}"

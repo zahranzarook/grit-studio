@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "grittailor": {
+      "command": "${workspaceFolder}/grittailor",
+      "args": ["mcp"]
+    }
+  }
+}

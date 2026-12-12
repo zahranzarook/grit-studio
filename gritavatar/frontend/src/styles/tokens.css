@@ -1,0 +1,223 @@
+/* Grit Studio type: Manrope, as on grittech.io (SIL OFL 1.1, fonts/manrope/OFL.txt). */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent-color: #ff52a8;
+  --accent-contrast: #000000;
+  --accent-color-dim: #ff52a833;
+  --accent-color-hover: color-mix(in srgb, var(--accent-color) 82%, #ffffff);
+  --accent-intensity: 1;
+  --accent-soft: color-mix(in srgb, var(--accent-color) calc(20% * var(--accent-intensity)), var(--surface-2));
+  --accent-line: color-mix(in srgb, var(--accent-color) calc(48% * var(--accent-intensity)), var(--line-2));
+  --accent-glow: color-mix(in srgb, var(--accent-color) calc(30% * var(--accent-intensity)), var(--surface-2));
+  --accent-ink: color-mix(in srgb, var(--accent-color) calc(80% * var(--accent-intensity)), var(--text-primary));
+  --accent-wash: color-mix(in srgb, var(--accent-color) calc(10% * var(--accent-intensity)), transparent);
+  --accent-tint: color-mix(in srgb, var(--accent-color) 6%, transparent);
+  --accent-tint-strong: color-mix(in srgb, var(--accent-color) 10%, transparent);
+
+  --bg-primary: #111111;
+  --bg-secondary: #17151b;
+  --bg-tertiary: #222127;
+  --bg-node: #191919;
+  --bg-input: var(--bg-tertiary);
+  --canvas-bg: #1c1b1d;
+  --grid-color: #5e5e60;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-scrim: rgba(0, 0, 0, 0.6);
+  --border-color: #2a2a2a;
+  --border-light: #34333a;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --text-primary: #f7f7f7;
+  --text-secondary: #a4a4a4;
+  --text-muted: #717072;
+  --text-on-accent: var(--accent-contrast);
+
+  --surface-0: var(--bg-primary);
+  --surface-1: color-mix(in srgb, var(--bg-primary) 55%, var(--bg-tertiary));
+  --surface-2: var(--bg-node);
+  --surface-field: var(--bg-input);
+  --surface-raised: color-mix(in srgb, var(--bg-node) 70%, var(--text-primary) 8%);
+  --group-head: color-mix(in srgb, var(--bg-primary) 30%, #000000);
+  --line-0: color-mix(in srgb, var(--bg-primary) 55%, #000000);
+  --line-1: var(--border-color);
+  --line-2: var(--border-light);
+  --line-3: color-mix(in srgb, var(--border-light) 75%, var(--text-muted));
+  --cta-bg: #ffffff;
+  --cta-bg-hover: #f2f2f2;
+  --cta-text: #000000;
+
+  --glass-bg: color-mix(in srgb, var(--surface-2) 82%, transparent);
+  --glass-border: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  --glass-filter: blur(40px) saturate(1.8);
+  --glass-shadow: 0 22px 56px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --scrim-bg: rgba(8, 6, 14, 0.45);
+  --scrim-filter: blur(14px) saturate(0.9);
+  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --menu-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --dialog-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+
+  --ok: #22c55e;
+  --warn: #fbbf24;
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+
+  /* GritAvatar's own: the timeline's lane colours, as GritFX colours its layer bars, one per part of the body. */
+  --lane-head: #5b8def;
+  --lane-body: #9b7ae0;
+  --lane-eyes: #3cb7b0;
+  --lane-brows: #d9b648;
+  --lane-mouth: #e0605c;
+  --lane-face: #d873b4;
+  --lane-arms: #6bbf6a;
+  --lane-hair: #c98a52;
+  --lane-other: #8a8f98;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-window: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-oled] {
+  --bg-hover: rgba(255, 255, 255, 0.1);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --surface-1: var(--bg-primary);
+  --line-0: var(--border-color);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #ecebe6;
+  --bg-secondary: #f7f6f1;
+  --bg-tertiary: #e2e0d8;
+  --bg-node: #f4f3ed;
+  --bg-input: var(--bg-secondary);
+  --canvas-bg: #e7e5dd;
+  --grid-color: rgba(70, 60, 30, 0.10);
+  --group-head: var(--bg-tertiary);
+  --surface-raised: color-mix(in srgb, var(--bg-node) 88%, var(--text-primary) 8%);
+  --cta-bg: var(--text-primary);
+  --cta-bg-hover: color-mix(in srgb, var(--text-primary) 85%, var(--bg-primary));
+  --cta-text: var(--bg-secondary);
+  --glass-shadow: 0 18px 44px rgba(96, 90, 70, 0.18), 0 2px 8px rgba(96, 90, 70, 0.10);
+  --scrim-bg: rgba(40, 36, 28, 0.35);
+  --float-shadow: 0 18px 44px rgba(96, 90, 70, 0.18);
+  --menu-shadow: 0 18px 50px rgba(96, 90, 70, 0.18);
+  --dialog-shadow: 0 24px 60px rgba(96, 90, 70, 0.22);
+  --bg-hover: rgba(70, 60, 30, 0.07);
+  --bg-scrim: rgba(40, 36, 28, 0.35);
+  --border-color: #d1cdc1;
+  --border-light: #beb9aa;
+  --border-soft: rgba(70, 60, 30, 0.10);
+  --text-primary: #26241d;
+  --text-secondary: #4c4a40;
+  --text-muted: #8b887a;
+
+  --line-0: var(--border-color);
+
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+
+  --shadow-sm: 0 2px 8px rgba(96, 90, 70, 0.12);
+  --shadow-md: 0 4px 14px rgba(96, 90, 70, 0.16);
+  --shadow-lg: 0 4px 14px rgba(96, 90, 70, 0.16);
+  --shadow-window: 0 18px 48px rgba(96, 90, 70, 0.22);
+}
+
+:root {
+  --space-hair: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+
+  --font-ui: "Manrope", 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+  --lh: 1.4;
+
+  --ctl-sm: 24px;
+  --ctl-md: 28px;
+  --ctl: 32px;
+  --ctl-lg: 36px;
+  --ctl-xl: 40px;
+  --icon-sm: 14px;
+  --icon: 16px;
+  --icon-lg: 18px;
+  --line-w: 1px;
+
+  --topbar-h: 40px;
+  --mac-buttons-w: 78px;
+  --status-h: 28px;
+  --status-rev-w: 15ch;
+  --status-export-w: 420px;
+  --panel-w: 52px;
+  --main-max-w: 960px;
+  --row-h: 36px;
+  --dialog-w: 440px;
+  --palette-w: 560px;
+  --menu-w: 280px;
+  --home-max-w: 1100px;
+  --mask-solid: #000;
+  --wire-shade: #000;
+  --card-w: 200px;
+  --layers-w: 320px;
+  --side-strip-w: 44px;
+
+  --transition-fast: 0.15s ease;
+
+  --z-under: -1;
+  --z-base: 0;
+  --z-raised: 8;
+  --z-selected: 9;
+  --z-rail: 10;
+  --z-chrome: 100;
+  --z-menu: 200;
+  --z-temp: 500;
+  --z-companion: 800;
+  --z-modal: 1000;
+  --z-settings: 1500;
+  --z-context: 2000;
+  --z-toast: 3000;
+  --z-portal: 4000;
+  --z-overlay: 50000;
+}

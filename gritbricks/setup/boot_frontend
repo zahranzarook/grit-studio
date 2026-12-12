@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITBRICKS_ROOT/frontend"
+[ -d node_modules ] || app_die "window packages missing, run ./gritbricks install"
+export GRITBRICKS_BACKEND_PORT="${GRITBRICKS_BACKEND_PORT:-$GRITBRICKS_PORT}"
+exec npm run dev

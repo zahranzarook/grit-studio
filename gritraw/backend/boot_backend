@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f venv/bin/activate ] || { echo "[gritraw] engine venv missing, run ./gritraw install" >&2; exit 1; }
+# shellcheck disable=SC1091
+source venv/bin/activate
+if [ -z "${GRITRAW_WINDOW_CLAIM_CODE:-}" ] && [ -t 1 ] && [ -t 2 ]; then
+  GRITRAW_WINDOW_CLAIM_CODE="$(python -c 'import secrets; print(secrets.token_urlsafe(18))')"
+  export GRITRAW_WINDOW_CLAIM_CODE
+  echo "gritraw window: open ${GRITRAW_WINDOW_URL:-http://localhost:5390}/#claim=$GRITRAW_WINDOW_CLAIM_CODE" >&2
+fi
+exec uvicorn app.main:app --reload --reload-dir app --host "${GRITRAW_HOST:-127.0.0.1}" --port "${GRITRAW_PORT:-8390}"

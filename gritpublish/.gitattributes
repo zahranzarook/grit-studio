@@ -1,0 +1,12 @@
+* text=auto
+*.sh text eol=lf
+gritpublish text eol=lf
+*_oc_install text eol=lf
+build_app text eol=lf
+backend/boot_backend text eol=lf
+setup/* text eol=lf
+*.bat text eol=crlf
+*.svg text eol=lf
+*.png binary
+*.woff2 binary
+legal/third-party/** -text

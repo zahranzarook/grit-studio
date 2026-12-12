@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fd_say "installing backend"
+( cd "$GRITSLIDES_ROOT/backend" && ./oc_install "$@" )
+fd_say "installing frontend"
+( cd "$GRITSLIDES_ROOT/frontend" && ./oc_install "$@" )
+fd_say "done. Boot with ./gritslides"

@@ -1,0 +1,21 @@
+{
+  "Install {program}": "{program} telepítése",
+  "Installing {program} in a new tab. It opens here when it is done.": "A(z) {program} telepítése új lapon folyik. Ha kész, itt nyílik meg.",
+  "{program} is installed. It may ask you to sign in the first time.": "A(z) {program} telepítve van. Első alkalommal bejelentkezést kérhet.",
+  "{program} is not installed on the computer GritSpace runs on yet. Install it there with one click, or run the command below; it asks you to sign in the first time.": "A(z) {program} még nincs telepítve azon a gépen, amelyen a GritSpace fut. Telepítsd ott egy kattintással, vagy futtasd az alábbi parancsot; első alkalommal bejelentkezést kér.",
+  "GritSpace was added to your applications menu. You can remove it now or turn this off at any time in Settings.": "A GritSpace bekerült az alkalmazásmenübe. Most eltávolíthatod, vagy bármikor kikapcsolhatod a Beállításokban.",
+  "GritSpace was removed from your applications menu. You can add it again in Settings.": "A GritSpace kikerült az alkalmazásmenüből. A Beállításokban újra hozzáadhatod.",
+  "GritSpace could not change its applications menu entry. Try again in Settings.": "A GritSpace nem tudta módosítani a bejegyzését az alkalmazásmenüben. Próbáld újra a Beállításokban.",
+  "Add to the applications menu (AppImage)": "Hozzáadás az alkalmazásmenühöz (AppImage)",
+  "When GritSpace runs as an AppImage, it adds itself to your applications menu with its icon. Turn this off to remove it.": "Ha a GritSpace AppImage-ként fut, az ikonjával együtt hozzáadja magát az alkalmazásmenühöz. Kapcsold ki az eltávolításhoz.",
+  "Interface size": "Felület mérete",
+  "Custom": "Egyéni",
+  "Custom size in percent, {min} to {max}": "Egyéni méret százalékban, {min}–{max}",
+  "Makes text and controls larger or smaller. Ctrl or Cmd with plus, minus and 0 change it too.": "Nagyobbá vagy kisebbé teszi a szöveget és a vezérlőket. A Ctrl vagy Cmd a pluszjellel, mínuszjellel és a 0-val szintén módosítja.",
+  "Actual size": "Tényleges méret",
+  "Dusk": "Alkony",
+  "Fjord": "Fjord",
+  "Aurora": "Sarki fény",
+  "Blossom": "Virág",
+  "Coral": "Korall"
+}

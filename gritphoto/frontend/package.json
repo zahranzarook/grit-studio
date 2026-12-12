@@ -1,0 +1,40 @@
+{
+  "name": "gritphoto",
+  "private": true,
+  "version": "2.11.1",
+  "description": "gritphoto · layered image editor in the NodeMode style",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "demo": "vite build --config vite.demo.config.ts",
+    "demos": "vite build --config ../demos/retouch/vite.config.mjs && vite build --config ../demos/design/vite.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@tauri-apps/api": "2.11.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "ag-psd": "31.0.2",
+    "fzstd": "0.1.1",
+    "opentype.js": "2.0.0",
+    "three": "0.186.1",
+    "utif2": "4.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.11.4",
+    "@types/three": "0.186.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

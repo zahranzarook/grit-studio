@@ -1,0 +1,41 @@
+# HASHOUT_LOG · shell (src-tauri/)
+
+Living record of decisions and removed context for the desktop shell, newest first. Read before editing.
+
+## Interface size is the window's page zoom · v0.33.0 (src/ui_scale.rs, src/main.rs, build.rs, capabilities/default.json)
+
+`ui_scale.rs` is the family's module. The scale lives in `ui-scale.json` in the app's config folder and is set on the main window's web view from `on_page_load`, ahead of the existing traffic-light handler, so a reload paints at the saved size. `ui_scale_get` and `ui_scale_set` are app commands with allow permissions, and `core:webview:allow-set-webview-zoom` is listed. Page zoom keeps text sharp, and each monitor's system scaling still applies on top.
+
+## The AppImage in the applications menu · v0.33.0 (src/desktop_entry.rs, src/main.rs, build.rs, capabilities/default.json)
+
+`desktop_entry.rs` is the family's module, copied whole. `DESKTOP` names `io.grittech.gritcad` (the bundle identifier), GritCAD, the catalogue summary and `Graphics;Engineering;`. `sync` runs first in `setup` on Linux, after the Wayland restart in `main()` has happened: from an AppImage (`APPIMAGE` set) it writes `~/.local/share/applications/io.grittech.gritcad.desktop` with the icons, refreshes it when the file moved, and does nothing when the person turned it off (a `desktop-entry-off` file in the config folder) or outside an AppImage. `desktop_entry_status` and `desktop_entry_set(on)` are app commands with allow permissions; off Linux they answer `{outcome: none, appimage: false, enabled: false, path: ""}`.
+
+## The AppImage on Wayland desktops · v0.33.0 (src/system_wayland.rs, src/main.rs)
+
+`system_wayland.rs` is the family's module (GritPhoto 2.10.1) with `GRITCAD_BUNDLED_WAYLAND` and `gritcad:` in its message. The AppImage carries libwayland-client, -cursor, -egl and -server from the build machine; the system's Mesa EGL driver loads libwayland-client too and on a newer system needs its own newer copy, so WebKitGTK stopped at start with EGL_BAD_PARAMETER. `use_system_wayland()` runs first in `main()` on Linux, before `reveal::mark_launch`, and starts the window once more with the system's copies in `LD_PRELOAD` when `APPDIR` is set and the bundle carries them. `GRITCAD_BUNDLED_WAYLAND=1` keeps the bundled copies. deb, rpm and Flatpak have no `APPDIR` and are untouched.
+
+## The Windows installer ends the engine first · v0.33.0 (windows/hooks.nsh, tauri.conf.json)
+
+The engine is not a Tauri sidecar here: it ships as the `engine` resource folder and runs as `gritcad-engine.exe` from the install folder, so an update or uninstall while it ran left locked files and a stray installer error. `windows/hooks.nsh` (the family's, from gritpdf) runs `taskkill /F /T /IM gritcad-engine.exe` before install and before uninstall, discards the exit code (none running is fine), and waits 800 ms for the files to unlock; `bundle.windows.nsis.installerHooks` points at it. `/T` also ends the kernel and mesher workers the engine started; those live in the data folder, not the install folder.
+
+## SH2 v0.21.0 the window stays on the engine and receives the session key from the shell (src/main.rs, capabilities/default.json)
+
+Navigation. The capability must list `http://127.0.0.1:*`: the engine takes port 0 and the real port is known only at run time, and a capability file cannot be written then. So any loopback page loaded into the `main` window would have had `core:window:allow-create`, `core:webview:allow-create-webview-window` and `shell:allow-open`. `stays_home` in the navigation handler refuses every address whose origin is not `http://127.0.0.1:<the engine's port>`. Two schemes pass besides: `data:`, because the shell itself navigates to a `data:` page when the web view stops twice (`window_state::on_renderer_stopped`), and `about:`. The `gritcad-shell:` choices of that page are handled before the check, as before. Windows the page opens itself (the render window, `render-<job>`) have labels the capability does not name, so they hold no permissions. The page has no frames and never navigates itself (searched: no iframe, no `location.href =`).
+
+Key. The shell sets `GRITCAD_WINDOW_KEY_STDOUT=1`, reads `gritcad-window-key: ...` from the engine's output in the loop that already waits for the port, and gives the value to the main window as an initialization script that sets `window.__GRITCAD_TOKEN` only when the page's origin is the engine's. The script runs on every load of that window, so a reload keeps working. The shell reads the engine's output and does nothing else with it, so the key is written nowhere. If the line never comes (an older engine), no script is set and the page falls back to whatever the engine serves.
+
+Checked: `cargo check --locked` for the Windows target. Not checked: any of it in a window; see `TEST_PLAN.md`, milestone 2.
+
+## SH1 v0.20.1 the engine cannot outlive the shell on Windows, a failed spawn speaks, and a release build runs only its own engine (src/win_job.rs, src/main.rs, src/packaged.rs, Cargo.toml, tauri.conf.json)
+
+Job object. `backend/gritcad_engine.py` `watch_parent` returns at once where there is no POSIX parent to poll, so on Windows a shell that crashed or was ended in Task Manager left `gritcad-engine.exe` running, and the next start made a second one. `win_job.rs` creates one job object with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`; the shell holds its only handle, so Windows ends every process in the job when the shell goes, however it goes. The pattern is gritconvert's `win_job.rs` (Apache-2.0, same family). One difference: gritconvert spawns with `std::process` and passes the child's own handle, while GritCAD spawns through `tauri-plugin-shell`, whose `CommandChild` gives only a process id, so `hold` opens the process by id with `PROCESS_SET_QUOTA | PROCESS_TERMINATE` (the two rights `AssignProcessToJobObject` asks for), assigns it and closes that handle. `kill_backend` calls `win_job::end()` before the plain kill, so a quit also ends anything the engine started. The engine is assigned right after the spawn; a process it starts in the few milliseconds before that would be outside the job. Nothing the engine starts that early is known.
+
+Dependency: `windows-sys` 0.61.2 (MIT OR Apache-2.0), Windows only, already in `Cargo.lock` under Tauri; the lock gained one line. Features `Win32_Foundation`, `Win32_Security`, `Win32_System_JobObjects`, `Win32_System_Threading`.
+
+Spawn. `engine.spawn().expect(...)` with `panic = "abort"` ended the process with no window and no word. A spawn error now takes the path the port wait already had: close the splash, show "The GritCAD engine failed to start. Please relaunch the app.", exit 1.
+
+Development engine. `packaged::dev_backend` walks up to six parent folders for `backend/gritcad_engine.py` and falls back to the system Python. That is right for `./GritCAD desktop dev` and wrong for an installed app, where any such script in a parent folder would have been run. It is compiled only into debug builds now; a release build has a stub that answers `None`, so a missing engine folder reaches "The GritCAD engine is missing. Reinstall the app."
+
+Bundle text. `longDescription` said "in the Grit Studio design system" and `copyright` said "nodemode-ai"; `LICENSE` names NodeAgentc, Inc. Both follow it.
+
+Checked here: `cargo check --locked` for `x86_64-pc-windows-msvc`, debug and release profiles, on Linux with Rust 1.97.0. Not checked: the macOS targets (a build script of `objc2-exception-helper` needs an Objective-C compiler this machine lacks; the new `shell` job in `ci.yml` does it on a Mac), the Linux target (no WebKitGTK development files here), and every behaviour on a real Windows machine. Those steps are in `TEST_PLAN.md` in the planning sidecar.

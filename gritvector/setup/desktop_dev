@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(fp_target_triple)" || fp_die "rustc not found; run ./gritvector install-desktop"
+[ -x "$GRITVECTOR_ROOT/src-tauri/binaries/gritvector-engine-${triple}$(fp_exe)" ] || "$GRITVECTOR_ROOT/setup/freeze_backend"
+cd "$GRITVECTOR_ROOT"
+[ -f src-tauri/icons/icon.icns ] || frontend/node_modules/.bin/tauri icon assets/gritvector_icon.png
+exec frontend/node_modules/.bin/tauri dev "$@"

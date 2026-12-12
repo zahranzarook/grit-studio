@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(fp_target_triple)" || fp_die "rustc not found; run ./gritpdf install-desktop"
+[ -x "$GRITPDF_ROOT/src-tauri/binaries/gritpdf-engine-${triple}$(fp_exe)" ] || GRITPDF_DEV_FREEZE=1 "$GRITPDF_ROOT/setup/freeze_backend"
+cd "$GRITPDF_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

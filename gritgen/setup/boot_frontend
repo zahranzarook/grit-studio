@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -d "$GRITGEN_ROOT/frontend/node_modules" ] || fc_die "frontend dependencies missing, run ./gritgen install"
+cd "$GRITGEN_ROOT/frontend"
+exec npm run dev

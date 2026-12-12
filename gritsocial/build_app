@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+usage() {
+  cat << 'EOF'
+usage: ./build_app [--server-only] [--skip-web] [--debug] [--bundles LIST] [--config FILE] [--clean] [--yes]
+
+Builds GritSocial start to finish: the desktop app for this computer, with the server inside it.
+  1. checks Go 1.26+ and Node 22+
+  2. installs the web client's packages when they are missing
+  3. builds the web client into web/dist (embedded into the server)
+  4. compiles bin/gritsocial for this computer (bin/gritsocial.exe on Windows)
+  5. checks the desktop toolchain (Rust through rustup, the Xcode tools on a Mac, WebKitGTK on Linux)
+  6. bundles the desktop app: GritSocial.app and a .dmg on macOS; .deb and .AppImage on Linux;
+     an NSIS installer on Windows (run this script in Git Bash there), in src-tauri/target/release/bundle
+
+Options:
+  --server-only    stop after step 4 (the server binary alone, run with ./bin/gritsocial)
+  --skip-web       reuse the web client already in web/dist
+  --debug          a debug build of the desktop app
+  --bundles LIST   which desktop packages, for example app or app,dmg
+  --config FILE    extra Tauri config merged into the bundle (formcompiler passes its signing settings here)
+  --clean          clear the Rust build cache first
+  --yes            answer yes to installing Rust or the Linux packages
+EOF
+}
+
+skip_web=0
+server_only=0
+desktop_args=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --skip-web) skip_web=1 ;;
+    --server-only) server_only=1 ;;
+    --debug|--clean|--yes|-y) desktop_args+=("$1") ;;
+    --bundles)
+      [ $# -ge 2 ] || { printf '[build_app] --bundles needs a list\n' >&2; exit 2; }
+      desktop_args+=("$1" "$2"); shift ;;
+    --bundles=*) desktop_args+=("--bundles" "${1#--bundles=}") ;;
+    --config)
+      [ $# -ge 2 ] || { printf '[build_app] --config needs a file\n' >&2; exit 2; }
+      desktop_args+=("$1" "$2"); shift ;;
+    --config=*) desktop_args+=("--config" "${1#--config=}") ;;
+    -h|--help) usage; exit 0 ;;
+    *) printf '[build_app] unknown option: %s\n\n' "$1" >&2; usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
+say() { printf '[build_app] %s\n' "$*"; }
+die() { printf '[build_app] %s\n' "$*" >&2; exit 1; }
+
+command -v go >/dev/null 2>&1 || die "Go 1.26 or newer is required: https://go.dev/dl/"
+command -v node >/dev/null 2>&1 || die "Node 22 or newer is required: https://nodejs.org/"
+export GOTOOLCHAIN="${GOTOOLCHAIN:-auto}"
+node_major="$(node -p 'process.versions.node.split(".")[0]')"
+[ "$node_major" -ge 22 ] || die "Node 22 or newer is required (found $(node -v))"
+
+version="v$(node -p 'require("./web/package.json").version')"
+case "$version" in
+  v[0-9]*.[0-9]*.[0-9]*) ;;
+  *) die "web/package.json carries no x.y.z version" ;;
+esac
+say "GritSocial $version"
+
+if [ "$skip_web" -eq 0 ]; then
+  if [ ! -x web/node_modules/.bin/vite ] || [ ! -x web/node_modules/.bin/tauri ]; then
+    say "installing the web client's packages"
+    (cd web && npm ci --no-audit --no-fund)
+  fi
+  say "building the web client"
+  (cd web && npm run build)
+fi
+[ -f web/dist/index.html ] || die "web/dist/index.html is missing: run without --skip-web"
+
+mkdir -p bin
+server="bin/gritsocial$(go env GOEXE)"
+say "compiling $server for $(go env GOOS)/$(go env GOARCH)"
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o "$server" ./cmd/gritsocial
+built="$("./$server" version)"
+case "$built" in
+  *"${version#v}"*) ;;
+  *) die "$server says '$built' but web/package.json says $version; bump them together" ;;
+esac
+say "done: $server ($(du -h "$server" | cut -f1))"
+[ "$server_only" -eq 1 ] && { say "run it with ./$server"; exit 0; }
+exec tools/build_desktop "$version" "$server" ${desktop_args[@]+"${desktop_args[@]}"}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritrender": {
+      "command": "${workspaceFolder}/gritrender",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,349 @@
+/* The Frames interface (app/features/interfaces.ts): a tools column at the inline start of the Stage, Properties and
+   the Library in a column at the inline end, and the frame grid under the Stage in place of the Dream Timeline.
+   The arrangement is one grid change on the main area; the Stage refits once. */
+.cv-main.fm-main {
+  --fm-fr-tools-w: calc(var(--space-8) + var(--space-3));
+  --fm-fr-dock-w: min(calc(var(--space-8) * 8), 30vw);
+}
+.cv-main.fm-main > .fm-fr-tools,
+.cv-main.fm-main > .fm-fr-dock,
+.cv-main.fm-main > .fm-fr-grid { display: none; }
+
+.cv-main.fm-main.is-frames,
+.cv-main.fm-main.is-frames.has-build {
+  grid-template-columns: var(--fm-fr-tools-w) minmax(0, 1fr) var(--fm-fr-dock-w);
+}
+.cv-main.fm-main.is-frames > .fm-build,
+.cv-main.fm-main.is-frames > .fm-tl-host,
+.cv-main.fm-main.is-frames .fm-shtool { display: none; }
+.cv-main.fm-main.is-frames > .fm-fr-tools { display: flex; grid-row: 1; grid-column: 1; }
+.cv-main.fm-main.is-frames > .fm-stage-wrap { grid-row: 1; grid-column: 2; }
+.cv-main.fm-main.is-frames > .fm-fr-dock { display: flex; grid-row: 1 / 4; grid-column: 3; }
+.cv-main.fm-main.is-frames > .fm-split { grid-row: 2; grid-column: 1 / 3; }
+.cv-main.fm-main.is-frames > .fm-fr-grid { display: flex; grid-row: 3; grid-column: 1 / 3; }
+.cv-main.fm-main.is-frames > .cv-drop { grid-row: 1 / 4; grid-column: 1 / -1; }
+/* the Sequencer and Graph tabs show the block Timeline in the frame grid's place */
+.cv-main.fm-main.is-frames.is-seq > .fm-fr-grid { display: none; }
+.cv-main.fm-main.is-frames.is-seq > .fm-tl-host { display: block; grid-row: 3; grid-column: 1 / 3; }
+.cv-main.fm-main.is-frames.is-seq > .fm-tl-host.has-scene-strip { display: grid; }
+/* the Build panel in Frames: a column between the tools and the Stage, opened from the tools column */
+.cv-main.fm-main.is-frames.has-build.fr-build { grid-template-columns: var(--fm-fr-tools-w) var(--fm-build-w) minmax(0, 1fr) var(--fm-fr-dock-w); }
+.cv-main.fm-main.is-frames.has-build.fr-build > .fm-build { display: flex; grid-row: 1; grid-column: 2; }
+.cv-main.fm-main.is-frames.has-build.fr-build > .fm-stage-wrap { grid-column: 3; }
+.cv-main.fm-main.is-frames.has-build.fr-build > .fm-fr-dock { grid-column: 4; }
+.cv-main.fm-main.is-frames.has-build.fr-build > .fm-split,
+.cv-main.fm-main.is-frames.has-build.fr-build > .fm-fr-grid,
+.cv-main.fm-main.is-frames.has-build.fr-build.is-seq > .fm-tl-host { grid-column: 1 / 4; }
+
+/* the Timeline's tabs: Channels, Sequencer, Graph */
+.fm-tlx-tabs { display: inline-flex; flex: none; gap: 2px; padding: 2px; border-radius: var(--radius-md); background: var(--bg-tertiary); box-shadow: inset 0 0 0 1px var(--border-color); }
+.fm-tlx-tab { height: calc(var(--ctl-sm) - 4px); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--fs-11); white-space: nowrap; cursor: pointer; }
+.fm-tlx-tab:hover { color: var(--text-primary); }
+.fm-tlx-tab.is-on { background: var(--surface-2); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-light); }
+.cv-main.fm-main:not(.is-frames):not(.is-dream) .fm-tlx-tabs { display: none; }
+.fm-transport-left > .fm-tlx-tabs { margin-inline-end: var(--space-2); }
+
+/* frame-by-frame editing in the Timeline's bar, while a drawing is open */
+.fm-fr-fbf { display: inline-flex; align-items: center; gap: var(--space-1); padding-inline: var(--space-2); border-inline: 1px solid var(--border-color); }
+.fm-fr-fbf[hidden] { display: none; }
+.fm-fr-fbfn { min-width: 64px; color: var(--text-primary); font-size: var(--fs-11); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fm-fr-fbf select { height: var(--ctl-sm); border: 0; border-radius: var(--radius-sm); background: var(--surface-field); color: var(--text-primary); font: inherit; font-size: var(--fs-11); box-shadow: inset 0 0 0 1px var(--border-color); }
+
+/* the switcher in the title bar */
+.fm-ui-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  margin-inline-end: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  -webkit-app-region: no-drag;
+}
+.fm-ui-switch.is-idle { visibility: hidden; }
+.fm-ui-seg {
+  height: calc(var(--ctl-sm) - 4px);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+.fm-ui-seg:hover { color: var(--text-primary); }
+.fm-ui-seg.is-on { background: var(--accent-color); color: var(--text-on-accent); }
+
+/* tools */
+.fm-fr-tools {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  margin: var(--space-2) 0 0 var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  overflow: auto;
+}
+.fm-fr-tools-gap { flex: 1; }
+.fm-fr-tool {
+  display: grid;
+  place-items: center;
+  width: var(--ctl-md);
+  height: var(--ctl-md);
+  flex: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.fm-fr-tool:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.fm-fr-tool.is-on { background: var(--accent-soft); color: var(--accent-color); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.fm-fr-tool:disabled { opacity: 0.4; cursor: default; }
+
+/* Properties and Library */
+.fm-fr-dock {
+  flex-direction: column;
+  min-height: 0;
+  margin: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  overflow: hidden;
+}
+.fm-fr-tabs { display: flex; gap: var(--space-1); padding: var(--space-2); border-block-end: 1px solid var(--border-color); }
+.fm-fr-tab {
+  flex: 1;
+  height: var(--ctl-sm);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+.fm-fr-tab:hover { color: var(--text-primary); }
+.fm-fr-tab.is-on { background: var(--surface-2); color: var(--text-primary); }
+.fm-fr-tab.is-droptarget, .fm-fr-pane.is-droptarget { box-shadow: inset 0 0 0 2px var(--accent-color); }
+.fm-fr-pane { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3); }
+.fm-fr-pane[hidden], .fm-fr-empty[hidden], .fm-fr-block[hidden] { display: none; }
+.fm-fr-k { margin: 0 0 var(--space-2); color: var(--text-muted); font-size: var(--fs-11); text-transform: uppercase; letter-spacing: 0.04em; }
+.fm-fr-dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0; font-size: var(--fs-12); }
+.fm-fr-dl dt { color: var(--text-muted); }
+.fm-fr-dl dd { margin: 0; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.fm-fr-note { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--fs-11); line-height: 1.45; }
+.fm-fr-wide { width: 100%; }
+.fm-fr-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-block-start: var(--space-2); }
+.fm-fr-dock .fm-fr-two[hidden], .fm-fr-dock .fm-fr-field[hidden], .fm-fr-symclick[hidden] { display: none; }
+.fm-fr-field { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--fs-11); color: var(--text-muted); }
+.fm-fr-full { width: 100%; }
+.fm-fr-in {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--ctl-sm);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+.fm-fr-in:focus { outline: none; box-shadow: inset 0 0 0 1px var(--accent-color); }
+.fm-fr-libsec + .fm-fr-libsec { margin-block-start: var(--space-4); }
+.fm-fr-librow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--ctl-sm);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-12);
+  text-align: start;
+  cursor: pointer;
+}
+.fm-fr-librow:hover { background: var(--bg-hover); color: var(--text-primary); }
+.fm-fr-libname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.fm-fr-libdet { color: var(--text-muted); font-size: var(--fs-11); }
+.fm-fr-librow.is-symbol { padding-block: var(--space-1); cursor: grab; }
+.fm-fr-libpic {
+  display: block;
+  width: 48px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken, var(--bg-hover));
+  overflow: hidden;
+}
+.fm-fr-libpic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fm-fr-dock select.fm-fr-in { padding-inline: var(--space-1); }
+
+/* the frame grid */
+.fm-fr-grid {
+  --fm-fr-cel: #ffffff;
+  --fm-fr-indent: 14px;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 0 var(--space-2) var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  overflow: hidden;
+}
+.fm-fr-bar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border-block-end: 1px solid var(--border-color); }
+.fm-fr-transport { display: flex; gap: var(--space-1); }
+.fm-fr-btn, .fm-fr-txt {
+  display: inline-grid;
+  place-items: center;
+  height: var(--ctl-sm);
+  min-width: var(--ctl-sm);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+.fm-fr-txt { box-shadow: inset 0 0 0 1px var(--border-color); }
+.fm-fr-crumb { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.fm-fr-crumb[hidden] { display: none; }
+.fm-fr-crumb .fm-fr-txt { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.fm-fr-scope { color: var(--text-primary); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-fr-grid.is-scoped .fm-fr-cells { box-shadow: inset 0 2px 0 var(--accent-color); }
+.fm-fr-btn:hover:not(:disabled), .fm-fr-txt:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.fm-fr-btn:disabled, .fm-fr-txt:disabled { opacity: 0.4; cursor: default; }
+.fm-fr-readout { color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--fs-11); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fm-fr-gap { flex: 1; }
+.fm-fr-body { flex: 1; min-height: 0; display: grid; grid-template-columns: calc(var(--space-8) * 4.5) minmax(0, 1fr); }
+.fm-fr-names { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--border-color); }
+.fm-fr-names-head { flex: none; height: 22px; padding: 0 var(--space-2); line-height: 22px; color: var(--text-muted); font-size: var(--fs-11); background: var(--bg-secondary); border-block-end: 1px solid var(--border-color); }
+.fm-fr-rows { flex: 1; min-height: 0; overflow: hidden; }
+.fm-fr-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 var(--space-1) 0 calc(var(--space-1) + var(--depth, 0) * var(--fm-fr-indent));
+  border-block-end: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: var(--fs-12);
+  cursor: default;
+  user-select: none;
+}
+.fm-fr-row.is-current { background: var(--accent-soft); color: var(--text-primary); }
+.fm-fr-row.is-hidden .fm-fr-name { opacity: 0.5; }
+/* a layer's header: its own band, apart from the tree of blocks and key channels under it, as on the Dream Timeline */
+.fm-fr-row.is-head { background: var(--bg-tertiary); color: var(--text-primary); font-weight: 600; box-shadow: inset 2px 0 0 var(--text-muted); }
+.fm-fr-row.is-head.is-current { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent-color); }
+.fm-fr-ic { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer; }
+.fm-fr-ic:hover { background: var(--bg-hover); color: var(--text-primary); }
+.fm-fr-ic[data-state="on"][data-act="lock"], .fm-fr-ic[data-state="off"][data-act="eye"] { color: var(--accent-color); }
+.fm-fr-name { min-width: 0; padding-inline-start: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-fr-scroll { position: relative; min-width: 0; min-height: 0; overflow: auto; }
+.fm-fr-spacer { position: absolute; inset-block-start: 0; inset-inline-start: 0; pointer-events: none; }
+.fm-fr-head { position: sticky; inset-block-start: 0; inset-inline-start: 0; display: block; z-index: var(--z-raised); cursor: ew-resize; }
+.fm-fr-cells { position: sticky; inset-block-start: 22px; inset-inline-start: 0; display: block; cursor: default; }
+
+/* the mode tabs in the frame grid's bar (Compose, Perform, Keyframe), the same modes as the Dream Timeline's */
+.fm-fr-bar { overflow-x: auto; scrollbar-width: none; }
+.fm-fr-bar > * { flex: none; }
+/* the Timeline of the active and pinned layers: show, hide and lock live in the Layers panel; a layer's color is a stripe */
+.fm-fr-grid.is-focus .fm-fr-row.is-head [data-act="eye"],
+.fm-fr-grid.is-focus .fm-fr-row.is-head [data-act="lock"] { display: none; }
+.fm-fr-row.is-head[data-hl] { box-shadow: inset 3px 0 0 var(--fm-hl); }
+.fm-fr-row.is-head[data-hl="red"] { --fm-hl: var(--fm-hl-red); }
+.fm-fr-row.is-head[data-hl="orange"] { --fm-hl: var(--fm-hl-orange); }
+.fm-fr-row.is-head[data-hl="yellow"] { --fm-hl: var(--fm-hl-yellow); }
+.fm-fr-row.is-head[data-hl="green"] { --fm-hl: var(--fm-hl-green); }
+.fm-fr-row.is-head[data-hl="teal"] { --fm-hl: var(--fm-hl-teal); }
+.fm-fr-row.is-head[data-hl="blue"] { --fm-hl: var(--fm-hl-blue); }
+.fm-fr-row.is-head[data-hl="purple"] { --fm-hl: var(--fm-hl-purple); }
+.fm-fr-row.is-head[data-hl="pink"] { --fm-hl: var(--fm-hl-pink); }
+.fm-fr-row.is-head.is-pinned .fm-fr-name::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-inline-start: var(--space-1); border-radius: var(--radius-pill); background: var(--accent-color); vertical-align: middle; }
+/* a narrow window keeps every button in reach: the readout goes first, then the mode words (their icons stay) */
+.fm-fr-grid { container-type: inline-size; }
+.fm-fr-txt { white-space: nowrap; }
+@container (max-width: 1420px) { .fm-fr-readout { display: none; } .fm-fr-bar { gap: var(--space-1); } .fm-fr-txt { padding-inline: 6px; } }
+/* while drawing frame by frame the bar holds its controls in place of the easing buttons and the mode names */
+.fm-fr-bar:has(.fm-fr-fbf:not([hidden])) .fm-fr-ease,
+.fm-fr-bar:has(.fm-fr-fbf:not([hidden])) .fm-fr-mode span { display: none; }
+@container (max-width: 1160px) { .fm-fr-mode span { display: none; } .fm-fr-ease { display: none; } }
+.fm-fr-modes { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-md); background: var(--surface-2); }
+.fm-fr-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: calc(var(--ctl-sm) - 4px);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+.fm-fr-mode:hover { color: var(--text-primary); }
+.fm-fr-mode.is-on { background: var(--accent-color); color: var(--text-on-accent); }
+/* the easing of the picked keys */
+.fm-fr-ease { display: inline-flex; gap: 1px; padding: 2px; border-radius: var(--radius-md); background: var(--surface-2); }
+.fm-fr-ease .fm-fr-btn.is-on { background: var(--accent-soft); color: var(--accent-color); }
+.fm-fr-ease .fm-fr-btn:disabled { opacity: 0.4; }
+
+/* a layer's key channels */
+.fm-fr-fold:disabled { cursor: default; }
+.fm-fr-fold:disabled:hover { background: transparent; }
+.fm-fr-row.is-lane { padding-inline-start: calc(var(--space-1) + 22px + var(--depth, 0) * var(--fm-fr-indent)); background: var(--bg-secondary); color: var(--text-muted); font-size: var(--fs-11); }
+/* the layer tree: a group or character row; a layer inside a group has no eye or lock of its own */
+.fm-fr-row.is-group { color: var(--text-primary); }
+.fm-fr-gicon { display: grid; place-items: center; width: 18px; flex: none; color: var(--text-muted); }
+.fm-fr-ic[hidden] { display: none; }
+.fm-fr-row.is-lane.is-current { background: var(--accent-soft); }
+.fm-fr-diamond { width: 7px; height: 7px; flex: none; margin-inline: 7px; rotate: 45deg; background: currentColor; }
+
+/* the Library's save buttons and the Objects tab */
+.fm-fr-libbar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-block-end: var(--space-3); }
+.fm-fr-obj.is-sub { padding-inline-start: calc(var(--space-2) + var(--space-4)); }
+.fm-fr-obj.is-on { background: var(--accent-soft); color: var(--text-primary); }
+
+/* the shape bar over the top of the Stage in Frames */
+.fm-fr-shapebar { display: none; }
+.cv-main.fm-main.is-frames > .fm-fr-shapebar:not([hidden]) {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  justify-self: center;
+  z-index: var(--z-raised);
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100% - var(--space-4));
+  margin-block-start: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-color), var(--shadow-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fm-fr-shapebar > * { flex: none; }
+.fm-fr-shapewhat { max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--fs-11); }
+.fm-fr-shapegrp { display: inline-flex; gap: 2px; padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--border-color); }
+.fm-fr-shapebar .fm-fr-txt { height: calc(var(--ctl-sm) - 2px); }
+.fm-fr-shapebar .fm-fr-txt[hidden] { display: none; }
+/* the vector editor's own bar sits under the shape bar in Frames */
+.cv-main.fm-main.is-frames .fm-vec-bar { inset-block-start: calc(var(--space-2) * 3 + var(--ctl-sm)); }

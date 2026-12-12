@@ -1,0 +1,2 @@
+class SolverFault(ValueError):
+    pass

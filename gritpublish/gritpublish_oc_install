@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+root="$(cd "$(dirname "$0")" && pwd)"
+pybin="$(command -v python3.12 || command -v python3)"
+[ -n "$pybin" ] || { echo "[gritpublish] Python 3.12 is needed" >&2; exit 1; }
+command -v npm > /dev/null || { echo "[gritpublish] Node.js 22.12 or newer is needed" >&2; exit 1; }
+node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>22||(a===22&&b>=12)?0:1)' || { echo "[gritpublish] Node.js 22.12 or newer is needed" >&2; exit 1; }
+echo "[gritpublish] engine: backend/venv"
+[ -x "$root/backend/venv/bin/python" ] || "$pybin" -m venv "$root/backend/venv"
+"$root/backend/venv/bin/python" -m pip install -q --require-hashes -r "$root/backend/requirements.lock"
+echo "[gritpublish] deep checks: Playwright is installed; no browser is downloaded; deep checks use a Chrome or Edge you already have"
+if command -v cargo > /dev/null || [ -x "$HOME/.cargo/bin/cargo" ]; then
+  echo "[gritpublish] compiler: backend/bin/gritsite-core"
+  "$root/setup/install_compiler" || { echo "[gritpublish] the core build failed (see above)" >&2; exit 1; }
+else
+  echo "[gritpublish] Rust is not installed, so .fweb projects cannot be opened yet. Get Rust from https://rustup.rs, then run ./setup/install_compiler"
+fi
+echo "[gritpublish] interface: frontend/node_modules"
+(cd "$root/frontend" && npm ci --no-audit --no-fund)
+chmod +x "$root/gritpublish" "$root/gritpublish_oc_install" "$root/build_app" "$root/setup/freeze_backend" "$root/setup/install_compiler" 2>/dev/null || true
+echo "[gritpublish] done. Start with ./gritpublish (then open http://localhost:5280); ./gritpublish agents install connects Claude Code, Codex and Cursor"

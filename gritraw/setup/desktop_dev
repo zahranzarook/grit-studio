@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(fl_target_triple)" || fl_die "rustc not found; run ./gritraw install-desktop"
+[ -x "$GRITRAW_ROOT/src-tauri/binaries/gritraw-engine-${triple}$(fl_exe)" ] || "$GRITRAW_ROOT/setup/freeze_backend"
+cd "$GRITRAW_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

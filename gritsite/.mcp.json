@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritsite": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritsite",
+      "args": ["mcp"]
+    }
+  }
+}

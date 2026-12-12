@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+if [ "${1:-}" = desktop ] && [ "${2:-}" = build ]; then
+  [ "$(uname -s)" = Darwin ] && exec ./build_macos_app
+  exec ./build_linux_app
+fi
+case "${1:-}" in
+  app) shift; exec ./build_app "$@" ;;
+  install) shift; exec ./gritaudio_oc_install "$@" ;;
+  build) cd frontend && exec npm run build ;;
+  cli) shift; exec python3 backend/gritaudio_cli.py "$@" ;;
+  agents) shift; exec python3 scripts/agents.py "$@" ;;
+  claude)
+    shift
+    port="${GRITAUDIO_PORT:-8060}"
+    exec claude --mcp-config "{\"mcpServers\":{\"gritaudio\":{\"type\":\"http\",\"url\":\"http://127.0.0.1:$port/mcp\"}}}" --allowedTools mcp__gritaudio "$@" ;;
+  doctor)
+    for tool in python3 node npm cargo ffmpeg claude; do
+      if command -v "$tool" >/dev/null 2>&1; then echo "$tool: $(command -v "$tool")"; else echo "$tool: missing"; fi
+    done
+    [ -d backend/venv ] && echo "engine: installed" || echo "engine: not installed (./gritaudio install)"
+    [ -d frontend/node_modules ] && echo "interface: installed" || echo "interface: not installed (./gritaudio install)"
+    exit 0 ;;
+  help|-h|--help)
+    echo "./gritaudio              the engine and interface for development (:8060, :3060)"
+    echo "./gritaudio install      install the engine and interface"
+    echo "./gritaudio build        build the interface"
+    echo "./gritaudio app [--open] install, build the desktop app, and with --open install and launch it"
+    echo "./gritaudio desktop build  build the desktop app only"
+    echo "./gritaudio claude       Claude Code with gritaudio's tools for the open session"
+    echo "./gritaudio cli list|describe <id>|run <id> key=value   gritaudio's commands on the open session"
+    echo "./gritaudio cli extensions | extension <id> <command>   the extensions loaded in the window, and their commands"
+    echo "./gritaudio cli headless run --in FILE.fmw|--demo --cmd JSON --bounce OUT.wav   engine commands with no window"
+    echo "./gritaudio agents sync [--check]   write agents/manifest.json, or check that it is current"
+    echo "./gritaudio doctor       what is installed"
+    exit 0 ;;
+esac
+trap 'trap - EXIT INT TERM; kill 0 2>/dev/null' EXIT INT TERM
+if [ -d backend ]; then
+  ( cd backend && ./boot_backend ) &
+fi
+if [ -d frontend ]; then
+  ( cd frontend && ./boot_frontend ) &
+fi
+echo "gritaudio interface http://localhost:3060 · engine http://127.0.0.1:8060"
+wait

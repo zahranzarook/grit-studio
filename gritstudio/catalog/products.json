@@ -1,0 +1,685 @@
+{
+  "format": "gritstudio-products",
+  "format_version": 1,
+  "products": [
+    {
+      "id": "gritstudio",
+      "name": "Grit Studio",
+      "kind": "portal",
+      "summary": "One place to install, open and update every Grit Studio app.",
+      "alt_of": "Creative Cloud",
+      "group": "adobe",
+      "status": "available",
+      "identifier": "io.grittech.gritstudio",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritcut",
+      "name": "GritCut",
+      "alt_of": "CapCut",
+      "group": "other",
+      "status": "available",
+      "kind": "video",
+      "summary": "Video editing on your own machine: cut, grade, caption and export.",
+      "identifier": "app.gritcut.desktop",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcut",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fc"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "windows": "Windows 10",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritphoto",
+      "name": "GritPhoto",
+      "alt_of": "Photoshop",
+      "group": "adobe",
+      "status": "available",
+      "kind": "image",
+      "summary": "Layered image editing: layers, masks, selections, painting and export.",
+      "identifier": "ai.io.grittech.gritphoto",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritphoto",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fmv",
+        ".gritphoto"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritaudio",
+      "name": "GritAudio",
+      "alt_of": "",
+      "note": "No standard app existed, so we built one",
+      "group": "other",
+      "status": "available",
+      "kind": "audio",
+      "summary": "Audio editing: record, edit, repair, mix and export.",
+      "identifier": "ai.io.grittech.gritaudio",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritaudio",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fmw"
+      ],
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritraw",
+      "name": "GritRaw",
+      "alt_of": "Lightroom",
+      "group": "adobe",
+      "status": "available",
+      "kind": "photo",
+      "summary": "Photo library and raw development on your own machine.",
+      "identifier": "ai.io.grittech.gritraw",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritraw",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritlayout",
+      "name": "GritLayout",
+      "alt_of": "InDesign and Affinity",
+      "group": "adobe",
+      "status": "available",
+      "kind": "layout",
+      "summary": "Page layout and PDF work in one app: lay out, publish, read, sign and edit.",
+      "identifier": "ai.io.grittech.gritlayout",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritlayout",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritvector",
+      "name": "GritVector",
+      "alt_of": "Illustrator",
+      "group": "adobe",
+      "status": "available",
+      "kind": "vector",
+      "summary": "Vector illustration: paths, shapes, type and artboards.",
+      "identifier": "ai.io.grittech.gritvector",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritvector",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritfx",
+      "name": "GritFX",
+      "alt_of": "After Effects",
+      "group": "adobe",
+      "status": "available",
+      "kind": "motion",
+      "summary": "Motion graphics and visual effects on a layered timeline.",
+      "identifier": "ai.io.grittech.gritfx",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritfx",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritencode",
+      "name": "GritEncode",
+      "alt_of": "Media Encoder",
+      "group": "adobe",
+      "status": "available",
+      "kind": "encoder",
+      "summary": "Convert, compress and export media in batches, with presets.",
+      "identifier": "dev.gritstudio.gritencode",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritencode",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "formmd",
+      "name": "GritSpace",
+      "alt_of": "Notion",
+      "group": "other",
+      "status": "available",
+      "kind": "notes",
+      "summary": "Notes, docs and databases built on plain Markdown files.",
+      "identifier": "ai.io.grittech.gritspace",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritspace",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritlibrary",
+      "name": "GritLibrary",
+      "alt_of": "Apple Photos and Adobe Bridge",
+      "group": "other",
+      "status": "available",
+      "kind": "library",
+      "summary": "A library for every photo, video and asset you keep.",
+      "identifier": "ai.nodemode.dam",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritlibrary",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "formslide",
+      "name": "GritSlides",
+      "alt_of": "PowerPoint, Keynote and Google Slides",
+      "group": "other",
+      "status": "available",
+      "kind": "slides",
+      "summary": "Presentations: build slides, present and export.",
+      "identifier": "ai.io.grittech.gritslides",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritslides",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "grittexture",
+      "name": "GritTexture",
+      "alt_of": "Substance 3D Painter",
+      "group": "adobe",
+      "status": "available",
+      "kind": "texture",
+      "summary": "Paint textures and materials straight onto 3D models.",
+      "identifier": "ai.io.grittech.grittexture",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/grittexture",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritsite",
+      "name": "GritSite",
+      "alt_of": "Figma, Framer and Webflow",
+      "group": "other",
+      "status": "available",
+      "kind": "web",
+      "summary": "Design and publish web pages visually.",
+      "identifier": "ai.io.grittech.gritsite",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritsite",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritconnect",
+      "name": "GritConnect",
+      "alt_of": "",
+      "note": "One connection from Claude Code, Codex, Cursor and Antigravity to the Grit apps",
+      "group": "other",
+      "status": "available",
+      "kind": "gateway",
+      "summary": "One MCP server that shows agents every Grit Studio app and loads an app's own tools only when a task needs it.",
+      "identifier": "ai.io.grittech.gritconnect",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritconnect",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 11"
+      }
+    },
+    {
+      "id": "gritskills",
+      "name": "GritSkills",
+      "alt_of": "",
+      "note": "Every Grit Studio app's released skills in one place",
+      "group": "other",
+      "status": "available",
+      "kind": "skills",
+      "summary": "The Grit Studio apps' released skills: read, download, keep your own edits and install them into your agent.",
+      "identifier": "ai.io.grittech.gritskills",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritskills",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 11"
+      }
+    },
+    {
+      "id": "format",
+      "name": "GritChat",
+      "alt_of": "Claude Desktop",
+      "group": "other",
+      "status": "available",
+      "kind": "chat",
+      "summary": "A chat and agent workspace for the Claude API, with a terminal, artifacts and documents.",
+      "identifier": "ai.io.grittech.gritchat",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritchat",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritsheets",
+      "name": "GritSheets",
+      "alt_of": "Excel and Google Sheets",
+      "group": "other",
+      "status": "available",
+      "kind": "spreadsheet",
+      "summary": "Spreadsheets on your own machine, with Excel files in and out.",
+      "identifier": "ai.io.grittech.gritsheets",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritsheets",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fcel"
+      ]
+    },
+    {
+      "id": "gritpdf",
+      "name": "GritPDF",
+      "alt_of": "Acrobat",
+      "group": "adobe",
+      "status": "available",
+      "kind": "pdf",
+      "summary": "A PDF editor that runs on your computer: view, comment, fill, sign and edit.",
+      "identifier": "ai.io.grittech.gritpdf",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritpdf",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritwriter",
+      "name": "GritWriter",
+      "alt_of": "Microsoft Word and Google Docs",
+      "group": "other",
+      "status": "available",
+      "kind": "document",
+      "summary": "Documents on your own machine: paginated and pageless, with .docx and .odt round trips.",
+      "identifier": "ai.io.grittech.gritwriter",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritwriter",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritboard",
+      "name": "GritBoard",
+      "alt_of": "PureRef and Milanote",
+      "group": "other",
+      "status": "available",
+      "kind": "reference",
+      "summary": "Reference boards for images, ideas and creative work.",
+      "identifier": "ai.io.grittech.gritboard",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritboard",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "gritdock",
+      "name": "GritDock",
+      "note": "One dock icon to switch, launch and arrange every Grit app",
+      "group": "other",
+      "status": "available",
+      "kind": "launcher",
+      "summary": "One dock icon for every Grit Studio app: switch, launch and arrange the family.",
+      "identifier": "ai.io.grittech.gritdock",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritdock",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "formext",
+      "name": "GritPlugins",
+      "alt_of": "",
+      "note": "Make extensions for every Grit app",
+      "group": "other",
+      "status": "available",
+      "kind": "extensions",
+      "summary": "The extension studio: make, preview, check, package and publish extensions for every Grit app.",
+      "identifier": "ai.io.grittech.gritplugins",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritplugins",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "gritsculpt",
+      "name": "GritSculpt",
+      "alt_of": "Nomad Sculpt and ZBrush",
+      "group": "other",
+      "status": "available",
+      "kind": "sculpt",
+      "summary": "3D sculpting and modeling, with a Rust engine and a command set agents can drive.",
+      "identifier": "ai.io.grittech.gritsculpt",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritsculpt",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fsc"
+      ]
+    },
+    {
+      "id": "gritpromo",
+      "name": "GritPromo",
+      "note": "Grit Studio's promo app",
+      "group": "other",
+      "status": "available",
+      "kind": "promo",
+      "summary": "Promo films from your own media, style and sourced claims, built from 39 templates.",
+      "identifier": "ai.io.grittech.gritpromo",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritpromo",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "formbench",
+      "name": "FormBench",
+      "group": "next",
+      "status": "available",
+      "kind": "ranker",
+      "note": "Parity, testing, feedback and rankings for the family",
+      "summary": "Where each Grit Studio app's parity grades, test sessions, feedback and rankings are kept, on your own machine.",
+      "identifier": "ai.io.grittech.gritbench",
+      "repository": "https://github.com/nodemode-dev/formbench",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritnetwork",
+      "name": "GritNetwork",
+      "alt_of": "Charles Proxy",
+      "group": "other",
+      "status": "in-development",
+      "kind": "network",
+      "summary": "The network tab for the whole computer: what websites, apps and the machine actually send.",
+      "identifier": "ai.io.grittech.gritnetwork",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritrecord",
+      "name": "GritRecord",
+      "note": "Walkthroughs, podcasts and messages, by a person or by an agent",
+      "group": "other",
+      "status": "available",
+      "kind": "recording",
+      "summary": "Recording for walkthroughs, podcasts, corporate messages and live feeds, by a person or by an agent.",
+      "identifier": "ai.io.grittech.gritrecord",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritrecord",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 14",
+        "windows": "Windows 10",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritcad",
+      "name": "GritCAD",
+      "alt_of": "AutoCAD, SolidWorks and Rhino",
+      "note": "2D drafting, parametric parts and NURBS surfaces",
+      "group": "other",
+      "status": "available",
+      "kind": "cad",
+      "summary": "CAD studio: 2D drafting, parametric parts, NURBS surfaces and automation on OpenCascade.",
+      "identifier": "ai.io.grittech.gritcad",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcad",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fcad"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14"
+      }
+    },
+    {
+      "id": "gritgen",
+      "name": "GritGen",
+      "alt_of": "ArtCraft",
+      "note": "Generation studio for images, video, audio, 3D and worlds",
+      "group": "other",
+      "status": "available",
+      "kind": "generation",
+      "summary": "Images, video, audio, 3D and worlds from models you choose, on your own keys and your own computer.",
+      "identifier": "ai.io.grittech.gritgen",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritgen",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 14"
+      }
+    },
+    {
+      "id": "grittailor",
+      "name": "GritTailor",
+      "alt_of": "Marvelous Designer",
+      "note": "Sewing patterns draped with a real cloth simulation",
+      "group": "other",
+      "status": "available",
+      "kind": "garment",
+      "summary": "Sewing patterns draped on a body with a real cloth simulation, animated and exported.",
+      "identifier": "ai.io.grittech.grittailor",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/grittailor",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritanimate",
+      "name": "GritAnimate",
+      "alt_of": "Procreate Dreams",
+      "note": "Frame-by-frame, keyframed and performed animation",
+      "group": "other",
+      "status": "available",
+      "kind": "animation",
+      "summary": "Animation studio: draw frame by frame, keyframe or perform live on a timeline.",
+      "identifier": "ai.io.grittech.gritanimate",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritanimate",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fmo"
+      ],
+      "minimum_os": {
+        "macos": "macOS 11"
+      }
+    },
+    {
+      "id": "gritrig",
+      "name": "GritRig",
+      "alt_of": "AutoRig/Mixamo",
+      "note": "Skeletons, skin, controls and retargeting",
+      "group": "other",
+      "status": "available",
+      "kind": "rigging",
+      "summary": "Character rigging: skeleton, skin, controls, face and retargeting from any mesh.",
+      "identifier": "ai.io.grittech.gritrig",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritrig",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".frig"
+      ],
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritmemory",
+      "name": "GritMemory",
+      "note": "Codebase memory for coding agents",
+      "group": "other",
+      "status": "available",
+      "kind": "memory",
+      "summary": "Codebase memory for coding agents: what is built, where it lives and the rules it follows.",
+      "identifier": "ai.io.grittech.gritmemory",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritmemory",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "gritconvert",
+      "name": "GritConvert",
+      "alt_of": "QuickLook, HandBrake and Permute",
+      "note": "Media and file utilities, viewers and batch tools",
+      "group": "other",
+      "status": "available",
+      "kind": "utilities",
+      "summary": "Viewers for almost any file, batch image tools, 3D viewing and desktop utilities in one window.",
+      "identifier": "ai.io.grittech.gritconvert",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritconvert",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12"
+      }
+    },
+    {
+      "id": "gritcode",
+      "name": "GritCode",
+      "alt_of": "VS Code",
+      "note": "The family's code and text editor, with Claude Code agents built in",
+      "group": "other",
+      "status": "available",
+      "kind": "workbench",
+      "summary": "A code and text editor that runs several Claude Code agents at once, each in its own git worktree.",
+      "identifier": "ai.io.grittech.gritcode",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcode",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 11"
+      }
+    },
+    {
+      "id": "gritpublish",
+      "name": "GritPublish",
+      "alt_of": "Wix and Squarespace",
+      "note": "Templates, checks and packaging for self-hosted sites",
+      "group": "other",
+      "status": "in-development",
+      "kind": "publisher",
+      "summary": "Starts GritSite sites from templates, checks and signs them, and prepares them for your own host.",
+      "identifier": "ai.io.grittech.gritpublish",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritpublish",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "gritaccounts",
+      "name": "GritAccounts",
+      "note": "Books for a small company",
+      "group": "other",
+      "status": "available",
+      "kind": "ledger",
+      "summary": "Books for a small company: sales, purchases, payments and stock as numbered documents that post to shared ledgers, local-first.",
+      "identifier": "ai.io.grittech.gritaccounts",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritaccounts",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritcite",
+      "name": "GritCite",
+      "note": "Grit Studio's personal research library",
+      "group": "other",
+      "status": "available",
+      "kind": "citations",
+      "summary": "Reference library and citation formatting: import, organize and cite in any CSL style.",
+      "identifier": "ai.io.grittech.gritcite",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcite",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "gritbricks",
+      "name": "GritBricks",
+      "alt_of": "BrickLink Studio",
+      "note": "Brick building on the open LDraw parts library",
+      "group": "other",
+      "status": "available",
+      "kind": "bricks",
+      "summary": "Brick building on the open LDraw parts library: find parts, place and snap them in 3D, colour them and save LDraw files.",
+      "identifier": "ai.io.grittech.gritbricks",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritbricks",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fblk"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritchem",
+      "name": "GritChem",
+      "alt_of": "ChemDraw",
+      "note": "Structure drawing for molecules and reactions",
+      "group": "other",
+      "status": "available",
+      "kind": "chemistry",
+      "summary": "Structure drawing for molecules and reactions, with an MCP server so an agent draws in the same window you see.",
+      "identifier": "ai.io.grittech.gritchem",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritchem",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fchem"
+      ],
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritrender",
+      "name": "GritRender",
+      "alt_of": "KeyShot",
+      "note": "3D product rendering with its own path tracer",
+      "group": "other",
+      "status": "available",
+      "kind": "rendering",
+      "summary": "3D product rendering: open a model, dress its parts in materials, light it and watch a physically based picture converge.",
+      "identifier": "ai.io.grittech.gritrender",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritrender",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fshot"
+      ],
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritavatar",
+      "name": "GritAvatar",
+      "note": "2.5D characters rigged, animated and given a voice",
+      "group": "other",
+      "status": "available",
+      "kind": "avatar",
+      "summary": "2.5D character avatars made layer by layer in GritPhoto: rig, animate and give them a voice, on your own computer.",
+      "identifier": "ai.io.grittech.gritavatar",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritavatar",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fav"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritdepth",
+      "name": "GritDepth",
+      "note": "Depth maps, masks and 3D from pictures and video",
+      "group": "other",
+      "status": "available",
+      "kind": "depth",
+      "summary": "Depth maps, masks and 3D from pictures and video, made on your own computer.",
+      "identifier": "ai.io.grittech.gritdepth",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritdepth",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "gritsocial",
+      "name": "GritSocial",
+      "note": "Social posts for your own accounts",
+      "group": "other",
+      "status": "available",
+      "kind": "social",
+      "summary": "Social posts for your own accounts: write, review, voice and publish, from one self-hosted app.",
+      "identifier": "ai.io.grittech.gritsocial",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    }
+  ]
+}

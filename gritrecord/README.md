@@ -1,0 +1,330 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/app-icon/gritrecord-icon-light-256.png">
+    <img src="assets/app-icon/gritrecord-icon-dark-256.png" width="128" height="128" alt="GritRecord icon">
+  </picture>
+</p>
+
+<h1 align="center">GritRecord</h1>
+
+<p align="center">
+  <b>Record any app, website or desktop, like Loom; walkthroughs, podcasts and messages, by a person or by an agent.</b><br>
+  Every camera, screen and microphone on its own track, guests on the same Wi-Fi who record themselves,<br>
+  agent walkthroughs of any website over MCP, and hand-offs to Grit Studio's editors. Local first, no account elsewhere:<br>
+  share links reach the internet through a relay you run or a tunnel, and twelve apps open your recordings where you work.
+</p>
+
+<p align="center">
+  <img alt="Status: Live - v0.14.2" src="https://img.shields.io/badge/status-Live%20--%20v0.14.2-2ea043?style=flat-square">
+  <img alt="version v0.14.2" src="https://img.shields.io/badge/version-v0.14.2-eef0f4?style=flat-square">
+  <img alt="Node 22+" src="https://img.shields.io/badge/Node-22%2B-5fa04e?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="TypeScript, no framework" src="https://img.shields.io/badge/TypeScript-no%20framework-3178c6?style=flat-square">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-gritrecord__*-8b5cf6?style=flat-square">
+  <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> · <a href="#download">Download</a> · <a href="#demos">Demos</a> · <a href="#run-it-from-source">Run it from source</a> · <a href="#built-for-agents">Agents</a> · <a href="#public-links">Public links</a> · <a href="#develop">Develop</a>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/screens/walkthrough-light.webp">
+    <img src="assets/screens/walkthrough.webp" alt="The GritPhoto walkthrough demo open in GritRecord's player at 0:29 of 5:13, under the Demo bar: GritPhoto relighting a rainy street with the caption Pick a Look like Candlelight, and a warm glow wraps the sign, the GritPhoto bubble over the picture, the control bar with its chapter marks, the Tracks list below, and the Chapters panel on the right with Relight a street marked current among 10 chapters" width="100%">
+  </picture><br>
+  <sub>The player: the GritPhoto walkthrough demo with its captions, its bubble, a chapter per section and a track per source.</sub>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><h3>A track per source</h3>Screen, cameras and microphones each record to their own track, uploaded in two-second chunks as they go.</td>
+    <td width="25%" valign="top"><h3>Guests on this network</h3>A phone or laptop on the same Wi-Fi joins with a six-digit code and records itself at full quality.</td>
+    <td width="25%" valign="top"><h3>Linked to the code</h3>Every chapter can carry the route it shows and the code behind it, checked for staleness.</td>
+    <td width="25%" valign="top"><h3>Made by an agent</h3>Over MCP an agent writes a walkthrough and GritRecord records it headless, with no person.</td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="assets/screens/transcript-light.webp">
+        <img src="assets/screens/transcript.webp" alt="The same demo at 2:51, GritPhoto's Liquify dialog over a picture of paper lanterns, and the Transcript tab on the right: a search box, the Captions switch, the caption style and language pickers, 636 words, and the narration line by line with the time each line starts" width="100%">
+      </picture>
+      <br><sub>The transcript: every line at its moment, searchable, with captions styled and translated from the same tab.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="assets/screens/share-light.webp">
+        <img src="assets/screens/share.webp" alt="The public share page for the GritPhoto walkthrough, a page of its own with no app menu bar: the title, the sender's message, Watch later and Download, the video at 1:17 with the caption The chain is gone, and the fill sits on its own separate layer, and the chapter list beside it with Generative fill highlighted" width="100%">
+      </picture>
+      <br><sub>The share page: the same player, captions and chapters for anyone with the link, from this network, a relay or a tunnel.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="assets/screens/library-light.webp">
+        <img src="assets/screens/library.webp" alt="GritRecord's Library with the GritPhoto walkthrough on this computer: its card with the poster, 5:13, 10 chapters and 3 tracks, beside the Videos, History, Archive and Trash lists and the folders, spaces, playlists and tags, under Upload videos, Import a folder and Export" width="100%">
+      </picture>
+      <br><sub>The Library: folders, spaces, playlists and tags, and a card for every recording.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="assets/screens/home-light.webp">
+        <img src="assets/screens/home.webp" alt="GritRecord's Home at its Demos: cards for the GritPhoto and Grit Studio walkthroughs, the tour of GritRecord, a studio take with a guest and a podcast episode with two speakers, each with a picture and a line, above Recent recordings" width="100%">
+      </picture>
+      <br><sub>Home: the demos that ship with GritRecord, the GritPhoto walkthrough first, and your recent recordings under them.</sub>
+    </td>
+  </tr>
+</table>
+
+GritRecord records anything on your screen and finishes it itself; GritCut and GritAudio are there when you want the family's full editors.
+
+- **Studio.** Screen, camera and microphone, camera and microphone, or audio only. Every source is its own track, uploaded in two-second chunks while it records, so a closed tab loses at most one chunk. Pause and resume. Marks become chapters. A dBFS level meter is always on screen (target band, peak hold, a clip light and count, plain hints), with a level check before the take and the clips listed after it. The Voice master preset turns off every browser process on the microphone and writes a lossless 48 kHz 24-bit WAV beside the Opus track, with room tone first; script mode shows a script one paragraph at a time and Space drops a chapter for each. Export with sound joins the camera or the screen with the microphone in one MP4.
+- **Guests on this network.** Turn on guests and a phone or computer on the same Wi-Fi opens the link, enters a six-digit code and joins the call. Each guest records their own camera and microphone at full quality and sends it as it goes; the call is only for talking (each guest hears everyone but themselves). Nothing leaves the network: HTTPS with a certificate this computer makes, no tunnel, no outside server.
+- **Open in GritCut.** One button places every track on its own GritCut timeline track at the right offset.
+- **Settings.** System, dark or light theme (applied before the window draws), the default recording mode, how guests join, the library folder, and the lines that connect Claude Code, Codex or Cursor. Open it from the gear, the sidebar, Home's Preferences menu or Ctrl+, (Cmd+, on a Mac).
+- **Menu bar (from 0.10.0).** The window has Grit Studio's menu bar: the GritRecord, File, View and Help menus open just under the bar, never over it, and a menu longer than the room scrolls, with a small hint at its foot while there is more below. On macOS the same menus are the system menu bar, built from the same list; View, Menus in Window, or Preferences, Appearance, keeps them in the window instead, from the next start.
+- **Home (from 0.10.0).** Home has four actions: New recording, New walkthrough (connect an agent over MCP, which records the steps), Go live (the Studio's Live panel) and Open library, and under them your recent recordings and the demos. Press Cmd+Shift+1 (Ctrl+Shift+1 elsewhere) from any view.
+- **Preferences (from 0.10.0).** Every setting is in one Preferences window (Ctrl+, or Cmd+,; also GritRecord, Preferences, and Home's Preferences menu), with a list of sections from Appearance, General, Guests, Library and Agents through Studio, Effects, Transcripts, Sharing, Relay, Integrations and Redaction to About. Appearance has the theme, an accent colour and Menus in Window. What each setting stores has not changed, and "Settings, X" in this README means the X section.
+- **Agent dock (from 0.10.0).** View, Agent Dock (Cmd+J, or Ctrl+J) opens a dock at the foot of the window with terminal tabs for a shell, Claude Code, Codex, Cursor, Antigravity and Grok, says whether each program is installed, and has Ask your recordings as its Chat tab. Preferences, Appearance shows or hides it. Terminals need the terminal add-on that ships with the app; where it cannot load, the dock says so and the rest of it still works.
+- **Walkthroughs.** Record in the studio and press M at each step. Each mark can name the route and the code it is about (`src/app.ts:42`, `src/app.ts:10-30`, `src/app.ts#handleSave`).
+- **Made by an agent, no person.** An agent looks at any website or web app (a public site, a product someone else built, a staging or dev server), writes a walkthrough (JSON), and GritRecord plays it in a headless browser with a cursor, a highlight ring and captions, recording the page as it goes. It runs over MCP.
+- **Linked to code, when there is code.** Optional: when GritRecord has the codebase, every chapter carries its code anchors resolved at the checked-out commit: path, line range, a snippet, a forge link and an editor link. Anchors that no longer match say so (`missing-file`, `line-out-of-range`, `symbol-not-found`), so a walkthrough that went stale is visible.
+
+### Everything Loom does, on your computer
+
+GritRecord 0.9.0 covers every feature in Loom's Help Center, loom.com and Atlassian's Loom pages: 289 rows (264 Loom features and the 25 Grit Studio gaps), each checked against the code and a test by the people who built it and again by an independent audit. 269 rows work the way Loom's do, 12 reach Loom's outcome another way or need hardware or a vendor's approval this project cannot test with (each says which), 8 do not apply to an app on your computer, and none is partial or missing. [`docs/LOOM_PARITY.md`](docs/LOOM_PARITY.md) is the row-by-row table with sources, and [`docs/parity/`](docs/parity) maps each feature's rows to its code and tests. Loom's cloud parts run on servers you choose: a relay you deploy, a tunnel, or this network.
+
+- **Record.** Seven layouts (screen and camera, screen, camera, audio, meeting, slides, canvas), the whole screen, a window, a tab or part of the screen, up to 4K, a countdown, pause, restart, cancel, Live Rewind, screenshots, speaker notes and a teleprompter, image slides that become chapters as you step through them, crash recovery. The camera bubble in five shapes (circle, rounded, square, portrait and landscape) and five sizes anywhere on the picture, with frames drawn into exports too, filters, touch-up, auto lighting, background blur or a picture, mirror and noise suppression. Drawing, click highlights, confetti and blurred areas while recording. In the desktop app the bubble, the controls and the drawing float over every app, with a tray Quick Record and global shortcuts; a browser extension records a tab with a Bug report mode (console and failed requests); a phone records in its browser on the same Wi-Fi.
+- **Edit.** Trim, split, stitch and add clips, edit by deleting words in the transcript, remove filler words and silences, noise reduction, music, a frame, overlays (text, arrows, boxes, blur, zoom), a synthesised voice to fix a line, versions and revert, custom and automatic thumbnails, GIF previews. One exporter: MP4, WebM, GIF, M4A and WAV with burnt-in captions, the bubble and the drawings; hand-offs to GritCut, GritEncode and GritAudio.
+- **Transcripts and AI.** Local transcription with whisper.cpp (about 80 languages), editable, searchable, SRT/VTT/TXT, styled and translated captions. Titles, summaries, chapters, tasks, messages for Slack, Teams, email and Jira, SOPs, guides, bug reports and pages (and since 0.9.0 a picture guide of every step, with the box drawn on its picture, as a web page, Markdown with images, a PDF, or a page in GritSpace or Confluence), meeting notes, a prompt for Claude Code, Codex or Cursor from any recording, and Ask your recordings with timestamped citations: through your Anthropic key, your own agent over MCP, or local rules that always work.
+- **Share.** A public link through your relay or a tunnel, a link on this network (HTTPS, unguessable) or a page you host anywhere (encrypted with a password), with privacy by link, password, people or your company's domain, viewers who sign in with a magic link or your identity provider, expiry, an email gate, downloads, branding, recommended speed, quality from 360p to 4K, embeds and oEmbed, GIFs for email, a viewer page with speed, captions, transcript, chapters, theatre, picture in picture and keyboard shortcuts. Invitations, notifications and digests go out through your own SMTP, Gmail or Microsoft 365 account.
+- **Engage.** Timestamped comments with threads, mentions and resolving, reactions, recorded replies, tasks, call-to-action buttons, video requests, viewer insights (views, completion, heatmap, CSV), notifications and a daily digest.
+- **Library and workspace.** Folders, spaces, tags, playlists, search across transcripts and comments, five sorts, archive, a Trash you can restore from, bulk actions, imports of MP4, MOV, WebM, M4V, WMV and AVI and of your Zoom cloud recordings (by hand or as they appear, with their transcript and chat), bulk export, `.frec` packages with Open and Open Recent, workspaces you switch between live in the same window, people and groups, policies, retention, branding, an activity log and insights.
+- **Accounts and teams.** Owner, admin, creator and viewer roles with seats, invitations and hand-over when someone leaves; single sign-on with SAML 2.0 (from GritRecord or from the identity provider's app tile, with single logout) or OpenID Connect (Okta, Microsoft Entra, Google Workspace or any other identity provider) and SCIM 2.0 provisioning on the relay; team spaces that several GritRecord installs share through one relay, with conflicted copies instead of lost edits.
+- **Integrations.** Twelve apps that open and post your recordings where you work: Slack, Google (Gmail, Docs, Slides, Calendar), Salesforce, HubSpot, Zendesk, Intercom, GitHub, GitLab, Jira, Linear, GritSpace (Grit Studio's workspace, in Notion's place: a recording becomes a GritSpace page with its link, summary, chapters and transcript) and Figma, plus Teams messages, Confluence pages, signed webhooks (Zapier, Make, n8n), calendar meetings and a meeting notetaker, a recorder SDK and an embed SDK for your own pages, analytics export, and the documented local API ([`docs/api.md`](docs/api.md)). A GritSpace page can carry the video itself, so it plays in the page.
+
+### Beyond Loom
+
+What GritRecord does that Loom's own pages do not offer, each checked against Loom's documentation in [`docs/beyond-loom.md`](docs/beyond-loom.md):
+
+<img src="docs/images/gritrecord-interactive.png" alt="The self tour as an interactive demo in the app: the step's picture with a hotspot on the Studio item, its words under it, Back, the progress line, 3 of 8 and Next, and beside it the steps with their words, Hide and Remove hotspot" width="100%">
+
+- **Interactive demos.** A walkthrough becomes a click-through demo: a picture per step, a hotspot on what the step clicked, its words as a callout, Back and Next, and an end card with your call to action. Edit it in the app, share it at `/i/` behind the same privacy as the video, embed it, or export a zip that works offline. Since 0.9.0 a recording a person made (the studio, the browser extension) becomes a demo too, with hotspots from the clicks it recorded; the owner sees where viewers stop and what moved them on; and a viewer can read it in any language the transcript has a translation for.
+- **Automatic zoom.** Zoom suggestions from where the action is: a walkthrough's clicks and typing, and the clicks the studio or the browser extension recorded. Preview them, apply them, and exports draw them. Loom lists auto-zoom as coming soon.
+- **Automatic redaction.** The walkthrough recorder covers passwords, card fields, one-time codes and anything that looks like a key, token, card number or email before a frame is captured. The Privacy panel finds secrets in the transcript, captions and AI outputs and removes them, and with Tesseract installed it reads the frames and suggests blurs. Since 0.9.0 it also covers chapter titles, a step's words, comments and exported captions, digits said aloud, and a key split over neighbouring text on a page, and the cover on the page has a switch (Settings, `gritrecord record --no-redact`).
+- **Live streaming.** A studio take can go live to YouTube, Twitch, LinkedIn, Facebook or any RTMP or RTMPS server while it records, showing what the player shows; a failing stream never stops the recording. The stream key is never on a command line, so `ps` cannot show it, and a paused take no longer stalls the stream. Since 0.9.0 viewers can also watch the take while it records, at a link on this network or your tunnel with a password or a list of people if you want one (a delay of about 10 seconds; not through the relay).
+- **Short clips.** Highlights picked from the transcript, chapters and viewers become 9:16, 1:1 or 16:9 clips of 15 to 60 seconds with word-timed captions, the screen above the camera for vertical ones. Each clip is a recording of its own.
+- **Keystrokes on screen.** Shortcuts and named keys over the picture, from walkthroughs and from tab recordings in the extension when you turn it on; never the characters typed, never a secret.
+- **Scene chapters.** For recordings with little speech, chapters from where the screen changes, named from the page or the words at the top of the frame.
+- **Voice-over.** A natural built-in voice, Kokoro (54 voices, Heart by default), set up once from Settings, Voice and offline after that, as in GritCut and GritAnimate. Each chapter's text becomes a line at the chapter's time, made, heard and made again one line at a time in the player's Voice-over tab, and mixed into exports and share links with the recording lowered under it.
+- **Agents.** 129 MCP tools, among them the window's whole command registry (an agent can do anything you can do in the window, asking you before it deletes, publishes or turns on a camera, microphone or screen), background jobs for long work, object tools that read up to 20 recordings and meetings in one call, and a prompt for an agent sent to Jira as a work item assigned to an agent. Since 0.9.0 you choose what a remote agent reaching this computer through the bridge is offered: everything, no destructive tools or read only, plus tool names to withhold; the bridge never hands out the app's own token.
+- **Variants.** A walkthrough that declares `{{variables}}` is recorded once for each row of a JSON or CSV file (`gritrecord variants`, the Variants panel, an MCP tool): one recording per set of values, each linked to its source, with the same redaction and no variable allowed to carry a secret. It is not Loom's personalised video, whose spoken variables Loom is deprecating; nothing here is spoken.
+- **Linux.** On X11 the desktop app records the display you pick directly, with no system picker. 0.9.0 built the Linux app and ran that feed inside it; the same run found that the Linux app's window cannot yet use a microphone or camera, which is open.
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritRecord for macOS](https://grittech.io/get/gritrecord/macos) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
+| Windows | [Download GritRecord for Windows](https://grittech.io/get/gritrecord/windows) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
+| Linux | [Download GritRecord for Linux](https://grittech.io/get/gritrecord/linux) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
+
+All GritRecord builds are compiled, signed and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) and installed from Grit Studio; this repo holds the source.
+
+Which file is for my computer? On a release page each file is named `gritrecord-<version>-<platform>`:
+
+| Your computer | File to download | What it is |
+|---|---|---|
+| Mac with Apple silicon (M1 or newer) | `gritrecord-<version>-macos-arm64.zip` | Portable copy. Unzip it and open GritRecord; nothing is installed. |
+| Mac with an Intel processor | `gritrecord-<version>-macos-x86_64.zip` | The same for Intel Macs. |
+| Windows PC (64-bit Intel or AMD) | `gritrecord-<version>-windows-x86_64-setup.exe` | Installer. The one most people on Windows want. |
+| Windows PC (64-bit Intel or AMD) | `gritrecord-<version>-windows-x86_64.zip` | Portable copy. Unzip it and run; nothing is installed. |
+| Linux PC (64-bit Intel or AMD) | `gritrecord-<version>-linux-x86_64.zip` | Portable copy. The zip holds the AppImage, which runs on most Linux systems with no install. |
+
+Needs macOS 14 or newer, Windows 10 or newer, or Linux with glibc 2.35 or newer.
+
+GritRecord is a desktop app for macOS (Apple silicon and Intel), Windows and Linux. The app is a Tauri 2 window around the same server the command line runs: it starts `gritrecord serve --desktop` with a bundled Node 22 runtime, on 127.0.0.1 only, and shows the window once the page is ready, so there is no white flash. From 0.10.0 the macOS menu bar is built from the same list as the window's menu bar. Guests still join over HTTPS on this network while guests are on.
+
+Walkthroughs an agent records headless need Playwright's Chromium, which is not bundled: Help > Install the Recorder Browser downloads it once. The studio does not need it.
+
+To build it yourself: `setup/build_release --target <triple>` (`aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-pc-windows-msvc` or `x86_64-unknown-linux-gnu`) writes `release-dist/gritrecord-<version>-<platform>.zip`, and on Windows the `-setup.exe` too. With `APPLE_SIGNING_IDENTITY` set it signs with the hardened runtime, notarizes and staples; without it the app is signed ad hoc.
+
+## Demos
+
+Five demos ship inside GritRecord, each a finished recording. Open them from Home (Demos), the sidebar (Learn) or Help > Demo. A demo opens in the player under a Demo bar with a way back to Home; it is never added to your library and cannot be deleted or sent to GritCut from there.
+
+| Demo | What it shows |
+|---|---|
+| [A GritPhoto walkthrough, narrated](demos/gritphoto-walkthrough/README.md) | GritPhoto's video as the screen track, a narrator in a camera bubble, the narration and the soundtrack on their own tracks, a chapter per tool, captions and viewer comments. |
+| [A Grit Studio walkthrough, narrated](demos/gritstudio-walkthrough/README.md) | The same for Grit Studio, the installer for the Grit apps: install, update and go back, files with history, agents. |
+| [A tour of GritRecord](demos/self-tour/README.md) | A walkthrough an agent made with no person: Home, the library, the studio and the player, each chapter linked to the code that draws it. |
+| [A studio take with a guest](demos/studio-guest/README.md) | A host and a guest on the same network, every camera and microphone on its own track at its offset. |
+| [A podcast episode with two speakers](demos/podcast-episode/README.md) | A short show with a host and a guest: each voice and camera on its own track, captions naming who speaks, a chapter per part. |
+
+`npm run build && node scripts/make-demos.mjs` remakes the first two from nothing (generated pictures and voices, a real take in two browsers, the self tour recorded headless), `node scripts/make-podcast-demo.mjs` remakes the podcast with ffmpeg alone, and `node scripts/make-walkthrough-demos.mjs` remakes the GritPhoto and Grit Studio walkthroughs from their videos on grittech.io; see each demo's CREDITS.md. [demos/README.md](demos/README.md) says where to drop the full walkthrough videos so the next build uses them.
+
+### Templates
+
+[`templates/`](templates/README.md) holds 41 starting points, listed with a name and description in `templates/index.json`:
+
+- 26 scripts for the studio's Script mode (product demo, bug report, code review, onboarding, weekly update, sales intro, podcast intro and outro, interview questions, course lesson and more). Load one with Script file; each paragraph becomes a chapter as you read it.
+- 15 walkthroughs of GritRecord's own views, with each step linked to its code. `gritrecord validate templates/walkthroughs/FILE.json --codebase .` checks one, and `gritrecord record templates/walkthroughs/FILE.json --base-url "$(gritrecord url)"` records it. Copy one as the start of a walkthrough of your own app.
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the app straight from this repo.
+
+**Requires:** Node.js 22 or newer. FFmpeg is optional (it adds MP4 export). The desktop shell also needs Rust and the Tauri 2 system packages.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd GritRecord
+./gritrecord_oc_install   # installs the packages and the recorder's browser, and compiles the server and the client
+./gritrecord              # the server at http://127.0.0.1:8770 with the client recompiling as you edit, the page opened
+```
+
+Like the rest of Grit Studio, the launchers are in three places: `gritrecord`, `gritrecord_oc_install` and `build_app` at the root; `web/boot_frontend` and `web/oc_install` for the client; `tools/boot_backend` and `tools/oc_install` for the server. `./gritrecord backend` or `./gritrecord frontend` runs one half, `./gritrecord desktop dev` opens the desktop window instead, `./build_app` builds the desktop app for this computer (`--server-only` compiles just the server) and `./gritrecord help` lists the rest. On Windows each has a `.bat` twin: `gritrecord_oc_install.bat`, `gritrecord.bat`, `build_app.bat`.
+
+Without the launchers it is:
+
+```sh
+npm ci && npx playwright install chromium && npm run build
+node dist/src/cli.js serve --codebase /path/to/repo --repo-url https://github.com/org/repo --open
+```
+
+The page opens at `http://127.0.0.1:8770/?token=...`. Library, Record and the player are there.
+
+Make one without a person:
+
+```sh
+node dist/src/cli.js validate examples/gritrecord-self-tour.json
+node dist/src/cli.js record examples/gritrecord-self-tour.json --base-url "$(node dist/src/cli.js url)"
+```
+
+That example tours GritRecord's own UI with anchors into this repo (run `serve` first).
+
+## Built for agents
+
+Connect an agent in one of three ways, or over HTTP:
+
+- **In the app:** Settings, Agents. Claude Code, Codex, Cursor, Claude Desktop and VS Code each have the exact text to paste, a Copy button, Connect (writes it for you, with a backup) and whether it is connected.
+- **From a terminal:** `gritrecord agents install` (from a checkout, `npm run agents -- install`) connects Claude Code, Codex and Cursor for your account; name `desktop` or `vscode` to add those, `--dry-run` to see what it would change. `gritrecord agents status` says what is connected. It registers the installed app's `gritrecord-desktop mcp` when the app is on this computer (it brings its own Node), else this Node by its absolute path.
+- **As a Claude Code plugin:** `.claude-plugin/` carries the server and both skills (`/plugin marketplace add zahranzarook/grit-studio`, then `/plugin install gritrecord@gritrecord`; it runs the checkout's build).
+- **Over HTTP:** the app serves the same tools at `/mcp` (Streamable HTTP, with a bearer token), and `gritrecord mcp --http` runs them on port 8775. An agent somewhere else connects to your relay with OAuth 2.1: its `/mcp` works over what is published there, as the person who approved the agent, and when you turn the bridge on, `/mcp/bridge` passes every call to this computer while it is online.
+
+**Player links.** A link an agent gives you for a recording opens that recording's player and nothing else: it carries a key for that one recording, never the app's own token, so it cannot open your library, Settings or any other part of GritRecord. To stop every player link given so far, choose Settings, Agents, Player links, Rotate (or run `gritrecord url --rotate-player-links`); agents give new links in their next answers. `gritrecord url` still prints the app's own address for you.
+
+**Agents ask first.** An agent outside the window (the MCP token, `gritrecord mcp`, the relay's bridge) that calls a tool which changes something waits while the window asks you, per call and per tool, with the arguments it sent: Deny, Allow once or Always for that tool, refused after 90 seconds, and refused at once when no GritRecord window is open. The app asks, not the agent's own process, so the tunnel, the phone listener, pairing codes and window commands are asked about at GritRecord's own routes. Answering, the Outside agents choice, Settings, Agents, the relay, profiles, integrations and every other settings or credentials change belong to the window itself: it holds a key that lives only in memory for the run and is never written to disk (the address `gritrecord serve` prints carries a one-use code the page trades for it), so the run's token alone cannot make those changes (nor any other change: it can only look), and an agent driving the window cannot either, since the window sends that key on a change only from your own click or key. Agents you start in the Agent Dock are asked too before a tool that may destroy something or reach outside this computer. Library import and export reach the home and temporary folders only, never a GritRecord data folder or a hidden folder, and never replace a file. `/mcp` takes the MCP token, never the run's token.
+
+By hand, any MCP client:
+
+```json
+{ "mcpServers": { "gritrecord": { "command": "/Applications/GritRecord.app/Contents/MacOS/gritrecord-desktop", "args": ["mcp"] } } }
+```
+
+or `"command": "/abs/path/to/node", "args": ["/path/to/gritrecord/dist/src/cli.js", "mcp"]`. Add `"--codebase", "/path/to/your/repo"` only if chapters should link to code: recording a website needs none. Code anchors are read only inside the codebases GritRecord was given (`--codebase`, `GRITRECORD_CODEBASES`, else the folder it started in, unless that is your home folder or `/`); a walkthrough naming any other root is refused, and secret-looking files (`.env`, keys, credentials, `.git/`, `.ssh/`, `.aws/`) are never shown.
+
+Core tools, each with a title, annotations (read only, destructive, open world) and structured output:
+
+| Tool | What it does |
+|---|---|
+| `gritrecord_guide` | the walkthrough format, a website example and an app example; read it first |
+| `gritrecord_validate` | checks the steps (and code anchors, if any) without recording |
+| `gritrecord_record` | records any http(s) site headless; progress per step, cancellable, `maxMinutes`, `baseUrl`, `headed` |
+| `gritrecord_list` | recordings newest first, with `query`, `source` and `limit` |
+| `gritrecord_get` | one recording: chapters with timestamps, captions, tracks, anchors, files and the player link |
+| `gritrecord_rename` | a new title or summary |
+| `gritrecord_delete` | removes a recording for good (destructive; `confirm` repeats the id) |
+| `gritrecord_open_in_gritcut` | hands a recording to GritCut as a new project |
+| `gritrecord_demos` | the demos that ship with GritRecord, with a player link for each |
+
+**Everything you can do, an agent can do.** While a GritRecord window is open, an agent sees its whole command registry (every page of the sidebar, every menu row, the studio's start, pause and stop, the drawing tools, the player, each action of a recording's menu, every control of Preferences and of the open page) and runs any of it as if you had clicked. What it changes with any tool shows in the window at once: the library, Home and the open player are drawn again, the player keeping its moment. Moving a recording to the Trash, sharing or publishing, and turning on the camera, microphone or screen ask you in the window every time, whichever agent asks and whatever you chose for it before; an agent can never change Outside agents itself. These tools are offered by the app, `gritrecord mcp` and `gritrecord mcp --http`, not by the relay:
+
+| Tool | What it does |
+|---|---|
+| `gritrecord_window_commands` | every command of the open window, with its arguments and risk: pages, menus, the studio, the player, a recording's menus, Preferences, any control of the page |
+| `gritrecord_window_command_run` | runs one in the window, which shows it at once; deleting, publishing and the camera, microphone or screen ask you there every time |
+| `gritrecord_job_start` | runs any other tool in the background (record, export, transcribe, clips) and answers with a job id |
+| `gritrecord_job_status`, `gritrecord_job_cancel` | a job's state, progress and result; stop it |
+
+The feature modules add their own tools (editing, transcripts, sharing, comments, folders and more), listed from the live server in `.claude/skills/gritrecord-harness/references/feature-tools.md`. Two skills ship in `.claude/skills/` (mirrored in `.agents/skills/`, each with `EVALS.json`): `gritrecord-harness` for using GritRecord through its tools and `gritrecord-skillset` for changing GritRecord's code. This checkout carries `.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json` and `.cursor/rules/gritrecord.mdc`.
+
+## Public links
+
+A share link works on this network by default. Two ways make it work for anyone on the internet, and the share dialog shows the public link first once either is on:
+
+- **A relay you run.** `gritrecord relay` is a small server you deploy ([Cloud Run](relay/cloudrun.md), [a VPS](relay/vps.md) or the [Dockerfile](relay/Dockerfile)). In GritRecord, Settings, Relay, paste its address and the enrollment code it printed, then choose "Publish to the relay" when you share. Your computer stays the source of truth: it pushes only what a share page reads, signed with its own key, and pulls back the views, comments and replies. With a seal key everything the relay keeps is sealed at rest (AES-256-GCM), media and every record alike. The relay also carries viewer sign-in, single sign-on and SCIM, team spaces, the hosted recorder SDK and remote agents over MCP. [`docs/relay.md`](docs/relay.md) has every setting.
+- **A tunnel, no server.** Settings, Public link starts a Cloudflare quick tunnel (or your named tunnel, Tailscale Funnel or ngrok) to a share-only server on 127.0.0.1:8776. Links work while this computer is on.
+
+Either way the public server answers the share routes only, with lower limits than the app, and never the library or the API.
+
+## What it writes
+
+`~/gritrecord/recordings/<id>/` (or `GRITRECORD_DATA`, folders 0700, files 0600): `recording.json`, one `track-<id>.webm` per source (studio; the camera and screen files are pictures only, with no sound) or `video.webm` (walkthroughs), `master-host-mic.wav` for a Voice master take, `captions.vtt`, `chapters.vtt`, `session.json` while recording and, for agent-made recordings, `walkthrough.json`; feature modules add their own files beside them. The video and the tracks are plain WebM: export or share them from GritRecord, or open them in GritCut.
+
+## Environment variables and ports
+
+| Variable | Default | |
+|---|---|---|
+| `GRITRECORD_DATA` | `~/gritrecord` | library and token |
+| `GRITRECORD_PORT` | `8770` | loopback only |
+| `GRITRECORD_TOKEN` | made once in `<data>/token` (0600) | the API's session token |
+| `GRITRECORD_FFMPEG` | `ffmpeg` on the PATH | used, when present, to give each track a seek index (stream copy, no re-encode) |
+| `GRITCUT_ENGINE` | engine.json in GritCut's data folder | the GritCut to hand recordings to |
+| `--guest-port` | `8771` | the guest listener, HTTPS on every interface, only while guests are on |
+| `GRITRECORD_CODEBASES` | `--codebase`, else the current folder (none when that is your home folder or `/`) | folders code anchors may be read from (path-list) |
+| `GRITRECORD_WHISPER` | `whisper-cli`, `whisper-cpp` or `main` on the PATH | whisper.cpp for local transcription (models download only when you ask, checked by SHA-256) |
+| `GRITRECORD_RNNOISE_MODEL` | none: FFmpeg's `afftdn` | an RNNoise model file for exports' noise reduction (`arnndn`); the live noise filter uses the bundled RNNoise module |
+| `GRITRECORD_RELAY_URL`, `GRITRECORD_RELAY_DATA`, `PORT`, `GRITRECORD_RELAY_SEAL_KEY`, `GRITRECORD_RELAY_TRUST_PROXY` | see [`docs/relay.md`](docs/relay.md) | the relay (`gritrecord relay`) |
+
+Ports: 8770 the command line's app, 8772 the desktop app, 8775 `gritrecord mcp --http` and 8776 the tunnel's share server are on 127.0.0.1; 8771 guests (HTTPS, only while guests are on), 8773 share links and 8774 the recorder SDK listen on this network while they are turned on; 8780 is the relay, on the server you deploy it to.
+
+## Develop
+
+`npm run check` type-checks the server and the client; `npm test` runs the full suite (unit, server, MCP and real headless recordings, about an hour); `npm run test:critical` runs the critical-path suite, the files listed in `vitest.critical.config.ts` (56 files on the paths that must never break: the window and its shell, recording a take, the library, the player and sharing, MCP and the agents with the MCP hardening standard, documents, demos, settings, version sites and notices: about four minutes on two cores); `npm run coverage` adds coverage to the full suite. Pull requests run the critical suite (`.github/workflows/ci.yml`, within 7 minutes); the full suite runs only when a maintainer starts it by hand (Actions, full suite, Run workflow; `.github/workflows/full-suite.yml`), not on pushes to main or on a schedule; `npm run agents:check` checks the skills' tool references against the server and the skills, EVALS.json and plugin against the family's limits. The desktop shell is in `src-tauri/` (`cargo check` there). See `CLAUDE.md` for the rules and `docs/DESIGN.md` for where GritRecord is going.
+
+**Contributing:** fork, keep changes to one thing, and open a pull request into `main`; packaging and releases are left to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md) (security problems are reported privately, never in a public issue).
+
+## Repository
+
+| Path | What it is |
+|---|---|
+| `src/` · `shared/` | The server (Node 22, TypeScript) and the modules it shares with the window |
+| `web/` | The window: vanilla TypeScript, no framework |
+| `src-tauri/` | The Tauri 2 desktop shell, which runs the server as a Node sidecar |
+| `extension/` · `relay/` | The browser extension · the files for deploying the relay |
+| `setup/` · `tools/` · `scripts/` · `tests/` | Build and packaging · the launchers' halves · agent and demo scripts · the vitest suite |
+| `docs/` · `demos/` · `examples/` | The manual and parity tables · the two bundled demos · example walkthroughs |
+
+Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)
+
+<br>
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritRecord is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+
+<sub>Screenshot content: GritRecord 0.12.0 with the GritPhoto walkthrough demo, made with this project's own tools from GritPhoto's walkthrough video.</sub>

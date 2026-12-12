@@ -1,0 +1,19 @@
+[package]
+name = "gritaudio-clap"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "RX-67: gritaudio's realtime repair tools (De-noise, De-hum) as CLAP plugins for any CLAP host"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+clap-sys = "0.5"
+gritaudio-dsp = { path = "../gritaudio-dsp" }
+
+[profile.release]
+panic = "abort"
+# not stripped: hosts load this library, and macOS 27's dyld refuses one whose LINKEDIT Xcode 27's strip misaligned
+strip = false

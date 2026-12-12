@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritSocial",
+  "mainBinaryName": "gritsocial-desktop",
+  "version": "0.8.0",
+  "identifier": "io.grittech.gritsocial",
+  "build": { "frontendDist": "splash" },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritSocial",
+        "url": "index.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "SocialNetworking",
+    "shortDescription": "Write, voice, review and publish social posts with your agents",
+    "longDescription": "GritSocial is where social posts are written, voiced with ElevenLabs, reviewed and published to every account, with Claude Code and other agents built in. The desktop app runs a private GritSocial server on this computer and keeps its data in the GritSocial folder in your home folder.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritsocial-server"],
+    "resources": { "../LICENSE": "LICENSE", "../NOTICE": "NOTICE", "../LICENSES.md": "LICENSES.md" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "minimumSystemVersion": "12.0", "hardenedRuntime": true, "entitlements": "entitlements.plist" },
+    "windows": { "nsis": { "installerHooks": "./windows/hooks.nsh" } },
+    "linux": {
+      "deb": { "section": "web" },
+      "appimage": { "bundleMediaFramework": false }
+    }
+  }
+}

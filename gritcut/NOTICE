@@ -194,8 +194,6 @@ in that demo's CREDITS.md. The Pexels License is https://www.pexels.com/license/
 - demos/deliver/talk-music.mp3: "J.S. Bach, Variatio 13 a 2 Clav., BWV 988 (The Open Goldberg Variations)" by Kimiko Ishizaka, from https://archive.org/details/OpenGoldbergVariations
   CC0 1.0 Universal, license URL http://creativecommons.org/publicdomain/zero/1.0/
 
-GritCut modifications (2026, GRIT Technologies FZE LLC):
-GritCut is a rebranded build of formcut by NodeAgentc, Inc. GRIT Technologies changed its name, icons,
-default themes and type; the work above is otherwise NodeAgentc's and its licensors'.
+Modified in 2026 by GRIT Technologies FZE LLC as GritCut.
 - Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
   SIL Open Font License 1.1. Shipped as frontend/public/fonts/manrope/*.woff2 with OFL.txt beside it.

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritboard": {
+      "command": "./gritboard",
+      "args": ["mcp"],
+      "env": {"GRITBOARD_API_URL": "http://127.0.0.1:8320"}
+    }
+  }
+}

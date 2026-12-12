@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritVector",
+  "version": "0.71.1",
+  "identifier": "io.grittech.gritvector",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritVector",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Vector illustration editor",
+    "longDescription": "gritvector is a vector illustration editor in the Grit Studio design system: artboards, layers, live shapes, the Pen and Curvature tools, Pathfinder, gradients, appearance and effects, type with outlines, symbols, blends, image trace, SVG and PDF in and out, and its own .fpth project files.",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "externalBin": ["binaries/gritvector-engine"],
+    "resources": { "../LICENSE": "LICENSE", "../NOTICE.md": "NOTICE.md", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    },
+    "linux": {
+      "deb": { "desktopTemplate": "linux/gritvector.desktop", "files": { "/usr/share/mime/packages/gritvector.xml": "linux/gritvector-mime.xml" } },
+      "rpm": { "desktopTemplate": "linux/gritvector.desktop", "files": { "/usr/share/mime/packages/gritvector.xml": "linux/gritvector-mime.xml" } }
+    },
+    "fileAssociations": [
+      { "ext": ["fpth"], "name": "gritvector Project", "description": "gritvector vector illustration project", "role": "Editor", "mimeType": "application/x-gritvector" }
+    ],
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://github.com/nodemode-ai/formcompiler/releases/download/gritvector-updates/latest.json"]
+    }
+  }
+}

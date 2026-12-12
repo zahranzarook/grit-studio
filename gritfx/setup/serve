@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fx_need_port "${GRITFX_PORT:-8250}"
+[ -f "$GRITFX_ROOT/frontend/dist/index.html" ] || "$GRITFX_ROOT/setup/build_frontend"
+fx_venv
+cd "$GRITFX_ROOT/backend"
+export GRITFX_DIST="$GRITFX_ROOT/frontend/dist"
+fx_say "serving http://127.0.0.1:${GRITFX_PORT:-8250}"
+exec uvicorn app.main:app --host "${GRITFX_HOST:-127.0.0.1}" --port "${GRITFX_PORT:-8250}"

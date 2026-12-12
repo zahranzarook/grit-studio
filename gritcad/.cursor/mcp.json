@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritcad": {
+      "command": "${workspaceFolder}/GritCAD",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITENCODE_ROOT/frontend/dist/index.html" ] || "$GRITENCODE_ROOT/setup/build_frontend"
+fe_venv
+cd "$GRITENCODE_ROOT/backend"
+export GRITENCODE_DIST="$GRITENCODE_ROOT/frontend/dist"
+fe_say "serving http://127.0.0.1:${GRITENCODE_PORT:-8270}"
+fe_window_claim
+fe_window_link "http://127.0.0.1:${GRITENCODE_PORT:-8270}"
+exec uvicorn app.main:app --host "${GRITENCODE_HOST:-127.0.0.1}" --port "${GRITENCODE_PORT:-8270}"

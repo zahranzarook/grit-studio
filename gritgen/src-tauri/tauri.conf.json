@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritGen",
+  "version": "0.13.1",
+  "identifier": "io.grittech.gritgen",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritGen",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: http://127.0.0.1:* asset: http://asset.localhost; media-src 'self' blob: http://127.0.0.1:* asset: http://asset.localhost; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$DATA/gritgen/**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "AI image, video, audio, 3D and world studio",
+    "longDescription": "gritgen is a studio for AI image, video, audio, 3D object and world generation with your own provider keys, with a 2D canvas, a 3D scene stage, a moodboard, a video editor and a local library, in the Grit Studio design system.",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "externalBin": ["binaries/gritgen-engine"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "fileAssociations": [
+      {
+        "ext": ["fcrft"],
+        "name": "gritgen project",
+        "description": "gritgen project",
+        "role": "Editor",
+        "rank": "Owner",
+        "mimeType": "application/x-gritgen-project",
+        "exportedType": { "identifier": "io.grittech.gritgen.project", "conformsTo": ["public.data"] }
+      }
+    ],
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/gritgen.desktop",
+        "files": { "/usr/share/mime/packages/gritgen.xml": "linux/gritgen-project.xml", "/usr/share/icons/hicolor/48x48/mimetypes/application-x-gritgen-project.png": "icons/mimetypes/48x48/application-x-gritgen-project.png", "/usr/share/icons/hicolor/256x256/mimetypes/application-x-gritgen-project.png": "icons/mimetypes/256x256/application-x-gritgen-project.png" }
+      },
+      "rpm": {
+        "desktopTemplate": "linux/gritgen.desktop",
+        "files": { "/usr/share/mime/packages/gritgen.xml": "linux/gritgen-project.xml", "/usr/share/icons/hicolor/48x48/mimetypes/application-x-gritgen-project.png": "icons/mimetypes/48x48/application-x-gritgen-project.png", "/usr/share/icons/hicolor/256x256/mimetypes/application-x-gritgen-project.png": "icons/mimetypes/256x256/application-x-gritgen-project.png" }
+      },
+      "appimage": {
+        "files": { "/usr/share/mime/packages/gritgen.xml": "linux/gritgen-project.xml" }
+      }
+    },
+    "resources": {
+      "../LICENSE": "licenses/LICENSE",
+      "../NOTICE": "licenses/NOTICE",
+      "../LICENSES.md": "licenses/LICENSES.md",
+      "../THIRD-PARTY-NOTICES.txt": "licenses/THIRD-PARTY-NOTICES.txt",
+    "../licenses/LGPL-2.1.txt": "licenses/LGPL-2.1.txt",
+      "../setup/form-app.json": "form-app.json",
+      "../assets/starter/": "starter/",
+      "../assets/demos/": "demos/"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://github.com/nodemode-dev/formcompiler/releases/download/formcraft-updates/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

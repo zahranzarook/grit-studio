@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITVECTOR_ROOT/frontend/dist/index.html" ] || "$GRITVECTOR_ROOT/setup/build_frontend"
+fp_venv
+cd "$GRITVECTOR_ROOT/backend"
+export GRITVECTOR_DIST="$GRITVECTOR_ROOT/frontend/dist"
+fp_say "serving http://127.0.0.1:${GRITVECTOR_PORT:-8230}"
+exec uvicorn app.main:app --host "${GRITVECTOR_HOST:-127.0.0.1}" --port "${GRITVECTOR_PORT:-8230}"

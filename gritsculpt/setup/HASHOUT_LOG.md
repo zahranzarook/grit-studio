@@ -1,0 +1,33 @@
+# setup HASHOUT_LOG
+
+Living log for the launcher's packaging scripts. Entries are anchored by file and symbol, and removed code is quoted in full.
+
+## gritsculpt 1.24.0 · a Windows engine with no console window
+
+### freeze_backend, ../gritsculpt.bat :freeze · `--noconsole` on Windows unless FSC_ENGINE_WINDOWED=0
+- refers-to: setup/freeze_backend :: pyinstaller; gritsculpt.bat :: :freeze
+- kind: rationale
+- logged: v1.24.0 · 2026-11-20
+The owner's decision for every app: a Windows engine is packaged with no console window. `freeze_backend` gives PyInstaller `--noconsole` when `fs_os` says windows and `FSC_ENGINE_WINDOWED` is not `0`; the release build runs this bash script in Git Bash, so this is the path that makes the shipped engine. Its twin, the `:freeze` section of `gritsculpt.bat`, does the same through `FSC_CONSOLE` (empty when `FSC_ENGINE_WINDOWED=0`; `setlocal` keeps it inside the script). The engine's entry file replaces missing standard streams before anything else (backend log, 1.23.0), so a windowed engine and its `--selfcheck` still run. Checked here with `bash -n` and by reading the `.bat`; no Windows build has shown it.
+
+## gritsculpt 1.25.0 · the shared panel 2.2.1
+
+### agents.py · the check names the panel version it expects
+- refers-to: setup/agents.py :: DOCK_VERSION, check
+- kind: rationale
+- logged: v1.25.0 · 2026-11-20
+`./gritsculpt agents check` already compared every file of `frontend/src/dock` with the hashes in its `MANIFEST.json`; a folder copied whole from an older or newer release passed that, since its manifest matches its own files. It now also says when the manifest's version is not `DOCK_VERSION` (2.2.1, GritTailor's shape), so the app and the module it was built for cannot drift apart unseen. The CI's engine job runs this check (workflow, same version).
+
+## gritsculpt 1.38.0 · the dock's own English in strings.json, Grok in agents install
+
+### i18n.py · the dock is read from its STRINGS table
+- refers-to: setup/i18n.py :: DOCK, DOCK_TABLE, DOCK_ENTRY, dock_strings, extract
+- kind: rationale
+- logged: v1.38.0 · 2026-12-11
+`./gritsculpt i18n extract` ran its patterns over `frontend/src/dock` like any other folder. There `title:` and `label:` hold key names (`tour.ts` steps name `tourAskTitle`, `chat.ts` modes `modeAsk`), so eleven key names went into `strings.json` as interface text, while the dock's sentences, which it passes to the app's `t()` as `STRINGS` values, were missed. Since the shared dock arrived (1.22.0) `strings.json` had been kept by hand around that, and it held four strings no code shows any longer (Small and Large from the old panel size, and two dock sentences with `{noun}` already filled in). The extractor now skips every file under `src/dock` and adds the values of `export const STRINGS = { ... } as const;` in `dock/strings.ts`, as written, `{placeholders}` included, which is the English the adapter's `t: (_key, english) => t(english)` looks up. It stops with a message when that table is not found, since a silent miss would drop the dock's 98 entries. `strings.json` was then written by the extractor; a second run changes nothing. 77 of those sentences have no row in the language tables yet, so `i18n check` shows 1513 of 1590.
+
+### agents.py · Grok Build as the fifth install target
+- refers-to: setup/agents.py :: grok_spans, install_grok, install (targets), main (usage)
+- kind: rationale
+- logged: v1.38.0 · 2026-12-11
+Grok Build reads its user-level MCP servers from `~/.grok/config.toml` (`$GROK_HOME/config.toml` when GROK_HOME is set), one `[mcp_servers.<name>]` table each with `command`, `args`, `env` and `enabled` (xai-org/grok-build, `07-mcp-servers.md`). `install_grok` reads the file with `tomllib`, writes nothing when it cannot be read or `mcp_servers` is not a table, when gritsculpt's entry is already the one it would write, or when a `gritsculpt` server runs something other than the launcher with `mcp` (`ours`). Otherwise it cuts out only gritsculpt's own table and its sub-tables (`[mcp_servers.gritsculpt.env]`) by their header lines and puts its four lines where the first one stood, or appends them; every other line stays byte for byte. Before writing it parses the result and compares it with the file's data plus the new entry, so an entry kept as an inline table under `[mcp_servers]`, or a header the line scan misreads, leaves the file alone with a message instead of breaking it. The file is backed up to `config.toml.bak` and written through a `.part` file and `os.replace`, as `write_json` does for Cursor and Antigravity. Like the other four, there is no uninstall or status. Shape taken from gritraw's 0.59.0 `install_grok`. Checked by hand on scratch homes: a new file, a second run, a file with other tables and an old gritsculpt entry with an env table, a foreign gritsculpt server, the inline form, unreadable TOML, GROK_HOME and `--dry-run`.

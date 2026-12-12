@@ -1,6 +1,6 @@
 # Extensions in gritcut
 
-gritcut hosts extensions under the Form Extension Contract, API 1. An extension is a folder (or a `.formpkg` that Grit Studio unpacks) with a `manifest.json` whose `product` is `gritcut`; gritcut loads its page in a sandboxed frame and answers its requests over `postMessage`. This page is what is particular to gritcut: what the document looks like, which commands an extension may run, which events it hears, and where it appears.
+gritcut hosts extensions under the Grit Extension Contract, API 1. An extension is a folder (or a `.formpkg` that Grit Studio unpacks) with a `manifest.json` whose `product` is `gritcut`; gritcut loads its page in a sandboxed frame and answers its requests over `postMessage`. This page is what is particular to gritcut: what the document looks like, which commands an extension may run, which events it hears, and where it appears.
 
 ## Where extensions appear
 

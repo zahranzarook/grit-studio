@@ -1,0 +1,56 @@
+node_modules/
+dist/
+build/
+build_app.log
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+target/
+native/gritaudio-dsp/target/
+frontend/public/core/
+
+.env
+.env.*
+!.env.example
+!example.env
+data/
+models/*
+!models/.gitkeep
+# Downloaded model weights (Whisper for transcripts, formwave's Qwen checkpoints): never committed.
+backend/models/
+*.log
+.DS_Store
+Icon?
+
+# the desktop shell: build output, generated schemas, and the frozen engine the build script places
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+# the helpers' libraries, gathered by src-tauri/gather_macos_libs for Contents/Frameworks
+src-tauri/Frameworks/
+
+# the EBU ADM Renderer's own venv, which the ADM tests run (backend/tests/requirements_ear.txt)
+backend/tests/.venv-ear/
+
+# the desktop build's freeze venv and output
+backend/.venv-package/
+backend/build/
+backend/dist/
+backend/wheels/
+backend/*.spec
+
+# gritaudio-host, the plugin host (spike B's host, promoted at v1.28.0): build output
+native/gritaudio-host/target/
+
+# spike: native audio output, the build output
+spikes/audio/target/
+
+# icons tauri icon generates for platforms gritaudio does not ship (the build scripts run it each time)
+src-tauri/icons/android/
+src-tauri/icons/ios/
+src-tauri/icons/Square*Logo.png
+src-tauri/icons/StoreLogo.png
+src-tauri/icons/64x64.png

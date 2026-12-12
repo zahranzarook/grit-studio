@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+usage() {
+  printf 'gritraw %s · photo library and raw developer\n' "$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" frontend/src/version.ts 2>/dev/null)"
+  cat << 'EOF'
+
+usage: ./gritraw [command] [options]
+
+  (none) | boot       boot the engine (8390) and the frontend (5390) together
+  install [--lite]    install the engine, the AI extra (skipped with --lite) and the frontend
+  install-ml          install the optional AI runtime extras
+  install-desktop     install PyInstaller and check the Rust and Tauri toolchain
+  backend             boot the engine only
+  frontend            boot the frontend only
+  build               production build of the frontend into frontend/dist
+  serve               serve the built frontend from the engine on 127.0.0.1:8390
+  freeze              freeze the engine into the Tauri sidecar binary
+  desktop dev|build   run the desktop app, or build it start to finish (same as ./build_app)
+  claude [args]       Claude Code in this terminal with gritraw's MCP tools attached
+  mcp                 the MCP server over stdio for agents (starts the engine if needed)
+  agents install|sync register gritraw with Claude Code, Codex, Cursor, Antigravity and Grok, or refresh the skill
+  cli <command> ...   run any engine command from the terminal (./gritraw cli list)
+  doctor              check the toolchain, installs and ports
+  counts [--check]    the README's code sizes (--check: exit 1 if README.md has drifted)
+  preflight FILE...   check book PDFs against PDF/X-1a with the open-source preflight gem (needs Ruby)
+  i18n export|import LANG FILE.csv   a language's strings as CSV for a native reviewer, and their corrections back in
+  clean [--all]       remove build output (--all also venv and node_modules)
+  help                this text
+EOF
+}
+cmd="${1:-boot}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  boot|dev) exec setup/boot_all "$@" ;;
+  install) exec setup/install_all "$@" ;;
+  install-ml) exec setup/install_ml "$@" ;;
+  install-desktop) exec setup/install_desktop "$@" ;;
+  backend) exec setup/boot_backend "$@" ;;
+  frontend) exec setup/boot_frontend "$@" ;;
+  build) exec setup/build_frontend "$@" ;;
+  serve) exec setup/serve "$@" ;;
+  freeze) exec setup/freeze_backend "$@" ;;
+  desktop)
+    sub="${1:-dev}"
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+      dev) exec setup/desktop_dev "$@" ;;
+      build) exec ./build_app "$@" ;;
+      *) usage; exit 2 ;;
+    esac ;;
+  claude)
+    command -v claude >/dev/null 2>&1 || { printf '[gritraw] Claude Code is not installed: https://claude.com/claude-code\n' >&2; exit 1; }
+    exec claude --mcp-config "{\"mcpServers\":{\"gritraw\":{\"type\":\"stdio\",\"command\":\"$PWD/gritraw\",\"args\":[\"mcp\"]}}}" --allowedTools mcp__gritraw "$@" ;;
+  mcp) exec python3 setup/mcp_stdio.py "$@" ;;
+  agents)
+    py=python3
+    [ -x backend/venv/bin/python ] && py=backend/venv/bin/python
+    exec "$py" setup/agents.py "$@" ;;
+  cli) exec python3 setup/cli.py "$@" ;;
+  doctor) exec setup/doctor "$@" ;;
+  counts) exec setup/counts "$@" ;;
+  preflight) exec setup/preflight "$@" ;;
+  i18n) exec setup/i18n "$@" ;;
+  clean) exec setup/clean "$@" ;;
+  help|-h|--help) usage ;;
+  *) printf '[gritraw] unknown command: %s\n\n' "$cmd"; usage; exit 2 ;;
+esac

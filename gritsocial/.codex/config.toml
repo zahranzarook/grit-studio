@@ -1,0 +1,5 @@
+[mcp_servers.gritsocial]
+url = "http://127.0.0.1:8790/mcp"
+bearer_token_env_var = "GRITSOCIAL_MCP_TOKEN"
+startup_timeout_sec = 20
+tool_timeout_sec = 180

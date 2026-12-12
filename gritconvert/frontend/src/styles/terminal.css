@@ -1,0 +1,12 @@
+:root { --ft-dock-size: 280px; --ft-dock-wsize: 440px; --ft-dock-h: 0px; --ft-dock-w: 0px; }
+:root[data-ft-dock="open"]:not([data-ft-dock-side="right"]) { --ft-dock-h: min(var(--ft-dock-size), 70vh); }
+:root[data-ft-dock="open"][data-ft-dock-side="right"] { --ft-dock-w: min(var(--ft-dock-wsize), 60vw); }
+:root .cv-app { grid-template-rows: var(--cv-titlebar-h) minmax(0, 1fr) var(--ft-dock-h) var(--cv-status-h); }
+:root[data-ft-dock-side="right"] .cv-app { grid-template-columns: minmax(0, 1fr) var(--ft-dock-w); }
+:root[data-ft-dock-side="right"] .cv-app > .cv-titlebar { grid-area: 1 / 1 / 2 / -1; }
+:root[data-ft-dock-side="right"] .cv-app > .ft-stage-area { grid-area: 2 / 1; }
+:root[data-ft-dock-side="right"] .cv-app > .ft-dock { grid-area: 2 / 2; }
+:root[data-ft-dock-side="right"] .cv-app > .cv-status { grid-area: 4 / 1 / 5 / -1; }
+
+:root .ft-chat-tool { border-color: var(--line-1); }
+:root .ft-chat-ask-sum { color: var(--text-secondary); }

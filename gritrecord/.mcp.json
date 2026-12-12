@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritrecord": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/dist/src/cli.js", "mcp", "--codebase", "${CLAUDE_PROJECT_DIR:-.}"]
+    }
+  }
+}

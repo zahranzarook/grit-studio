@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fe_venv
+python -c "import PyInstaller" 2>/dev/null || fe_die "PyInstaller missing, run ./gritencode install-desktop"
+python -c "import fe_core" 2>/dev/null || fe_die "the encoding engine is not built, run ./gritencode install-native"
+triple="$(fe_target_triple)" || fe_die "rustc not found; install Rust or set GRITENCODE_TARGET"
+[ -f "$GRITENCODE_ROOT/frontend/dist/index.html" ] || "$GRITENCODE_ROOT/setup/build_frontend"
+cd "$GRITENCODE_ROOT/backend"
+sep=":"
+[ "$(fe_os)" = windows ] && sep=";"
+ext="$(fe_exe)"
+console=()
+if [ "$(fe_os)" = windows ] && [ "${GRITENCODE_ENGINE_WINDOWED:-1}" != 0 ]; then console=(--noconsole); fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean --onefile "${console[@]}" --name gritencode-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$GRITENCODE_ROOT/frontend/dist${sep}frontend_dist" \
+  --add-data "$GRITENCODE_ROOT/backend/app/agent/templates${sep}agent_templates" \
+  --add-data "$GRITENCODE_ROOT/.claude/skills${sep}skills" \
+  --add-data "$GRITENCODE_ROOT/backend/app/resources${sep}resources" \
+  --add-data "$GRITENCODE_ROOT/src-tauri/binaries/ffmpeg-licence.json${sep}." \
+  --add-data "$GRITENCODE_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-all fe_core --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring \
+  "$GRITENCODE_ROOT/backend/gritencode_engine.py"
+mkdir -p "$GRITENCODE_ROOT/src-tauri/binaries"
+out="$GRITENCODE_ROOT/src-tauri/binaries/gritencode-engine-${triple}${ext}"
+rm -f "$out"
+cp "dist-engine/gritencode-engine${ext}" "$out"
+chmod +x "$out"
+"$out" --selfcheck
+fe_say "sidecar ready: $out"

@@ -1,0 +1,5 @@
+[mcp_servers.gritgen]
+command = "./gritgen"
+args = ["mcp"]
+startup_timeout_sec = 60
+tool_timeout_sec = 120

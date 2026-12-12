@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gritsocial": {
+      "command": "gritsocial",
+      "args": ["mcp"],
+      "env": {
+        "GRITSOCIAL_MCP_URL": "http://127.0.0.1:8790",
+        "GRITSOCIAL_MCP_TOKEN": "fsl_replace_with_your_token"
+      }
+    }
+  }
+}

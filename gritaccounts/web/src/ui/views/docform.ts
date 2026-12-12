@@ -1,0 +1,505 @@
+import {
+  SPECS,
+  actionState,
+  amendDoc,
+  cancelDoc,
+  confirmDoc,
+  confirmLabel,
+  kindLabel,
+  loadDoc,
+  makeNext,
+  saveDraft,
+  statusLabel,
+  type Doc,
+  type Draft,
+  type Family,
+  type FamilySpec,
+} from "../../engine/docform";
+import { today } from "../../engine/format";
+import { lookup, type LookupKind } from "../../engine/lookups";
+import { createTemplate, printUrl, templateKind, termsFrom, useTemplate, type TemplateLine } from "../../engine/templates";
+import { delayedIndicator, h, setAttr, setText } from "../dom";
+import { toast } from "../toast";
+import { mountLineGrid, type GridLine, type GridTotals, type LineGridHandle } from "../parts/linegrid";
+import { mountPicker, type PickerHandle } from "../parts/picker";
+import type { ViewContext, ViewDef } from "../views";
+
+const SVG = "http://www.w3.org/2000/svg";
+
+function glyph(d: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(SVG, "path");
+  path.setAttribute("d", d);
+  svg.append(path);
+  return svg;
+}
+
+const GLYPHS = {
+  save: "M3 2.5h8l2.5 2.5v8.5h-10.5z M5.5 2.5v3.5h5v-3.5 M5 13.5v-4h6v4",
+  confirm: "M3 8.5l3 3 7-7",
+  cancel: "M4 4l8 8 M12 4l-8 8",
+  amend: "M10.5 2.5l3 3-8 8h-3v-3z",
+  make: "M3 8h9 M9 4.5l3.5 3.5-3.5 3.5",
+  print: "M4.5 6V2.5h7V6 M4.5 11.5h-2v-5.5h11v5.5h-2 M4.5 9.5h7v4h-7z",
+  template: "M2.5 2.5h11v11h-11z M2.5 6h11 M6 6v7.5",
+};
+
+const TONES: Record<string, string> = { draft: "muted", confirmed: "info", open: "info", posted: "ok", paid: "ok", cancelled: "bad" };
+
+function button(label: string, d: string, primary = false): HTMLButtonElement {
+  const b = h("button", { class: primary ? "btn btn--primary df-btn" : "btn df-btn", attrs: { type: "button" } });
+  b.append(glyph(d), h("span", { class: "df-btn__label", text: label }));
+  b.disabled = true;
+  return b;
+}
+
+function field(label: string, control: HTMLElement): HTMLElement {
+  return h("label", { class: "field df-field" }, h("span", { class: "field__label", text: label }), control);
+}
+
+function sameLines(a: GridLine[], b: GridLine[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every((l, i) => {
+    const o = b[i];
+    if (!o) return false;
+    return l.itemId === o.itemId && l.description === o.description && l.qtyMilli === o.qtyMilli && l.unitPrice === o.unitPrice && l.taxRateId === o.taxRateId;
+  });
+}
+
+function emptyTotals(): GridTotals {
+  return { lines: [], subtotal: 0, tax: 0, total: 0 };
+}
+
+type FormShow = ((params: URLSearchParams) => void) & { refresh(): void };
+
+function mountForm(spec: FamilySpec, host: HTMLElement, ctx: ViewContext, headActions: HTMLElement): FormShow {
+  const firstKind = spec.kinds[0]?.id ?? "order";
+  let doc: Doc | null = null;
+  let newKind = firstKind;
+  let loadSeq = 0;
+  const accounts = new Map<string, string>();
+  const accountNames = new Map<string, string>();
+  const defaultCode = spec.family === "sales" ? "4100" : "5100";
+  let defaultAccount = "";
+
+  const root = h("div", { class: "df", attrs: { "data-family": spec.family } });
+
+  const kindSelect = h("select", { class: "input df-kind", attrs: { "aria-label": "Kind" } });
+  for (const k of spec.kinds) kindSelect.append(h("option", { attrs: { value: k.id }, text: k.label }));
+  const shellTitle = host.closest(".page")?.querySelector<HTMLElement>(".page__title") ?? null;
+  const numberText = shellTitle ?? h("h2", { class: "df-number", text: "New draft" });
+  numberText.classList.add("df-number");
+  const statusText = h("span", { class: "badge df-status", attrs: { "data-status": "draft", "data-tone": "muted" }, text: "Draft" });
+  const busyText = h("span", { class: "df-busy", attrs: { "aria-live": "polite" }, text: "Working" });
+  const title = h("div", { class: "df-title" }, statusText, busyText);
+  if (shellTitle) shellTitle.after(title);
+  else title.prepend(numberText);
+  const tplBtn = h("button", { class: "btn btn--quiet df-head-btn df-tpl__open", attrs: { type: "button", title: "Save these lines and this header as a reusable template" } });
+  tplBtn.append(glyph(GLYPHS.template), h("span", { text: "Save as template..." }));
+  const tplName = h("input", { class: "input df-tpl__name", attrs: { type: "text", maxlength: "120", autocomplete: "off", "aria-label": "Template name", placeholder: "Template name" } });
+  const tplSave = h("button", { class: "btn btn--primary df-tpl__save", attrs: { type: "button" }, text: "Save" });
+  const tplForm = h("span", { class: "df-tpl__form", attrs: { hidden: "" } }, tplName, tplSave);
+  const tplBox = h("span", { class: "df-tpl" }, tplBtn, tplForm);
+  const printBtn = h("button", { class: "btn btn--quiet df-head-btn df-print", attrs: { type: "button", title: "Download this document as a PDF" } });
+  printBtn.append(glyph(GLYPHS.print), h("span", { text: "Print" }));
+  headActions.append(tplBox, printBtn, kindSelect);
+
+  const partyHost = h("div", { class: "df-picker" });
+  const dateInput = h("input", { class: "input", attrs: { type: "date", required: "" } });
+  const dueInput = h("input", { class: "input", attrs: { type: "date" } });
+  const refInput = h("input", { class: "input", attrs: { type: "text", maxlength: "120", autocomplete: "off" } });
+  const warehouseHost = h("div", { class: "df-picker" });
+  const memoInput = h("input", { class: "input", attrs: { type: "text", maxlength: "500", autocomplete: "off" } });
+  const fields = h(
+    "div",
+    { class: spec.hasReference ? "df-fields df-fields--ref" : "df-fields" },
+    h("div", { class: "field df-field df-field--party" }, partyHost),
+    field("Date", dateInput),
+    field("Due date", dueInput),
+    ...(spec.hasReference ? [field("Supplier reference", refInput)] : []),
+    h("div", { class: "field df-field" }, warehouseHost),
+    h("label", { class: "field df-field df-field--notes" }, h("span", { class: "field__label", text: "Notes" }), memoInput),
+  );
+
+  const gridHost = h("div", { class: "df-lines" });
+  const errorLine = h("p", { class: "df-error", attrs: { role: "alert" } });
+
+  const saveBtn = button("Save draft", GLYPHS.save);
+  const confirmBtn = button("Confirm", GLYPHS.confirm, true);
+  const cancelBtn = button("Cancel document", GLYPHS.cancel);
+  const amendBtn = button("Amend", GLYPHS.amend);
+  saveBtn.classList.add("df-btn--save");
+  saveBtn.title = "Save draft";
+  cancelBtn.classList.add("df-btn--cancel");
+  cancelBtn.title = "Cancel document";
+  amendBtn.classList.add("df-btn--amend");
+  amendBtn.title = "Amend";
+  const makeBtns = new Map(spec.makes.map((m) => [m.key, button(m.label, GLYPHS.make)]));
+  const actions = h("div", { class: "df-actions" }, saveBtn, confirmBtn, cancelBtn, amendBtn, h("span", { class: "df-actions__gap" }), ...makeBtns.values());
+
+  root.append(fields, gridHost, errorLine, actions);
+  host.append(root);
+
+  const party = mountPicker(partyHost, ctx, { kind: spec.partyKind, label: spec.partyLabel, required: true, onPick: () => refresh() });
+  const warehouse: PickerHandle = mountPicker(warehouseHost, ctx, { kind: "warehouse", label: "Warehouse", onPick: () => refresh() });
+  const grid: LineGridHandle = mountLineGrid(gridHost, ctx, { family: spec.family, currency: "", readOnly: false, onChange: () => undefined, accountFor: (d) => accountNames.get(d) ?? defaultAccount });
+  void lookup(ctx.api, "account")
+    .then((list) => {
+      const a = list.find((e) => e.code === defaultCode && e.active);
+      defaultAccount = a ? `${a.code} ${a.name}` : "";
+      grid.refreshHints();
+    })
+    .catch(() => undefined);
+
+  const setError = (message: string) => setText(errorLine, message);
+
+  const setValue = (input: HTMLInputElement | HTMLSelectElement, value: string) => {
+    if (input.value !== value) input.value = value;
+  };
+
+  const setDenied = (b: HTMLButtonElement, denied: boolean) => {
+    b.classList.toggle("is-denied", denied);
+    setAttr(b, "aria-hidden", denied ? "true" : null);
+  };
+
+  const refresh = () => {
+    const state = actionState(spec, doc, ctx.can, warehouse.get()?.id ?? "", newKind);
+    const kind = doc?.kind ?? newKind;
+    const postAction = kind === "invoice" ? spec.postAction : spec.draftAction;
+    saveBtn.disabled = !state.save;
+    confirmBtn.disabled = !state.confirm;
+    cancelBtn.disabled = !state.cancel;
+    amendBtn.disabled = !state.amend;
+    setDenied(saveBtn, !ctx.can(spec.draftAction));
+    setDenied(amendBtn, !ctx.can(spec.draftAction));
+    setDenied(confirmBtn, !ctx.can(postAction));
+    setDenied(cancelBtn, !ctx.can(postAction));
+    setText(confirmBtn.querySelector(".df-btn__label") as HTMLElement, confirmLabel(kind));
+    for (const m of spec.makes) {
+      const b = makeBtns.get(m.key) as HTMLButtonElement;
+      b.disabled = !state.makes[m.key];
+      setDenied(b, !ctx.can(m.action) || !spec.kinds.some((k) => k.id === m.from));
+    }
+    const editable = !doc || doc.status === "draft";
+    kindSelect.disabled = !!doc;
+    for (const input of [dateInput, dueInput, refInput, memoInput]) input.readOnly = !editable;
+    party.setDisabled(!editable);
+    warehouse.setDisabled(!editable && spec.family === "purchase");
+    setText(numberText, `${kindLabel(spec, kind)} ${doc ? doc.number || "draft" : "new"}`);
+    const status = doc?.status ?? "draft";
+    setAttr(statusText, "data-status", status);
+    setAttr(statusText, "data-tone", TONES[status] ?? "muted");
+    setText(statusText, statusLabel(kind, status));
+    setAttr(root, "data-readonly", editable ? null : "");
+    printBtn.classList.toggle("is-off", !doc);
+    printBtn.disabled = !doc;
+    tplBox.classList.toggle("is-off", !ctx.can(spec.draftAction));
+  };
+
+  const writeTotals = (d: Doc) => {
+    grid.setTotals({
+      lines: d.lines.map((l) => ({ subtotal: l.lineSubtotal, tax: l.lineTax, total: l.lineTotal })),
+      subtotal: d.subtotal,
+      tax: d.taxTotal,
+      total: d.total,
+    });
+  };
+
+  const fill = async (d: Doc) => {
+    doc = d;
+    grid.setCurrency(d.currency);
+    setValue(kindSelect, d.kind);
+    setValue(dateInput, d.date);
+    setValue(dueInput, d.dueDate);
+    setValue(refInput, d.reference);
+    setValue(memoInput, d.memo);
+    const lines: GridLine[] = d.lines.map((l) => ({ itemId: l.itemId, description: l.description, qtyMilli: l.quantityMilli, unitPrice: l.unitPrice, taxRateId: l.taxRateId }));
+    if (!sameLines(grid.getLines(), lines)) grid.setLines(lines);
+    writeTotals(d);
+    grid.setReadOnly(d.status !== "draft");
+    refresh();
+    await Promise.all([
+      party.get()?.id === d.partyId ? Promise.resolve() : party.setById(d.partyId),
+      !d.warehouseId || warehouse.get()?.id === d.warehouseId ? Promise.resolve() : warehouse.setById(d.warehouseId),
+    ]);
+    refresh();
+  };
+
+  const reset = (kind: string) => {
+    doc = null;
+    newKind = spec.kinds.some((k) => k.id === kind) ? kind : firstKind;
+    setValue(kindSelect, newKind);
+    setValue(dateInput, today());
+    setValue(dueInput, "");
+    setValue(refInput, "");
+    setValue(memoInput, "");
+    party.set(null);
+    accounts.clear();
+    accountNames.clear();
+    if (grid.getLines().length) grid.setLines([]);
+    grid.setTotals(emptyTotals());
+    grid.setReadOnly(false);
+    setError("");
+    refresh();
+  };
+
+  const draft = (): Draft => ({
+    kind: doc?.kind ?? newKind,
+    date: dateInput.value,
+    dueDate: dueInput.value,
+    partyId: party.get()?.id ?? "",
+    warehouseId: warehouse.get()?.id ?? "",
+    reference: refInput.value,
+    memo: memoInput.value,
+    lines: grid.getLines().map((l) => (l.itemId ? l : { ...l, account: accounts.get(l.description.trim()) })),
+  });
+
+  let running = false;
+  const run = async (work: () => Promise<void>) => {
+    if (running) return;
+    running = true;
+    setError("");
+    root.setAttribute("aria-busy", "true");
+    const done = delayedIndicator(
+      () => busyText.classList.add("is-on"),
+      () => busyText.classList.remove("is-on"),
+    );
+    try {
+      await work();
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      const at = /^line (\d+) (.+)$/.exec(message);
+      if (at) grid.setLineError(Number(at[1]) - 1, `This line ${at[2]}`);
+      setError(message);
+    } finally {
+      done();
+      root.removeAttribute("aria-busy");
+      running = false;
+    }
+  };
+
+  const save = async (): Promise<Doc> => {
+    const wasNew = !doc;
+    const missing = grid.flagMissing();
+    if (missing.length) throw new Error(`${missing.length === 1 ? "Line" : "Lines"} ${missing.join(", ")} ${missing.length === 1 ? "needs" : "need"} an item. Pick an item or remove the line.`);
+    const saved = await saveDraft(ctx.api, spec, doc?.id ?? null, draft());
+    await fill(saved);
+    if (wasNew) ctx.go(spec.view, { id: saved.id });
+    return saved;
+  };
+
+  saveBtn.addEventListener("click", () => run(async () => void (await save())));
+  confirmBtn.addEventListener("click", () =>
+    run(async () => {
+      const saved = await save();
+      await fill(await confirmDoc(ctx.api, spec, saved));
+    }),
+  );
+  cancelBtn.addEventListener("click", () =>
+    run(async () => {
+      if (doc) await fill(await cancelDoc(ctx.api, spec, doc));
+    }),
+  );
+  amendBtn.addEventListener("click", () =>
+    run(async () => {
+      if (doc) ctx.go(spec.view, { id: await amendDoc(ctx.api, spec, doc) });
+    }),
+  );
+  for (const m of spec.makes) {
+    (makeBtns.get(m.key) as HTMLButtonElement).addEventListener("click", () =>
+      run(async () => {
+        if (doc) ctx.go(m.target, { id: await makeNext(ctx.api, spec, doc, m, warehouse.get()?.id ?? "") });
+      }),
+    );
+  }
+  const closeTpl = () => {
+    tplForm.hidden = true;
+    tplBtn.hidden = false;
+    tplName.value = "";
+  };
+  tplBtn.addEventListener("click", () => {
+    tplBtn.hidden = true;
+    tplForm.hidden = false;
+    tplName.focus();
+  });
+  const saveTpl = async () => {
+    const name = tplName.value.trim();
+    if (!name) {
+      tplName.focus();
+      return;
+    }
+    const d = draft();
+    const lines: TemplateLine[] = d.lines
+      .filter((l) => l.itemId || l.description.trim() || l.qtyMilli || l.unitPrice)
+      .map((l) => ({ item: l.itemId || undefined, description: l.description, quantityMilli: l.qtyMilli, unitPrice: l.unitPrice, currentPrice: false, taxRate: l.taxRateId || undefined, account: l.account }));
+    tplSave.disabled = true;
+    try {
+      await createTemplate(ctx.api, {
+        kind: templateKind(spec.family, d.kind),
+        name,
+        description: "",
+        category: "",
+        party: d.partyId,
+        currency: doc?.currency ?? "",
+        termsDays: termsFrom(d.date, d.dueDate),
+        notes: d.memo,
+        lines,
+      });
+      closeTpl();
+      toast({ id: "template", tone: "success", message: `Saved the template "${name}".` });
+    } catch (e) {
+      toast({ id: "template", tone: "danger", message: e instanceof Error ? e.message : String(e) });
+    } finally {
+      tplSave.disabled = false;
+    }
+  };
+  tplSave.addEventListener("click", () => void saveTpl());
+  tplName.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      void saveTpl();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeTpl();
+      tplBtn.focus();
+    }
+  });
+  let printing = false;
+  printBtn.addEventListener("click", async () => {
+    if (!doc || printing) return;
+    printing = true;
+    printBtn.disabled = true;
+    try {
+      const res = await fetch(printUrl(spec.family, doc.kind, doc.number || doc.id), { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (!res || !res.ok) {
+        const data = res ? ((await res.json().catch(() => null)) as { error?: { message?: string } } | null) : null;
+        const msg = !res ? "The server does not answer. Try again in a moment." : res.status === 403 ? "Your role cannot print this document." : (data?.error?.message ?? `The server answered ${res.status}.`);
+        toast({ id: "print", tone: "danger", message: `Print failed: ${msg}` });
+        return;
+      }
+      const m = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "");
+      const url = URL.createObjectURL(await res.blob());
+      const a = h("a", { attrs: { href: url, download: m?.[1] ?? `${doc.number || doc.kind}.pdf`, hidden: "" } });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } finally {
+      printing = false;
+      printBtn.disabled = !doc;
+    }
+  });
+  const fromTemplate = (id: string) => {
+    const seq = ++loadSeq;
+    void run(async () => {
+      const used = await useTemplate(ctx.api, id);
+      if (seq !== loadSeq) return;
+      reset(used.kind);
+      for (const l of used.lines) {
+        const key = l.description.trim();
+        if (!l.account || !key) continue;
+        accounts.set(key, l.account);
+        accountNames.set(key, l.accountName ? `${l.account} ${l.accountName}` : l.account);
+      }
+      setValue(dateInput, used.date || today());
+      setValue(dueInput, used.dueDate ?? "");
+      setValue(memoInput, used.memo ?? "");
+      const idOf = async (kind: LookupKind, code: string | undefined): Promise<string> => {
+        if (!code) return "";
+        const list = await lookup(ctx.api, kind);
+        return (list.find((e) => e.code === code) ?? list.find((e) => e.id === code))?.id ?? "";
+      };
+      const lines = await Promise.all(used.lines.map(async (l) => ({ itemId: await idOf("item", l.item), description: l.description, qtyMilli: l.quantityMilli, unitPrice: l.unitPrice, taxRateId: await idOf("tax-rate", l.taxRate) })));
+      const partyId = await idOf(spec.partyKind, spec.family === "sales" ? used.customer : used.supplier);
+      if (seq !== loadSeq) return;
+      grid.setLines(lines);
+      if (partyId) await party.setById(partyId);
+      refresh();
+    });
+  };
+
+  kindSelect.addEventListener("change", () => {
+    if (doc) return;
+    newKind = kindSelect.value;
+    refresh();
+  });
+  root.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      if (!saveBtn.disabled) saveBtn.click();
+    }
+  });
+
+  reset(newKind);
+
+  const linesOf = (d: Doc): GridLine[] => d.lines.map((l) => ({ itemId: l.itemId, description: l.description, qtyMilli: l.quantityMilli, unitPrice: l.unitPrice, taxRateId: l.taxRateId }));
+  const untouched = (d: Doc) =>
+    dateInput.value === d.date && dueInput.value === d.dueDate && refInput.value === d.reference && memoInput.value === d.memo && (party.get()?.id ?? "") === d.partyId && sameLines(grid.getLines(), linesOf(d));
+  const reload = () => {
+    const was = doc;
+    if (!was || running) return;
+    const seq = ++loadSeq;
+    void loadDoc(ctx.api, spec, was.id)
+      .then(async (d) => {
+        if (seq !== loadSeq || doc !== was) return;
+        if (was.status === "draft" && !untouched(was)) {
+          toast({ id: "doc-changed", tone: "info", message: "This document was changed elsewhere. Save your edits, or open it again to see the change." });
+          return;
+        }
+        await fill(d);
+      })
+      .catch(() => undefined);
+  };
+
+  const show = (params: URLSearchParams) => {
+    const id = params.get("id");
+    const tpl = params.get("template");
+    if (!id && tpl) {
+      fromTemplate(tpl);
+      return;
+    }
+    if (!id) {
+      const kind = params.get("kind") ?? firstKind;
+      if (doc || kind !== newKind) reset(kind);
+      return;
+    }
+    if (doc?.id === id) return;
+    const seq = ++loadSeq;
+    void run(async () => {
+      const d = await loadDoc(ctx.api, spec, id);
+      if (seq === loadSeq) await fill(d);
+    });
+  };
+  return Object.assign(show, { refresh: reload });
+}
+
+function formView(family: Family): ViewDef {
+  const spec = SPECS[family];
+  let show: FormShow | null = null;
+  return {
+    id: spec.view,
+    title: spec.title,
+    group: family === "sales" ? "Selling" : "Buying",
+    nav: false,
+    mount(host, ctx, actions) {
+      show = mountForm(spec, host, ctx, actions);
+    },
+    show(params) {
+      show?.(params);
+    },
+    refresh() {
+      show?.refresh();
+    },
+  };
+}
+
+export const views: ViewDef[] = [formView("sales"), formView("purchase")];

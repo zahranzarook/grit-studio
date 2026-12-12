@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+"$GRITSITE_ROOT/setup/install_core"
+"$GRITSITE_ROOT/setup/install_backend"
+"$GRITSITE_ROOT/setup/install_frontend"
+fw_say 'installed; run ./gritsite boot'

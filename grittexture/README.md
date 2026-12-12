@@ -1,0 +1,188 @@
+<p align="center">
+  <img src="assets/app-icon/grittexture-256.png" width="128" height="128" alt="GritTexture icon: a sculpted head bust in Grit Studio icon style">
+</p>
+
+<h1 align="center">GritTexture</h1>
+
+<p align="center">
+  <b>3D texture painting; paint straight onto the model, layer by layer.</b><br>
+  Projection painting, fill layers, generators and baking,<br>
+  with PBR export for game engines and renderers. Local-first, no account, and agents can paint too.
+</p>
+
+<p align="center">
+  <img alt="version 0.71.0" src="https://img.shields.io/badge/version-v0.71.0-eef0f4?style=flat-square">
+  <img alt="Rust and wgpu" src="https://img.shields.io/badge/engine-Rust%20%2B%20wgpu-b7410e?style=flat-square&logo=rust&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/editor-TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+  <img alt="Status: Live - v0.71.0" src="https://img.shields.io/badge/status-Live%20--%20v0.71.0-2ea043?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://grittexture.grittech.io/"><b>Download GritTexture on grittech.io</b></a> ·
+  <a href="#run-it-from-source">Run it from source</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/grittexture-hero.webp" alt="A soft grey plaster head bust with an orange, coral and crimson paint over the back of the hair, a magenta to violet band with thin drips across the lower face and a violet patch on the plinth corner, lit in a soft dark studio against a charcoal-navy backdrop, with the Layers tab open on the right" width="100%">
+  <br>
+  <sub>The GritTexture icon recreated in the app: the icon's own paint projected from the camera onto a grey plaster bust as one fill layer, lit by a soft dark studio environment. The Layers tab lists the stack.</sub>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#everything-in-the-box">In the box</a> ·
+  <a href="#built-for-agents">Agents</a> ·
+  <a href="#under-the-hood">Under the hood</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#run-it-from-source">Run from source</a>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <h3>Paint in 3D</h3>
+      The brush hits the mesh in world space and writes into the UV textures, so strokes cross seams without stretching.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Layers that stay editable</h3>
+      Paint, fill and filter layers with masks, folders, generators and blend modes, all undoable.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Export for any engine</h3>
+      PBR map templates for Unreal, Unity, Godot, Blender, glTF and more, in PNG, TIFF, EXR, PSD and others.
+    </td>
+    <td width="25%" valign="top">
+      <h3>Agent-ready</h3>
+      The same editor is driven by an MCP server, a JSON batch runner and a Python API.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/grittexture-knot.jpg" alt="A chrome torus knot painted with red, orange and yellow layers over a sea backdrop, with the Filter Layer sliders open" width="100%">
+      <br><sub>A torus knot with painted layers and a filter layer, against a sea HDRI.</sub>
+      <h3>Filter layers and generators</h3>
+      Filter layers apply blur, levels, hue, posterize and more over the stack. Generators drive fills and masks from the mesh itself.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/grittexture-display.webp" alt="The Display tab with exposure, view transform, environment, path tracing and post effects beside a painted bust in a dark studio" width="100%">
+      <br><sub>The Display tab: view transform, HDR environment, path tracer and post effects.</sub>
+      <h3>Lit like the final render</h3>
+      Judge the paint under an HDR environment, with ACES, AgX or OpenColorIO view transforms and an optional path tracer.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/grittexture-export.webp" alt="The Export tab with template, format, bit depth and padding settings beside a painted bust in a dark studio" width="100%">
+      <br><sub>The Export tab, with the Python panel above it.</sub>
+      <h3>Export templates</h3>
+      Pick an engine template or build your own from any source per channel, then write one set of maps per texture set.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Texture sets, UDIM and baking</h3>
+      One texture set per material, split per UDIM tile, each with its own layers and undo. Bake ambient occlusion, curvature and thickness from the mesh, or normals and IDs from a high-poly model.
+    </td>
+  </tr>
+</table>
+
+## Everything in the box
+
+- **Brush and tools:** Paint · Eraser · Polygon fill · Clone · Path · Mirror and radial symmetry · Stencil · Quick mask · Lasso fill · 2D UV view
+- **Layers and materials:** Paint, fill and filter layers · Folders · Masks and mask effects · Generators · Intelligent materials and masks · Layer instances
+- **Formats:** opens glTF, GLB, OBJ, FBX, USD, PLY, Collada (meshes need UVs) · saves PNG, TIFF, EXR, HDR, JPEG, PSD
+- **Home and projects:** Home with recent projects and their previews · seven starting templates · a project library with duplicate, Trash and restore · projects keep their mesh
+
+The interface is available in English and 25 more languages, with 26 themes (Grit Black first) and an interface size from 50 to 200%, and every command is in one registry shared by the menus, the palette and the keyboard. In the desktop app on macOS the same menus sit in the native menu bar.
+
+## Built for agents
+
+An MCP server with 68 `grittexture_*` tools drives the editor you have open; a JSON batch runner and a Python API reach the same tools.
+
+```sh
+./grittexture batch job.json                 # run a list of tool calls against the linked editor
+./grittexture batch --headless job.json      # start the service, editor and a windowless browser, run, stop
+./grittexture script job.py                  # Python with the grittexture_api package importable
+./grittexture mcp                            # MCP server on stdio for Claude Code and other clients
+```
+
+`.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo, and the skills live in `.claude/skills` and `.agents/skills`. Press **Agent link** in the editor to let agents in; it is off by default. See [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
+
+The agent dock (Agent, Terminal, or Ctrl+J; Cmd+J on a Mac) holds a shell, Chat and tabs that run the real Claude Code, Codex, Cursor, Antigravity and Grok programs installed on your computer, each already connected to GritTexture's MCP server with a token that ends when its tab closes. Opening one of them turns Agent link on. A program that is not installed shows its install line and an Install button, which runs its maker's installer in a new tab and opens the program when it is done; the Agent menu and the palette have Install commands too. The dock sits at the bottom of the window or in a column at its right.
+
+```sh
+./grittexture agents install --dry-run       # say what registering the MCP server would change
+./grittexture agents install                 # register it with Claude Code, Codex, Cursor, Antigravity and Grok Build
+./grittexture agents sync                    # mirror .claude/skills into .agents/skills, write agents/manifest.json
+./grittexture agents check                   # check the skills, the MCP configs, the manifest and the dock module
+```
+
+`install` keeps every other entry in each program's settings, changes nothing on a second run and leaves alone a `grittexture` server it did not write.
+
+## Under the hood
+
+- **GPU engine in Rust:** wgpu on WebGPU in the browser, with a WebGL 2 fallback; painting and compositing stay on the GPU.
+- **Editor in TypeScript:** Vite, with three.js used only for its file loaders.
+- **Service in Python:** FastAPI saves projects and maps, runs OpenColorIO, and hosts terminals and the agent programs (Claude Code, Codex, Cursor, Antigravity, Grok).
+- **Tested:** pytest suites for the service, MCP bridge, versions and release profiles, plus window tests for the editor.
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritTexture for macOS](https://grittech.io/get/grittexture/macos) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
+| Windows | [Download GritTexture for Windows](https://grittech.io/get/grittexture/windows) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
+| Linux | [Download GritTexture for Linux](https://grittech.io/get/grittexture/linux) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
+
+All GritTexture builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the web UI straight from this repo. **Requires:** Rust (rustup), Node 22.12+, Python 3.12+, and a browser with WebGPU (Chrome, Edge, Safari 26, Firefox on Windows or macOS) or WebGL 2.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd grittexture
+./grittexture install     # wasm target, wasm-bindgen, backend venv, npm packages, engine build
+./grittexture             # backend and editor; open the claim link it prints (http://localhost:5176/#claim=...)
+```
+
+`./grittexture desktop dev` opens the desktop window instead, after `./grittexture install-desktop`.
+
+On Windows run `grittexture_oc_install.bat`, then `grittexture.bat`. Open the editor from the claim link the service prints in its console (http://localhost:5176/#claim=...); the service is at http://127.0.0.1:8766; `GRITTEXTURE_DATA` moves the workspace folder (meshes, images, environments, exports).
+
+> [!IMPORTANT]
+> **Status:** built and released for macOS, Windows and Linux. Coverage against its reference painter is tracked in [`docs/PARITY.md`](docs/PARITY.md); a few capabilities are partial.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`CLAUDE.md`](CLAUDE.md).
+
+Repository map: `native/` (Rust engine), `frontend/` (editor), `backend/` (service), `mcp/` (MCP, batch and Python API), `src-tauri/` (desktop shell). Docs: [`docs/PARITY.md`](docs/PARITY.md), [`.docs/wiki`](.docs/wiki), [`CHANGELOG.md`](CHANGELOG.md) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)
+
+<br>
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritTexture is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE`](NOTICE) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts).
+
+<sub>Screenshot content: the bust is the model the GritTexture icon is made from; the studio lighting and backdrop are a generated environment made for these shots, and the sea backdrop of the torus knot shot is a CC0 HDRI from Poly Haven. Adobe, Substance 3D Painter and Photoshop are trademarks of Adobe, named only for compatibility; GritTexture is not affiliated with or endorsed by Adobe.</sub>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritpromo": {
+      "command": "${workspaceFolder}/gritpromo",
+      "args": ["mcp"]
+    }
+  }
+}

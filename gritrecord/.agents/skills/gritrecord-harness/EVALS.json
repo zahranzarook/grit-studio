@@ -1,0 +1,26 @@
+{
+  "skill": "gritrecord-harness",
+  "purpose": "Making, finding and handling recordings with GritRecord through its MCP server or command line, for any website, app or desktop. Not changing GritRecord's own code.",
+  "should_trigger": [
+    { "prompt": "Record a two minute product tour of https://example.com with GritRecord: home page, pricing, then the sign up form.", "route": "walkthroughs" },
+    { "prompt": "Make an onboarding video of our staging site at https://staging.acme.test, we do not have the code here.", "route": "walkthroughs" },
+    { "prompt": "Record a walkthrough of the settings screen of the app running on localhost:5173 and link each chapter to the component that draws it.", "route": "walkthroughs" },
+    { "prompt": "Which GritRecord recordings did an agent make this week? Give me their ids and lengths.", "route": "walkthroughs" },
+    { "prompt": "Rename the recording onboarding-tour to Getting started and give it a one line summary.", "route": "walkthroughs" },
+    { "prompt": "Delete the GritRecord recording called test-take-3, I do not need it any more.", "route": "walkthroughs" },
+    { "prompt": "Open my last podcast take in GritCut so I can cut it.", "route": "studio-and-guests" },
+    { "prompt": "How do I record a podcast with a guest on the same Wi-Fi in GritRecord?", "route": "studio-and-guests" },
+    { "prompt": "Show me what GritRecord makes before I try it.", "route": "demos" },
+    { "prompt": "Connect GritRecord to Claude Desktop and VS Code.", "route": "session-and-connection" },
+    { "prompt": "The gritrecord tools do not show up in Codex.", "route": "session-and-connection" },
+    { "prompt": "Get the transcript of the GritRecord recording release-notes and make a share link for it.", "route": "feature-tools" }
+  ],
+  "should_not_trigger": [
+    { "prompt": "Add a new route to GritRecord's loopback server and a test for it.", "better_fit": "gritrecord-skillset" },
+    { "prompt": "Fix the layout shift in GritRecord's library view.", "better_fit": "gritrecord-skillset" },
+    { "prompt": "Add an MCP tool to GritRecord that lists folders, and regenerate the tool reference.", "better_fit": "gritrecord-skillset" },
+    { "prompt": "Colour grade this clip in GritCut and export it as ProRes.", "better_fit": "gritcut" },
+    { "prompt": "Remove the background noise from this WAV file in GritAudio.", "better_fit": "gritaudio" },
+    { "prompt": "Write a Playwright end to end test for my React app.", "better_fit": "none" }
+  ]
+}

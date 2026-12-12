@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITCHEM_ROOT"
+GRITCHEM_WINDOW_URL="${GRITCHEM_WINDOW_URL:-http://localhost:5220}"
+export GRITCHEM_WINDOW_URL
+window="${GRITCHEM_WINDOW_URL} (no terminal: open the GritChem app instead)"
+if [ -t 1 ] && [ -t 2 ]; then
+  claim_code="$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')"
+  window="${GRITCHEM_WINDOW_URL}/#claim=${claim_code}"
+fi
+unset GRITCHEM_WINDOW_CLAIM_CODE
+pids=()
+( cd backend && GRITCHEM_WINDOW_CLAIM_CODE="${claim_code:-}" ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fc_say "window ${window} · backend http://127.0.0.1:${GRITCHEM_PORT:-8220}"
+wait

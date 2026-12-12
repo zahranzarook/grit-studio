@@ -1,0 +1,51 @@
+app-id: io.grittech.gritphoto
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: gritphoto
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.secrets
+modules:
+  - name: gritphoto
+    buildsystem: simple
+    build-commands:
+      - ar x gritphoto.deb data.tar.gz
+      - tar -xzf data.tar.gz -C /app --strip-components=2 ./usr
+      - install -Dm644 io.grittech.gritphoto.desktop /app/share/applications/io.grittech.gritphoto.desktop
+      - install -Dm644 io.grittech.gritphoto.xml /app/share/mime/packages/io.grittech.gritphoto.xml
+      - install -Dm644 io.grittech.gritphoto.metainfo.xml /app/share/metainfo/io.grittech.gritphoto.metainfo.xml
+    sources:
+      - type: file
+        url: https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v1.89.0/GritPhoto_1.89.0_amd64.deb
+        sha256: REPLACE_WITH_THE_RELEASE_DEB_SHA256
+        dest-filename: gritphoto.deb
+        only-arches: [x86_64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/nodemode-ai/gritphoto/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "GritPhoto_" + $version + "_amd64.deb") | .browser_download_url
+      - type: file
+        url: https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v1.89.0/GritPhoto_1.89.0_arm64.deb
+        sha256: REPLACE_WITH_THE_RELEASE_ARM64_DEB_SHA256
+        dest-filename: gritphoto.deb
+        only-arches: [aarch64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/nodemode-ai/gritphoto/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "GritPhoto_" + $version + "_arm64.deb") | .browser_download_url
+      - type: file
+        path: ../linux/io.grittech.gritphoto.desktop
+      - type: file
+        path: ../linux/io.grittech.gritphoto.xml
+      - type: file
+        path: ../linux/io.grittech.gritphoto.metainfo.xml

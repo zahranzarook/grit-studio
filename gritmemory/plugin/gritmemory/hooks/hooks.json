@@ -1,0 +1,55 @@
+{
+  "description": "gritmemory: map digest at session start, matches per prompt, reuse and declined-feature check before writes, async reindex, rule re-injection for subagents, duplicate audit at stop.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          { "type": "command", "command": "gritmemory hook SessionStart", "timeout": 15 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "gritmemory hook UserPromptSubmit", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "gritmemory check",
+            "timeout": 5,
+            "statusMessage": "gritmemory: checking for existing code"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "gritmemory hook PostToolUse", "timeout": 10, "async": true }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "gritmemory hook SubagentStart", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "gritmemory hook Stop", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

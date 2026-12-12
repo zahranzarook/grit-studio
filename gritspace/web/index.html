@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-auth="pending" data-theme="dark" data-theme-pref="dark" data-sidebar="expanded" data-drawer="closed">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="GritSpace: pages and tables in one shared workspace." />
+    <title>GritSpace</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="expect" href="#overlay-root" blocking="render" />
+    <meta name="theme-color" content="#08080a" />
+    <script>(function(){var d=document.documentElement,p="auto",L={},c="auto",S,m;try{var s=localStorage.getItem("formmd.theme");if(s==="light"||s==="dark"||s==="auto")p=s;if(localStorage.getItem("formmd.sidebar")==="collapsed")d.setAttribute("data-sidebar","collapsed");if(localStorage.getItem("formmd.focus")==="1")d.setAttribute("data-focus","");if(localStorage.getItem("formmd.typewriterOff")==="1")d.setAttribute("data-typewriter-off","");var h=history.state,n=h&&h.tabs&&h.tabs.length,m=/^\/p\/([^/]+)\/?$/.exec(location.pathname);if(!n){var l=JSON.parse(localStorage.getItem("formmd.tabs")||"[]");n=Array.isArray(l)?l.length+(m&&l.indexOf(m[1])<0?1:0):0}if(n>1)d.setAttribute("data-tabbar","open")}catch(e){}try{var z=Number(localStorage.getItem("gritstudio.uiScale"));if(!window.__TAURI_INTERNALS__&&z>=.5&&z<=2&&z!==1)d.style.setProperty("zoom",String(z))}catch(e){}try{L=JSON.parse(localStorage.getItem("formmd.look")||"{}")||{};if(localStorage.getItem("formmd.look")===null&&localStorage.getItem("formmd.theme")===null){p="dark";L={dark:"gritmatte",light:"gritlight",accent:"#83a94b"}}}catch(e){}try{S=JSON.parse(d.getAttribute("data-look")||"null");if(S&&S.at>(L.at||0)){L=S;if(S.mode==="light"||S.mode==="dark"||S.mode==="auto")p=S.mode}}catch(e){}var t=p==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):p;d.setAttribute("data-theme",t);d.setAttribute("data-theme-pref",p);try{var w=/^[a-z]{2,12}$/;d.setAttribute("data-dark-theme",w.test(L.dark||"")?L.dark:"dark");if({amoled:1,formdark:1}[L.dark]===1)d.setAttribute("data-oled","");d.setAttribute("data-light-theme",w.test(L.light||"")?L.light:"light");d.setAttribute("data-density",L.density==="compact"||L.density==="comfortable"?L.density:"standard");if(L.contrast==="high"||L.contrast==="standard")c=L.contrast;d.setAttribute("data-contrast-pref",c);if(c==="high"||c==="auto"&&matchMedia("(prefers-contrast: more)").matches)d.setAttribute("data-contrast","high");if(/^#[0-9a-f]{6}$/.test(L.accent)){var k=parseInt(L.accent.slice(1),16);d.style.setProperty("--accent-pick",L.accent);var q=function(f,v){var c=[k>>16&255,k>>8&255,k&255].map(function(x){x=(x*(1-f)+v*f)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),u=.2126*c[0]+.7152*c[1]+.0722*c[2];return(u+.05)/.05>=1.05/(u+.05)?"#000000":"#ffffff"};d.style.setProperty("--accent-ink-dark",q(.18,255));d.style.setProperty("--accent-ink-light",q(.16,0));d.style.setProperty("--accent-ink-deep",q(.38,0));d.setAttribute("data-accent",.2126*(k>>16)+.7152*(k>>8&255)+.0722*(k&255)>132?"light":"dark")}m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.content="#f3f1ed";else if(m&&d.hasAttribute("data-oled"))m.content="#000000"}catch(e){}})()</script>
+    <link rel="preload" href="/src/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <!--html:preload-->
+  </head>
+  <body>
+    <script type="application/json" id="boot">null</script>
+    <script>(function(){var d=document.documentElement,h=new Date().getHours();d.setAttribute("data-daypart",h<12?"morning":h<18?"afternoon":"evening");try{var b=JSON.parse(document.getElementById("boot").textContent||"null"),p=b&&b.pages;d.setAttribute("data-home",p&&p.length?"back":"new");if(b&&b.me&&b.me.user&&b.me.user.role==="owner")d.setAttribute("data-owner","");if(b&&b.me&&b.me.instance&&b.me.instance.desktop)d.setAttribute("data-desktop","");if(localStorage.getItem("fm.dev")==="1")d.setAttribute("data-dev","");if(localStorage.getItem("formmd.homeSide")==="closed")d.setAttribute("data-home-side","closed");var w=parseInt(localStorage.getItem("formmd.sidebarWidth")||"",10);if(w>=220&&w<=480)d.style.setProperty("--sidebar-w",w+"px");var k=JSON.parse(localStorage.getItem("formmd.dock")||"null"),o=!!(k&&k.open===true&&(!b||b.dock===true));d.setAttribute("data-ft-dock",o?"open":"closed");if(o){d.setAttribute("data-ft-dock-side",k.side==="right"&&innerWidth>=768?"right":"bottom");d.style.setProperty("--ft-dock-size",Math.round(Math.max(160,Math.min(innerHeight*.85,typeof k.h==="number"?k.h:280)))+"px");d.style.setProperty("--ft-dock-wsize",Math.round(Math.max(320,Math.min(innerWidth*.6,typeof k.w==="number"?k.w:420)))+"px")}}catch(e){}})()</script>
+    <div id="app" class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="sidebar__inner">
+          <header class="sidebar__head">
+            <button class="ws-switch" type="button" data-ref="ws-switch" aria-haspopup="menu" aria-expanded="false" data-tip="Switch workspace" data-tip-side="bottom">
+              <span class="tile" data-color="<!--slot:ws-color-->" data-kind="<!--slot:ws-kind-->" data-ref="ws-tile"><!--slot:ws-initial--></span>
+              <span class="ws-switch__name" data-ref="ws-name"><!--slot:ws-name--></span>
+              <i data-icon="chevron-down" class="ws-switch__chev"></i>
+            </button>
+            <span class="sidebar__version" data-ref="version"><span class="live-dot" data-ref="live-dot" aria-hidden="true"></span><span class="sidebar__version-text" data-ref="version-text"><!--slot:version--></span></span>
+            <div class="sidebar__head-actions">
+              <button class="icon-btn sidebar__collapse" type="button" data-command="shell.toggleSidebar" data-tip="Hide sidebar" aria-label="Hide sidebar">
+                <i data-icon="chevrons-left"></i>
+              </button>
+              <button class="icon-btn sidebar__inbox" type="button" data-ref="sb-inbox" data-tip="Inbox" aria-label="Inbox">
+                <i data-icon="inbox"></i><span class="sidebar__badge" data-ref="sb-inbox-count"></span>
+              </button>
+              <button class="icon-btn" type="button" data-ref="sb-new" aria-haspopup="menu" aria-expanded="false" data-tip="New" aria-label="New">
+                <i data-icon="compose"></i>
+              </button>
+            </div>
+          </header>
+          <div class="sidebar__top">
+            <button class="sb-item" type="button" data-command="search.open">
+              <span class="sb-icon"><i data-icon="search"></i></span><span class="sb-label">Search</span><span class="sb-keys" data-ref="sb-search-keys"></span>
+            </button>
+            <a class="sb-item" href="/home" data-ref="sb-home" data-route-link="home">
+              <span class="sb-icon"><i data-icon="home"></i></span><span class="sb-label">Home</span>
+            </a>
+            <a class="sb-item" href="/library" data-ref="sb-library" data-route-link="library">
+              <span class="sb-icon"><i data-icon="library"></i></span><span class="sb-label">Library</span>
+            </a>
+          </div>
+          <nav class="sidebar__nav" data-ref="nav" aria-label="Pages"></nav>
+          <footer class="sidebar__foot">
+            <button class="sb-item" type="button" data-ref="sb-templates">
+              <span class="sb-icon"><i data-icon="gallery"></i></span><span class="sb-label">Templates</span>
+            </button>
+            <button class="sb-item" type="button" data-ref="sb-import">
+              <span class="sb-icon"><i data-icon="upload"></i></span><span class="sb-label">Import</span>
+            </button>
+            <a class="sb-item" href="/trash" data-ref="sb-trash" data-route-link="trash">
+              <span class="sb-icon"><i data-icon="trash"></i></span><span class="sb-label">Trash</span>
+            </a>
+            <button class="sb-item" type="button" data-ref="sb-extensions" aria-haspopup="menu" aria-expanded="false">
+              <span class="sb-icon"><i data-icon="puzzle"></i></span><span class="sb-label">Extensions</span>
+            </button>
+            <button class="sb-item" type="button" data-ref="sb-settings">
+              <span class="sb-icon"><i data-icon="settings"></i></span><span class="sb-label">Settings</span>
+            </button>
+            <button class="sb-item" type="button" data-command="shell.showShortcuts">
+              <span class="sb-icon"><i data-icon="help"></i></span><span class="sb-label">Help</span>
+            </button>
+            <button class="user-chip" type="button" data-ref="user-chip" aria-haspopup="menu" aria-expanded="false">
+              <span class="avatar" data-color="<!--slot:user-color-->" data-kind="<!--slot:user-kind-->" data-ref="user-avatar"><!--slot:user-initials--></span>
+              <span class="user-chip__name" data-ref="user-name"><!--slot:user-name--></span>
+              <i data-icon="more" class="user-chip__more"></i>
+            </button>
+          </footer>
+        </div>
+        <div class="sidebar__resize" data-ref="sb-resize" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin="220" aria-valuemax="480" tabindex="0"></div>
+      </aside>
+      <div class="drawer-scrim" aria-hidden="true"></div>
+      <main class="sheet" id="sheet">
+        <header class="topbar" data-ref="topbar">
+          <button class="icon-btn topbar__menu" type="button" data-command="shell.toggleSidebar" data-tip="Show sidebar" aria-label="Show sidebar">
+            <i data-icon="panel-left"></i>
+          </button>
+          <span class="topbar__nav">
+            <button class="icon-btn" type="button" data-command="nav.back" data-ref="nav-back" data-tip="Back" aria-label="Back" disabled><i data-icon="arrow-left"></i></button>
+            <button class="icon-btn" type="button" data-command="nav.forward" data-ref="nav-forward" data-tip="Forward" aria-label="Forward" disabled><i data-icon="arrow-right"></i></button>
+          </span>
+          <nav class="crumbs" data-ref="crumbs" aria-label="Breadcrumb"></nav>
+          <div class="topbar__actions">
+            <span class="topbar__page-actions" data-ref="page-actions">
+              <span class="topbar__presence" data-ref="act-presence"></span>
+              <button class="btn btn--ghost topbar__mode" type="button" data-ref="act-mode" aria-haspopup="menu" aria-expanded="false" hidden></button>
+              <span class="topbar__edited" data-ref="act-edited"></span>
+              <button class="btn btn--ghost topbar__share" type="button" data-ref="act-share">Share</button>
+              <button class="icon-btn" type="button" data-ref="act-visibility" aria-label="Visibility"><i data-icon="users"></i></button>
+              <button class="icon-btn topbar__comments" type="button" data-ref="act-comments" aria-pressed="false" aria-label="Comments"><i data-icon="comment"></i><span class="topbar__count" data-ref="act-comments-count"></span></button>
+              <button class="icon-btn" type="button" data-ref="act-favorite" aria-pressed="false" aria-label="Add to favorites"><i data-icon="star"></i></button>
+              <button class="icon-btn" type="button" data-ref="act-more" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" data-tip="More actions"><i data-icon="more"></i></button>
+            </span>
+            <button class="icon-btn" type="button" data-ref="act-agent" aria-pressed="false" data-tip="Agent" aria-label="Agent"><i data-icon="agent-chat"></i></button>
+            <button class="icon-btn topbar__claude" type="button" data-command="dock.toggle" data-tip="Claude Code" aria-label="Claude Code"><i data-icon="agent"></i></button>
+            <button class="icon-btn topbar__dev topbar__devonly" type="button" data-command="dock.toggle" data-tip="Terminal" aria-label="Terminal"><i data-icon="terminal"></i></button>
+            <button class="icon-btn topbar__sync topbar__dev topbar__devonly" type="button" data-command="shell.sync" data-tip="Sync now" aria-label="Sync now"><i data-icon="refresh"></i></button>
+          </div>
+        </header>
+        <div class="tabbar" data-ref="tabbar" role="tablist" aria-label="Open pages"></div>
+        <div class="banner" data-ref="banner" role="status"></div>
+        <div class="scroller" data-ref="scroller">
+          <section class="view view--page" data-view="page" data-ref="view-page" aria-label="Page"><div class="doc-body" data-ref="doc-body" data-page="<!--slot:doc-page-->"><!--html:doc-body--></div></section>
+          <section class="view view--library" data-view="library" data-ref="view-library" aria-label="Library"></section>
+          <section class="view view--trash" data-view="trash" data-ref="view-trash" aria-label="Trash"></section>
+          <section class="view view--inbox" data-view="inbox" data-ref="view-inbox" aria-label="Inbox"></section>
+          <section class="view view--home" data-view="home" data-ref="view-home" aria-labelledby="home-title">
+            <div class="home">
+              <div class="home__main">
+              <header class="home__head">
+                <div class="home__heading">
+                  <p class="home__eyebrow" data-ref="home-eyebrow"><!--slot:ws-name--></p>
+                  <h1 class="home__title" id="home-title"><span data-daypart="morning">Good morning</span><span data-daypart="afternoon">Good afternoon</span><span data-daypart="evening">Good evening</span></h1>
+                  <p class="home__lead" data-when="new">Write notes, plan a project or keep a table of things. Begin with a blank page, pick a template, or bring in what you already have.</p>
+                </div>
+                <div class="home__actions">
+                  <button class="btn btn--ghost home__side-toggle" type="button" data-ref="home-side-toggle" aria-controls="home-side" aria-expanded="true"><i data-icon="gallery"></i><span>Templates</span></button>
+                  <button class="btn btn--primary home__new" type="button" data-command="page.new" data-ref="home-new"><i data-icon="plus"></i><span>New page</span></button>
+                </div>
+              </header>
+              <div class="home-drop" data-ref="home-material">
+                <span class="home-drop__icon"><i data-icon="upload"></i></span>
+                <div class="home-drop__text">
+                  <p class="home-drop__title">Start from your material</p>
+                  <p class="home-drop__sub">Drop notes, documents, spreadsheets or a whole export here. Each file becomes a page or a database you can keep editing.</p>
+                  <p class="home-drop__formats"><span>MD</span><span>CSV</span><span>HTML</span><span>PDF</span><span>DOCX</span><span>XLSX</span><span>ZIP</span><span>ENEX</span><span>OPML</span><span>JSON</span><span>TXT</span></p>
+                </div>
+                <div class="home-drop__actions">
+                  <button class="btn" type="button" data-ref="home-choose"><i data-icon="upload"></i><span>Choose files</span></button>
+                  <button class="btn btn--ghost" type="button" data-ref="home-paste"><i data-icon="text"></i><span>Paste text</span></button>
+                </div>
+              </div>
+              <section class="home-sec" data-when="back" aria-labelledby="home-recent-title">
+                <div class="home-sec__head">
+                  <h2 class="home-sec__title" id="home-recent-title">Recently visited</h2>
+                  <button class="btn btn--ghost home-sec__more" type="button" data-ref="home-see-all">See all</button>
+                </div>
+                <div class="home-grid home-grid--row" data-ref="home-recent">
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                </div>
+              </section>
+              <section class="home-sec" data-ref="home-tpl-sec" aria-labelledby="home-tpl-title">
+                <div class="home-sec__head">
+                  <h2 class="home-sec__title" id="home-tpl-title">Templates</h2>
+                  <div class="home-chips" data-ref="home-chips" role="group" aria-label="Template categories"></div>
+                  <label class="home-search"><i data-icon="search"></i><input type="search" data-ref="home-tpl-search" placeholder="Search templates" aria-label="Search templates" autocomplete="off" /></label>
+                </div>
+                <div class="home-grid" data-ref="home-tpl-grid">
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                </div>
+                <p class="home-empty" data-ref="home-tpl-empty" hidden>No template matches. Try another word or category.</p>
+                <div class="home-sec__foot"><button class="btn btn--ghost" type="button" data-ref="home-templates"><i data-icon="gallery"></i><span>Browse all templates</span></button></div>
+              </section>
+              <section class="home-sec" data-ref="home-demos-sec" aria-labelledby="home-demos-title">
+                <div class="home-sec__head home-sec__head--lead">
+                  <div class="home-sec__intro">
+                    <h2 class="home-sec__title" id="home-demos-title">Demos</h2>
+                    <p class="home-sec__lead">Sample workspaces that open in this window. Try anything: nothing you do there reaches your own pages.</p>
+                  </div>
+                </div>
+                <div class="home-grid home-grid--ex" data-ref="home-demos-grid">
+                  <button class="hcard hcard--ex" type="button" data-demo="editor"><span class="hcard__preview"><img class="hcard__img" src="/demo/assets/media/cover-observatory.webp" alt="" width="1600" height="480" loading="lazy" decoding="async" /></span><span class="hcard__body"><span class="hcard__name">Editor and databases</span><span class="hcard__desc">Markdown pages in the real editor and a database of 66 real exoplanets, as a table and a board.</span></span></button>
+                  <button class="hcard hcard--ex" type="button" data-demo="views"><span class="hcard__preview"><img class="hcard__img" src="/demos/views/assets/media/ap-11.webp" alt="" width="1600" height="480" loading="lazy" decoding="async" /></span><span class="hcard__body"><span class="hcard__name">Database views</span><span class="hcard__desc">Eight views, relations, rollups and formulas over US crewed spaceflight from Freedom 7 to Apollo 17.</span></span></button>
+                  <button class="hcard hcard--ex" type="button" data-demo="publish"><span class="hcard__preview"><img class="hcard__img" src="/demos/publish/assets/media/cover-telescope.webp" alt="" width="1600" height="480" loading="lazy" decoding="async" /></span><span class="hcard__body"><span class="hcard__name">Writing and publishing</span><span class="hcard__desc">A long page with comments, page history, publishing to the web and export.</span></span></button>
+                </div>
+              </section>
+              <section class="home-sec" data-ref="home-ex-sec" aria-labelledby="home-ex-title">
+                <div class="home-sec__head home-sec__head--lead">
+                  <div class="home-sec__intro">
+                    <h2 class="home-sec__title" id="home-ex-title">Example projects</h2>
+                    <p class="home-sec__lead">Whole workspaces already filled in: a home page, sub-pages and linked databases. Add one and look around.</p>
+                  </div>
+                  <button class="btn btn--ghost home-sec__more" type="button" data-ref="home-ex-all">See all</button>
+                </div>
+                <div class="home-grid home-grid--ex" data-ref="home-ex-grid">
+                  <div class="hcard hcard--ex is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard hcard--ex is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard hcard--ex is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                  <div class="hcard hcard--ex is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                </div>
+              </section>
+              <p class="home-offline" data-ref="home-offline" role="status" hidden>You are offline. Pages saved on this device stay open and sync when you are back online.</p>
+              </div>
+              <aside class="home-side" id="home-side" data-ref="home-side" aria-label="Templates">
+                <div class="home-side__inner">
+                  <div class="home-side__brand"><i data-icon="logo" class="home-side__mark"></i><span class="home-side__name" translate="no">GritSpace</span><span class="home-side__by" translate="no">by GRIT</span></div>
+                  <div class="home-side__head">
+                    <p class="home-side__eyebrow">Templates</p>
+                    <button class="icon-btn home-side__close" type="button" data-ref="home-side-close" aria-label="Close" data-tip="Close"><i data-icon="close"></i></button>
+                  </div>
+                  <section class="home-sec home-feature" data-ref="home-feat-sec" aria-labelledby="home-feat-title">
+                    <div class="home-sec__head home-sec__head--lead">
+                      <div class="home-sec__intro">
+                        <h2 class="home-feature__title" id="home-feat-title">Data &amp; charts</h2>
+                        <p class="home-sec__lead">Charts, dashboards, heatmaps, maps and timelines, each filled with sample data so you can see what your tables can become.</p>
+                      </div>
+                    </div>
+                    <div class="home-grid home-grid--big" data-ref="home-feat-grid">
+                      <div class="hcard hcard--big is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                      <div class="hcard hcard--big is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                      <div class="hcard hcard--big is-skeleton" aria-hidden="true"><span class="hcard__preview"></span><span class="hcard__body"><span class="hcard__name">&nbsp;</span><span class="hcard__desc">&nbsp;</span><span class="hcard__meta">&nbsp;</span></span></div>
+                    </div>
+                    <div class="home-sec__foot"><button class="btn btn--ghost" type="button" data-ref="home-feat-all"><i data-icon="chart"></i><span>See all</span></button></div>
+                  </section>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+        <button class="help-fab" type="button" data-ref="help-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Help" data-tip="Help" data-tip-side="left"><span aria-hidden="true">?</span></button>
+      </main>
+    </div>
+    <main id="auth" class="auth">
+      <div class="auth__card">
+        <div class="auth__brand"><i data-icon="logo" class="auth__mark"></i><span><!--slot:instance-name--></span></div>
+
+        <form class="auth__panel" data-panel="setup" novalidate>
+          <h1 class="auth__title">Create your account</h1>
+          <p class="auth__lead">Welcome! Create your account. You will be the admin and can invite others later.</p>
+          <label class="field"><span class="field__label">Name</span><input class="input" name="name" autocomplete="name" required /></label>
+          <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /><span class="field__hint">At least 8 characters.</span></label>
+          <p class="form-status" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Create account</button>
+        </form>
+
+        <form class="auth__panel" data-panel="login" data-step="password" novalidate>
+          <h1 class="auth__title">Sign in</h1>
+          <div class="auth__step" data-for="password">
+            <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="username" required /></label>
+            <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="current-password" required /></label>
+          </div>
+          <div class="auth__step" data-for="totp">
+            <p class="auth__lead">Enter the six-digit code from your authenticator app.</p>
+            <label class="field" data-ref="totp-field"><span class="field__label">Code</span><input class="input input--code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></label>
+            <label class="field" data-ref="recovery-field" hidden><span class="field__label">Recovery code</span><input class="input input--code" name="recovery" autocomplete="off" /></label>
+            <button class="link-btn" type="button" data-ref="toggle-recovery">Use a recovery code instead</button>
+          </div>
+          <p class="form-status" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+          <div class="auth__sso">
+            <p class="auth__divider"><span>or</span></p>
+            <a class="btn btn--block auth__sso-btn" data-sso-id="saml" href="/api/auth/sso/saml/start" data-ref="saml-btn">Continue with <!--slot:saml-name--></a>
+            <a class="btn btn--block auth__sso-btn" data-sso-id="google" href="/api/auth/sso/google/start">Continue with Google</a>
+            <a class="btn btn--block auth__sso-btn" data-sso-id="microsoft" href="/api/auth/sso/microsoft/start">Continue with Microsoft</a>
+            <a class="btn btn--block auth__sso-btn" data-sso-id="oidc" href="/api/auth/sso/oidc/start" data-ref="oidc-btn">Continue with single sign-on</a>
+          </div>
+          <p class="auth__alt auth__alt--signup">No account yet? <a href="/signup">Create one</a></p>
+          <p class="auth__alt auth__alt--owner"><button class="link-btn" type="button" data-ref="owner-password">Sign in with email and password instead</button></p>
+          <p class="auth__alt auth__alt--desktop">This is the GritSpace app on this computer. It has no password until you set one: in the app, open Settings, Profile, set a password, then sign in here with the email shown there.</p>
+        </form>
+
+        <form class="auth__panel" data-panel="signup" novalidate>
+          <h1 class="auth__title">Create your account</h1>
+          <label class="field"><span class="field__label">Name</span><input class="input" name="name" autocomplete="name" required /></label>
+          <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /><span class="field__hint">At least 8 characters.</span></label>
+          <p class="form-status" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Create account</button>
+          <p class="auth__alt">Already have an account? <a href="/login">Sign in</a></p>
+        </form>
+
+        <form class="auth__panel" data-panel="invite" data-mode="loading" novalidate>
+          <h1 class="auth__title" data-ref="invite-title">Invitation</h1>
+          <p class="auth__lead" data-ref="invite-lead">Checking the invitation.</p>
+          <div class="auth__step" data-for="signed-in">
+            <p class="auth__note" data-ref="invite-signed-in"></p>
+          </div>
+          <div class="auth__step" data-for="new">
+            <label class="field"><span class="field__label">Name</span><input class="input" name="name" autocomplete="name" /></label>
+            <label class="field" data-ref="invite-email-field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="email" /></label>
+            <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" /><span class="field__hint">At least 8 characters.</span></label>
+          </div>
+          <div class="auth__step" data-for="existing">
+            <p class="auth__note">You already have an account. Confirm it to join.</p>
+            <label class="field"><span class="field__label">Password</span><input class="input" name="existing-password" type="password" autocomplete="current-password" /></label>
+            <label class="field" data-ref="invite-code-field" hidden><span class="field__label">Code</span><input class="input input--code" name="existing-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></label>
+          </div>
+          <p class="form-status" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit" data-ref="invite-submit">Join workspace</button>
+        </form>
+
+        <form class="auth__panel" data-panel="consent" novalidate>
+          <h1 class="auth__title">Connect <!--slot:oauth-client--></h1>
+          <p class="auth__lead consent__expired">This connection request has expired or was already answered. Start again from the app that asked.</p>
+          <p class="auth__lead consent__ask"><b><!--slot:oauth-client--></b> at <span class="consent__host"><!--slot:oauth-host--></span> asks to work in GritSpace as you.</p>
+          <fieldset class="consent__group">
+            <legend class="field__label">Access</legend>
+            <div class="option-cards"><!--html:oauth-scope--></div>
+          </fieldset>
+          <fieldset class="consent__group">
+            <legend class="field__label">Workspaces</legend>
+            <div class="check-list consent__workspaces"><!--html:oauth-workspaces--></div>
+          </fieldset>
+          <p class="auth__note consent__ask">It can do what you can do in these workspaces, within each workspace's agent policy and rules. Disconnect it any time under Account settings, Connected apps.</p>
+          <p class="form-status" role="alert"></p>
+          <div class="consent__actions">
+            <button class="btn btn--ghost" type="button" data-ref="consent-deny">Deny</button>
+            <button class="btn btn--primary" type="submit">Allow</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <div id="overlay-root"></div>
+    <div id="toast-root" aria-live="polite" aria-relevant="additions"></div>
+  </body>
+</html>

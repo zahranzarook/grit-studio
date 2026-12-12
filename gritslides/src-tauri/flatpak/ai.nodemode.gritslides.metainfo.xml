@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.grittech.gritslides</id>
+  <name>GritSlides</name>
+  <summary>Presentations and decks</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="ai.nodemode">
+    <name>NodeAgentc, Inc.</name>
+  </developer>
+  <description>
+    <p>gritslides is a presentation editor: slides, layouts, masters and templates in its own .fdec decks, PowerPoint, Keynote and Google Slides exchange through .pptx, PDF export, a Presenter View, and agent automation that builds and edits decks in plain language.</p>
+  </description>
+  <launchable type="desktop-id">io.grittech.gritslides.desktop</launchable>
+  <url type="homepage">https://github.com/zahranzarook/grit-studio/tree/main/gritslides</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.50.0" date="2026-12-11"/>
+    <release version="0.49.0" date="2026-12-02"/>
+    <release version="0.47.0" date="2026-11-30"/>
+    <release version="0.46.3" date="2026-11-20"/>
+    <release version="0.46.2" date="2026-11-20"/>
+    <release version="0.46.1" date="2026-11-20"/>
+    <release version="0.46.0" date="2026-11-20"/>
+    <release version="0.45.0" date="2026-11-20"/>
+    <release version="0.44.0" date="2026-11-20"/>
+    <release version="0.43.0" date="2026-11-20"/>
+    <release version="0.42.0" date="2026-11-19"/>
+    <release version="0.41.0" date="2026-11-19"/>
+    <release version="0.40.0" date="2026-11-19"/>
+    <release version="0.39.0" date="2026-11-15"/>
+    <release version="0.38.2" date="2026-11-14"/>
+    <release version="0.38.1" date="2026-11-11"/>
+    <release version="0.38.0" date="2026-11-11"/>
+    <release version="0.37.0" date="2026-11-11"/>
+    <release version="0.36.0" date="2026-11-10"/>
+    <release version="0.35.1" date="2026-11-10"/>
+    <release version="0.35.0" date="2026-11-10"/>
+    <release version="0.34.0" date="2026-11-09"/>
+    <release version="0.33.0" date="2026-11-09"/>
+    <release version="0.32.0" date="2026-11-07"/>
+    <release version="0.31.4" date="2026-11-07"/>
+    <release version="0.31.3" date="2026-11-07"/>
+    <release version="0.31.2" date="2026-11-07"/>
+    <release version="0.31.1" date="2026-11-07"/>
+    <release version="0.31.0" date="2026-11-07"/>
+    <release version="0.30.8" date="2026-11-06"/>
+    <release version="0.30.7" date="2026-11-05"/>
+    <release version="0.30.6" date="2026-11-04"/>
+    <release version="0.30.5" date="2026-11-03"/>
+    <release version="0.30.4" date="2026-11-03"/>
+    <release version="0.30.3" date="2026-11-03"/>
+    <release version="0.30.2" date="2026-11-02"/>
+    <release version="0.30.1" date="2026-10-31"/>
+    <release version="0.30.0" date="2026-10-30"/>
+    <release version="0.29.9" date="2026-10-26"/>
+    <release version="0.29.8" date="2026-10-26"/>
+    <release version="0.29.7" date="2026-10-26"/>
+    <release version="0.29.6" date="2026-10-25"/>
+    <release version="0.29.5" date="2026-10-25"/>
+    <release version="0.29.4" date="2026-10-25"/>
+    <release version="0.29.3" date="2026-10-25"/>
+    <release version="0.29.2" date="2026-10-24"/>
+    <release version="0.29.1" date="2026-10-23"/>
+    <release version="0.29.0" date="2026-10-23"/>
+    <release version="0.28.0" date="2026-10-23"/>
+    <release version="0.27.5" date="2026-10-23"/>
+    <release version="0.27.4" date="2026-10-23"/>
+    <release version="0.27.3" date="2026-10-23"/>
+    <release version="0.27.2" date="2026-10-22"/>
+    <release version="0.27.1" date="2026-10-22"/>
+    <release version="0.27.0" date="2026-10-21"/>
+    <release version="0.26.1" date="2026-10-21"/>
+    <release version="0.26.0" date="2026-10-21"/>
+    <release version="0.25.3" date="2026-10-21"/>
+    <release version="0.25.2" date="2026-10-21"/>
+    <release version="0.25.1" date="2026-10-21"/>
+    <release version="0.25.0" date="2026-10-21"/>
+    <release version="0.24.0" date="2026-10-21"/>
+    <release version="0.23.0" date="2026-10-18"/>
+    <release version="0.22.0" date="2026-10-18"/>
+    <release version="0.21.1" date="2026-10-18"/>
+    <release version="0.21.0" date="2026-10-18"/>
+    <release version="0.20.3" date="2026-10-18"/>
+    <release version="0.20.2" date="2026-10-18"/>
+    <release version="0.20.1" date="2026-10-18"/>
+    <release version="0.20.0" date="2026-10-18"/>
+    <release version="0.19.0" date="2026-10-18"/>
+    <release version="0.18.1" date="2026-10-18"/>
+    <release version="0.18.0" date="2026-10-17"/>
+    <release version="0.17.0" date="2026-10-17"/>
+    <release version="0.16.0" date="2026-10-17"/>
+    <release version="0.15.0" date="2026-10-17"/>
+    <release version="0.14.0" date="2026-10-17"/>
+    <release version="0.13.0" date="2026-10-17"/>
+    <release version="0.12.2" date="2026-10-15"/>
+    <release version="0.12.1" date="2026-10-15"/>
+    <release version="0.12.0" date="2026-10-15"/>
+    <release version="0.11.8" date="2026-10-15"/>
+    <release version="0.11.7" date="2026-10-15"/>
+    <release version="0.11.6" date="2026-10-15"/>
+    <release version="0.11.5" date="2026-10-15"/>
+    <release version="0.11.4" date="2026-10-15"/>
+    <release version="0.11.3" date="2026-10-15"/>
+    <release version="0.11.2" date="2026-10-15"/>
+    <release version="0.11.1" date="2026-10-15"/>
+    <release version="0.11.0" date="2026-10-15"/>
+    <release version="0.10.6" date="2026-10-15"/>
+    <release version="0.10.5" date="2026-10-15"/>
+    <release version="0.10.4" date="2026-10-15"/>
+    <release version="0.10.3" date="2026-10-15"/>
+    <release version="0.10.2" date="2026-10-15"/>
+    <release version="0.10.1" date="2026-10-15"/>
+    <release version="0.10.0" date="2026-10-15"/>
+    <release version="0.9.2" date="2026-10-12"/>
+    <release version="0.9.1" date="2026-10-12"/>
+    <release version="0.8.10" date="2026-10-12"/>
+    <release version="0.8.9" date="2026-10-12"/>
+    <release version="0.8.8" date="2026-10-12"/>
+    <release version="0.8.7" date="2026-10-12"/>
+  </releases>
+</component>

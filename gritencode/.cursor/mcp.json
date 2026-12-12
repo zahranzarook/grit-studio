@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritencode": {
+      "command": "${workspaceFolder}/gritencode",
+      "args": ["mcp", "--profile", "core"]
+    }
+  }
+}

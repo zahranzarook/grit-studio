@@ -1,0 +1,5 @@
+{
+  "Keep GritSite's model files": "A GritSite modellfájljainak megtartása",
+  "Hosts do not need them, so site.gritsite.json and asset-access.json are left out unless you tick this.": "A tárhelyeknek nincs rájuk szükségük, ezért a site.gritsite.json és az asset-access.json kimarad, hacsak ezt be nem jelöli.",
+  "Left out: {0}": "Kihagyva: {0}"
+}

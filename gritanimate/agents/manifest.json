@@ -1,0 +1,123 @@
+{
+  "format": "form-agent-manifest",
+  "version": 1,
+  "app": "gritanimate",
+  "mcp": {
+    "tools": [
+      "get_context",
+      "list_movies",
+      "get_movie",
+      "get_movie_picture",
+      "list_characters",
+      "manage_movie",
+      "export_movie",
+      "import_file",
+      "add_character",
+      "list_voices",
+      "add_voice",
+      "list_subtitles",
+      "set_subtitles",
+      "comfy_status",
+      "comfy_workflows",
+      "comfy_job",
+      "comfy_generate",
+      "list_commands",
+      "run_command"
+    ],
+    "read_only": [
+      "get_context",
+      "list_movies",
+      "get_movie",
+      "get_movie_picture",
+      "list_characters",
+      "list_voices",
+      "list_subtitles",
+      "comfy_status",
+      "comfy_workflows",
+      "comfy_job",
+      "list_commands"
+    ],
+    "approval_gated": [
+      "manage_movie",
+      "export_movie",
+      "import_file",
+      "add_character",
+      "add_voice",
+      "set_subtitles",
+      "comfy_generate",
+      "run_command"
+    ],
+    "asks_first": [
+      "export_movie",
+      "import_file",
+      "add_character",
+      "add_voice",
+      "set_subtitles",
+      "comfy_generate"
+    ],
+    "commands": [
+      {
+        "id": "list_deleted",
+        "kind": "reads"
+      },
+      {
+        "id": "list_exports",
+        "kind": "reads"
+      },
+      {
+        "id": "list_stacks",
+        "kind": "reads"
+      },
+      {
+        "id": "export_capabilities",
+        "kind": "reads"
+      },
+      {
+        "id": "list_fonts",
+        "kind": "reads"
+      },
+      {
+        "id": "set_tags",
+        "kind": "changes"
+      },
+      {
+        "id": "set_stack",
+        "kind": "changes"
+      }
+    ],
+    "versions": [
+      "2026-07-28",
+      "2025-11-25"
+    ],
+    "transports": [
+      "stdio",
+      "http"
+    ]
+  },
+  "skills": [
+    {
+      "name": "gritanimate",
+      "sub_skills": [
+        "ai-voice",
+        "export",
+        "fmo-and-engine",
+        "ipad-build",
+        "mcp-tools",
+        "releasing",
+        "subtitles"
+      ]
+    }
+  ],
+  "dock": {
+    "present": true,
+    "contract": "2.3.1",
+    "tabs": [
+      "shell",
+      "claude",
+      "codex",
+      "cursor",
+      "antigravity",
+      "grok"
+    ]
+  }
+}

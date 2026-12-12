@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fs_venv
+python -c "import PyInstaller" 2>/dev/null || fs_die "PyInstaller missing, run ./grittexture install-desktop"
+fs_rust_env
+triple="$(fs_target_triple)" || fs_die "rustc not found; install Rust or set GRITTEXTURE_TARGET"
+[ -f "$GRITTEXTURE_ROOT/frontend/dist/index.html" ] || "$GRITTEXTURE_ROOT/setup/build_frontend"
+cd "$GRITTEXTURE_ROOT/backend"
+sep=":"
+[ "$(fs_os)" = windows ] && sep=";"
+ext="$(fs_exe)"
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean --onefile --name grittexture-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller --paths "$GRITTEXTURE_ROOT/backend" \
+  --add-data "$GRITTEXTURE_ROOT/frontend/dist${sep}frontend_dist" \
+  --add-data "$GRITTEXTURE_ROOT/mcp${sep}mcp" \
+  --add-data "$GRITTEXTURE_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
+  --hidden-import app.agent.router --hidden-import app.agent.cmd_terminal --hidden-import app.agent.claude_code \
+  --hidden-import app.agent.cmd_chat --hidden-import app.agent.cmd_prefs --hidden-import ptyprocess \
+  --collect-submodules uvicorn --collect-submodules app --collect-submodules mcp.server --collect-submodules mcp.shared --collect-submodules mcp_types --collect-submodules httpx --collect-all PyOpenColorIO \
+  $([ "$(fs_os)" = windows ] && [ "${GRITTEXTURE_ENGINE_WINDOWED:-1}" != 0 ] && echo --noconsole) \
+  "$GRITTEXTURE_ROOT/backend/grittexture_engine.py"
+"dist-engine/grittexture-engine${ext}" --selfcheck || fs_die "the frozen engine failed its selfcheck; nothing was copied to src-tauri/binaries"
+mkdir -p "$GRITTEXTURE_ROOT/src-tauri/binaries"
+out="$GRITTEXTURE_ROOT/src-tauri/binaries/grittexture-engine-${triple}${ext}"
+cp "dist-engine/grittexture-engine${ext}" "$out"
+fs_say "sidecar ready: $out"

@@ -724,7 +724,7 @@ export function installSettingsPopout(engine: ProjectEngine, bin: MediaBin, open
   reseter.append(clearAppearance);
 
   const about = group(view("about"), "set.about");
-  for (const [line, translated] of [[`gritcut v${__APP_VERSION__}`, false], ["Copyright 2026 NodeAgentc, Inc.", false], ["Based on formcut by NodeAgentc, Inc. Rebranded by GRIT Technologies FZE LLC, grittech.io", false], [t("set.about.licence"), true]] as const) {
+  for (const [line, translated] of [[`GritCut v${__APP_VERSION__}`, false], ["Copyright 2026 GRIT Technologies FZE LLC, grittech.io. Portions copyright 2026 NodeAgentc, Inc.", false], [t("set.about.licence"), true]] as const) {
     const note = document.createElement("p");
     note.className = "panel-note";
     note.textContent = line;

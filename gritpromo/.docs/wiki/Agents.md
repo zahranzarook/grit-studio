@@ -1,0 +1,38 @@
+# Agents
+
+GritPromo is built to be driven by agents as well as by hand.
+
+## Connect one
+
+```bash
+./gritpromo agents install      # the MCP server and the harness skill into Claude Code, Codex, Cursor, Antigravity and Grok
+./gritpromo agents uninstall    # the MCP server out of the same five again; the skill folders stay
+./gritpromo agents status       # clients found, whether each has the MCP server, the consent policy, skills in step
+./gritpromo claude              # Claude Code in the agent folder with this server and the skill
+```
+
+In this repository `.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` already run `./gritpromo mcp`, which starts the engine headless when nothing answers. Antigravity has no file in the repository: `agents install` adds gritpromo to its `~/.gemini/config/mcp_config.json`, keeping the servers already there, and leaves an older `~/.gemini/antigravity-cli/mcp_config.json` alone. The engine also answers MCP over HTTP at `http://127.0.0.1:8350/mcp`.
+
+Grok Build gets a `[mcp_servers.gritpromo]` table (`command`, `args = ["mcp"]`, `enabled = true`) in `~/.grok/config.toml` (`%USERPROFILE%\.grok\config.toml` on Windows, `$GROK_HOME/config.toml` when `GROK_HOME` is set). Every other table and comment in the file stays as it was; only that table and its sub-tables are replaced, the file is copied to `config.toml.bak-<time>` first and written in one step, and a file that is not valid TOML, or that names gritpromo in a form other than its own table, is left alone with a message. Grok reads the harness skill from `~/.agents/skills`, where Codex, Cursor and Antigravity read it too.
+
+`./gritpromo agents install --dry-run` lists what would be written without writing it; name clients to limit it (`claude`, `codex`, `cursor`, `antigravity`, `grok`, `claude-desktop`). `agents uninstall` takes the same names and `--dry-run`.
+
+## Consent
+
+Read-only tools never ask. A changing tool asks in the GritPromo window on each call, showing every argument; the person answers deny, once, or always for that tool until GritPromo restarts (for any agent, never by the name an agent gives itself). Replacing a template, the terminal tools and any path outside GritPromo's folders ask every time. Outside agents reach `/mcp` with the agent key GritPromo writes to `mcp-agent.key` in its data folder at each start; `./gritpromo mcp` sends it. `./gritpromo agents policy allowed|ask|blocked` sets the policy; ask is the default. With no window open and the policy at ask, an outside agent is told to open GritPromo to approve.
+
+## Skills
+
+| Skill | For |
+| --- | --- |
+| `gritpromo-harness` | Making promos through the MCP tools and the command line |
+| `gritpromo-skillset` | Changing GritPromo's own code |
+| `form-motiongraphic` | Choosing a motion approach and recipe |
+| `intro-ai-skillset` | Logo stings, intros, boot and exit animations |
+| `ui-ux-icons-skills` | Theme tokens and inline icons |
+
+They live in `.claude/skills`; `./gritpromo agents sync` regenerates the harness's tool and template references and mirrors every skill to `.agents/skills`. CI runs `agents sync --check` and fails when they drift from the engine.
+
+## Terminals
+
+The window's Terminal panel opens a shell, Claude Code, Codex, Cursor, Antigravity or Grok per tab, in the agent folder. Antigravity and Grok each start in a folder of their own in GritPromo's data folder, where the tab's `gritpromo_tab` server entry is written for as long as the tab is open (Antigravity's `.agents/mcp_config.json`, Grok's `.mcp.json`). An agent can open its own with `terminal_open`, which asks the person every time. `GRITPROMO_TERMINAL=0` turns terminals off.

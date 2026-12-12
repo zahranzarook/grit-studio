@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritconvert": {
+      "command": "${workspaceFolder}/gritconvert",
+      "args": ["mcp"]
+    }
+  }
+}

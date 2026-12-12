@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+gritaudio text eol=lf
+gritaudio_oc_install text eol=lf
+oc_install text eol=lf
+boot_backend text eol=lf
+boot_frontend text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,4 @@
+body.theme-light .fd-dialog, body.theme-light .fd-toast { box-shadow: var(--shadow-lg); }
+body.theme-light .fd-row-thumb, body.theme-light .fd-card-preview:not(.is-blank), body.theme-light .fd-asset { background: var(--bg-tertiary); }
+body.theme-light .fd-scrim { background: var(--bg-scrim); }
+body.theme-light .fd-present-btn, body.theme-light .fd-home-hero-actions .fd-btn-primary { box-shadow: none; }

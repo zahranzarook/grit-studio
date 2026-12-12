@@ -1,0 +1,217 @@
+name: ci
+
+on:
+  push:
+    branches: [main, 'compile_v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+# A pull request's newer push cancels its older run. Runs on main and compile_v* are never cancelled: formcompiler
+# releases a commit only when this workflow passed on that exact commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm run build
+
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: native/fvx-core
+      - name: Engine venv and the compositing engine (dev profile)
+        run: |
+          (cd backend && ./oc_install)
+          ./gritfx install-native --dev
+      - name: Compile and self-check
+        run: |
+          source backend/venv/bin/activate
+          cd backend
+          python -m compileall -q app gritfx_engine.py
+          python gritfx_engine.py --selfcheck
+      - name: Skill references are in step with the engine
+        run: ./gritfx agents sync --check
+      - name: Boot the engine, probe HTTP and MCP
+        env:
+          GRITFX_DATA_DIR: ${{ runner.temp }}/fxdata
+        run: |
+          source backend/venv/bin/activate
+          (cd backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 8250 &)
+          for i in $(seq 1 60); do curl -sf -H 'x-gritfx-local: 1' http://127.0.0.1:8250/api/health && break; sleep 1; done
+          KEY=$(curl -sf -X POST -H 'x-gritfx-local: 1' http://127.0.0.1:8250/api/window/key | python -c 'import json,sys; print(json.load(sys.stdin)["key"])')
+          curl -sf -X POST -H 'x-gritfx-local: 1' -H "x-gritfx-window-key: $KEY" -d '{"jsonrpc":"2.0","id":1,"method":"command.execute","params":{"command":"comp.new","params":{"name":"CI"}}}' http://127.0.0.1:8250/api/rpc
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","clientInfo":{"name":"ci"},"capabilities":{}}}' \
+            '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"execute","arguments":{"command":"comp.new","params":{"name":"CI"}}}}' \
+            '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"render_frame","arguments":{"max_size":320}}}' \
+            | GRITFX_URL=http://127.0.0.1:8250 python setup/mcp_stdio.py > mcp.out
+          python - <<'PY'
+          import json
+          lines = [json.loads(l) for l in open('mcp.out')]
+          tools = lines[1]['result']['tools']
+          assert len(tools) >= 20, len(tools)
+          assert lines[2]['result'].get('isError') and 'No gritfx window is open' in lines[2]['result']['content'][0]['text'], lines[2]
+          assert any(c['type'] == 'image' for c in lines[3]['result']['content']), lines[3]
+          print('mcp ok:', len(tools), 'tools')
+          PY
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: native/fvx-core
+      - name: ffmpeg for the movie render test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Engine venv and the compositing engine (dev profile)
+        run: |
+          (cd backend && ./oc_install)
+          ./gritfx install-native --dev
+      - name: Compositing engine unit tests
+        working-directory: native/fvx-core
+        run: cargo test --locked --no-default-features --lib
+      - name: Engine and compositing tests
+        working-directory: backend
+        run: |
+          venv/bin/pip install -r requirements-test.txt
+          venv/bin/python -m pytest tests -q
+      - name: Third-party notices cover what ships
+        working-directory: backend
+        run: venv/bin/python ../setup/notices.py --check
+
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: native/fvx-core
+      - name: Build the window
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Engine venv and the compositing engine (dev profile)
+        run: |
+          (cd backend && ./oc_install)
+          ./gritfx install-native --dev
+      - name: Playwright and Chromium
+        run: |
+          backend/venv/bin/pip install pytest==9.1.1 playwright==1.63.0
+          backend/venv/bin/python -m playwright install --with-deps chromium
+      - name: Window smoke (F7)
+        run: backend/venv/bin/python -m pytest frontend/tests/window -q -p no:cacheprovider
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          for f in gritfx gritfx_oc_install backend/oc_install backend/boot_backend frontend/oc_install frontend/boot_frontend setup/*; do
+            case "$f" in *.bat|*.py|*.sh) continue ;; esac
+            [ -f "$f" ] || continue
+            bash -n "$f"
+          done
+          bash -n setup/lib.sh
+      - name: No pictographs or em dashes
+        run: python3 setup/lint_text.py .
+      - name: Python syntax of the setup scripts
+        run: python3 -m py_compile setup/*.py
+      - name: Text preset library in step
+        run: python3 setup/text_presets.py --check
+
+  desktop-shell:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Webview packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: cargo check the Tauri shell
+        run: |
+          mkdir -p frontend/dist
+          printf '<!doctype html><title>gritfx</title>' > frontend/dist/index.html
+          touch "src-tauri/binaries/gritfx-engine-$(rustc -vV | awk '/^host:/ {print $2}')"
+          cd src-tauri && cargo check --locked

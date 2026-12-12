@@ -1,0 +1,75 @@
+{
+ "name": "t-outputs",
+ "size": [
+  1280,
+  720
+ ],
+ "length_s": 11.4,
+ "events": [
+  {
+   "t": 2.7,
+   "kind": "click",
+   "x": 209,
+   "y": 360,
+   "label": "Render film"
+  }
+ ],
+ "frames": [
+  {
+   "file": "00000.jpg",
+   "t": 0,
+   "dur": 1.4,
+   "x": 640,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00001.jpg",
+   "t": 1.4,
+   "dur": 1.4,
+   "x": 640,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00002.jpg",
+   "t": 2.8,
+   "dur": 1.4,
+   "x": 209,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00003.jpg",
+   "t": 4.2,
+   "dur": 1.4,
+   "x": 209,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00004.jpg",
+   "t": 5.6,
+   "dur": 1.2,
+   "x": 209,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00005.jpg",
+   "t": 6.8,
+   "dur": 1.6,
+   "x": 209,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00006.jpg",
+   "t": 8.4,
+   "dur": 3,
+   "x": 209,
+   "y": 360,
+   "kind": "arrow"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Builds the browser engine (native/crates/fsc-wasm) to frontend/public/engine/fsc_engine.wasm, which the window loads
+# when it runs with no engine service (a static web build, or ?engine=wasm).
+#
+# With the wasm32-unknown-unknown target installed (rustup target add wasm32-unknown-unknown) this is a plain cargo
+# build. Without it, the standard library is built from source for the target (cargo -Zbuild-std, allowed on a stable
+# toolchain through RUSTC_BOOTSTRAP), which needs the library sources at <sysroot>/lib/rustlib/src/rust/library: the
+# rust-src component, or a checkout of rust-lang/rust's library/ at the toolchain's commit (rustc -vV names it).
+set -e
+source "$(dirname "$0")/lib.sh"
+command -v cargo >/dev/null 2>&1 || fs_die "cargo not found; install Rust from https://rustup.rs"
+cd "$FSC_ROOT/native"
+target=wasm32-unknown-unknown
+sysroot="$(rustc --print sysroot)"
+out="$FSC_ROOT/native/target"
+# SIMD (every browser with WebAssembly threads has it, Safari from 16.4) speeds up glam's vector maths and the loops
+# LLVM vectorises; measured in the native log at 1.30.0. Fat LTO (whole-program optimisation, the browser builds only)
+# measured in the native log at 1.31.0.
+export RUSTFLAGS="-C target-feature=+simd128"
+export CARGO_PROFILE_RELEASE_LTO=fat
+if [ -d "$sysroot/lib/rustlib/$target/lib" ]; then
+  cargo build -p fsc-wasm --lib --release --target "$target"
+elif [ -d "$sysroot/lib/rustlib/src/rust/library/std" ]; then
+  fs_say "no prebuilt $target standard library; building it from source"
+  RUSTC_BOOTSTRAP=1 cargo build -p fsc-wasm --lib --release --target "$target" -Zbuild-std=std,panic_abort
+else
+  fs_die "the $target target is missing: run rustup target add $target (or rustup component add rust-src)"
+fi
+mkdir -p "$FSC_ROOT/frontend/public/engine"
+cp "$out/$target/release/fsc_wasm.wasm" "$FSC_ROOT/frontend/public/engine/fsc_engine.wasm"
+fs_say "browser engine $(du -h "$FSC_ROOT/frontend/public/engine/fsc_engine.wasm" | cut -f1) at frontend/public/engine/fsc_engine.wasm"
+if [ ! -d "$sysroot/lib/rustlib/src/rust/library/std" ]; then
+  fs_say "no rust-src (rustup component add rust-src): the threaded browser engine is skipped, the window uses the single-thread one"
+  exit 0
+fi
+RUSTC_BOOTSTRAP=1 RUSTFLAGS="-C target-feature=+atomics,+bulk-memory,+mutable-globals,+simd128 -C link-arg=--shared-memory -C link-arg=--import-memory -C link-arg=--initial-memory=67108864 -C link-arg=--max-memory=4294967296 -C link-arg=--export=__wasm_init_tls -C link-arg=--export=__tls_size -C link-arg=--export=__tls_align -C link-arg=--export=__stack_pointer" \
+  cargo build -p fsc-wasm --lib --release --target "$target" --features threads --target-dir "$out/wasm-threads" -Zbuild-std=std,panic_abort
+cp "$out/wasm-threads/$target/release/fsc_wasm.wasm" "$FSC_ROOT/frontend/public/engine/fsc_engine_mt.wasm"
+fs_say "threaded browser engine $(du -h "$FSC_ROOT/frontend/public/engine/fsc_engine_mt.wasm" | cut -f1) at frontend/public/engine/fsc_engine_mt.wasm"

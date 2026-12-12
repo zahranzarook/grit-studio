@@ -1,0 +1,18 @@
+{
+  "id": "gritbricks",
+  "name": "GritBricks",
+  "group": "other",
+  "status": "in-development",
+  "kind": "bricks",
+  "alt_of": "BrickLink Studio",
+  "summary": "Brick building on the open LDraw parts library: find parts, place and snap them in 3D, colour them and save LDraw files.",
+  "identifier": "io.grittech.gritbricks",
+  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritbricks",
+  "licence": "Apache-2.0",
+  "project_extensions": [".fblk"],
+  "minimum_os": {
+    "macos": "macOS 14",
+    "windows": "",
+    "linux": "glibc 2.35"
+  }
+}

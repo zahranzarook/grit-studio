@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fc_rust_env
+"$GRITCAD_ROOT/setup/build_frontend"
+"$GRITCAD_ROOT/setup/freeze_backend"
+cd "$GRITCAD_ROOT"
+[ -f src-tauri/icons/icon.icns ] || frontend/node_modules/.bin/tauri icon assets/gritcad_icon.png
+if [ "$(fc_os)" = linux ] && [ -d src-tauri/engine/_internal/mujoco ]; then
+  export LD_LIBRARY_PATH="$GRITCAD_ROOT/src-tauri/engine/_internal/mujoco${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+frontend/node_modules/.bin/tauri build "$@"
+fc_say "bundles are in src-tauri/target/release/bundle"

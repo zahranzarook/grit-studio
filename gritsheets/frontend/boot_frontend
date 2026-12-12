@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f public/engine/gritsheets.wasm ] || ../engine/build_wasm
+npm run dev

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritnetwork": {
+      "type": "stdio",
+      "command": "gritnetwork",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "format": {
+      "type": "stdio",
+      "command": "./format",
+      "args": ["mcp"]
+    }
+  }
+}

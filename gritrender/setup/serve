@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+headless=0
+for arg in "$@"; do
+  case "$arg" in
+    --headless) headless=1 ;;
+    *) fsh_die "unknown option $arg (serve takes --headless)" ;;
+  esac
+done
+port="${GRITRENDER_PORT:-${FSH_PORT:-8300}}"
+if [ "$headless" = 1 ]; then
+  unset GRITRENDER_STATIC FSH_STATIC GRITRENDER_DIST FSH_DIST FSH_HEADLESS
+  export GRITRENDER_HEADLESS=1
+else
+  unset GRITRENDER_HEADLESS FSH_HEADLESS
+  [ -f "$FSH_ROOT/frontend/dist/index.html" ] || "$FSH_ROOT/setup/build_frontend"
+  export FSH_DIST="$FSH_ROOT/frontend/dist"
+fi
+fsh_venv
+cd "$FSH_ROOT/backend"
+if [ "$headless" = 1 ]; then
+  fsh_say "serving http://127.0.0.1:$port without the window (headless)"
+else
+  fsh_say "serving http://127.0.0.1:$port"
+fi
+exec uvicorn app.main:app --host 127.0.0.1 --port "$port"

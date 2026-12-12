@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+ft_rust_env
+"$GRITCONVERT_ROOT/setup/build_frontend"
+"$GRITCONVERT_ROOT/setup/freeze_backend"
+cd "$GRITCONVERT_ROOT"
+if [ "$(ft_os)" = linux ]; then
+  engine_libs="$(find "$GRITCONVERT_ROOT/src-tauri/engine" -name '*.so*' -type f -printf '%h\n' 2>/dev/null | sort -u | paste -sd: -)"
+  [ -z "$engine_libs" ] || export LD_LIBRARY_PATH="$engine_libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+"$GRITCONVERT_ROOT/frontend/node_modules/.bin/tauri" build "$@"
+ft_say "bundles are in src-tauri/target/release/bundle"

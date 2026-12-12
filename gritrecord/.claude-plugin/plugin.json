@@ -1,0 +1,16 @@
+{
+  "name": "gritrecord",
+  "description": "Record any app, website or desktop with GritRecord, a local Loom alternative: the gritrecord MCP server (agent walkthroughs of any website, the library, rename, delete, hand-offs and the feature tools) and the skills that drive it and that change its code.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "homepage": "https://github.com/zahranzarook/grit-studio/tree/main/gritrecord",
+  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritrecord",
+  "license": "Apache-2.0",
+  "keywords": ["screen recording", "loom alternative", "walkthrough", "product tour", "podcast", "mcp"],
+  "skills": ["./.claude/skills/gritrecord-harness", "./.claude/skills/gritrecord-skillset"],
+  "mcpServers": {
+    "gritrecord": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/src/cli.js", "mcp"]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+fastapi==0.141.1   # the engine's HTTP framework; MIT
+uvicorn[standard]==0.53.0   # the server and its websocket support; BSD-3-Clause
+keyring==25.7.0   # secrets in the system's password store; MIT
+httpx==0.28.1   # the kernel download from the gritstudio-binaries releases; BSD-3-Clause
+ezdxf==1.4.5   # DXF read and write; MIT
+numpy==2.5.4   # geometry arrays; BSD-3-Clause
+scipy==1.18.1   # the graph optimizer (differential_evolution, dual_annealing); BSD-3-Clause
+scikit-fem==12.0.2   # finite element assembly for the simulation studies (P2 tetrahedra); BSD-3-Clause, pure Python, needs only numpy and scipy
+fonttools==4.68.0   # TrueType and OpenType outlines for text; MIT
+uharfbuzz==0.57.0   # OpenType shaping (kerning, Arabic joining, Thai marks); Apache-2.0, bundles HarfBuzz under the MIT licence
+manifold3d==3.5.4   # mesh booleans, sections and manifold checks; Apache-2.0, statically contains oneTBB, Clipper2 and quickhull
+fast-simplification==0.2.0   # quadric mesh reduction; MIT, its Linux wheel carries libgomp
+pyclipper==1.4.0   # polygon offsetting and clipping for machining toolpaths; MIT wrapper (wheel licenses/LICENSE) over Clipper 6.4.2 (Boost-1.0), no bundled shared libraries, cp310 to cp314 wheels on Linux, macOS and Windows
+pypdfium2==5.15.2   # PDF underlays: renders PDF pages and decodes JPEG images for plots; BSD-3-Clause OR Apache-2.0, bundles PDFium (BSD-3-Clause) with FreeType, libjpeg-turbo, OpenJPEG, libpng, libtiff, lcms2, zlib and ICU inside libpdfium, wheels for Linux, macOS and Windows
+blake3==1.0.11   # content hashes of the local vault; CC0-1.0 OR Apache-2.0, needs Python 3.11 or newer, no bundled libraries
+mujoco==3.17.0; platform_system != "Darwin" or platform_machine == "arm64"   # joint dynamics and contact; Apache-2.0, no macOS Intel wheel, native modules link only the C library
+ptyprocess==0.7.0; sys_platform != "win32"   # the agent dock's pseudo-terminals on macOS and Linux; ISC, pure Python
+pywinpty==3.0.5; sys_platform == "win32"   # the agent dock's pseudo-terminals on Windows (ConPTY); MIT

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+"$GRITENCODE_ROOT/setup/build_frontend"
+"$GRITENCODE_ROOT/setup/freeze_backend"
+triple="$(fe_target_triple)" || fe_die "rustc not found; run ./gritencode install-desktop"
+fe_venv
+python "$GRITENCODE_ROOT/setup/bundle_ffmpeg.py" --target "$triple"
+if [ "$(fe_os)" = macos ]; then
+  python "$GRITENCODE_ROOT/setup/sign_resources.py"
+fi
+cd "$GRITENCODE_ROOT"
+frontend/node_modules/.bin/tauri build "$@"
+fe_say "bundles are in src-tauri/target/release/bundle"

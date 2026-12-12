@@ -1,0 +1,17 @@
+# gritpromo
+
+GritPromo, Grit Studio's promo app: kits of media, style and sourced claims, templates, promo documents and previews, an engine on this computer and an MCP server over it.
+
+## Making a promo
+
+Use the `gritpromo` MCP server's tools guided by the `gritpromo-harness` skill in `.agents/skills/gritpromo-harness` (its `references/tools.md` lists every tool, `references/templates.md` every built-in template). Start with `status`. The MCP server is configured here in `.codex/config.toml` (Codex) and `.cursor/mcp.json` (Cursor); both run `./gritpromo mcp`, which starts the engine when it is not running. The engine also answers MCP over HTTP at http://127.0.0.1:8350/mcp. Antigravity reads `~/.gemini/config/mcp_config.json`. From any other folder, `./gritpromo agents install` sets Claude Code, Codex, Cursor and Antigravity up for the user account, including that file. Without MCP, `./gritpromo kit|template|build|render` is the same engine on the command line.
+
+## Intros, stings and the window's look
+
+Two of the owner's design skills ship here too: `.agents/skills/intro-ai-skillset` for logo stings, intros, boot and exit animations (the logo-sting, bumper and end-card templates, and GritPromo's own intro) with its render QA gates, and `.agents/skills/ui-ux-icons-skills` for theme tokens and inline currentColor SVG icons in the window (`frontend/src/ui/icons.ts`, `frontend/src/styles/tokens.css`). Use them alongside `gritpromo-skillset` when the work is visual.
+
+`.agents/skills/form-motiongraphic` is the owner's motion-director pack tailored for GritPromo and Grit Studio: its router sends a motion request to GritPromo first (kits, templates, `./gritpromo` commands, the MCP tools, with GritCut, GritFX and GritEncode as hosts) and to the two skills above, and its 27 recipe sub-skills each open with an "In GritPromo" section. It carries MIT material pulled from five repositories (lottiefiles/motion-design-skill, howseen-ai/claude-motion-design, Barty-Bart/motion-graphics, charlie947/motion-graphics-skills, haidrrrry/claude-remotion-skill), with the attribution in its `NOTICE`. Use `gritpromo-harness` to make, check and deliver a promo, and this pack to choose a motion approach or shape a brief.
+
+## Changing gritpromo's code
+
+Read `CLAUDE.md` and `.claude/skills/gritpromo-skillset/SKILL.md`, then `backend/HASHOUT_LOG.md` and `pipeline/HASHOUT_LOG.md`. After changing an MCP tool or a built-in template, run `./gritpromo agents sync`. Edits are hand-made and surgical, scripts read roots only through `fpconfig.py`, and commits carry one identity, `nodemode-ai <mackin@nodemode.ai>`, with no attribution trailers.

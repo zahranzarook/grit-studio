@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate uses the microphone only when you record narration or sound into a movie.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate saves the movies and images you export to your photo library when you choose to.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate uses speech recognition on this iPad only when you ask it to write subtitles from a sound. The sound stays on this iPad.";
+"NSLocalNetworkUsageDescription" = "GritAnimate uses your local network only to reach the speech server you name for AI Voice.";

@@ -1,0 +1,23 @@
+{
+  "purpose": "What gritstudio's package schemas need so grittailor can host extension packs. Data only; the change is made in gritstudio_dev's catalog/ first and copied into gritstudio by its owner.",
+  "files": ["catalog/schema/package.schema.json", "catalog/schema/extensions.schema.json"],
+  "change": {
+    "field": "product",
+    "add_to_enum": "grittailor"
+  },
+  "product": {
+    "id": "grittailor",
+    "name": "GritTailor",
+    "kind": "garment",
+    "identifier": "io.grittech.grittailor",
+    "project_extensions": [".ffbrc"],
+    "agents": {"mcp": true, "skills": true}
+  },
+  "proposed_package_kinds": [
+    {"kind": "preset", "for": "fabric presets (.ffab), style files (.ffstyle), poses (.ffpose) and motions (.ffmotion) packed as a folder of files", "permissions": ["document"]},
+    {"kind": "script-plugin", "for": "Python plugins in the PARAMS model (a .py file with PARAMS and run), listed by the Plugins menu", "permissions": ["document", "files-write"]},
+    {"kind": "action-set", "for": "named lists of engine commands", "permissions": ["document"]},
+    {"kind": "theme", "for": "interface themes", "permissions": []}
+  ],
+  "notes": "No new kind or permission value is requested: the four kinds above already exist in the schema enum. A script-plugin runs Python inside grittailor's service with the engine commands only; gritstudio should treat it like any other script-plugin and require a signature if it ever allows plugins that import modules outside the standard library. Native packages are not proposed."
+}

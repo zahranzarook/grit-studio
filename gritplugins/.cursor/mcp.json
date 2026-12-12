@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "formext": {
+      "command": "${workspaceFolder}/formext",
+      "args": ["mcp"]
+    },
+    "gritconnect": {
+      "command": "gritconnect",
+      "args": ["mcp"]
+    }
+  }
+}

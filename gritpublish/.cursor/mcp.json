@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gritpublish": {
+      "command": "node",
+      "args": ["${workspaceFolder}/setup/mcp_launch.mjs"]
+    },
+    "gritconnect": {
+      "command": "gritconnect",
+      "args": ["mcp"]
+    }
+  }
+}

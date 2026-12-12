@@ -1,0 +1,33 @@
+# GritConnect
+
+Rules for agents working in this repository. Read the in-tree HASHOUT logs (`core`, `frontend`, `src-tauri`) before editing; planning documents (DEV_PLAN, BUILD_NOTES, TEST_PLAN) ship in the planning sidecar zip, not in this tree. Releases are built by formcompiler (`nodemode-dev/formcompiler`) from a `compile_vX.Y.Z` branch; this repository's GitHub workflow only runs checks.
+
+## What GritConnect is, and is not
+
+- One MCP server for the whole Grit Studio, cheap on context: an app that is not installed costs one line in `family_apps`; no app's tools or skills are copied into GritConnect.
+- GritConnect suggests; Grit Studio installs. Never add a tool that installs, updates or removes an app.
+- Every list GritConnect carries is generated. `core/data/family.json` comes from the family spec that nodemode-dev/formadaptor builds, through `setup/family.py` (`python3 -I setup/family.py --family PATH`); `--check` writes nothing and exits 1, naming the file, while it drifts. When a spec changes the list, the generator also keeps that spec as `setup/family.spec.json` (CI checks against it with no network); a spec that leaves the list unchanged leaves the kept copy alone. The list carries no registry version, so a registry release that changes no public app is not drift; the kept copy records the version.
+- The engine owns all logic and works with no window: `gritconnect-core` holds the family list and the MCP server, `cli` and `src-tauri` are thin. The installed app answers `gritconnect mcp` on stdio without opening a window.
+- HTTP (`http.rs`) listens on 127.0.0.1 only and checks the access token, the Host and the Origin on every request; never bind another address, skip a check, log the token or the arguments, or add a server stream without the same checks.
+- GritConnect serves Grit Studio only (owner): no third-party or remote MCP servers.
+- Secrets live only in the system keychain (`secrets.rs`); settings.json holds their names. Never write a secret value to a file, the log, an error, a hook's input or a span. The log is always passed through `redact.rs`; results are unless the person turns hiding off.
+- `verify.rs` refuses to start a Grit Studio install whose files differ from Grit Studio's files record (0.46.0 and later) or, without one, from what GritConnect recorded for that version; never start it anyway on a failed check, and record files again only when the person asks (Record again, `verify --trust`). A before hook that fails or times out refuses the call. Spans and metrics carry names and outcomes only.
+
+## Building
+
+- Edits are surgical: one region per change, made by hand; no sed, scripts, patches or bundles.
+- The window paints its final layout in the first frame: the body stays hidden until `main.ts` has built every node, then the `booting` class is removed. Filtering toggles `hidden` on existing rows; nothing re-renders.
+- Every `z-index` comes from `frontend/src/styles/layers.css`; every colour, space and radius from `tokens.css`.
+- Vite stays on `localhost` (`server.host: false`), port 5620, preview 5621.
+- No emoji, and no em dash in Markdown.
+- Tests live in `tests/` folders and run in CI; write only tests this plan or its successor names. The plan is `FAMILY_TEST_PLAN.md` in the gritstudio_dev sidecar; `cargo test --locked -p gritconnect-core -p gritconnect-cli` runs them.
+
+## Trademarks, copyright and licences
+
+- Product names of other vendors appear only to say which agent clients GritConnect connects to (Claude Code, Codex, Cursor, Antigravity, Grok).
+- Every new dependency, binary, font or data file gets a row in `NOTICE.md` before it is used. GPL stays outside the distributed bundle, AGPL nowhere, LGPL dynamically linked and replaceable, MPL files unedited; CC BY credited, CC BY-SA only unmodified, CC NC and ND never.
+
+## Commits
+
+Commits are made under GRIT Technologies' own git identity. Keep the licence files, notices and every copyright line as they are, and add GRIT's own changes beside them.
+

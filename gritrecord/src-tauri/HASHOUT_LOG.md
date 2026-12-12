@@ -1,0 +1,79 @@
+# src-tauri HASHOUT log
+
+The desktop shell's packaging decisions and why, newest last. Read before changing `tauri.conf.json`.
+
+## v0.10.0 | the app is named GritRecord {#form-rec-name}
+
+- refers-to: tauri.conf.json `productName`, the splash window `title`, `longDescription`, `fileAssociations`; splash/index.html; Cargo.toml `description`
+- logged: v0.10.0 | 2026-12-01 13:30 EST
+
+The owner named the app and its bundle GritRecord. Tauri builds the macOS bundle, the AppImage's file name and the Windows installer's product name from `productName`, so it changes here and nowhere else in the config.
+
+Kept as they were, because they are identifiers and not names a person reads: `identifier` `io.grittech.gritrecord`, `mainBinaryName` `gritrecord-desktop`, the sidecar `gritrecord-node`, the `gritrecord` URL scheme, the `application/x-gritrecord` type and the lowercase artifact names `gritrecord-<version>-<os>-<arch>.zip`.
+
+Removed lines, quoted:
+
+- `"productName": "GritRecord",`
+- `"title": "GritRecord",` (the splash window)
+- `"longDescription": "GritRecord records each source ...`
+- `"name": "GritRecord Recording",` and `"description": "A GritRecord recording package",`
+- `"description": "A video GritRecord can import",`
+- splash/index.html: `<title>GritRecord</title>`, `alt="GritRecord"`, `Starting GritRecord` (text and aria-label); the splash is a fixed 360 by 200 window with the same one-line paragraph, so the longer word changes no layout.
+- Cargo.toml: `description = "GritRecord desktop app: ...`
+
+The Rust shell followed in the next commit; the rule for each string is in the entry below.
+
+## v0.10.0 | the shell's strings follow the name by three rules {#form-rec-shell}
+
+- refers-to: src/main.rs, src/packaged.rs, src/desktop.rs, src/system.rs, src/phone.rs, Info.plist; ../setup/linux_desktop_run.mjs; ../src/agents/clients.ts, index.ts
+- logged: v0.10.0 | 2026-12-01 14:50 EST
+
+(a) Where the installer puts the app follows the bundle name: `lib/GritRecord/app` in `app_folder` (Tauri's Linux folder is `usr/lib/<productName>`, seen in the built AppImage), `/Applications/GritRecord.app`, `/opt/GritRecord`, `%LOCALAPPDATA%\Programs\GritRecord` and `\GritRecord` and `Program Files\GritRecord` in `desktopCandidates` (macOS and Windows paths are case-insensitive, so an install made under the old spelling still resolves).
+
+(b) A person's existing state does not move. The app's data folder is `~/gritrecord` and Tauri's app data directory is named from the identifier `io.grittech.gritrecord`, both unchanged. `command_folder` keeps `%LOCALAPPDATA%\GritRecord\bin` for the `gritrecord.cmd` launcher: a person who put that folder on PATH under 0.9.0 would otherwise be told it is not on PATH, because the PATH comparison is case-sensitive. The macOS shortcuts `GritRecord Focus On` and `GritRecord Focus Off` are names a person typed into Shortcuts, matched exactly against `shortcuts list`, and `tests/desktop-native-plans.test.ts` pins them; the guidance sentence that tells a person to make them still names them so. `Add-Type -Namespace GritRecord` and the Objective-C class `GritRecordPhoneRecordingDelegate` are identifiers, not text.
+
+(c) Text a person reads says GritRecord: both window titles, the dialog titles and messages, the tray labels, tooltip and menu items, the notification inhibitor's application name, the guidance sentences, the camera, microphone and local network prompts in `Info.plist`, the `gritrecord` launcher script's header line, and the agents kit's usage text. `linux_desktop_run.mjs` looks for `^GritRecord$` and the tray labels `Open GritRecord` and `Quit GritRecord` in the same commit.
+
+Removed lines, quoted: `.title("GritRecord")` (main.rs twice, desktop.rs once), `"Open GritRecord"`, `"Quit GritRecord"`, `"GritRecord: recording"`, `"GritRecord: paused"`, `.tooltip("GritRecord")`, `candidates.push(prefix.join("lib/GritRecord/app"));`, `/Applications/GritRecord.app/Contents/MacOS/gritrecord-desktop`, `'/opt/GritRecord/gritrecord-desktop'`, `path.join(local, 'Programs', 'GritRecord', 'gritrecord-desktop.exe')`.
+
+## v0.10.0 | the macOS menu from the window's list {#menu-from-window}
+
+- refers-to: src/menu.rs `build` `menu_set` `menu_state` `handle` `assemble`, src/main.rs (`.manage(menu::Rows::default())`, the two commands), build.rs `APP_COMMANDS`, capabilities/main.json; ../web/src/native-menu.ts, ../web/src/menus.ts `MENUS`
+- logged: v0.10.0 | 2026-12-01 13:50 EST (rec-menus)
+- removed: the hand-kept File, View and Help submenus (`.item(&route(app, "#/record", "New Recording", Some("CmdOrCtrl+N"))?)`, `.item(&MenuItemBuilder::with_id("app:browser", "Install the Recorder Browser...").build(app)?)`, `MenuItemBuilder::with_id("app:reload", "Reload")`), the `route:` ids and `handle`'s `window.location.hash = ...` eval.
+
+The window's in-window bar and the system menu were two lists that had drifted (the window had Open, Open Recent, Export as GritRecord Package, the theme and the agents rows; the system menu had none of them). The system menu is now built from the window's list: `native-menu.ts` sends it with `menu_set` (a sync command, so it runs on the main thread, where AppKit wants menus built), and the shell makes the window's first menu the application menu (its rows, then Services, Hide, Hide Others, Show All, Quit), puts the standard Edit after File and Window (now with Enter Full Screen and Close Window, which were in the old View and File) before Help, and ends Help with the disabled version row. Item ids are `cmd:<id>`; a chosen item goes back to the window as `window.dispatchEvent(new CustomEvent('gritrecord:menu', { detail: "<id>" }))`, except `help.browser`, which the shell runs itself (`install_browser`) as before. `menu_state` sets enabled and tick states the window sends after they change. An accelerator Tauri cannot read is left off its item instead of failing the menu.
+
+`menu_set` does nothing on Linux and Windows, and `setup` still sets a menu only on macOS: they keep the in-window bar and get no native bar. Until the window sends its list, and when the person keeps the menus in the window, the bar is `build`'s application, Edit and Window menus.
+
+## v0.11.0 · the traffic lights sit in the page's title row {#traffic-lights}
+
+- refers-to: src/traffic_lights.rs (new), src/main.rs `open_main` (`title_bar_style`, `hidden_title`, `on_page_load`) and `main` (`on_window_event`), capabilities/main.json; ../web/src/prepaint.ts, ../web/styles/menu.css
+- logged: v0.11.0 · 2026-12-01 20:00 EST (dock-menus)
+
+Standard line 5: on macOS the top-left content starts right of the traffic lights (78 px), set before the first paint and removed in full screen. In 0.10.0 the main window had the system's title bar ("GritRecord" beside the lights) above the page's own 40 px title row. The window is now `TitleBarStyle::Overlay` with `hidden_title(true)` on macOS only, as GritPhoto does. The page's row is the title bar.
+
+`traffic_lights.rs` ports GritPhoto's `traffic_lights.rs` with the row at 40 px (web/app.css `--titlebar-h`) in place of GritPhoto's 38. Tao's `traffic_light_position` is not used, for GritPhoto's reason: it sizes the container to the button height plus y and moves the buttons sideways only. Here the container is the whole row, and each button's origin is set on both axes, 14 px from the left. This runs after the window is built, on page load, and on resize, focus, theme and scale changes, and again 120 ms later, because AppKit lays the title bar out again at those moments. `follow` also tells the page whether the window is in full screen (`html.is-fullscreen`), which drops the page's 78 px inset. The page sets `html.has-overlay-titlebar` itself in prepaint before the first paint, so the inset is never applied late. Removed from main.rs: `let window = WebviewWindowBuilder::new(handle, "main", WebviewUrl::External(url))`, which became the `builder` with the macOS title bar options.
+
+`standardWindowButton` needs objc2-app-kit's `NSButton` and `NSControl` features. Cargo.toml (the lead's file) lists only `NSWindow`, `NSView`, `NSResponder`, `objc2-core-foundation` and `NSColor`. tao enables both features on the same crate, and Cargo unifies features, so the shell builds today. Adding the two names to Cargo.toml is asked of the lead in rec011-requests.md. `capabilities/main.json` adds `core:window:allow-start-dragging` and `core:window:allow-internal-toggle-maximize` for Tauri's drag-region script, because the page's title row now moves the window.
+
+## v0.13.0 · the Windows installer stops the engine first {#nsis-engine-stop}
+
+- refers-to: windows/hooks.nsh (new), tauri.conf.json `bundle.windows.nsis.installerHooks`
+- logged: v0.13.0 · 2026-12-11 (Grit Studio)
+
+The desktop app runs the server in its own process, the bundled Node runtime `gritrecord-node.exe` (the `externalBin` sidecar), which keeps running while the window closes and can hold files under the install folder. An update or uninstall then stopped with a file-in-use error. Tauri's NSIS installer only checks the main program, so `hooks.nsh` (after gritpdf's) runs `"$SYSDIR\taskkill.exe" /F /T /IM gritrecord-node.exe` in NSIS_HOOK_PREINSTALL and NSIS_HOOK_PREUNINSTALL (`/T` takes the server's own children, such as FFmpeg and the recorder's browser, with it), drops the result with `Pop $0` (no engine running is not an error) and waits 800 ms for Windows to release the files. `installerHooks` is merged into the existing `nsis` object beside `installMode`.
+
+## v0.14.0 · the Linux AppImage uses the system's Wayland libraries {#system-wayland}
+
+- refers-to: src/system_wayland.rs (new), src/main.rs `main`
+- logged: v0.14.0 · 2026-12-11 (Grit Studio follow-up)
+
+The Linux release zip holds `GritRecord.AppImage`, which carries libwayland-client, -cursor, -egl and -server from the build machine. A newer system's Mesa EGL driver needs its own newer libwayland-client, and with the bundled copy found first WebKitGTK stops at start with "Could not create default EGL display: EGL_BAD_PARAMETER". `system_wayland.rs` is GritPhoto 2.10.1's file, the one every other Grit app with an AppImage carries, with the opt-out named `GRITRECORD_BUNDLED_WAYLAND` and its message starting `gritrecord:`. On Linux, `main` calls `use_system_wayland` right after `packaged::command_line`, so a command-line run that opens no window is left alone. When `APPDIR` is set and the AppImage carries those libraries, the program starts itself again once with the system's copies in `LD_PRELOAD`. The `gritrecord-node` server is started by the window, so it inherits the same `LD_PRELOAD`. `GRITRECORD_BUNDLED_WAYLAND=1` keeps the AppImage's copies. Without `APPDIR`, as in a development run, nothing changes. The 0.13.0 sprint left this out because it read GritRecord as having no AppImage. Not run on a Wayland desktop here.
+
+## v0.14.0 · the AppImage adds itself to the applications menu {#desktop-entry}
+
+- refers-to: src/desktop_entry.rs (new), src/main.rs `DESKTOP_ENTRY`, `desktop_entry_status`, `desktop_entry_set`, the builder and `setup`; build.rs `APP_COMMANDS`; capabilities/main.json
+- logged: v0.14.0 · 2026-12-11 (Grit Studio follow-up)
+
+`desktop_entry.rs` is the family's file, unchanged apart from rustfmt for this repository's line width. On Linux, when the app runs from an AppImage (`APPIMAGE` set), `setup` calls `desktop_entry::sync` before `deep_links`. It writes `~/.local/share/applications/io.grittech.gritrecord.desktop`, with the AppImage path in `Exec` and `TryExec`, the hicolor icons copied from the AppImage, `Categories=AudioVideo;Video;Recorder;` (from `bundle.category` Video) and `StartupWMClass` set to the program's name. A moved AppImage gets its entry rewritten at the next start. The file `desktop-entry-off` in the config folder turns it off; `desktop_entry_set` writes or removes that file and the entry. This entry is a separate file from the deep-link plugin's `gritrecord-desktop-handler.desktop`, which is `NoDisplay=true` and only routes `gritrecord://` links, so the two do not clash. The deb installs its own entry, and with no `APPIMAGE` set nothing here runs. On macOS and Windows the two commands answer "none". Not run on a Linux desktop here.

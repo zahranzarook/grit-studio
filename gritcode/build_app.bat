@@ -1,0 +1,34 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set "ROOT=%cd%"
+where node >nul 2>nul || ( echo [gritcode] Node 20.19 or newer is required & exit /b 1 )
+where cargo >nul 2>nul || ( echo [gritcode] Rust is missing, install it from https://rustup.rs & exit /b 1 )
+if not exist backend\venv\Scripts\activate.bat (
+  pushd backend
+  call oc_install.bat
+  if errorlevel 1 ( popd & echo [gritcode] error: the engine install failed, see the output above & exit /b 1 )
+  popd
+)
+if not exist frontend\node_modules\.bin\tauri.cmd (
+  pushd frontend
+  call npm ci
+  if errorlevel 1 ( popd & echo [gritcode] error: the window packages could not be installed with npm ci, see the output above & exit /b 1 )
+  popd
+)
+if not exist frontend\node_modules\.bin\tauri.cmd ( echo [gritcode] error: frontend\node_modules\.bin\tauri.cmd is missing after the install & exit /b 1 )
+call backend\venv\Scripts\activate.bat
+pip install -q -r backend\requirements_build.txt || exit /b 1
+set "DIST=%ROOT%\frontend\dist"
+if defined GRITCODE_FRONTEND_DIST set "DIST=%GRITCODE_FRONTEND_DIST%"
+set "GRITCODE_FRONTEND_DIST=%DIST%"
+pushd frontend
+call npx vite build --outDir "%DIST%" --emptyOutDir || exit /b 1
+popd
+call setup\freeze_backend.bat || exit /b 1
+set "ENGINE=%ROOT%\src-tauri\engine"
+if defined GRITCODE_ENGINE_OUT set "ENGINE=%GRITCODE_ENGINE_OUT%"
+set "ENGINE_JSON=%ENGINE:\=/%"
+set "DIST_JSON=%DIST:\=/%"
+call frontend\node_modules\.bin\tauri.cmd build --config "{\"build\":{\"frontendDist\":\"%DIST_JSON%\"},\"bundle\":{\"resources\":{\"%ENGINE_JSON%\":\"engine\"}}}" || exit /b 1
+echo [gritcode] done. Bundles are under src-tauri\target\release\bundle

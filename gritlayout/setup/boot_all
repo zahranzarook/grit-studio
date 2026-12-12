@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITLAYOUT_ROOT"
+fd_core >/dev/null || fd_die "the layout core is not built: run ./gritlayout install-core"
+GRITLAYOUT_WINDOW_URL="${GRITLAYOUT_WINDOW_URL:-http://localhost:5196}"
+export GRITLAYOUT_WINDOW_URL
+window="${GRITLAYOUT_WINDOW_URL} (no terminal: open the GritLayout app instead)"
+code="${GRITLAYOUT_WINDOW_CLAIM_CODE:-}"
+unset GRITLAYOUT_WINDOW_CLAIM_CODE
+if [ -t 1 ] && [ -t 2 ]; then
+  code="${code:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')}"
+  window="${GRITLAYOUT_WINDOW_URL}/#claim=${code}"
+else
+  code=""
+fi
+pids=()
+( cd backend && GRITLAYOUT_WINDOW_CLAIM_CODE="$code" exec ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fd_say "window ${window} · engine http://127.0.0.1:${GRITLAYOUT_PORT:-8196}"
+wait

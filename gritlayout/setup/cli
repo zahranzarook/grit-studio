@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+export GRITLAYOUT_CWD="${GRITLAYOUT_CWD:-$PWD}"
+fd_venv
+cd "$GRITLAYOUT_ROOT/backend"
+exec python -m app.cli "$@"

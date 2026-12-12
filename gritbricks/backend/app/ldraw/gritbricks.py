@@ -1,0 +1,341 @@
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+
+from .colours import format_colour_code, parse_colour_code
+from .errors import LineError
+from .lines import Record, Vec3, split_fields, tokens
+from .numbers import format_fixed, parse_int, parse_number
+
+GRITBRICKS = "!GRITBRICKS"
+LAYOUT_VERSION = 1
+VIEWS_LAYOUT = 2
+
+PERSPECTIVE = "PERSPECTIVE"
+ORTHOGRAPHIC = "ORTHOGRAPHIC"
+PROJECTIONS = (PERSPECTIVE, ORTHOGRAPHIC)
+GRIDS = ("STUD", "PLATE", "FINE")
+UNKNOWN_RELEASE = "unknown"
+
+_RELEASE = re.compile(r"\d{4}-\d{2}")
+_HEX = re.compile(r"#[0-9A-Fa-f]{6}")
+_BREAKS = re.compile(r"[\r\n]+")
+
+
+def clean_name(name: str) -> str:
+    return _BREAKS.sub(" ", name).strip()
+
+
+def _line(word: str, *parts: str) -> str:
+    return " ".join(p for p in ("0", GRITBRICKS, word, *parts) if p)
+
+
+def _vec(values: Vec3) -> list[str]:
+    return [format_fixed(v) for v in values]
+
+
+@dataclass(frozen=True)
+class StepName(Record):
+    name: str = ""
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("STEPNAME", clean_name(self.name))
+
+
+@dataclass(frozen=True)
+class FblkMark(Record):
+    version: int = LAYOUT_VERSION
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("FBLK", str(self.version))
+
+
+@dataclass(frozen=True)
+class LibraryRelease(Record):
+    release: str = UNKNOWN_RELEASE
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("LIBRARY", self.release)
+
+
+@dataclass(frozen=True)
+class Camera(Record):
+    projection: str = PERSPECTIVE
+    fov: float = 30.0
+    position: Vec3 = (0.0, 0.0, 0.0)
+    focus: Vec3 = (0.0, 0.0, 0.0)
+    up: Vec3 = (0.0, -1.0, 0.0)
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("CAMERA", self.projection, format_fixed(self.fov), *_vec(self.position), *_vec(self.focus), *_vec(self.up))
+
+
+@dataclass(frozen=True)
+class StepCamera(Record):
+    projection: str = PERSPECTIVE
+    fov: float = 30.0
+    position: Vec3 = (0.0, 0.0, 0.0)
+    focus: Vec3 = (0.0, 0.0, 0.0)
+    up: Vec3 = (0.0, -1.0, 0.0)
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("STEPCAMERA", self.projection, format_fixed(self.fov), *_vec(self.position), *_vec(self.focus), *_vec(self.up))
+
+
+@dataclass(frozen=True)
+class SavedView(Record):
+    projection: str = PERSPECTIVE
+    fov: float = 30.0
+    position: Vec3 = (0.0, 0.0, 0.0)
+    focus: Vec3 = (0.0, 0.0, 0.0)
+    up: Vec3 = (0.0, -1.0, 0.0)
+    name: str = ""
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("VIEW", self.projection, format_fixed(self.fov), *_vec(self.position), *_vec(self.focus), *_vec(self.up), clean_name(self.name))
+
+
+@dataclass(frozen=True)
+class Snap(Record):
+    on: bool = True
+    grid: str = "STUD"
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("SNAP", "ON" if self.on else "OFF", self.grid)
+
+
+@dataclass(frozen=True)
+class CurrentColour(Record):
+    code: int = 16
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("COLOUR", format_colour_code(self.code))
+
+
+@dataclass(frozen=True)
+class Show(Record):
+    step: int = 1
+    submodel: str = ""
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("SHOW", str(self.step), clean_name(self.submodel))
+
+
+@dataclass(frozen=True)
+class NextPlacement(Record):
+    hidden: bool = False
+    open: bool = False
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("NEXT", "HIDDEN" if self.hidden else "", "OPEN" if self.open else "")
+
+
+@dataclass(frozen=True)
+class PlanLine(Record):
+    text: str = "{}"
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("PLAN", clean_name(self.text))
+
+
+@dataclass(frozen=True)
+class BinPart(Record):
+    part: str = ""
+    colour: int = 16
+    count: int = 1
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("BIN", format_colour_code(self.colour), str(self.count), self.part)
+
+
+LIGHT_KINDS = ("POINT", "SPOT", "SUN")
+
+
+@dataclass(frozen=True)
+class Light(Record):
+    kind: str = "POINT"
+    intensity: float = 1.0
+    colour: str = "#FFFFFF"
+    position: Vec3 = (0.0, -400.0, 0.0)
+    target: Vec3 = (0.0, 0.0, 0.0)
+    angle: float = 45.0
+    name: str = ""
+
+    line_type = 0
+
+    def to_text(self) -> str:
+        return _line("LIGHT", self.kind, format_fixed(self.intensity), self.colour, *_vec(self.position), *_vec(self.target), format_fixed(self.angle), clean_name(self.name))
+
+
+STATE_TYPES = (FblkMark, LibraryRelease, Camera, SavedView, Snap, CurrentColour, Show, PlanLine, BinPart, Light)
+OWN_TYPES = (StepName, StepCamera, NextPlacement, *STATE_TYPES)
+
+
+def _fail(line_no: int | None, expected: str, found: str) -> LineError:
+    return LineError(line_no, expected, found)
+
+
+def parse_gritbricks_line(rest: str, line_no: int | None = None, source: str | None = None) -> Record | None:
+    head, after = split_fields(rest, 1)
+    word = head[0] if head else ""
+    words = tokens(after)
+    common = {"line_no": line_no, "source": source}
+    if word == "STEPNAME":
+        return StepName(name=after, **common)
+    if word == "FBLK":
+        if len(words) != 1:
+            raise _fail(line_no, "one layout version after FBLK", after)
+        return FblkMark(version=parse_int(words[0], line_no), **common)
+    if word == "LIBRARY":
+        if len(words) != 1 or not (_RELEASE.fullmatch(words[0]) or words[0] == UNKNOWN_RELEASE):
+            raise _fail(line_no, "a release YYYY-RR or unknown after LIBRARY", after)
+        return LibraryRelease(release=words[0], **common)
+    if word == "CAMERA":
+        if len(words) != 11 or words[0] not in PROJECTIONS:
+            raise _fail(line_no, "PERSPECTIVE or ORTHOGRAPHIC, a field of view and nine numbers after CAMERA", after)
+        n = [parse_number(t, line_no) for t in words[1:]]
+        return Camera(projection=words[0], fov=n[0], position=(n[1], n[2], n[3]), focus=(n[4], n[5], n[6]), up=(n[7], n[8], n[9]), **common)
+    if word == "STEPCAMERA":
+        if len(words) != 11 or words[0] not in PROJECTIONS:
+            raise _fail(line_no, "PERSPECTIVE or ORTHOGRAPHIC, a field of view and nine numbers after STEPCAMERA", after)
+        n = [parse_number(t, line_no) for t in words[1:]]
+        return StepCamera(projection=words[0], fov=n[0], position=(n[1], n[2], n[3]), focus=(n[4], n[5], n[6]), up=(n[7], n[8], n[9]), **common)
+    if word == "VIEW":
+        found, name = split_fields(after, 11)
+        if len(found) != 11 or found[0] not in PROJECTIONS or not name:
+            raise _fail(line_no, "PERSPECTIVE or ORTHOGRAPHIC, a field of view, nine numbers and a name after VIEW", after)
+        n = [parse_number(t, line_no) for t in found[1:]]
+        return SavedView(projection=found[0], fov=n[0], position=(n[1], n[2], n[3]), focus=(n[4], n[5], n[6]), up=(n[7], n[8], n[9]), name=" ".join(name.split()), **common)
+    if word == "SNAP":
+        if len(words) != 2 or words[0] not in ("ON", "OFF") or words[1] not in GRIDS:
+            raise _fail(line_no, "ON or OFF, then STUD, PLATE or FINE after SNAP", after)
+        return Snap(on=words[0] == "ON", grid=words[1], **common)
+    if word == "COLOUR":
+        if len(words) != 1:
+            raise _fail(line_no, "one colour code after COLOUR", after)
+        return CurrentColour(code=parse_colour_code(words[0], line_no), **common)
+    if word == "SHOW":
+        found, submodel = split_fields(after, 1)
+        if not found or not submodel:
+            raise _fail(line_no, "a step number and a submodel name after SHOW", after)
+        step = parse_int(found[0], line_no)
+        if step < 1:
+            raise _fail(line_no, "a step number from 1 after SHOW", found[0])
+        return Show(step=step, submodel=submodel, **common)
+    if word == "PLAN":
+        if not after.strip():
+            raise _fail(line_no, "the plan as one JSON object after PLAN", after)
+        return PlanLine(text=after.strip(), **common)
+    if word == "BIN":
+        found, part = split_fields(after, 2)
+        if len(found) != 2 or not part:
+            raise _fail(line_no, "a colour code, a count and a part file after BIN", after)
+        count = parse_int(found[1], line_no)
+        if count < 1:
+            raise _fail(line_no, "a count from 1 after BIN", found[1])
+        return BinPart(colour=parse_colour_code(found[0], line_no), count=count, part=part.strip(), **common)
+    if word == "LIGHT":
+        found, name = split_fields(after, 10)
+        if len(found) != 10 or found[0] not in LIGHT_KINDS or not _HEX.fullmatch(found[2]) or not name:
+            raise _fail(line_no, "POINT, SPOT or SUN, an intensity, a colour #RRGGBB, six numbers, an angle and a name after LIGHT", after)
+        n = [parse_number(t, line_no) for t in (found[1], *found[3:])]
+        return Light(kind=found[0], intensity=n[0], colour=found[2].upper(), position=(n[1], n[2], n[3]), target=(n[4], n[5], n[6]), angle=n[7], name=" ".join(name.split()), **common)
+    if word == "NEXT":
+        if words not in (["HIDDEN"], ["OPEN"], ["HIDDEN", "OPEN"]):
+            raise _fail(line_no, "HIDDEN, OPEN or HIDDEN OPEN after NEXT", after)
+        return NextPlacement(hidden="HIDDEN" in words, open="OPEN" in words, **common)
+    return None
+
+
+@dataclass
+class ProjectState:
+    version: int | None = LAYOUT_VERSION
+    library: str | None = None
+    camera: Camera | None = None
+    snap: Snap | None = None
+    colour: int | None = None
+    show: Show | None = None
+    views: list[SavedView] = field(default_factory=list)
+    plan: PlanLine | None = None
+    bin: list[BinPart] = field(default_factory=list)
+    lights: list[Light] = field(default_factory=list)
+
+    @property
+    def is_project(self) -> bool:
+        return self.version is not None
+
+
+def read_state(records: Iterable[Record]) -> ProjectState:
+    state = ProjectState(version=None)
+    for record in records:
+        if isinstance(record, FblkMark) and state.version is None:
+            state.version = record.version
+        elif isinstance(record, LibraryRelease) and state.library is None:
+            state.library = record.release
+        elif isinstance(record, Camera) and state.camera is None:
+            state.camera = record
+        elif isinstance(record, SavedView) and all(v.name.casefold() != record.name.casefold() for v in state.views):
+            state.views.append(record)
+        elif isinstance(record, Snap) and state.snap is None:
+            state.snap = record
+        elif isinstance(record, CurrentColour) and state.colour is None:
+            state.colour = record.code
+        elif isinstance(record, Show) and state.show is None:
+            state.show = record
+        elif isinstance(record, PlanLine) and state.plan is None:
+            state.plan = record
+        elif isinstance(record, BinPart):
+            state.bin.append(record)
+        elif isinstance(record, Light) and all(v.name.casefold() != record.name.casefold() for v in state.lights):
+            state.lights.append(record)
+    return state
+
+
+def scene_records(state: ProjectState) -> list[Record]:
+    """The lines an LDraw export keeps of the project: saved views and lights, for other renderers."""
+    return [*state.views, *state.lights]
+
+
+def state_records(state: ProjectState) -> list[Record]:
+    out: list[Record] = [FblkMark(version=VIEWS_LAYOUT if state.views else LAYOUT_VERSION)]
+    out.append(LibraryRelease(release=state.library or UNKNOWN_RELEASE))
+    if state.camera is not None:
+        out.append(state.camera)
+    out.extend(state.views)
+    if state.snap is not None:
+        out.append(state.snap)
+    if state.colour is not None:
+        out.append(CurrentColour(code=state.colour))
+    if state.show is not None:
+        out.append(state.show)
+    if state.plan is not None:
+        out.append(state.plan)
+    out.extend(state.bin)
+    out.extend(state.lights)
+    return out

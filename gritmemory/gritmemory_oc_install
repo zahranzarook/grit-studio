@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+
+usage() {
+  cat <<'USAGE'
+./gritmemory_oc_install          check git and cargo and build the release binary here (run from source with ./gritmemory)
+./gritmemory_oc_install --user   also copy the binary to ~/.local/bin/gritmemory so hooks find gritmemory on PATH
+In an unpacked release folder, --user copies the binary beside this script and builds nothing.
+USAGE
+}
+
+user=0
+case "${1:-}" in
+  "") ;;
+  --user) user=1 ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+if [ -d cli ] && [ -d core ]; then
+  missing=0
+  command -v git >/dev/null || { echo "git is required: https://git-scm.com"; missing=1; }
+  command -v cargo >/dev/null || { echo "Rust 1.90 or newer is required: https://rustup.rs"; missing=1; }
+  [ "$missing" = "0" ] || exit 1
+
+  cargo build --release --locked -p gritmemory-cli
+  built="${CARGO_TARGET_DIR:-target}/release/gritmemory-cli"
+
+  echo
+  echo "gritmemory is ready to run from source. Start the service with: ./gritmemory serve"
+  echo "Check it with: ./gritmemory status"
+  echo "Check this computer with: ./gritmemory doctor"
+  echo "Or let gritmemory walk you through everything: ./gritmemory setup"
+else
+  built="./gritmemory"
+  [ -x "$built" ] || { echo "no gritmemory binary beside this script"; exit 1; }
+fi
+
+offer_setup() {
+  [ -z "${GRITMEMORY_NO_SETUP_OFFER:-}" ] && [ -t 0 ] && [ -t 1 ] || return 0
+  echo
+  printf 'Run the guided setup now? [Y/n] '
+  read -r answer || return 0
+  case "$answer" in
+    ""|[Yy]*) "$1" setup ;;
+    *) echo "Run it any time with: $1 setup" ;;
+  esac
+}
+
+if [ "$user" != "1" ]; then
+  offer_setup ./gritmemory
+  exit 0
+fi
+
+dest="$HOME/.local/bin"
+mkdir -p "$dest"
+cp "$built" "$dest/gritmemory.new"
+chmod 755 "$dest/gritmemory.new"
+mv -f "$dest/gritmemory.new" "$dest/gritmemory"
+echo
+echo "Installed $dest/gritmemory ($("$dest/gritmemory" version 2>&1 | head -1))"
+case ":$PATH:" in
+  *":$dest:"*) echo "$dest is already on your PATH, so Claude Code hooks find gritmemory." ;;
+  *)
+    echo "$dest is not on your PATH yet. Your shell profile was not changed. Add this line to ~/.profile, ~/.zshrc or ~/.bashrc, then open a new terminal:"
+    echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
+    ;;
+esac
+echo "Connect a repository with: gritmemory install <repo>"
+offer_setup "$dest/gritmemory"

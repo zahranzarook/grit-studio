@@ -1,0 +1,6 @@
+[mcp_servers.gritboard]
+command = "./gritboard"
+args = ["mcp"]
+
+[mcp_servers.gritboard.env]
+GRITBOARD_API_URL = "http://127.0.0.1:8320"

@@ -1,0 +1,587 @@
+import * as THREE from 'three';
+import './viewport.css';
+import { CameraRig } from './camera';
+import { bindCameraLink } from './camera-link';
+import { cameraMoved, clickPart, doubleClickEmpty, dropPort, hidePort, openMenuAt, type DropPort } from './click-hub';
+import { holdingCopies } from './drag-hub';
+import { ColourTable } from './colours';
+import { bindExtras } from './extras';
+import { DISPLAY, type GhostSpec, type PointerPhase, type PointerRay, type ViewChanges, type ViewColour, type ViewDisplay, type ViewDoc, type ViewName } from './doc-types';
+import { Gestures, type Mods } from './gestures';
+import { Ghost } from './ghost';
+import { Ground } from './ground';
+import { makeLights } from './lights';
+import { Materials } from './materials';
+import { ModelScene } from './model-scene';
+import { Pace } from './pace';
+import { aimOf } from './named-views';
+import { groundHit, pickBox, pickRay, type Hit, type ScreenRect } from './pick';
+import { ShapeStore } from './shapes';
+import { Thumbnails } from './thumbnails';
+import { readInk } from './tokens';
+import { attachDial } from './turn-wire';
+import { MoveHandles } from './move-handles';
+import { othersOf, paneRects, passiveRig, ViewCube, type CubeWords, type Layout, type Pane, type Rect } from './panes';
+
+export type { CubeWords, Layout } from './panes';
+export { LAYOUTS } from './panes';
+
+const CUBE_WORDS: CubeWords = { label: 'View cube', look: 'Look from here', faces: { front: 'Front', back: 'Back', left: 'Left', right: 'Right', top: 'Top', bottom: 'Bottom' } };
+
+export type { GhostSpec, PointerPhase, PointerRay, ViewChanges, ViewColour, ViewDisplay, ViewDoc, ViewName } from './doc-types';
+export { missingTokens } from './tokens';
+
+const pickMode = (mods: Mods): 'set' | 'add' | 'toggle' => (mods.toggle ? 'toggle' : mods.shift ? 'add' : 'set');
+
+export interface ViewportDeps {
+  fetchMesh(part: string): Promise<ArrayBuffer>;
+  colours(): Promise<ViewColour[]>;
+  onPick(ids: string[], mode: 'set' | 'add' | 'toggle'): void;
+  onHover(id: string | null): void;
+  onPointer(ray: PointerRay, phase: PointerPhase): void;
+  layout?: Layout;
+  cube?: CubeWords;
+}
+
+export interface Viewport {
+  setDoc(doc: ViewDoc): void;
+  applyChanges(changes: ViewChanges): void;
+  setSelection(ids: string[]): void;
+  setOverlaps(ids: string[]): void;
+  setStep(index: number | null): void;
+  setGhost(g: GhostSpec | null): void;
+  fit(): void;
+  setView(name: ViewName): void;
+  setLayout(layout: Layout): void;
+  layout(): Layout;
+  setDisplay(display: ViewDisplay): void;
+  setAlone(on: boolean): void;
+  alone(): boolean;
+  onLayout(fn: (layout: Layout) => void): void;
+  facing(): { right: number[]; into: number[] };
+  thumbnail(part: string, colour: number, px: number): Promise<string>;
+  refreshColours(): void;
+  resize(): void;
+  dispose(): void;
+}
+
+const EMPTY_PLATE = new THREE.Box3(new THREE.Vector3(-320, 0, -320), new THREE.Vector3(320, 8, 320));
+
+export function createViewport(host: HTMLElement, deps: ViewportDeps): Viewport {
+  host.classList.add('fb-view-host');
+  host.dataset.layout = 'single';
+  const gl = document.createElement('canvas');
+  gl.className = 'fb-view-gl';
+  const canvas = document.createElement('div');
+  canvas.className = 'fb-view-canvas';
+  canvas.tabIndex = -1;
+  canvas.setAttribute('aria-label', 'Model view');
+  const boxEl = document.createElement('div');
+  boxEl.className = 'fb-view-box';
+  boxEl.hidden = true;
+  canvas.append(boxEl);
+  host.append(gl, canvas);
+
+  let ink = readInk(host);
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  scene.background = ink.background.clone();
+
+  const table = new ColourTable();
+  const tableReady = deps.colours().then((rows) => table.load(rows), () => undefined);
+  const shapes = new ShapeStore(deps.fetchMesh);
+  const materials = new Materials();
+  const rig = new CameraRig();
+  const lights = makeLights();
+  const ground = new Ground(ink);
+  let frame = 0;
+  let boundsDirty = true;
+  const invalidate = (): void => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+  const touched = (): void => {
+    boundsDirty = true;
+    invalidate();
+  };
+  const model = new ModelScene(shapes, table, materials, ink, touched, tableReady);
+  const ghost = new Ghost(shapes, table, materials, ink, invalidate, tableReady);
+  const thumbs = new Thumbnails((part) => shapes.load(part), table, materials, tableReady);
+  scene.add(lights.group, ground.mesh, model.root, ghost.group);
+  const pace = new Pace(model, rig.camera, invalidate);
+
+  function draw(): void {
+    frame = 0;
+    pace.before(performance.now());
+    if (renderer.getPixelRatio() !== Math.min(window.devicePixelRatio || 1, 2)) resize();
+    if (boundsDirty) {
+      boundsDirty = false;
+      const box = model.visibleBox();
+      const bounds = box.isEmpty() ? EMPTY_PLATE : box;
+      for (const p of panes) {
+        p.rig.setBounds(bounds);
+        if (p.auto && p.rig !== rig) {
+          const aim = aimOf(p.auto);
+          p.rig.look(aim.from, aim.up, frameBox(), false);
+        }
+      }
+    }
+    const several = panes.length > 1;
+    const dialShown = dial.group.visible;
+    const handlesShown = handles.group.visible;
+    renderer.setScissorTest(false);
+    if (several) {
+      renderer.setClearColor(ink.grid, 1);
+      renderer.clear();
+    }
+    renderer.setScissorTest(several);
+    for (const p of panes) {
+      const r = p.rect;
+      const live = p.rig === rig;
+      renderer.setViewport(r.x, fullHeight - r.y - r.h, r.w, r.h);
+      renderer.setScissor(r.x, fullHeight - r.y - r.h, r.w, r.h);
+      dial.group.visible = live && dialShown;
+      handles.group.visible = live && handlesShown;
+      ground.follow(p.rig.target, p.rig.camera, p.rig.distance);
+      lights.aim(p.rig.camera, p.rig.target);
+      renderer.render(scene, p.rig.camera);
+      p.cube.turn(p.rig.camera);
+    }
+    dial.group.visible = dialShown;
+    handles.group.visible = handlesShown;
+    renderer.setScissorTest(false);
+  }
+
+  let pose = '';
+  const link = bindCameraLink({ rig, size: () => ({ width, height }), placed: () => { interacted = true; } });
+  rig.onChange = () => {
+    invalidate();
+    link.changed();
+    const c = rig.camera;
+    const now = [c.type, ...c.position.toArray(), ...c.quaternion.toArray(), c.zoom].join(',');
+    if (now === pose) return;
+    pose = now;
+    cameraMoved();
+  };
+  let width = 1;
+  let height = 1;
+  let fullWidth = 1;
+  let fullHeight = 1;
+  let layout: Layout = 'single';
+  const panes: Pane[] = [];
+  const layoutWatchers = new Set<(l: Layout) => void>();
+  const cubeWords = deps.cube ?? CUBE_WORDS;
+  const cubeAt = (index: number) => (from: THREE.Vector3, up: THREE.Vector3): void => {
+    const p = panes[index];
+    if (!p) return;
+    activate(p);
+    interacted = true;
+    rig.look(from, up, frameBox(), true);
+  };
+  const makePane = (rect: Rect, own: CameraRig, auto: ViewName | null): Pane => {
+    const index = panes.length;
+    const cube = new ViewCube(cubeWords, cubeAt(index));
+    const cover = document.createElement('div');
+    cover.className = 'fb-view-pane';
+    cover.hidden = own === rig;
+    cover.addEventListener('pointerdown', (e) => {
+      const p = panes[index];
+      if (!p || e.button !== 0) return;
+      e.preventDefault();
+      activate(p);
+    });
+    host.append(cover, cube.el);
+    return { rect, rig: own, auto, cube, cover };
+  };
+  const placeRect = (node: HTMLElement, r: Rect): void => {
+    node.style.transform = `translate(${r.x}px, ${r.y}px)`;
+    node.style.width = `${r.w}px`;
+    node.style.height = `${r.h}px`;
+  };
+  const activate = (p: Pane): void => {
+    const was = panes.find((q) => q.rig === rig);
+    if (!was || was === p) return;
+    const mine = rig.pose();
+    const theirs = p.rig.pose();
+    const other = p.rig;
+    other.place(mine, false);
+    was.rig = other;
+    was.auto = null;
+    p.rig = rig;
+    p.auto = null;
+    rig.place(theirs, false);
+    arrange();
+  };
+  const arrange = (): void => {
+    const rects = paneRects(layout, fullWidth, fullHeight);
+    rects.forEach((r, i) => {
+      const p = panes[i];
+      if (!p) return;
+      p.rect = r;
+      p.rig.size(r.w, r.h);
+      p.cover.hidden = p.rig === rig;
+      if (!p.cover.hidden) placeRect(p.cover, r);
+      p.cube.place(r);
+      if (p.rig === rig) {
+        width = r.w;
+        height = r.h;
+        placeRect(canvas, r);
+      }
+    });
+    invalidate();
+  };
+  const setLayout = (next: Layout): void => {
+    if (next === layout && panes.length) return;
+    if (panes[0]) activate(panes[0]);
+    const live = panes.find((p) => p.rig === rig);
+    for (const p of panes) if (p !== live) { p.cover.remove(); p.cube.dispose(); }
+    for (const p of panes) if (p === live) p.cube.dispose();
+    live?.cover.remove();
+    panes.length = 0;
+    layout = next;
+    host.dataset.layout = next;
+    const rects = paneRects(next, fullWidth, fullHeight);
+    panes.push(makePane(rects[0] as Rect, rig, null));
+    othersOf(next).forEach((name, i) => {
+      const r = rects[i + 1] as Rect;
+      const own = passiveRig(name, frameBox(), r);
+      own.onChange = invalidate;
+      panes.push(makePane(r, own, name));
+    });
+    boundsDirty = true;
+    arrange();
+    for (const fn of layoutWatchers) fn(next);
+  };
+  const resize = (): void => {
+    fullWidth = Math.max(1, host.clientWidth);
+    fullHeight = Math.max(1, host.clientHeight);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+    renderer.setSize(fullWidth, fullHeight, false);
+    if (panes.length) arrange();
+    else { width = fullWidth; height = fullHeight; rig.size(width, height); invalidate(); }
+  };
+  resize();
+  rig.look(aimOf('iso').from, aimOf('iso').up, EMPTY_PLATE, false);
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  window.addEventListener('resize', resize);
+  const restored = (): void => {
+    boundsDirty = true;
+    invalidate();
+  };
+  gl.addEventListener('webglcontextrestored', restored);
+
+  const ray = new THREE.Ray();
+  const hitAt = (x: number, y: number): Hit | null => pickRay(rig.ray(x, y, ray), model.drawn(), (key) => model.pickOf(key));
+  const pointAt = (x: number, y: number): THREE.Vector3 | null => hitAt(x, y)?.point ?? groundHit(rig.ray(x, y, ray));
+
+  let hoverAt: { x: number; y: number } | null = null;
+  let hoverFrame = 0;
+  let hovered: string | null = null;
+  const setHovered = (id: string | null): void => {
+    if (id === hovered) return;
+    hovered = id;
+    model.setHover(id);
+    deps.onHover(id);
+  };
+  const hoverNow = (): void => {
+    hoverFrame = 0;
+    if (!hoverAt) return;
+    setHovered(hitAt(hoverAt.x, hoverAt.y)?.id ?? null);
+  };
+
+  const showBox = (rect: ScreenRect | null, touch: boolean): void => {
+    boxEl.hidden = !rect;
+    if (!rect) return;
+    boxEl.toggleAttribute('data-touch', touch);
+    boxEl.style.transform = `translate(${rect.x0}px, ${rect.y0}px)`;
+    boxEl.style.width = `${rect.x1 - rect.x0}px`;
+    boxEl.style.height = `${rect.y1 - rect.y0}px`;
+  };
+  let boxStartX = 0;
+  const drags = Ghost.many(shapes, table, materials, () => ink, invalidate, tableReady);
+  scene.add(drags.group);
+  const dial = attachDial({ host, canvas, scene, rig, model, ink, size: () => ({ width, height }), invalidate });
+  const handles = new MoveHandles({ scene, canvas, rig, model, ink, size: () => ({ width, height }), invalidate });
+
+  const gestures = new Gestures(canvas, {
+    partAt: (x, y) => (ghost.active ? null : hitAt(x, y)?.id ?? null),
+    ringAt: (x, y) => (ghost.active ? null : dial.ringAt(x, y)),
+    handleAt: (x, y) => (ghost.active ? null : handles.hit(x, y)),
+    handle: (phase, index, x, y) => {
+      if (phase === 'begin') return handles.begin(index, x, y);
+      if (phase === 'move') handles.move(x, y);
+      else if (phase === 'drop') handles.drop();
+      else handles.cancel();
+      return true;
+    },
+    turn: (phase, ring, x, y, free) => dial.turn(phase, ring, x, y, free),
+    rayAt: (x, y) => {
+      rig.ray(x, y, ray);
+      return { origin: [ray.origin.x, ray.origin.y, ray.origin.z], dir: [ray.direction.x, ray.direction.y, ray.direction.z] };
+    },
+    showDrag: (ghosts, moving) => {
+      drags.set(ghosts);
+      model.setDragged(ghosts && moving ? ghosts.map((g) => g.id) : []);
+    },
+    orbit: (dx, dy) => rig.orbit(dx, dy),
+    pan: (dx, dy) => rig.pan(dx, dy),
+    zoomAt: (factor, x, y) => {
+      rig.zoom(factor, pointAt(x, y));
+      if (ghost.active) return;
+      hoverAt = { x, y };
+      if (!hoverFrame) hoverFrame = requestAnimationFrame(hoverNow);
+    },
+    focusAt: (x, y) => {
+      const point = pointAt(x, y);
+      if (point) rig.focusOn(point, true);
+    },
+    click: (x, y, mods: Mods) => {
+      const hit = hitAt(x, y);
+      if (hit && !mods.toggle && clickPart(hit.id, mods.shift)) return;
+      if (hit) deps.onPick([hit.id], pickMode(mods));
+      else if (!mods.shift && !mods.toggle) deps.onPick([], 'set');
+    },
+    boxing: (rect) => {
+      if (rect && boxEl.hidden) boxStartX = rect.x0;
+      showBox(rect, !!rect && (rect.x0 < boxStartX || hidePort() !== null));
+    },
+    box: (rect, whollyInside, mods) => {
+      const hider = mods.shift || mods.toggle ? null : hidePort();
+      const ids = pickBox(rect, whollyInside && !hider, model.drawn(), (key) => model.pickOf(key), rig.camera, width, height);
+      if (hider) {
+        if (ids.length) hider.hide(ids);
+        return;
+      }
+      deps.onPick(ids, pickMode(mods));
+    },
+    menu: (x, y, clientX, clientY) => {
+      openMenuAt({ id: ghost.active ? null : hitAt(x, y)?.id ?? null, clientX, clientY, from: canvas });
+    },
+    hover: (x, y) => {
+      hoverAt = { x, y };
+      if (!hoverFrame) hoverFrame = requestAnimationFrame(hoverNow);
+    },
+    leave: () => {
+      hoverAt = null;
+      setHovered(null);
+      ghost.setInside(false);
+    },
+    enter: () => ghost.setInside(true),
+    placing: () => ghost.active,
+    place: (x, y, phase) => {
+      rig.ray(x, y, ray);
+      deps.onPointer({ origin: [ray.origin.x, ray.origin.y, ray.origin.z], dir: [ray.direction.x, ray.direction.y, ray.direction.z] }, phase);
+    },
+  });
+
+  const carrying = (e: DragEvent): DropPort | null => {
+    const port = dropPort();
+    return port && !ghost.active && e.dataTransfer?.types.includes(port.type) ? port : null;
+  };
+  const dragOver = (e: DragEvent): void => {
+    if (!carrying(e) || !e.dataTransfer) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  };
+  const dropped = (e: DragEvent): void => {
+    const port = carrying(e);
+    const part = port ? e.dataTransfer?.getData(port.type) : '';
+    if (!port || !part) return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    rig.ray(e.clientX - r.left, e.clientY - r.top, ray);
+    port.place(part, { origin: [ray.origin.x, ray.origin.y, ray.origin.z], dir: [ray.direction.x, ray.direction.y, ray.direction.z] });
+  };
+  canvas.addEventListener('dragover', dragOver);
+  canvas.addEventListener('drop', dropped);
+  const doubled = (e: MouseEvent): void => {
+    if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || ghost.active || holdingCopies()) return;
+    const r = canvas.getBoundingClientRect();
+    if (!hitAt(e.clientX - r.left, e.clientY - r.top)) doubleClickEmpty();
+  };
+  canvas.addEventListener('dblclick', doubled);
+
+  let display: ViewDisplay = { ...DISPLAY };
+  let gradient: THREE.CanvasTexture | null = null;
+  const paintBackground = (): void => {
+    gradient?.dispose();
+    gradient = null;
+    if (display.background === 'white') scene.background = new THREE.Color(0xffffff);
+    else if (display.background === 'solid') scene.background = new THREE.Color(display.colour);
+    else if (display.background === 'gradient') {
+      const c = document.createElement('canvas');
+      c.width = 2;
+      c.height = 256;
+      const g = c.getContext('2d');
+      if (g) {
+        const fill = g.createLinearGradient(0, 0, 0, 256);
+        const top = new THREE.Color(display.colour);
+        fill.addColorStop(0, `#${top.getHexString()}`);
+        fill.addColorStop(1, `#${top.clone().lerp(new THREE.Color(0x000000), 0.65).getHexString()}`);
+        g.fillStyle = fill;
+        g.fillRect(0, 0, 2, 256);
+      }
+      gradient = new THREE.CanvasTexture(c);
+      gradient.colorSpace = THREE.SRGBColorSpace;
+      scene.background = gradient;
+    } else scene.background = ink.background.clone();
+    invalidate();
+  };
+  const setDisplay = (next: ViewDisplay): void => {
+    display = { ...next };
+    paintBackground();
+    const edges = display.style !== 'shaded';
+    model.showLines(edges);
+    materials.setLook(display.style !== 'wireframe', display.style === 'xray' ? 0.28 : 1);
+    model.setWire(display.style === 'wireframe');
+    lights.preset(display.style === 'flat' ? 'flat' : display.lighting);
+    model.setHighlight(display.highlight === 'outline' && !edges ? 'tint' : display.highlight);
+    ground.show(display.grid, display.axes);
+    invalidate();
+  };
+
+  const themeWatch = new MutationObserver(() => {
+    ink = readInk(host);
+    paintBackground();
+    ground.setInk(ink);
+    model.setInk(ink);
+    ghost.setInk(ink);
+    handles.setInk(ink);
+    invalidate();
+  });
+  themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+
+  const frameBox = (): THREE.Box3 => {
+    const box = model.visibleBox();
+    if (!box.isEmpty()) return box;
+    const hidden = model.hiddenBox();
+    return hidden.isEmpty() ? EMPTY_PLATE : hidden;
+  };
+
+  let fresh = true;
+  let interacted = false;
+  setLayout(deps.layout ?? 'single');
+  canvas.addEventListener('pointerdown', () => { interacted = true; });
+  canvas.addEventListener('wheel', () => { interacted = true; }, { passive: true });
+
+  let opening = 0;
+  const fitWhenLoaded = (doc: ViewDoc, ask: boolean): void => {
+    const mine = ++opening;
+    const parts = new Set<string>();
+    for (const sub of [doc.model.main, ...doc.model.submodels]) for (const p of sub.placements ?? []) if (!p.use) parts.add(p.part);
+    if (ask) link.hold();
+    const kept = ask ? link.opening(doc.path ?? null) : Promise.resolve(null);
+    void kept.then((p) => { if (p && mine === opening && !interacted) link.place(p, false); });
+    void Promise.allSettled([...[...parts].map((part) => shapes.load(part)), kept]).then(() => {
+      if (mine === opening && !interacted) rig.look(aimOf('iso').from, aimOf('iso').up, frameBox(), false);
+      if (mine === opening) link.arm();
+    });
+  };
+
+  bindExtras({
+    renderer, scene, rig, model, ground, lights,
+    hide: [ghost.group, dial.group, handles.group],
+    ink: () => ink,
+    fullBox: () => model.hiddenBox(),
+    redraw: touched,
+    size: () => ({ width, height }),
+    frame: (box) => rig.frame(box, null, true),
+  });
+
+  let shownPath: string | null | undefined;
+  const setDoc = (doc: ViewDoc): void => {
+    const wasEmpty = model.visibleBox().isEmpty();
+    const opened = doc.path !== shownPath;
+    shownPath = doc.path;
+    model.setDoc(doc);
+    if (fresh || wasEmpty || opened) {
+      const ask = fresh || opened;
+      fresh = false;
+      interacted = false;
+      fitWhenLoaded(doc, ask);
+    }
+  };
+
+  return {
+    setDoc,
+    applyChanges(changes) {
+      if (changes.reset && changes.doc) setDoc(changes.doc);
+      else model.applyChanges(changes);
+    },
+    setSelection(ids) {
+      model.setSelection(ids);
+    },
+    setOverlaps(ids) {
+      model.setOverlaps(ids);
+    },
+    setStep(index) {
+      model.setStep(index);
+    },
+    setAlone(on) {
+      model.setAlone(on);
+      rig.frame(frameBox(), null, true);
+    },
+    alone: () => model.isAlone,
+    setGhost(g) {
+      ghost.set(g);
+      invalidate();
+    },
+    fit() {
+      rig.frame(frameBox(), null, true);
+    },
+    setView(name) {
+      interacted = true;
+      const aim = aimOf(name);
+      rig.look(aim.from, aim.up, frameBox(), true);
+    },
+    setLayout,
+    layout: () => layout,
+    setDisplay,
+    onLayout(fn) {
+      layoutWatchers.add(fn);
+    },
+    facing() {
+      return { right: rig.right.toArray(), into: rig.forward.add(rig.up).toArray() };
+    },
+    thumbnail(part, colour, px) {
+      return thumbs.get(part, colour, px);
+    },
+    refreshColours() {
+      void deps.colours().then((rows) => {
+        table.load(rows);
+        model.recolour();
+      }, () => undefined);
+    },
+    resize,
+    dispose() {
+      if (frame) cancelAnimationFrame(frame);
+      if (hoverFrame) cancelAnimationFrame(hoverFrame);
+      rig.stop();
+      pace.dispose();
+      link.dispose();
+      observer.disconnect();
+      window.removeEventListener('resize', resize);
+      gl.removeEventListener('webglcontextrestored', restored);
+      canvas.removeEventListener('dragover', dragOver);
+      canvas.removeEventListener('drop', dropped);
+      canvas.removeEventListener('dblclick', doubled);
+      themeWatch.disconnect();
+      gestures.dispose();
+      dial.dispose();
+      handles.dispose();
+      model.dispose();
+      ghost.dispose();
+      ground.dispose();
+      thumbs.dispose();
+      materials.dispose();
+      renderer.dispose();
+      for (const p of panes) { p.cover.remove(); p.cube.dispose(); if (p.rig !== rig) p.rig.stop(); }
+      canvas.remove();
+      gl.remove();
+      boxEl.remove();
+      host.classList.remove('fb-view-host');
+    },
+  };
+}

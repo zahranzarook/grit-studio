@@ -1,0 +1,51 @@
+{
+ "name": "t-agents",
+ "size": [
+  1280,
+  720
+ ],
+ "length_s": 7,
+ "events": [
+  {
+   "t": 1.3,
+   "kind": "click",
+   "x": 244,
+   "y": 207,
+   "label": "Ask"
+  }
+ ],
+ "frames": [
+  {
+   "file": "00000.jpg",
+   "t": 0,
+   "dur": 1.4,
+   "x": 640,
+   "y": 360,
+   "kind": "arrow"
+  },
+  {
+   "file": "00001.jpg",
+   "t": 1.4,
+   "dur": 1.4,
+   "x": 244,
+   "y": 207,
+   "kind": "arrow"
+  },
+  {
+   "file": "00002.jpg",
+   "t": 2.8,
+   "dur": 1.6,
+   "x": 244,
+   "y": 207,
+   "kind": "arrow"
+  },
+  {
+   "file": "00003.jpg",
+   "t": 4.4,
+   "dur": 2.6,
+   "x": 244,
+   "y": 207,
+   "kind": "arrow"
+  }
+ ]
+}

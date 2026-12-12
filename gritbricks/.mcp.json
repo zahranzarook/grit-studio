@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritbricks": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritbricks",
+      "args": ["mcp"]
+    }
+  }
+}

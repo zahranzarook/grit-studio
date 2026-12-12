@@ -1,0 +1,336 @@
+{
+  "gritrecord": 1,
+  "id": "self-tour",
+  "title": "A tour of GritRecord, made by GritRecord",
+  "summary": "Home, the library, the studio and the player, each linked to the code that draws it. Record from the repo root with: gritrecord record examples/gritrecord-self-tour.json --base-url \"$(gritrecord url)\"",
+  "source": "agent",
+  "createdAt": "2026-12-02T03:06:36.329Z",
+  "mode": "walkthrough",
+  "video": "video.webm",
+  "tracks": [],
+  "pauses": [],
+  "durationMs": 87388,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "codebase": {
+    "repoUrl": "https://github.com/zahranzarook/grit-studio/tree/main/gritrecord"
+  },
+  "chapters": [
+    {
+      "stepId": "home",
+      "title": "Home",
+      "say": "Home starts a screen, camera or audio recording, opens the demos that ship with GritRecord, and lists the latest recordings.",
+      "startMs": 0,
+      "endMs": 10575,
+      "ui": {
+        "route": "#/",
+        "label": "Home"
+      },
+      "pageUrl": "http://127.0.0.1:39037/",
+      "code": [
+        {
+          "path": "web/src/home.ts",
+          "line": 102,
+          "endLine": 102,
+          "symbol": "homeView",
+          "status": "ok",
+          "snippet": "100  }\n101  \n102  export function homeView(): HTMLElement {\n103    const recent = h('div', { class: 'recent', 'data-home-recent': '' })\n104    void Promise.all([api.list(), getJson<{ items: { id: string; exists?: boolean }[] }>('/api/documents/recent', { items: [] })]).then(async ([all, opened]) => {",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "web/src/demos.ts",
+          "line": 8,
+          "endLine": 8,
+          "symbol": "DEMOS",
+          "status": "ok",
+          "snippet": " 6  }\n 7  \n 8  export const DEMOS: Demo[] = [\n 9    { id: 'self-tour', title: 'A tour of GritRecord', line: 'A walkthrough an agent made with no person: chapters linked to the UI and the code.' },\n10    { id: 'studio-guest', title: 'A studio take with a guest', line: 'The host and a guest on this network, every camera and microphone on its own track.' },",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "goto",
+      "actionMs": 84
+    },
+    {
+      "stepId": "library",
+      "title": "The library",
+      "say": "Every recording lands in the library, newest first, whether a person recorded it or an agent made it.",
+      "startMs": 10575,
+      "endMs": 19216,
+      "ui": {
+        "route": "#/library",
+        "label": "Library"
+      },
+      "pageUrl": "http://127.0.0.1:39037/#/library",
+      "code": [
+        {
+          "path": "web/src/library.ts",
+          "line": 143,
+          "endLine": 143,
+          "symbol": "libraryView",
+          "status": "ok",
+          "snippet": "141  }\n142  \n143  export async function libraryView(initial: Partial<Scope> = {}): Promise<HTMLElement> {\n144    const [list, first, zoomIds] = await Promise.all([api.list(), libraryApi.overview().catch(() => emptyOverview()), libraryApi.zoomIds()])\n145    let ov = first",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "src/store/library.ts",
+          "line": 118,
+          "endLine": 118,
+          "symbol": "list",
+          "note": "unreadable folders are skipped",
+          "status": "ok",
+          "snippet": "116  \n117    /** Every readable rec, newest first. Unreadable folders are skipped. */\n118    async list(): Promise<Recording[]> {\n119      const names = await readdir(this.root).catch((error: unknown) => {\n120        if (isMissing(error)) return [] as string[]",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 18566,
+      "box": {
+        "x": 12,
+        "y": 147,
+        "width": 207,
+        "height": 36
+      }
+    },
+    {
+      "stepId": "record",
+      "title": "The studio",
+      "say": "The studio records the screen, the camera and every microphone to their own tracks, uploading as it goes.",
+      "startMs": 19217,
+      "endMs": 28069,
+      "ui": {
+        "route": "#/record",
+        "label": "Studio"
+      },
+      "pageUrl": "http://127.0.0.1:39037/#/record",
+      "code": [
+        {
+          "path": "web/src/studio.ts",
+          "line": 77,
+          "endLine": 77,
+          "symbol": "studioView",
+          "status": "ok",
+          "snippet": "75  }\n76  \n77  export function studioView(preset?: Mode | Layout): HTMLElement {\n78    const life = new AbortController()\n79    let sources: Sources = {}",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "src/store/sessions.ts",
+          "line": 191,
+          "endLine": 191,
+          "symbol": "appendChunk",
+          "note": "chunks land in order",
+          "status": "ok",
+          "snippet": "189     * is refused with the number expected.\n190     */\n191    appendChunk(id: string, trackId: string, owner: string, seq: number, body: Readable): Promise<ChunkResult> {\n192      const key = writeKey(id, trackId, owner)\n193      const waiting = this.waiting.get(key) ?? 0",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 27124,
+      "box": {
+        "x": 12,
+        "y": 185,
+        "width": 207,
+        "height": 36
+      }
+    },
+    {
+      "stepId": "takes",
+      "title": "The Takes tab",
+      "say": "The tabs at the right hold the studio's tools, one group at a time. Takes keeps the tracks, the screenshots and the marks.",
+      "startMs": 28069,
+      "endMs": 38618,
+      "pageUrl": "http://127.0.0.1:39037/#/record",
+      "code": [
+        {
+          "path": "web/src/inspector.ts",
+          "line": 34,
+          "endLine": 34,
+          "symbol": "createInspector",
+          "status": "ok",
+          "snippet": "32  }\n33  \n34  export function createInspector(opts: { key: string; label: string; tabs: InspectorTab[]; initial?: string }): Inspector {\n35    const slots = new Map<string, Slot>()\n36    const order: string[] = []",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 38035,
+      "box": {
+        "x": 907,
+        "y": 487,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "stepId": "code-field",
+      "title": "Marks carry code",
+      "say": "Each mark can point at code: a path, a line range or a symbol. gritrecord checks them against the codebase when you save.",
+      "startMs": 38619,
+      "endMs": 49248,
+      "pageUrl": "http://127.0.0.1:39037/#/record",
+      "code": [
+        {
+          "path": "src/model/anchor-text.ts",
+          "line": 7,
+          "endLine": 7,
+          "symbol": "parseAnchorText",
+          "status": "ok",
+          "snippet": "5   * \"path#symbol\", optionally followed by \" -- note\".\n6   */\n7  export function parseAnchorText(text: string): CodeAnchor | undefined {\n8    const [ref = '', ...noteParts] = text.trim().split(/\\s+--\\s+/)\n9    const note = noteParts.join(' -- ').trim() || undefined",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "src/server/http.ts",
+          "line": 199,
+          "endLine": 199,
+          "symbol": "finishRecording",
+          "status": "ok",
+          "snippet": "197  }\n198  \n199  async function finishRecording(req: IncomingMessage, res: ServerResponse, opts: ServerOptions, id: string): Promise<void> {\n200    let dir: string\n201    try {",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "box": {
+        "x": 979,
+        "y": 195,
+        "width": 139,
+        "height": 17
+      }
+    },
+    {
+      "stepId": "code-anchor",
+      "title": "A mark with code",
+      "say": "Type a path, a line range or a symbol; the chapter links to it when you save.",
+      "startMs": 49248,
+      "endMs": 59366,
+      "pageUrl": "http://127.0.0.1:39037/#/record",
+      "code": [
+        {
+          "path": "web/src/marks.ts",
+          "line": 16,
+          "endLine": 16,
+          "symbol": "marksPanel",
+          "status": "ok",
+          "snippet": "14  }\n15  \n16  export function marksPanel(now: () => number | undefined, signal: AbortSignal): MarksPanel {\n17    let marks: MarkInput[] = []\n18    const title = h('input', { placeholder: 'Step or topic' }) as HTMLInputElement",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "fill",
+      "actionMs": 56800,
+      "box": {
+        "x": 957,
+        "y": 433,
+        "width": 290,
+        "height": 72
+      }
+    },
+    {
+      "stepId": "guests",
+      "title": "Guests on this network",
+      "say": "Guests on the same Wi-Fi join over HTTPS with a one-time code and record themselves at full quality.",
+      "startMs": 59366,
+      "endMs": 68471,
+      "pageUrl": "http://127.0.0.1:39037/#/record",
+      "code": [
+        {
+          "path": "src/guests/server.ts",
+          "line": 53,
+          "endLine": 53,
+          "symbol": "GuestListener",
+          "status": "ok",
+          "snippet": "51  }\n52  \n53  export class GuestListener {\n54    private server: https.Server | undefined\n55    private info: GuestStatus = { enabled: false, addresses: [], links: [] }",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "web/src/rtc.ts",
+          "line": 92,
+          "endLine": 92,
+          "symbol": "HostCall",
+          "note": "mix-minus",
+          "status": "ok",
+          "snippet": "90  }\n91  \n92  export class HostCall {\n93    private peers = new Map<string, Peer>()\n94    private readonly ctx = new AudioContext()",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 67886,
+      "box": {
+        "x": 907,
+        "y": 374,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "stepId": "agents",
+      "title": "Made by an agent",
+      "say": "This video had no person behind it. An agent wrote a walkthrough and gritrecord played it in a headless browser.",
+      "startMs": 68471,
+      "endMs": 77857,
+      "pageUrl": "http://127.0.0.1:39037/#/library",
+      "code": [
+        {
+          "path": "src/runner/headless.ts",
+          "line": 89,
+          "endLine": 89,
+          "symbol": "recordWalkthrough",
+          "status": "ok",
+          "snippet": "87  }\n88  \n89  export async function recordWalkthrough(walk: Walkthrough, opts: RecordOptions): Promise<Recording> {\n90    const createdAt = (opts.now ?? (() => new Date()))()\n91    const id = opts.reuse?.id ?? newId(walk.title, createdAt)",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        },
+        {
+          "path": "src/mcp/server.ts",
+          "line": 70,
+          "endLine": 70,
+          "symbol": "buildServer",
+          "status": "ok",
+          "snippet": "68  \n69  /** The one place an MCP server is built, for every transport: stdio, Streamable HTTP, and the relay's remote agents. */\n70  export function buildServer(deps: ToolDeps, version: string, tools: ToolSet = {}, consent?: ConsentGate): McpServer {\n71    const server = new McpServer({ name: 'gritrecord', version })\n72    const registered = new Map<string, RegisteredTool>()",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 77202,
+      "box": {
+        "x": 12,
+        "y": 147,
+        "width": 207,
+        "height": 36
+      }
+    },
+    {
+      "stepId": "player",
+      "title": "The player",
+      "say": "Open a recording: chapters on the right, captions on the video, and the code for each chapter one click away.",
+      "startMs": 77857,
+      "endMs": 87145,
+      "ui": {
+        "route": "#/f/:id",
+        "label": "Player"
+      },
+      "pageUrl": "http://127.0.0.1:39037/#/f/recording-2026-12-02-2608b0",
+      "code": [
+        {
+          "path": "web/src/player.ts",
+          "line": 13,
+          "endLine": 13,
+          "symbol": "playerView",
+          "status": "ok",
+          "snippet": "11  type Src = (file: string) => string\n12  \n13  export async function playerView(id: string): Promise<HTMLElement> {\n14    const rec = await api.get(id)\n15    const remove = button('Delete', 'trash', {",
+          "commit": "b31201fcac488e74f4fc9623d749f3506dced854"
+        }
+      ],
+      "action": "click",
+      "actionMs": 86565,
+      "box": {
+        "x": 488,
+        "y": 325,
+        "width": 378,
+        "height": 333
+      }
+    }
+  ],
+  "keys": [
+    {
+      "atMs": 56862,
+      "label": "typed 34 characters"
+    }
+  ]
+}

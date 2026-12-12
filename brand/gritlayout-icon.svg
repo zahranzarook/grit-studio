@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Grit Studio app icon. Matte Tactile tile (grittech.io obsidian/deep/graphite) with one angular
+       glyph per app in the signature lime. Replace the GLYPH group per app. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252A26"/>
+      <stop offset="1" stop-color="#101211"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9ECE7" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#E9ECE7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#83A94B" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#83A94B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#tile)"/>
+  <rect x="66" y="66" width="892" height="892" rx="198" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <circle cx="512" cy="512" r="330" fill="url(#glow)"/>
+  <g id="GLYPH">
+    <!-- Temporary mark "L" until the Grit icon set is drawn -->
+    <path fill="#E9ECE7" transform="translate(334.4 687.2)" d="M41.6 0.0V-374.40000000000003H112.32000000000001V-66.04H273.52V0.0Z"/>
+    <path fill="#83A94B" d="M660 742 L742 660 L742 742 Z"/>
+  </g>
+</svg>

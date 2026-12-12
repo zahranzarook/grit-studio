@@ -1,0 +1,190 @@
+import type { Ctx } from '../app';
+import { Dialog } from './dialogs';
+import { entryKnown, setEntry } from './desktop-entry';
+import { readScale, setScale, UI_SCALE_EVENT, UI_SCALE_MAX, UI_SCALE_MIN, UI_SCALE_PRESETS } from './ui-scale';
+import { el, escapeHtml, q, setHtml, setText, setTitle, setValue } from './dom';
+import { readChoice, setAccent, setIntensity, setTheme, themeSwatchesHtml, THEMES } from './themes';
+import { events } from '../io/events';
+import { LANGUAGES, language, setLanguage } from '../i18n';
+
+interface Caps { version: string; platform: string; desktop: boolean; raw: boolean; heic: boolean; onnx: boolean; pdf: boolean; ffmpeg: boolean; workers: number; dataDir: string; catalog: string }
+
+class Preferences extends Dialog {
+  private readonly swatches = el('<div class="nm-theme-grid"></div>');
+  private readonly accent = el<HTMLInputElement>('<input class="fl-color" type="color">');
+  private readonly intensity = el<HTMLInputElement>('<input class="cv-slider" type="range" min="0" max="1.5" step="0.05">');
+  private readonly themeName = el('<span class="fl-muted"></span>');
+  private readonly scale = el<HTMLSelectElement>(`<select class="cv-select">${UI_SCALE_PRESETS.map((p) => `<option value="${p}">${Math.round(p * 100)}%</option>`).join('')}<option value="custom">Custom</option></select>`);
+  private readonly scaleCustom = el<HTMLInputElement>(`<input class="cv-input fl-scale-custom" type="number" min="${UI_SCALE_MIN * 100}" max="${UI_SCALE_MAX * 100}" step="5" aria-label="Custom interface size in percent">`);
+  private readonly engine = el('<div class="fl-prefs-engine"></div>');
+  private readonly agents = el('<pre class="fl-code"></pre>');
+  private readonly access = el<HTMLSelectElement>('<select class="cv-select"><option value="ask">Ask me</option><option value="allowed">Allowed</option><option value="blocked">Blocked</option></select>');
+  private readonly sealNote = el('<p class="cv-note fl-seal-note"></p>');
+  private readonly seen = el('<div class="fl-meta-row"><span class="fl-meta-key">Seen</span><span class="fl-meta-val fl-agents-seen">none yet</span></div>');
+  private readonly claude: Record<'claudeFolder' | 'claudeBin' | 'codexBin' | 'cursorBin' | 'antigravityBin' | 'grokBin' | 'claudeFirstMessage', HTMLInputElement> = {
+    claudeFolder: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="Agent folder in your gritraw folder">'),
+    claudeBin: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="found automatically">'),
+    codexBin: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="found automatically">'),
+    cursorBin: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="found automatically">'),
+    antigravityBin: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="found automatically">'),
+    grokBin: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="found automatically">'),
+    claudeFirstMessage: el<HTMLInputElement>('<input class="cv-input" type="text" placeholder="nothing; Claude Code waits for you">'),
+  };
+  private readonly claudeState = el('<p class="cv-note fl-claude-state">Checking for Claude Code...</p>');
+  private readonly models = el('<div class="fl-models"></div>');
+  private readonly autoXmp = el('<label class="fl-check"><input type="checkbox"> Automatically write changes into XMP</label>');
+  private readonly intoFiles = el('<label class="fl-check"><input type="checkbox"> Write metadata into JPEG, TIFF and DNG files instead of sidecars</label>');
+  private readonly identity: Record<'creator' | 'email' | 'url', HTMLInputElement> = {
+    creator: el<HTMLInputElement>('<input class="cv-input" type="text" spellcheck="false" placeholder="your name or studio">'),
+    email: el<HTMLInputElement>('<input class="cv-input" type="email" spellcheck="false" placeholder="optional">'),
+    url: el<HTMLInputElement>('<input class="cv-input" type="url" spellcheck="false" placeholder="optional">'),
+  };
+
+  constructor(private readonly ctx: Ctx) {
+    super('Preferences', 620);
+    this.body.appendChild(el('<div class="fl-sub">Appearance</div>'));
+    const themeRow = el('<div class="fl-prefs-theme"></div>');
+    themeRow.append(this.swatches, this.themeName);
+    this.field('Theme', themeRow);
+    this.field('Accent', this.accent);
+    this.field('Accent strength', this.intensity);
+    const scaleRow = el('<div class="fl-prefs-scale"></div>');
+    scaleRow.append(this.scale, this.scaleCustom, el('<span class="fl-muted">%</span>'));
+    this.field('Interface size', scaleRow);
+    this.scale.addEventListener('change', () => { if (this.scale.value !== 'custom') void setScale(Number(this.scale.value)); else this.scaleCustom.focus(); });
+    this.scaleCustom.addEventListener('change', () => { const n = Number(this.scaleCustom.value); if (Number.isFinite(n) && n > 0) void setScale(n / 100); });
+    document.addEventListener(UI_SCALE_EVENT, () => this.syncScale());
+    const lang = el<HTMLSelectElement>(`<select class="cv-select" translate="no">${LANGUAGES.map(([c, n]) => `<option value="${c}">${escapeHtml(n)}</option>`).join('')}</select>`);
+    lang.value = language();
+    lang.addEventListener('change', () => setLanguage(lang.value));
+    this.field('Language', lang);
+    const entry = entryKnown();
+    if (entry?.appimage) {
+      const row = el('<label class="fl-check"><input type="checkbox"> Add to the applications menu (AppImage)</label>');
+      const box = q<HTMLInputElement>(row, 'input');
+      box.checked = entry.enabled;
+      box.addEventListener('change', () => void setEntry(box.checked).then((s) => { box.checked = s?.enabled ?? box.checked; }));
+      this.body.appendChild(row);
+    }
+    this.body.appendChild(el('<div class="fl-sub">Metadata</div>'));
+    this.body.append(this.autoXmp, this.intoFiles);
+    for (const [box, key] of [[this.autoXmp, 'autoWriteXmp'], [this.intoFiles, 'xmpIntoFiles']] as Array<[HTMLElement, string]>) {
+      q<HTMLInputElement>(box, 'input').addEventListener('change', (e) => void this.ctx.api.cmd('prefs.set', { values: { [key]: (e.target as HTMLInputElement).checked } }).catch((err) => this.ctx.fail(err)));
+    }
+    this.body.appendChild(el('<p class="cv-note">Your details for metadata templates, New Shoot from Template and agents: they fill {creator}, {email} and {url} in copyright and licence text.</p>'));
+    this.field('Creator', this.identity.creator);
+    this.field('Email', this.identity.email);
+    this.field('Website', this.identity.url);
+    for (const input of Object.values(this.identity)) {
+      input.addEventListener('change', () => {
+        const values = Object.fromEntries(Object.entries(this.identity).map(([k, i]) => [k, i.value.trim()]));
+        void this.ctx.api.cmd('prefs.set', { values: { identity: values } }).catch((err) => this.ctx.fail(err));
+      });
+    }
+    this.body.appendChild(el('<div class="fl-sub">AI agents</div>'));
+    this.body.appendChild(el('<p class="cv-note">Claude and other AI agents can work in gritraw through its plugin: add the gritraw plugin from the Form marketplace in Claude (Customize, Plugins), keep gritraw open, and ask in plain words. Agents use the same commands as this window and every change can be undone. Deleting files and switching catalogs always stay with you.</p>'));
+    this.field('Agent access', this.access);
+    this.body.appendChild(this.sealNote);
+    this.body.appendChild(this.seen);
+    this.body.appendChild(el('<div class="fl-sub">Claude Code in gritraw</div>'));
+    this.body.appendChild(this.claudeState);
+    this.field('Starts in folder', this.claude.claudeFolder);
+    this.field('Claude Code program', this.claude.claudeBin);
+    this.field('Codex program', this.claude.codexBin);
+    this.field('Cursor program', this.claude.cursorBin);
+    this.field('Antigravity program', this.claude.antigravityBin);
+    this.field('Grok program', this.claude.grokBin);
+    this.field('Start with message', this.claude.claudeFirstMessage);
+    for (const [key, input] of Object.entries(this.claude)) {
+      input.addEventListener('change', () => void this.ctx.api.cmd('prefs.set', { values: { [key]: input.value.trim() } }).then(() => this.claudeStatus(), (err) => this.ctx.fail(err)));
+    }
+    this.body.appendChild(el('<p class="cv-note">For developers: point an MCP client at this endpoint, or run <code>./gritraw agents install</code> in the gritraw repository to register it with Claude Code, Codex, Cursor and Antigravity.</p>'));
+    this.body.appendChild(this.agents);
+    this.body.appendChild(el('<div class="fl-sub">Engine</div>'));
+    this.body.appendChild(this.engine);
+    this.body.appendChild(el('<div class="fl-sub">AI Models</div>'));
+    this.body.appendChild(el('<p class="cv-note">Masks, Remove, Super Resolution, depth and faces run on this computer. Each model downloads once, is checked against its published SHA-256, and stays in your gritraw folder.</p>'));
+    this.body.appendChild(this.models);
+    this.models.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-model]');
+      if (!b) return;
+      void this.ctx.api.cmd('ai.download', { model: b.dataset.model }).then(() => { b.setAttribute('disabled', ''); setText(b, 'Installing...'); }, (err) => this.ctx.fail(err));
+    });
+    this.button('Done', 'primary', () => this.close());
+    this.swatches.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-theme-id]');
+      if (b) { setTheme(b.dataset.themeId as string); this.sync(); }
+    });
+    this.accent.addEventListener('input', () => { setAccent(this.accent.value); this.sync(); });
+    this.intensity.addEventListener('input', () => setIntensity(Number(this.intensity.value)));
+    this.access.addEventListener('change', () => void this.ctx.api.cmd('prefs.set', { values: { outsideAgents: this.access.value } }).catch((err) => this.ctx.fail(err)));
+    events.on('agents.changed', (e) => { setValue(this.access, String(e.outsideAgents ?? 'ask')); setText(this.sealNote, ''); });
+  }
+
+  private sync(): void {
+    const c = readChoice();
+    setHtml(this.swatches, themeSwatchesHtml(c.theme, c.accentColor), `${c.theme}|${c.accentColor}`);
+    setText(this.themeName, THEMES[c.theme]?.label ?? c.theme);
+    this.accent.value = c.accentColor;
+    this.intensity.value = String(c.intensity ?? 1);
+    this.syncScale();
+  }
+
+  private syncScale(): void {
+    const s = readScale();
+    const preset = (UI_SCALE_PRESETS as readonly number[]).includes(s);
+    setValue(this.scale, preset ? String(s) : 'custom');
+    if (document.activeElement !== this.scaleCustom) setValue(this.scaleCustom, String(Math.round(s * 100)));
+  }
+
+  private async claudeStatus(): Promise<void> {
+    try {
+      const s = await this.ctx.api.cmd<{ installed: boolean; path: string | null; version: string | null; folder: string; binNote: string }>('claudecode.status');
+      const found = s.installed ? `Claude Code ${s.version ?? ''} at ${s.path ?? ''}. It starts in ${s.folder}.` : 'Claude Code is not installed: install it from claude.com/claude-code and run claude once in a terminal to sign in.';
+      setText(this.claudeState, s.binNote ? `${found} ${s.binNote}.` : found);
+    } catch (err) {
+      setText(this.claudeState, err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async show(): Promise<void> {
+    this.sync();
+    const origin = window.location.origin.startsWith('http') ? window.location.origin : 'http://127.0.0.1:8390';
+    setText(this.agents, JSON.stringify({ mcpServers: { gritraw: { type: 'http', url: `${this.ctx.api.base || origin}/mcp` } } }, null, 2));
+    this.open();
+    void this.ctx.api.cmd<Record<string, unknown>>('prefs.get').then((p) => {
+      q<HTMLInputElement>(this.autoXmp, 'input').checked = !!p.autoWriteXmp;
+      q<HTMLInputElement>(this.intoFiles, 'input').checked = p.xmpIntoFiles !== false;
+      setValue(this.access, typeof p.outsideAgents === 'string' ? p.outsideAgents : 'ask');
+      setText(this.sealNote, p.sealBroken === true ? 'The saved agent permission was changed outside gritraw, so it is back to "Ask me".' : '');
+      const id = (p.identity ?? {}) as Record<string, unknown>;
+      for (const [k, input] of Object.entries(this.identity)) if (document.activeElement !== input) setValue(input, String(id[k] ?? ''));
+      for (const [k, input] of Object.entries(this.claude)) if (document.activeElement !== input) setValue(input, String(p[k] ?? ''));
+    }, () => undefined);
+    void this.claudeStatus();
+    void this.ctx.api.cmd<{ clients: Array<{ name: string }> }>('agents.status').then((s) => {
+      const names = s.clients.map((c) => c.name).join(', ') || 'none yet';
+      const val = q(this.seen, '.fl-meta-val');
+      setText(val, names);
+      setTitle(val, names);
+    }, () => undefined);
+    try {
+      const caps = await this.ctx.api.get<Caps>('/api/capabilities');
+      const yes = (b: boolean) => (b ? 'available' : 'not installed');
+      this.engine.innerHTML = [
+        ['Version', caps.version], ['Catalog', caps.catalog], ['Data folder', caps.dataDir], ['Raw decoding', yes(caps.raw)], ['HEIC', yes(caps.heic)],
+        ['AI models runtime', yes(caps.onnx)], ['PDF output', yes(caps.pdf)], ['Video (ffmpeg)', yes(caps.ffmpeg)], ['Render workers', String(caps.workers)],
+      ].map(([k, v]) => `<div class="fl-meta-row"><span class="fl-meta-key">${k}</span><span class="fl-meta-val">${escapeHtml(String(v))}</span></div>`).join('');
+      const ms = await this.ctx.api.cmd<{ models: Array<{ id: string; name: string; license: string; sizeMB: number; ready: boolean; downloading: boolean; for?: string; recommended?: boolean }> }>('ai.models');
+      const role = (m: { for?: string; recommended?: boolean }): string => (m.for ? `<span class="fl-muted fl-model-role">${m.recommended ? 'Recommended' : 'Small and fast'}</span>` : '');
+      this.models.innerHTML = ms.models.map((m) => `<div class="fl-meta-row fl-model-row"><span class="fl-meta-key">${escapeHtml(m.name)}${role(m)}</span><span class="fl-meta-val">${m.sizeMB} MB · ${escapeHtml(m.license)} ${m.ready ? '<em class="fl-ok">Installed</em>' : `<button class="cv-btn fl-btn-sm" type="button" data-model="${m.id}"${m.downloading ? ' disabled' : ''}>${m.downloading ? 'Installing...' : 'Install'}</button>`}</span></div>`).join('');
+    } catch { setText(q(this.body, '.fl-prefs-engine'), 'The engine is not reachable.'); }
+  }
+}
+
+let dialog: Preferences | null = null;
+
+export function openPreferences(ctx: Ctx): void {
+  dialog ??= new Preferences(ctx);
+  void dialog.show();
+}

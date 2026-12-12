@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fp_venv
+python -c "import PyInstaller" 2>/dev/null || fp_die "PyInstaller missing, run ./gritvector install-desktop"
+triple="$(fp_target_triple)" || fp_die "rustc not found; install Rust or set GRITVECTOR_TARGET"
+[ -f "$GRITVECTOR_ROOT/frontend/dist/index.html" ] || "$GRITVECTOR_ROOT/setup/build_frontend"
+cd "$GRITVECTOR_ROOT/backend"
+sep=":"
+root="$GRITVECTOR_ROOT"
+windowed=()
+if [ "$(fp_os)" = windows ]; then
+  sep=";"
+  root="$(cygpath -w "$GRITVECTOR_ROOT")"
+  [ "${GRITVECTOR_ENGINE_WINDOWED:-1}" = 0 ] || windowed=(--noconsole)
+fi
+ext="$(fp_exe)"
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean --onefile "${windowed[@]}" --name gritvector-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$root/frontend/dist${sep}frontend_dist" \
+  --add-data "$root/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring --collect-data spellchecker --collect-submodules fontTools \
+  "$root/backend/gritvector_engine.py"
+mkdir -p "$GRITVECTOR_ROOT/src-tauri/binaries"
+out="$GRITVECTOR_ROOT/src-tauri/binaries/gritvector-engine-${triple}${ext}"
+cp "dist-engine/gritvector-engine${ext}" "$out"
+"$out" --selfcheck
+fp_say "sidecar ready: $out"

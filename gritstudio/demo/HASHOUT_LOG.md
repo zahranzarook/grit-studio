@@ -1,0 +1,200 @@
+# HASHOUT_LOG · demo · gritstudio
+
+Living log for the browser demo. Source files stay comment-free; what they would have said lives here.
+
+Current build version: v0.80.1
+Last updated: 2026-12-11 · v0.80.1 not rebuilt; only the Preferences line moved to 0.80.1 by hand; 2026-12-11 · v0.80.0 not rebuilt; only the Preferences line moved to 0.80.0 by hand, so the demo keeps the 0.79 interface: four agents, the orange default accent, no Interface size, no applications menu switch and no version in About (../frontend/HASHOUT_LOG.md#grok, #form-spectrum, #ui-scale-settings, #desktop-entry, #about-version); 2026-12-10 · v0.79.1 not rebuilt; the countdown times of 9, 13 and 17 December moved to 11:59 PM Eastern by hand (three data-soon-at attributes), and the Preferences line moved to 0.79.1 by hand; the demo's 13 December still shows the sealed tile only, without FormSplat and FormLingo, until the next rebuild; 2026-12-09 · v0.79.0 rebuilt with GritAvatar, GritDepth and GritSocial in the catalogue, then the Preferences line moved to 0.79.0 by hand; 2026-12-09 · v0.78.1 not rebuilt; only the Preferences line moved to 0.78.1 by hand (the release changes no interface: ../core/HASHOUT_LOG.md#deb-unpack); 2026-12-08 · v0.78.0 not rebuilt; only the Preferences line moved to 0.78.0 by hand, so the demo's Preferences lacks the places, the graphics and the first question (../frontend/HASHOUT_LOG.md#places-graphics-flatpak); 2026-12-08 · v0.77.0 not rebuilt; only the Preferences line moved to 0.77.0 by hand, so the demo's Preferences lacks the apps folder buttons (../frontend/HASHOUT_LOG.md#apps-folder); 2026-12-05 · v0.76.2 rebuilt for GritRender's final icons; the Preferences line moved to 0.76.2 by hand (#rebuild-0-76-2); 2026-12-05 · v0.76.1 rebuilt for GritChem's and GritRender's Instead of lines; the Preferences line moved to 0.76.1 by hand (#rebuild-0-76-1); 2026-12-05 · v0.76.0 rebuilt for GritBricks, GritChem, GritRender and the schedule of 5 December, and again for the family of 49 and the + tile, which also brings 0.74.1's grittech.io links into the three demos; the Preferences line moved to 0.76.0 by hand (#rebuild-0-76-0); 2026-12-01 · v0.75.0 not rebuilt (no interface source changed); the Preferences line in the three demos moved to 0.75.0 by hand; 2026-12-01 · v0.74.1 not rebuilt: the three demos keep the 0.74.0 interface, so their links and words still name grittech.io, which serves the same site; the Preferences line in the three moved to 0.74.1 by hand; 2026-12-01 · v0.74.0 releases the entry headed "after v0.73.2" (heading left as written): the three demos rebuilt twice, for app colours under the window's CSP, the categories and the catalogue of 1 December, then for Buffering... and Help in the top bar (#rebuild-0-74-0), rebuilt at 0.73.2, then the Preferences line in the three moved to 0.74.0 by hand; 2026-11-26 · v0.73.2 not rebuilt (no interface source changed); the Preferences line in the three demos moved to 0.73.2 by hand; 2026-11-26 · v0.73.1 not rebuilt (no interface source changed); the Preferences line in the three demos moved to 0.73.1 by hand, and the space after the version, lost in 0.73.0's hand edit ("Grit Studio 0.73.0by GRIT"), is back; 2026-11-26 · v0.73.0 releases the entry headed "after v0.72.0" (heading left as written): the three demos rebuilt with the Linux package field (#rebuild-0-73-0), rebuilt at 0.72.0, then the Preferences line in the three moved to 0.73.0 by hand; 2026-11-25 · v0.72.0 releases the entry headed "after v0.71.8" (heading left as written): names of apps already out are left off On the way in the three demos' scripts (#rebuild-0-72-0), rebuilt at 0.71.8, then the Preferences line in the three moved to 0.72.0 by hand; 2026-11-25 · v0.71.8 releases the entry headed "after v0.71.7" (heading left as written): the family count in the three demos' scripts (#rebuild-0-71-8), rebuilt at 0.71.7, then the Preferences line in the three moved to 0.71.8 by hand; 2026-11-25 · v0.71.7 releases the entry headed "after v0.71.6" (heading left as written): the schedule of 25 November in the three demos' scripts (#rebuild-0-71-7), rebuilt at 0.71.6, then the Preferences line in the three moved to 0.71.7 by hand; 2026-11-23 · v0.71.6 releases the entry headed "after v0.71.5" (heading left as written): Preferences in the top bar in the three demos (#rebuild-0-71-6), rebuilt at 0.71.5, then the Preferences line in the three moved to 0.71.6 by hand; 2026-11-23 · v0.71.5 rebuilt at 0.71.4 with demos/library and demos/updates, with no change in any of the three (the demos show no hero pictures), then the Preferences line in the three moved to 0.71.5 by hand; 2026-11-23 · v0.71.4 releases the entry headed "after v0.71.3" (heading left as written): the Apps sections and the side window in the three demos (#rebuild-0-71-4), rebuilt at 0.71.3, then the Preferences line in the three moved to 0.71.4 by hand; 2026-11-22 · v0.71.3 releases the entry headed "after v0.71.2" (heading left as written): Preferences, Keys in the three demos (#rebuild-0-71-3); the version line in the three comes out of this rebuild; 2026-11-22 · v0.71.2 releases the entry headed "after v0.71.1" (heading left as written): the three demos rebuilt at the 0.71 interface, on their own bridge, asking nothing outside the page (#rebuild-0-71-2); the version line in the three comes out of this rebuild; 2026-11-22 · v0.71.1 not rebuilt: the three demos keep the 0.70.2 interface and its registry (SubForm keeps its old name and icon files there), and only the Preferences line in the three moved to 0.71.1 by hand; 2026-11-21 · v0.71.0 not rebuilt: the three demos keep the 0.70.2 interface, and only the Preferences line in the three moved to 0.71.0 by hand; 2026-11-20 · v0.70.2 rebuilt at 0.70.1 with demos/library and demos/updates, with no change in any of the three (the catalogue text that changed is not shown in the demos), then the Preferences line in the three moved to 0.70.2 by hand; 2026-11-20 · v0.70.1 rebuilt at 0.70.0 with demos/library and demos/updates (#rebuild-0-70-1), then the Preferences line in the three moved to 0.70.1 by hand; 2026-11-20 · v0.70.0 not rebuilt: the Preferences line moved to 0.70.0 by hand; demos/library and demos/updates were rebuilt (their logs, #rebuild-0-70) and now name the four agent programs too; 2026-11-20 · v0.69.0 rebuilt (#rebuild-0-69), then the Preferences line moved to 0.69.0 by hand, as in demos/library and demos/updates, which were not rebuilt and still list three agent programs; 2026-11-19 · v0.68.0 not rebuilt: the Preferences line in this index.html and in demos/library and demos/updates was edited by hand to 0.68.0, so the demos still list three agent programs; 2026-11-19 · v0.67.0 not rebuilt: the Preferences line in this index.html and in demos/library and demos/updates was edited by hand from 0.66.0 to 0.67.0; the three builds do not have the "Grit Studio in your agent" group in Preferences, Apps; 2026-11-19 · v0.66.0 not rebuilt: the Preferences line in this index.html and in demos/library and demos/updates was edited by hand from 0.65.0 to 0.66.0; the three builds still carry the 0.65.0 sidebar, menus, sun icon and bare app rows; 2026-11-19 · v0.65.0 not rebuilt: the Preferences line in this index.html and in demos/library and demos/updates was edited by hand from 0.64.1 to 0.65.0, as at 0.64.1; 2026-11-11 · v0.64.1 not rebuilt: the Preferences line "Grit Studio 0.64.0" in this index.html and in demos/library and demos/updates was edited by hand to 0.64.1; the bundled package version inside each assets/*.js still reads 0.64.0 until the next rebuild; 2026-11-09 · v0.64.0 rebuilt; Grit Studio now opens this build and the two in demos/ inside the app (frontend/HASHOUT_LOG.md#in-app-demos), and the Demos cards on Home move between the demos; 2026-11-07 · v0.62.1 real media in Files, viewers for video, compressed audio and PDF, no hero captures; 2026-11-07 · v0.62.0 the offline browser demo
+
+## Rebuilt for v0.76.2: GritRender's final icons {#rebuild-0-76-2}
+- refers-to: demo/apps/gritrender.webp, gritrender-light.webp (and the same in demos/library and demos/updates)
+- kind: change
+- logged: v0.76.2 · 2026-12-05 EST
+
+Rebuilt the same three ways as #rebuild-0-76-0 for ../frontend/HASHOUT_LOG.md#screenshots-0-76-2. The only change in the output is GritRender's two icons; the demos do not carry the app pages' screenshots. The Preferences line moves to 0.76.2 with the release commit.
+
+## Rebuilt for v0.76.1: GritChem's and GritRender's Instead of lines {#rebuild-0-76-1}
+- refers-to: demo/index.html, demo/assets/portal.js (and the same in demos/library and demos/updates)
+- kind: change
+- logged: after v0.76.0 · 2026-12-05 EST
+
+Rebuilt the same three ways as #rebuild-0-76-0 for ../frontend/HASHOUT_LOG.md#instead-of-chem-shot: the pages now say "Instead of ChemDraw" and "Instead of KeyShot" where the two apps are listed. The Preferences line still reads 0.76.0 from the build and moves to 0.76.1 with the release commit.
+
+## Rebuilt for v0.76.0: GritBricks, GritChem and GritRender, and the schedule of 5 December {#rebuild-0-76-0}
+- refers-to: demo/index.html, demo/assets/portal.js, demo/assets/style.css, demo/apps/gritbricks.webp, gritbricks-light.webp, gritchem.webp, gritchem-light.webp, gritrender.webp, gritrender-light.webp (and the same in demos/library and demos/updates)
+- kind: change
+- logged: v0.76.0 · 2026-12-05 EST
+
+Rebuilt with `npm run build` here (the interface's packages linked for the run and the link removed after) and the README command in demos/library and demos/updates (each type check passing first), from the 0.75.0 interface with the catalogue, the categories and the hues of ../frontend/HASHOUT_LOG.md#group-9-apps. The build copies the three apps' icons in. Because the demos were last built at 0.74.0, this build also carries 0.74.1's interface changes into them: their links and words now name grittech.io. The Preferences line still read 0.75.0 from the build and moves to 0.76.0 with the release commit, as before.
+
+Checked on this demo in Chrome at 1440 by 900 from file://: Buffering... shows 9 December with 3 apps, 13 December with 1 app and the sealed 13 December, and 5 December with the earlier groups as being prepared; the six new icons load at 256 px; no console error.
+
+Rebuilt again the same way, all three, for the family of 49 (../frontend/HASHOUT_LOG.md#family-49): each page's dock has 41 app tiles, 7 unannounced tiles and the + tile. On this demo Home reads "13 OF 49 OUT" with its sample catalogue, the + opens the request dialog, and focus comes back to it on Escape.
+
+## Rebuilt after v0.73.2: app colours under the window's CSP, the categories and the catalogue of 1 December {#rebuild-0-74-0}
+- refers-to: demo/index.html, demo/assets/portal.js, demo/assets/style.css, demo/apps/gritaccounts.webp, gritaccounts-light.webp, gritcite.webp, gritcite-light.webp (and the same in demos/library and demos/updates)
+- kind: change
+- logged: after v0.73.2 · 2026-12-01 15:40 EST
+
+Rebuilt with `npm run build` here (the interface's packages linked for the run and the link removed after) and the README command in demos/library and demos/updates, at 0.73.2, for three changes: every app's colour from app-hues.json through the same-origin stylesheet (../design/HASHOUT_LOG.md#hues-one-source), the category table (../frontend/HASHOUT_LOG.md#categories-1-december) and the catalogue of 1 December with GritAccounts and GritCite and their icons. Each page lost its 362 `style="--hue:..."` attributes, which the window's CSP (`style-src 'self'`) dropped, so the in-app demos had shown the newer apps without their colour; `data-hue` takes their place and the rules are in `assets/style.css`. Checked on this demo served with the window's CSP header, headless Chrome at 4x CPU throttling: 0 CSP reports, and GritPhoto, GritCut, GritPublish, GritAccounts, GritCite, GritRecord and GritGen each take their app-hues.json colour on Apps.
+
+Rebuilt again the same way at 16:30 EST for Home's Buffering... section (../frontend/HASHOUT_LOG.md#buffering) and Help in the top bar (../frontend/HASHOUT_LOG.md#help-top-github). Checked on this demo with the window's CSP at 4x CPU, 1440 and 1000 wide, dark and light: 0 CSP reports, layout shift 0, the heading reads Buffering..., 13 December reads 1 app with one ? tile, and every card with Request and Leave a Review is 136 px. The demo sends no supporter code, so its tiles stay unnamed.
+
+## Rebuilt after v0.72.0: Preferences carries the Linux package field {#rebuild-0-73-0}
+- refers-to: demo/index.html, demo/assets/portal.js
+- kind: change
+- logged: after v0.72.0 · 2026-11-26
+
+Rebuilt with `npm run build`, in all three demos, for the Linux package field in Preferences, Updates (../frontend/HASHOUT_LOG.md#linux-package). Each page gains the hidden field and its line, and each script the listeners and the choice of file. A demo opened on Linux shows the field; the demo's own install steps do not follow it.
+
+## Rebuilt after v0.71.8: names of apps already out are left off On the way {#rebuild-0-72-0}
+- refers-to: demo/assets/portal.js
+- kind: change
+- logged: after v0.71.8 · 2026-11-25
+
+Rebuilt with `npm run build`, in all three demos, for the supporter names (../frontend/HASHOUT_LOG.md#names-out). Only the script changed in each. Checked in this demo with three kept names staged under 28 November, two of them apps the demo shows as out (GritPhoto, GritCut) and one not (GritPromo): the two were never written into a tile, GritPromo was written once.
+
+## Rebuilt after v0.71.7: the family count includes Grit Studio {#rebuild-0-71-8}
+- refers-to: demo/assets/portal.js
+- kind: change
+- logged: after v0.71.7 · 2026-11-25
+
+Rebuilt with `npm run build`, in all three demos, for the count on Home (../frontend/HASHOUT_LOG.md#count-own). Only the script changed in each; `index.html` is as before, because the line is written when the page runs. The demo now reads "13 of 37 out".
+
+## Rebuilt after v0.71.6: the schedule of 25 November {#rebuild-0-71-7}
+- refers-to: demo/assets/portal.js
+- kind: change
+- logged: after v0.71.6 · 2026-11-25
+
+Rebuilt with `npm run build` (the interface's packages installed for the run), in all three demos, for the two groups that changed places in `catalog/schedule.json` (../core/HASHOUT_LOG.md#schedule-25-november). Only the script changed in each: Group 6 now lists gritnetwork, gritmemory and gritcode, and Group 7 gritpromo, gritrig and gritgen. `index.html` is byte for byte as before in all three, because On the way prints a group's date and state and never an unreleased app's name.
+
+## Rebuilt after v0.71.5: Preferences in the top bar {#rebuild-0-71-6}
+- refers-to: demo/index.html · demo/assets/portal.js
+- kind: change
+- logged: after v0.71.5 · 2026-11-23
+
+Rebuilt with `npm run build` (the interface's packages installed for the run), in all three demos, for the Preferences button at the right end of the top bar and its removal from the side panel and the rail (../frontend/HASHOUT_LOG.md#prefs-top). The bench's flask button stays left of Ask in this demo and in demo 3, so Preferences is the last of four there and the last of three in demo 2. Opened each from file:// under 4x throttle on its own first page, then Preferences from the new button (the dialog opens and the button reads pressed): layout shift 0, no console error, no Preferences entry left in any side panel.
+
+## Rebuilt after v0.71.3: the Apps sections and the side window {#rebuild-0-71-4}
+- refers-to: demo/index.html · demo/assets/
+- kind: change
+- logged: after v0.71.3 · 2026-11-23
+
+Rebuilt with `npm run build` for the Apps sections, the row columns, the side window and local dates (../frontend/HASHOUT_LOG.md#apps-sections, #row-columns, #app-window, #local-dates), in all three demos. The fixture's GritPublish 0.10.1 is in the catalogue the demo signs. Rebuilt again for the status column (../frontend/HASHOUT_LOG.md#row-status) and the install-window layout of the side window, with Extensions and Fonts opening it (#app-window-2). Opened from file:// under 4x throttle: layout shift 0, no console error, no `details.drop` left.
+
+## Rebuilt after v0.71.2: Preferences, Keys {#rebuild-0-71-3}
+- refers-to: demo/src/outside.ts :: `providerKeys`, `setProviderKey`, `clearProviderKey` · demo/index.html · demo/assets/ · demo/README.md
+- kind: change
+- logged: after v0.71.2 · 2026-11-22
+
+Rebuilt with the Keys panel (../frontend/HASHOUT_LOG.md#keys-panel), in all three demos. The key calls go through the fixture's in-page store and report `kept: "page"`, so the panel says "Kept in this page's memory only" and Save says the demo sends the key nowhere. Under 4x throttle in each demo: Stock, Fonts and Preferences, Keys (save, and a chip opening the panel): layout shift 0, no console error, no outside request.
+
+## Rebuilt after v0.71.1: the 0.71 interface, and nothing asks the outside world {#rebuild-0-71-2}
+- refers-to: demo/vite.config.ts :: `resolveId` · demo/src/outside.ts · demo/src/bridge.ts :: `fileText`, `fileHash`, `fileDownload`, `fileDownloadReveal` · demo/index.html · demo/assets/ · demo/apps/gritcode*.webp, gritpublish*.webp (subform*.webp removed)
+- kind: fix
+- logged: after v0.71.1 · 2026-11-22
+
+The demos were last built at 0.70.2. Since then the interface's extensions import `pickBridge` from `bridge/index.ts` themselves (supporter, files, settings, own agents, stock search, account, templates, web fonts, On the way), and the build only swapped the bridge for `main.ts`'s import. So every 0.71 call from those extensions reached the interface's own browser fixture, not the demo's bridge. `resolveId` now sends every import of `bridge/index.ts` from `frontend/src` (outside `frontend/src/bridge/`) to `src/pickbridge.ts`; the same line is in demos/library and demos/updates.
+
+`src/outside.ts` holds the answers for what Grit Studio would ask the outside world, shared by the three demos: the schedule is the built-in one (`siteUpcoming` answers unknown, whatever `ask` says), a supporter code is never sent (Check says grittech.io cannot be reached), and a stock search, Browse Fontsource or Google Fonts, Get the list for templates, the extension registry, Connect to GitHub and its fork, and opening a web address each answer "this demo does not connect to X, so nothing was sent from this page". The registry's answer is an `index_error`, not a throw, so loading Extensions puts nothing in the bell. Everything else the fixture answers in the page (provider keys kept in memory, the agent rows, Learn) is reused as it is.
+
+The Files inspector's three calls read the demo's own library: the text facts from the first 64 KB (UTF-8, no NUL, as the engine decides), the SHA-256 of the current bytes, and Download as a browser download.
+
+Checked under 4x CPU throttle with every request outside the local server logged and refused: Home, Apps, an app page, Files (and its inspector), Fonts (and Browse Fontsource), Stock & templates (and a search, and Get the list), Extensions, Updates, Learn, Preferences General and Profile (and Connect, and Check on a code): layout shift 0, no console error, no notice on load, no outside request. The same from `file://`.
+
+## Rebuilt after v0.70.0 {#rebuild-0-70-1}
+- refers-to: demo/index.html · demo/assets/portal.js
+- kind: explainer
+- logged: after v0.70.0 · 2026-11-20
+
+Rebuilt with `npm run build`'s two steps (`tsc --noEmit`, then `vite build`) run from this folder with the interface's installed packages linked in for the run, as demos/library and demos/updates were in the same pass, for two changes: the catalogue's text for other Grit apps names Claude Code, Codex, Cursor and Antigravity where that app's README does, and the page carries the dialog that asks before a package handed over from outside the window is installed (frontend/HASHOUT_LOG.md#package-ask). Opened from file:// in headless Chromium at 1180 by 760: the page draws, no console error, 52 four-name sentences in the DOM.
+
+## Rebuilt after v0.68.0 {#rebuild-0-69}
+- refers-to: demo/index.html · demo/assets/ · demo/prepaint.js · demo/apps/gritrecord*.webp
+- kind: explainer
+- logged: after v0.68.0 · 2026-11-20
+
+Rebuilt with `npm ci` and `npm run build` in this folder, for the first time since v0.64.0, so the demo carries every interface change since then: an app's AI tools tab and every agent sentence name Claude Code, Codex, Cursor and Antigravity, the AMOLED choice reaches `prepaint.js`, GritRecord's icons are copied, and the fonts follow the family's order (design/HASHOUT_LOG.md#family-align). Opened from file:// in headless Chromium at 1180 by 760: Home draws with the fixture's family row, no console error. The release commit moves the version line in `index.html` by hand, as before. demos/library and demos/updates were not rebuilt in this pass.
+
+## Why the real interface and a replaced bridge {#bridge}
+- refers-to: demo/vite.config.ts · demo/src/pickbridge.ts · frontend/src/bridge/
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+Grit Studio's interface already runs in a browser through the `Bridge` interface and a fixture bridge. The demo builds the real `frontend/index.html` and swaps only `bridge/index.ts` for `pickbridge.ts`, at resolve time and only when `main.ts` imports it, so nothing in `frontend/` is edited. The demo bridge spreads the fixture bridge and replaces what can really run on the page.
+
+## file:// rules {#file}
+- refers-to: demo/vite.config.ts :: finishPlugin
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+Chrome does not run module scripts or fetch files from file://. The build therefore emits one classic IIFE script with `defer`, removes every `crossorigin` attribute and the Inter preload, makes root-absolute `src` and `href` relative, and rewrites the three root-absolute asset strings in frontend modules (`/apps/`, `/store/`, the Inter `url()`) while bundling. Fixed file names keep rebuilds from leaving stale hashed files, since the output shares a folder with the sources and is not emptied.
+
+## Bundled bytes as a classic script {#store}
+- refers-to: demo/vite.config.ts :: finishPlugin · demo/src/store.ts
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+A page on file:// cannot read the bytes of its own sibling files, so the fonts and photographs that are hashed and offered for download ship in `assets/store.js` as a classic script: fonts gzipped then base64, photographs base64. Fonts are inflated with `DecompressionStream` at start and handed to `FontFace` as blob URLs through a thin subclass that maps the app's `./store/fonts/` URLs; the fonts page waits for that before it builds rows. The SHA-256 of the exact original bytes is checked against `core/data/store-fonts.json` and `store-media.json`. Six small families only, to stay under 10 MB.
+
+## The signed catalogue {#catalogue}
+- refers-to: demo/src/catalogue.ts
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+Each release of `catalog/fixtures/apps.json` gets a deterministic stand-in zip (seeded bytes, a manifest, a README), its real SHA-256 and size, and a `demo://` URL. The catalogue body is signed once per load with a fresh Ed25519 key. Every catalogue read verifies the signature first; the bench's tamper switch alters the body after signing so the refusal can be shown. Corrupting a download flips one byte after the package is made and before it is hashed, so the mismatch is the real check failing.
+
+## Files and versions {#library}
+- refers-to: demo/src/library.ts · demo/src/bridge.ts
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+Files live in memory under virtual folders (`/Demo/Samples`, `/Demo/Your files`, `/Picked/...`). Every put is a version with the real SHA-256 and size of its bytes; reverting copies an old version to the top. Extensions Grit Studio itself handles (json, zip, formpkg, ttf, otf) are mapped to the portal's id `gritstudio`, and a `.sig` is stored but not listed so the viewer can find a catalogue's signature beside it.
+
+## Open shows the viewer {#open}
+- refers-to: demo/src/entry.ts · demo/src/inspect.ts
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+The real Open refuses a file whose app is not installed. The demo has no apps, so a capture listener opens the viewer first and, when the owning app is not installed, stops the click so the refusal does not fight the viewer. When the app is installed the original handler runs too.
+
+## Upstream CSS the demo works around {#css}
+- refers-to: demo/src/demo.css · frontend/src/styles/portal.css
+- kind: observation
+- logged: v0.62.0 · 2026-11-07
+
+In v0.61.0 `.acts > .btn { display: none }` in `portal.css` hides the Open, Versions and Public link buttons on Files rows, because only install-state rules show them. The app page's More menu is clipped by `.pane-app .hero { overflow: hidden }` and opens off the left edge because it is anchored to the right of a left-aligned button. The demo adds rules in `demo.css` for both and leaves `frontend/` alone; the desktop app should get the same fixes.
+
+## Build {#build}
+- refers-to: demo/package.json · demo/vite.config.ts
+- kind: decision
+- logged: v0.62.0 · 2026-11-07
+
+`demo/` has its own package.json with the same pinned vite, typescript and @types/node as `frontend/`, so no new dependency enters the tree. The config roots at `frontend/`, writes into `demo/` without emptying it, sets `server.host: false` with port 3270 and preview port 3271. `npm run build` type-checks first.
+
+## Real media in Files {#media}
+- refers-to: demo/src/media.ts · demo/src/samples.ts · demo/assets/media/
+- kind: decision
+- logged: v0.62.1 · 2026-11-07
+
+Files opens on a curated "Northern coast" folder, not generated placeholders: four Pexels photographs, a 12 second golden-hour clip, a 75 second public-domain piano piece and a five-page PDF of field notes, with a Reference folder holding four screenshots of Grit apps taken from the sibling demos' verified opening screens, not from their docs/images hero captures, which contain photographs whose licence cannot be verified (the verifier failed v0.62.1 on exactly this). Each visible photograph, clip and recording is listed in CREDITS.md. The PDF is typeset for the demo with ReportLab and Instrument Serif (SIL OFL, already in the repository, the only font and embedded in full use, no base-14 reference left) from the four photographs; NASA's Earth as Art on Commons was the first choice but Wikimedia rate-limited the shared build host for over half an hour, so it was dropped rather than waited for. Each file ships as its own classic script in `assets/media/` that sets one entry of `window.__GRITSTUDIO_MEDIA__` to base64 data and a small preview, because file:// cannot read sibling files. `media.ts` injects the script tags on demand, `samples.ts` loads them in parallel before the first Files scan, and the rows appear in the page's own list, so nothing is rebuilt after it shows. The generated poster and tone stay only as the fallback when no pack loads. Provenance is in `CREDITS.md`.
+
+## Viewer kinds for real files {#viewer}
+- refers-to: demo/src/inspect.ts
+- kind: decision
+- logged: v0.62.1 · 2026-11-07
+
+Real files need real viewers. Video plays in a `video` element at a reserved 280 px height with its build-time poster. Compressed audio (Ogg or MP3) is decoded with an `OfflineAudioContext` for its length, channel count and waveform, and plays in an `audio` element. A PDF shows its page count and title read from the file and the first page as an image rendered when the demo was built: the demo does not embed a PDF engine, and the dialog says so. Files rows use the same preview image for thumbnails, so video, PDF and photographs have a tile on first paint.
+
+## No hero captures {#heroes}
+- refers-to: demo/vite.config.ts :: plateHeroes
+- kind: decision
+- logged: v0.62.1 · 2026-11-07
+
+`frontend/public/heroes/` holds window captures of the apps (Venice and other panoramas in GritCut, a rainy neon city in GritPhoto, coast photographs in GritRaw, and others) whose photographs carry no verifiable licence. The demo therefore neither copies them nor shows them: after the markup is built, `plateHeroes` swaps each app page's hero image pair for the same icon plate `frontend/markup.ts` uses for an app with no capture, so the page keeps its layout. `frontend/` is untouched; the desktop app's captures need the same review upstream.
+
+## Media sources and their limits {#sources}
+- refers-to: demo/CREDITS.md
+- kind: observation
+- logged: v0.62.1 · 2026-11-07
+
+freepd.com is closed, so the music is a Musopen recording on Wikimedia Commons whose page states the public domain. Pexels search pages disallow robots, so candidates came from web search results for individual photo and video pages, and each page was opened before its file was downloaded. Wikimedia's servers rate-limited the shared build host for several minutes; the downloads were retried with a pause rather than worked around. The page tool also could not fetch the music's Commons file page, so its description, author and licence text were read through the Commons API, which serves the same page data.

@@ -1,0 +1,152 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+# The owner's rule: a PR's checks finish within 7 minutes. PRs run the critical-path suite (vitest.critical.config.ts,
+# `npm run test:critical`, coverage off) on one runner, with the type checks and notices in a parallel job. The full
+# suite, every test file with coverage (about 70 minutes of test files), runs in full-suite.yml only when started by
+# hand (Actions, full suite, Run workflow). vitest.config.ts sets no pool or maxWorkers, so vitest runs the cores less one files at
+# once: three on the four cores this public repository's runners have (one on a private repository's two).
+# timeout-minutes catches a hang; the 7 minutes is the target, not the timeout.
+jobs:
+  # Type checks and the notices, beside the tests.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ env.ImageOS }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      # THIRD-PARTY-NOTICES.txt lists exactly the npm packages, crates, runtime and downloads that ship.
+      - run: npm run notices:check
+      - run: npm run check
+
+  # The critical-path suite, built once. Named `test` as before, so a required check of that name still applies.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+          # dpkg's man-db trigger rebuilds the manual index after every install (tens of seconds); nobody reads it here.
+          sudo rm -f /var/lib/man-db/auto-update
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # node_modules itself is cached (restored in seconds; npm ci only when package-lock.json or the image changes).
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ env.ImageOS }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - id: playwright
+        name: Playwright's version
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.ImageOS }}-${{ steps.playwright.outputs.version }}-chromium
+      # Critical files make or read media with FFmpeg and FFprobe (the studio take, the library, documents); none reads a
+      # PDF, so no poppler, and no Android.
+      # FFmpeg without recommends: they are the VA-API and VDPAU drivers (Mesa and LLVM), not the codecs, filters or
+      # RTMP the tests use. Chromium is the cached one (install is a no-op when it is there) plus its OS packages.
+      # The build (once, here) needs none of this, so it runs at the same time.
+      - name: FFmpeg and Chromium's packages, beside the build
+        run: |
+          npm run build > "$RUNNER_TEMP/build.log" 2>&1 &
+          build=$!
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ffmpeg
+          npx playwright install-deps chromium
+          npx playwright install chromium
+          status=0
+          wait "$build" || status=$?
+          cat "$RUNNER_TEMP/build.log"
+          exit "$status"
+      # What `npm run test:critical` runs after its build.
+      - name: The critical-path suite
+        run: npx vitest run --config vitest.critical.config.ts
+
+  # The desktop shell compiles (as gritcut's checks.yml does): FormCompiler builds the real app from
+  # setup/build_release; this only proves src-tauri still compiles, is formatted and passes its unit test.
+  # rust-cache keeps the compiled dependencies (keyed on Cargo.lock and the toolchain), so a run compiles only the
+  # crate itself. A cold cache (a new stable Rust or a Cargo.lock change) compiles Tauri's tree once and can take
+  # longer than the 7 minutes; the timeout allows for that run, not the usual one.
+  desktop:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+          sudo rm -f /var/lib/man-db/auto-update
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Tauri's Linux packages
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
+      # tauri::generate_context! and the build step read the sidecar (externalBin) and the resources (app/) when the
+      # crate compiles; setup/stage_desktop makes the real ones. Stand-ins are enough here and never leave the runner.
+      - name: stub the Node sidecar and the app's files
+        run: |
+          triple=$(rustc -vV | awk '/^host:/ {print $2}')
+          mkdir -p src-tauri/binaries src-tauri/app
+          printf '#!/bin/sh\necho "stub for cargo check"\n' > "src-tauri/binaries/gritrecord-node-$triple"
+          chmod +x "src-tauri/binaries/gritrecord-node-$triple"
+          printf 'stub\n' > src-tauri/app/README
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: cargo check --locked --manifest-path src-tauri/Cargo.toml --all-targets
+      # Advisory until it has been seen to pass on a runner (gritcut's rule): each Rust release can add lints.
+      - name: clippy
+        continue-on-error: true
+        run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - name: the desktop scripts parse
+        run: |
+          for f in setup/build_release setup/stage_desktop; do bash -n "$f"; done

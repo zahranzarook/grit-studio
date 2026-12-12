@@ -1,0 +1,256 @@
+{
+  "format": "gritsite-section",
+  "version": 1,
+  "id": "gritdock-footer",
+  "name": "GritDock footer",
+  "category": "product-site",
+  "tags": ["footer", "finder", "search", "family"],
+  "product": "gritdock",
+  "description": "A footer in GritDock's voice: find any Grit Studio app by name, and the whole family listed in the groups the launcher uses.",
+  "source": "gritstudio-xmental-webspun v3.1.0 assets/sections/gritdock-footer",
+  "preset": "gritstudio-studio",
+  "components": [],
+  "fields": {
+    "tint": { "label": "Tint", "type": "color", "default": "#e08bd8" },
+    "name": { "label": "Product name", "type": "text", "default": "Tray" },
+    "meta": { "label": "Label line", "type": "text", "default": "Launcher / 23 apps / Free" },
+    "heading": { "label": "Heading", "type": "text", "default": "Find an app by name." },
+    "summary": { "label": "Summary", "type": "longtext", "default": "One icon in the Dock opens the whole family. This list is the same registry, grouped the way the launcher groups it." },
+    "placeholder": { "label": "Search placeholder", "type": "text", "default": "For example, GritAudio" }
+  },
+  "tree": {
+    "key": "sec",
+    "tag": "section",
+    "name": "Footer finder",
+    "attrs": { "aria-labelledby": "tf-title" },
+    "styles": {
+      "--hue": "color-mix(in oklab, {{tint}} calc(100% - var(--hue-depth)), #000)",
+      "margin": "0",
+      "padding-top": "var(--sp-9)",
+      "padding-bottom": "var(--sp-8)"
+    },
+    "breakpoints": { "mobile": { "padding-top": "var(--sp-8)", "padding-bottom": "var(--sp-7)" } },
+    "children": [
+      {
+        "key": "wrap", "tag": "div", "name": "Wrap", "attrs": {},
+        "styles": { "box-sizing": "border-box", "width": "100%", "max-width": "var(--page-max)", "margin-left": "auto", "margin-right": "auto", "padding-left": "var(--gutter)", "padding-right": "var(--gutter)" },
+        "breakpoints": {},
+        "children": [
+          {
+            "key": "row", "tag": "div", "name": "Row", "attrs": {},
+            "styles": { "display": "flex", "flex-wrap": "nowrap", "justify-content": "space-between", "align-items": "flex-start", "gap": "var(--sp-7) var(--sp-7)" },
+            "breakpoints": { "tablet": { "flex-direction": "column", "gap": "var(--sp-7)" } },
+            "children": [
+              {
+                "key": "left", "tag": "div", "name": "Finder", "attrs": {},
+                "styles": { "flex": "0 1 21rem", "min-width": "0", "max-width": "100%" },
+                "breakpoints": {},
+                "children": [
+                  {
+                    "key": "lab", "tag": "div", "name": "Label", "attrs": {},
+                    "styles": { "display": "flex", "align-items": "center", "gap": "var(--sp-3)", "margin-bottom": "var(--sp-4)" },
+                    "breakpoints": {},
+                    "children": [
+                      { "key": "icon", "tag": "img", "name": "Icon", "attrs": { "src": "/api/assets/3ef4b688a93cca432a5ce9e975120e94fa5d4bd42c1467981f0b708168dcfa0f.webp", "width": "28", "height": "28", "alt": "", "decoding": "async" }, "styles": { "display": "block", "flex": "none", "width": "28px", "height": "28px" }, "breakpoints": {}, "children": [] },
+                      {
+                        "key": "chapter", "tag": "p", "name": "Chapter label", "attrs": {},
+                        "styles": { "margin": "0", "font-size": "var(--fs-l)", "font-weight": "var(--weight-display)", "letter-spacing": "var(--track-tight)" },
+                        "breakpoints": {},
+                        "children": [
+                          { "key": "ch-form", "tag": "span", "name": "Name first part", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] },
+                          { "key": "ch-suffix", "tag": "span", "name": "Name second part", "text": "{{name}}", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] },
+                          { "key": "ch-meta", "tag": "span", "name": "Meta", "text": "{{meta}}", "attrs": {}, "styles": { "display": "block", "margin-top": "var(--sp-1)", "color": "var(--ink-faint)", "font-family": "var(--font-mono)", "font-size": "var(--fs-xs)", "font-weight": "400", "letter-spacing": "0.14em", "text-transform": "uppercase" }, "breakpoints": {}, "children": [] }
+                        ]
+                      }
+                    ]
+                  },
+                  { "key": "title", "tag": "h2", "name": "Heading", "text": "{{heading}}", "attrs": { "id": "tf-title" }, "styles": { "margin": "0 0 var(--sp-3)", "font-size": "var(--fs-xl)", "font-weight": "var(--weight-display)", "line-height": "1.05", "letter-spacing": "var(--track-display)" }, "breakpoints": {}, "children": [] },
+                  { "key": "sum", "tag": "p", "name": "Summary", "text": "{{summary}}", "attrs": {}, "styles": { "margin": "0 0 var(--sp-5)", "max-width": "36ch", "color": "var(--ink-soft)", "font-size": "var(--fs-m)" }, "breakpoints": {}, "children": [] },
+                  {
+                    "key": "form", "tag": "form", "name": "Finder form", "attrs": {},
+                    "styles": { "position": "relative", "width": "100%", "max-width": "22rem" },
+                    "breakpoints": { "mobile": { "max-width": "none" } },
+                    "children": [
+                      {
+                        "key": "field", "tag": "div", "name": "Field", "attrs": {},
+                        "styles": { "position": "relative" },
+                        "breakpoints": {},
+                        "children": [
+                          {
+                            "key": "q", "tag": "input", "name": "Find field",
+                            "attrs": { "type": "search", "name": "q", "placeholder": "{{placeholder}}", "aria-label": "Find an app by name", "autocomplete": "off" },
+                            "styles": {
+                              "display": "block", "box-sizing": "border-box", "width": "100%", "height": "52px", "margin": "0", "padding-top": "0", "padding-bottom": "0",
+                              "padding-left": "var(--sp-4)", "padding-right": "calc(5rem + var(--sp-3))", "border": "0", "border-radius": "0", "background": "var(--inset)", "color": "var(--ink)",
+                              "font": "inherit", "font-size": "var(--fs-s)", "box-shadow": "inset 0 0 0 1px var(--edge)", "transition": "box-shadow var(--dur-fast) var(--ease-out)"
+                            },
+                            "breakpoints": { "mobile": { "padding-right": "var(--sp-4)" } },
+                            "children": []
+                          },
+                          { "key": "go", "tag": "button", "name": "Find button", "text": "Find", "attrs": { "type": "submit" }, "styles": {}, "breakpoints": { "mobile": { "position": "static", "width": "100%", "margin-top": "12px" } }, "children": [] }
+                        ]
+                      },
+                      { "key": "note", "tag": "p", "name": "Note", "text": "Searches this list only. Nothing is sent.", "attrs": {}, "styles": { "margin": "var(--sp-3) 0 0", "color": "var(--ink-faint)", "font-family": "var(--font-mono)", "font-size": "var(--fs-xs)", "font-weight": "500", "letter-spacing": "0.14em", "text-transform": "uppercase" }, "breakpoints": {}, "children": [] }
+                    ]
+                  },
+                  {
+                    "key": "results", "tag": "div", "name": "Finder results", "attrs": { "role": "status" },
+                    "styles": { "display": "flex", "flex-direction": "column", "gap": "var(--sp-2)", "margin-top": "var(--sp-3)" },
+                    "breakpoints": {}, "children": []
+                  },
+                  {
+                    "key": "hit", "tag": "a", "name": "Result template", "attrs": { "href": "#", "hidden": "", "data-fw-slot": "link" },
+                    "styles": { "margin": "0", "padding": "var(--sp-4)", "background": "var(--pane)", "box-shadow": "inset 0 0 0 1px var(--edge)", "color": "var(--ink-soft)", "font-size": "var(--fs-s)", "text-decoration": "none" },
+                    "breakpoints": {},
+                    "children": [
+                      { "key": "hit-title", "tag": "span", "name": "Result title", "text": "Title", "attrs": { "data-fw-slot": "title" }, "styles": { "display": "block", "color": "var(--ink)", "font-weight": "var(--weight-strong)" }, "breakpoints": {}, "children": [] },
+                      { "key": "hit-path", "tag": "span", "name": "Result path", "text": "/path", "attrs": { "data-fw-slot": "path" }, "styles": { "display": "block", "color": "var(--ink-faint)", "font-family": "var(--font-mono)", "font-size": "var(--fs-xs)" }, "breakpoints": {}, "children": [] }
+                    ]
+                  },
+                  { "key": "none", "tag": "p", "name": "No result", "text": "No app in the family has that name. Try GritAudio, GritSlides or GritSpace.", "attrs": { "hidden": "", "role": "alert" }, "styles": { "margin": "var(--sp-3) 0 0", "padding": "var(--sp-4)", "background": "var(--pane)", "box-shadow": "inset 0 0 0 1px var(--edge-strong)", "color": "var(--ink-soft)", "font-size": "var(--fs-s)" }, "breakpoints": {}, "children": [] },
+                  {
+                    "key": "icons", "tag": "ul", "name": "Elsewhere", "attrs": { "aria-label": "GritDock elsewhere" },
+                    "styles": { "display": "flex", "gap": "var(--sp-5)", "margin": "var(--sp-5) 0 0", "padding": "0", "list-style": "none" },
+                    "breakpoints": {},
+                    "children": [
+                      { "key": "ic1", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "ic1-a", "tag": "a", "name": "Open source", "attrs": { "href": "https://grittech.io/open-source/", "aria-label": "GritDock is open source" }, "styles": { "display": "inline-flex", "color": "var(--ink-soft)" }, "breakpoints": {}, "children": [ { "key": "ic1-s", "tag": "svg", "attrs": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, "styles": { "display": "block", "width": "24px", "height": "24px" }, "breakpoints": {}, "children": [ { "key": "ic1-p1", "tag": "path", "attrs": { "d": "M8.5 7L3.5 12l5 5" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic1-p2", "tag": "path", "attrs": { "d": "M15.5 7l5 5-5 5" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic1-p3", "tag": "path", "attrs": { "d": "M13.5 5l-3 14" }, "styles": {}, "breakpoints": {}, "children": [] } ] } ] } ] },
+                      { "key": "ic2", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "ic2-a", "tag": "a", "name": "On grittech.io", "attrs": { "href": "https://grittech.io/gritdock/", "aria-label": "GritDock on grittech.io" }, "styles": { "display": "inline-flex", "color": "var(--ink-soft)" }, "breakpoints": {}, "children": [ { "key": "ic2-s", "tag": "svg", "attrs": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, "styles": { "display": "block", "width": "24px", "height": "24px" }, "breakpoints": {}, "children": [ { "key": "ic2-p1", "tag": "path", "attrs": { "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic2-p2", "tag": "path", "attrs": { "d": "M3 12h18" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic2-p3", "tag": "path", "attrs": { "d": "M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z" }, "styles": {}, "breakpoints": {}, "children": [] } ] } ] } ] },
+                      { "key": "ic3", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "ic3-a", "tag": "a", "name": "Download", "attrs": { "href": "https://grittech.io/download/", "aria-label": "Download from Grit Studio" }, "styles": { "display": "inline-flex", "color": "var(--ink-soft)" }, "breakpoints": {}, "children": [ { "key": "ic3-s", "tag": "svg", "attrs": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, "styles": { "display": "block", "width": "24px", "height": "24px" }, "breakpoints": {}, "children": [ { "key": "ic3-p1", "tag": "path", "attrs": { "d": "M12 4v11" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic3-p2", "tag": "path", "attrs": { "d": "M7.5 11l4.5 4.5 4.5-4.5" }, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "ic3-p3", "tag": "path", "attrs": { "d": "M5 19.5h14" }, "styles": {}, "breakpoints": {}, "children": [] } ] } ] } ] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "cols", "tag": "div", "name": "Link groups", "attrs": {},
+                "styles": { "display": "flex", "flex-wrap": "wrap", "justify-content": "flex-end", "gap": "var(--sp-7) var(--sp-6)", "min-width": "0" },
+                "breakpoints": { "tablet": { "justify-content": "flex-start", "gap": "var(--sp-7) 60px" }, "mobile": { "flex-direction": "column", "gap": "20px" } },
+                "children": [
+                  {
+                    "key": "g1", "tag": "nav", "name": "Instead of Adobe", "attrs": { "aria-label": "Instead of Adobe" }, "styles": { "min-width": "0" }, "breakpoints": {},
+                    "children": [
+                      { "key": "h1", "tag": "p", "name": "Heading", "text": "Instead of Adobe", "attrs": {}, "styles": { "margin": "0 0 var(--sp-3)", "color": "var(--ink)", "font-size": "var(--fs-l)", "font-weight": "var(--weight-strong)", "letter-spacing": "var(--track-tight)" }, "breakpoints": {}, "children": [] },
+                      { "key": "u1", "tag": "ul", "name": "Links", "attrs": {}, "styles": { "display": "grid", "gap": "var(--sp-2)", "margin": "0", "padding": "0", "list-style": "none" }, "breakpoints": { "mobile": { "gap": "7px" } },
+                        "children": [
+                          { "key": "i-gritstudio", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritstudio", "tag": "a", "attrs": { "href": "https://grittech.io/gritstudio/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #eef0f4 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritstudio", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritstudio", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritstudio", "tag": "span", "text": "Portal", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritstudio", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritphoto", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritphoto", "tag": "a", "attrs": { "href": "https://grittech.io/gritphoto/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #a98bf0 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritphoto", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritphoto", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritphoto", "tag": "span", "text": "Vis", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritphoto", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritraw", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritraw", "tag": "a", "attrs": { "href": "https://grittech.io/gritraw/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #5cb8ff calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritraw", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritraw", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritraw", "tag": "span", "text": "Lit", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritraw", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritfx", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritfx", "tag": "a", "attrs": { "href": "https://grittech.io/gritfx/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #d86bff calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritfx", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritfx", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritfx", "tag": "span", "text": "VFX", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritfx", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritencode", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritencode", "tag": "a", "attrs": { "href": "https://grittech.io/gritencode/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #f2545b calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritencode", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritencode", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritencode", "tag": "span", "text": "Encoder", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritencode", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritpdf", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritpdf", "tag": "a", "attrs": { "href": "https://grittech.io/gritpdf/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #ff5d7a calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritpdf", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritpdf", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritpdf", "tag": "span", "text": "PDF", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritpdf", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "key": "g2", "tag": "nav", "name": "Instead of the rest", "attrs": { "aria-label": "Instead of the rest" }, "styles": { "min-width": "0" }, "breakpoints": {},
+                    "children": [
+                      { "key": "h2x", "tag": "p", "name": "Heading", "text": "Instead of the rest", "attrs": {}, "styles": { "margin": "0 0 var(--sp-3)", "color": "var(--ink)", "font-size": "var(--fs-l)", "font-weight": "var(--weight-strong)", "letter-spacing": "var(--track-tight)" }, "breakpoints": {}, "children": [] },
+                      { "key": "u2", "tag": "ul", "name": "Links", "attrs": {}, "styles": { "display": "grid", "gap": "var(--sp-2)", "margin": "0", "padding": "0", "list-style": "none" }, "breakpoints": { "mobile": { "gap": "7px" } },
+                        "children": [
+                          { "key": "i-gritcut", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritcut", "tag": "a", "attrs": { "href": "https://grittech.io/gritcut/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #ffae2b calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritcut", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritcut", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritcut", "tag": "span", "text": "Cut", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritcut", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritslides", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritslides", "tag": "a", "attrs": { "href": "https://grittech.io/gritslides/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #c8ee4f calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritslides", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritslides", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritslides", "tag": "span", "text": "Deck", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritslides", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-formmd", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-formmd", "tag": "a", "attrs": { "href": "https://grittech.io/formmd/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #d8d2c4 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-formmd", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-formmd", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-formmd", "tag": "span", "text": ".md", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-formmd", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritaudio", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritaudio", "tag": "a", "attrs": { "href": "https://grittech.io/gritaudio/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #1fe5c0 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritaudio", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritaudio", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritaudio", "tag": "span", "text": "Wav", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritaudio", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritdock", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritdock", "tag": "a", "attrs": { "href": "https://grittech.io/gritdock/", "aria-current": "page" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #e08bd8 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritdock", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritdock", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritdock", "tag": "span", "text": "Tray", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritdock", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "key": "g3", "tag": "nav", "name": "Form Originals", "attrs": { "aria-label": "Form Originals" }, "styles": { "min-width": "0" }, "breakpoints": {},
+                    "children": [
+                      { "key": "h3", "tag": "p", "name": "Heading", "text": "Form Originals", "attrs": {}, "styles": { "margin": "0 0 var(--sp-3)", "color": "var(--ink)", "font-size": "var(--fs-l)", "font-weight": "var(--weight-strong)", "letter-spacing": "var(--track-tight)" }, "breakpoints": {}, "children": [] },
+                      { "key": "u3", "tag": "ul", "name": "Links", "attrs": {}, "styles": { "display": "grid", "gap": "var(--sp-2)", "margin": "0", "padding": "0", "list-style": "none" }, "breakpoints": { "mobile": { "gap": "7px" } },
+                        "children": [
+                          { "key": "i-gritconnect", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritconnect", "tag": "a", "attrs": { "href": "https://grittech.io/gritconnect/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #9fe7ff calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritconnect", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritconnect", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritconnect", "tag": "span", "text": "MCP", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritconnect", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-gritskills", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-gritskills", "tag": "a", "attrs": { "href": "https://grittech.io/gritskills/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "--hue": "color-mix(in oklab, #ffc069 calc(100% - var(--hue-depth)), #000)", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-gritskills", "tag": "span", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "f-gritskills", "tag": "span", "text": "Form", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "s-gritskills", "tag": "span", "text": "Skills", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] }, { "key": "b-gritskills", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "key": "g4", "tag": "nav", "name": "Resources", "attrs": { "aria-label": "Resources" }, "styles": { "min-width": "0" }, "breakpoints": {},
+                    "children": [
+                      { "key": "h4", "tag": "p", "name": "Heading", "text": "Resources", "attrs": {}, "styles": { "margin": "0 0 var(--sp-3)", "color": "var(--ink)", "font-size": "var(--fs-l)", "font-weight": "var(--weight-strong)", "letter-spacing": "var(--track-tight)" }, "breakpoints": {}, "children": [] },
+                      { "key": "u4", "tag": "ul", "name": "Links", "attrs": {}, "styles": { "display": "grid", "gap": "var(--sp-2)", "margin": "0", "padding": "0", "list-style": "none" }, "breakpoints": { "mobile": { "gap": "7px" } },
+                        "children": [
+                          { "key": "i-r1", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r1", "tag": "a", "attrs": { "href": "https://grittech.io/download/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-r1", "tag": "span", "text": "Download", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r1", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-r2", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r2", "tag": "a", "attrs": { "href": "https://grittech.io/releases/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-r2", "tag": "span", "text": "Releases", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r2", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-r3", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r3", "tag": "a", "attrs": { "href": "https://grittech.io/docs/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-r3", "tag": "span", "text": "Docs", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r3", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-r4", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r4", "tag": "a", "attrs": { "href": "https://grittech.io/open-source/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-r4", "tag": "span", "text": "Open source", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r4", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-r5", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r5", "tag": "a", "attrs": { "href": "https://grittech.io/status/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink-soft)", "font-size": "var(--fs-m)", "opacity": "0.7", "text-decoration": "none", "transition": "opacity 250ms var(--ease-out)" }, "breakpoints": {}, "children": [ { "key": "w-r5", "tag": "span", "text": "Status", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r5", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] },
+                          { "key": "i-r6", "tag": "li", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [ { "key": "l-r6", "tag": "a", "attrs": { "href": "https://grittech.io/portal/" }, "styles": { "--tf-h": "0", "--tf-d": "500ms", "display": "inline-block", "color": "var(--ink)", "font-family": "var(--font-mono)", "font-size": "var(--fs-xs)", "font-weight": "600", "letter-spacing": "0.14em", "text-transform": "uppercase", "padding-top": "var(--sp-2)", "text-decoration": "none" }, "breakpoints": {}, "children": [ { "key": "w-r6", "tag": "span", "text": "Get Grit Studio", "attrs": {}, "styles": { "position": "relative", "display": "inline-block", "overflow": "hidden", "padding-bottom": "2px" }, "breakpoints": {}, "children": [ { "key": "b-r6", "tag": "span", "attrs": { "aria-hidden": "true" }, "styles": { "position": "absolute", "left": "0", "right": "0", "bottom": "0", "height": "2px", "background": "var(--hue, var(--ink-soft))", "transform": "scaleX(var(--tf-h))", "transform-origin": "calc((1 - var(--tf-h)) * 100%) 50%", "transition": "transform var(--tf-d) var(--ease-out)" }, "breakpoints": {}, "children": [] } ] } ] } ] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          { "key": "rule", "tag": "div", "name": "Rule", "attrs": { "aria-hidden": "true" }, "styles": { "height": "1px", "margin": "var(--sp-8) 0 var(--sp-6)", "background": "var(--edge)" }, "breakpoints": { "mobile": { "margin": "var(--sp-6) 0 20px" } }, "children": [] },
+          {
+            "key": "credits", "tag": "div", "name": "Credits", "attrs": {},
+            "styles": { "display": "flex", "flex-wrap": "wrap", "justify-content": "space-between", "gap": "var(--sp-4) var(--sp-6)", "margin": "0", "color": "var(--ink-faint)", "font-family": "var(--font-mono)", "font-size": "var(--fs-xs)", "font-weight": "500", "letter-spacing": "0.14em", "text-transform": "uppercase" },
+            "breakpoints": { "mobile": { "flex-direction": "column", "gap": "20px" } },
+            "children": [
+              { "key": "cr1", "tag": "p", "name": "Credit one", "attrs": {}, "styles": { "margin": "0" }, "breakpoints": {}, "children": [
+                { "key": "cr1-t", "tag": "span", "text": "GritDock 0.10.1, free and ", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] },
+                { "key": "cr1-a", "tag": "a", "text": "open source", "attrs": { "href": "https://grittech.io/open-source/" }, "styles": { "color": "var(--ink)", "font-weight": "600", "text-decoration": "underline" }, "breakpoints": {}, "children": [] }
+              ] },
+              { "key": "cr2", "tag": "p", "name": "Credit two", "attrs": {}, "styles": { "margin": "0" }, "breakpoints": {}, "children": [
+                { "key": "cr2-t", "tag": "span", "text": "Installs and updates stay in ", "attrs": {}, "styles": {}, "breakpoints": {}, "children": [] },
+                { "key": "cr2-a", "tag": "a", "text": "Grit Studio", "attrs": { "href": "https://grittech.io/gritstudio/" }, "styles": { "color": "var(--ink)", "font-weight": "600", "text-decoration": "underline" }, "breakpoints": {}, "children": [] }
+              ] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "commands": [
+    { "command": "textpreset.apply", "params": { "id": "@@ch-form@@", "name": "app-form" } },
+    { "command": "textpreset.apply", "params": { "id": "@@ch-suffix@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@go@@", "name": "button" } },
+    { "command": "node.update", "params": { "id": "@@go@@", "patch": { "styles": { "position": "absolute", "top": "3px", "bottom": "3px", "right": "3px", "height": "46px", "border": "0", "cursor": "pointer", "padding-left": "var(--sp-4)", "padding-right": "var(--sp-4)" } } } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritstudio@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritstudio@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritphoto@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritphoto@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritraw@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritraw@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritfx@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritfx@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritencode@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritencode@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritpdf@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritpdf@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritcut@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritcut@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritslides@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritslides@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-formmd@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-formmd@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritaudio@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritaudio@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritdock@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritdock@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritconnect@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritconnect@@", "name": "app-suffix" } },
+    { "command": "textpreset.apply", "params": { "id": "@@f-gritskills@@", "name": "app-form" } }, { "command": "textpreset.apply", "params": { "id": "@@s-gritskills@@", "name": "app-suffix" } },
+    { "command": "motion.set", "params": { "kind": "actions", "node": "@@q@@", "value": [ { "trigger": "input", "action": "search", "input": "@@q@@", "results": "@@results@@", "template": "@@hit@@", "limit": 4, "empty": "@@none@@", "fromParam": false } ] } },
+    { "command": "motion.set", "params": { "kind": "scripts", "node": "@@form@@", "value": { "trigger": "submit", "steps": [ { "type": "focus", "target": "@@q@@" } ] } } }
+  ],
+  "behaviors": {
+    "@@q@@": { "states": { "hover": { "box-shadow": "inset 0 0 0 1px var(--edge-strong)" }, "focus": { "outline": "none", "box-shadow": "inset 0 0 0 2px var(--hue)" } } },
+    "@@go@@": { "states": { "hover": { "opacity": "0.88" }, "focus": { "outline": "2px solid var(--focus)", "outline-offset": "2px" } } },
+    "@@l-gritstudio@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritphoto@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritraw@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritfx@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritencode@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritpdf@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritcut@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritslides@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-formmd@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritaudio@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritdock@@": { "states": { "hover": { "--tf-h": "1", "--tf-d": "700ms" } } },
+    "@@l-gritconnect@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-gritskills@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r1@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r2@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r3@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r4@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r5@@": { "states": { "hover": { "opacity": "1", "--tf-h": "1", "--tf-d": "700ms" }, "focus": { "opacity": "1" } } },
+    "@@l-r6@@": { "states": { "hover": { "--tf-h": "1", "--tf-d": "700ms" } } },
+    "@@hit@@": { "states": { "hover": { "background": "var(--control)" } } }
+  }
+}

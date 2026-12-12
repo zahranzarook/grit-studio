@@ -1,0 +1,7 @@
+@echo off
+cd /d "%~dp0"
+call venv\Scripts\activate.bat
+if exist .env for /f "usebackq eol=# tokens=1,* delims==" %%a in (".env") do set "%%a=%%b"
+if "%HOST%"=="" set HOST=127.0.0.1
+if "%GRITAUDIO_PORT%"=="" set GRITAUDIO_PORT=8060
+uvicorn app.main:app --reload --reload-dir app --host %HOST% --port %GRITAUDIO_PORT%

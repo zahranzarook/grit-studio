@@ -1,0 +1,15 @@
+{
+  "name": "GritChem",
+  "short_name": "GritChem",
+  "description": "Chemical structure drawing in Grit Studio",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0a",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

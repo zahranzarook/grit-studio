@@ -1,0 +1,56 @@
+import { registerTool } from '../registry';
+import { moveTool } from './move';
+import { marqueeTool } from './marquee';
+import { lassoTool } from './lasso';
+import { wandTool } from './wand';
+import { quickSelectTool } from './quick-select';
+import { objectSelectTool } from './object-select';
+import { brushTool } from './brush';
+import { eyedropperTool } from './eyedropper';
+import { handTool } from './hand';
+import { zoomTool } from './zoom';
+import { cropTool } from './crop';
+import { sliceTool } from './slice';
+import { gradientTool } from './gradient';
+import { shapeTool } from './shape';
+import { typeTool } from './type';
+import { penTool } from './pen';
+import { freeformPenTool } from './freeform-pen';
+import { curvaturePenTool } from './curvature-pen';
+import { directSelectTool } from './direct-select';
+import { pathSelectTool } from './path-select';
+import { healTool } from './heal';
+import { removeTool } from './remove';
+import { cloneTool } from './clone';
+import { healingBrushTool } from './healing-brush';
+import { patchTool } from './patch';
+import { smearTool } from './smear';
+import { bucketTool } from './bucket';
+import { burnTool, dodgeTool, spongeTool } from './tone';
+import { historyBrushTool } from './history-brush';
+import { mixerTool } from './mixer';
+import { artHistoryTool } from './art-history';
+import { frameTool } from './frame';
+import { convertPointTool } from './convert-point';
+import { selectionBrushTool } from './selection-brush';
+import { pencilTool } from './pencil';
+import { eraserTool } from './eraser';
+import { magicEraserTool } from './magic-eraser';
+import { patternStampTool } from './pattern-stamp';
+import { colorReplaceTool } from './color-replace';
+import { backgroundEraserTool } from './background-eraser';
+import { colorSamplerTool } from './color-sampler';
+import { rulerTool } from './ruler';
+import { noteTool } from './note';
+import { markupTool } from './markup';   // 1.60.3, the register's L2
+import { countTool } from './count';
+import { boxesTool } from './boxes';
+import { contentAwareMoveTool } from './content-aware-move';
+import { redEyeTool } from './red-eye';
+import { rotateViewTool } from './rotate-view';
+import { artboardTool } from './artboard';
+import { relightTool } from './relight';
+
+export function registerBuiltinTools(): void {
+  for (const tool of [historyBrushTool, artHistoryTool, mixerTool, frameTool, convertPointTool, selectionBrushTool, pencilTool, eraserTool, magicEraserTool, patternStampTool, colorReplaceTool, backgroundEraserTool, colorSamplerTool, rulerTool, noteTool, markupTool, countTool, boxesTool, contentAwareMoveTool, redEyeTool, rotateViewTool, artboardTool, moveTool, marqueeTool, lassoTool, objectSelectTool, quickSelectTool, wandTool, cropTool, sliceTool, brushTool, healTool, removeTool, healingBrushTool, patchTool, cloneTool, smearTool, dodgeTool, burnTool, spongeTool, gradientTool, bucketTool, shapeTool, pathSelectTool, directSelectTool, penTool, freeformPenTool, curvaturePenTool, typeTool, eyedropperTool, handTool, zoomTool, relightTool]) registerTool(tool);
+}

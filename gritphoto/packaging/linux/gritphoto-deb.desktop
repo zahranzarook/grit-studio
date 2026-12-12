@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name={{name}}
+GenericName=Layered image editor
+{{#if comment}}
+Comment={{comment}}
+{{/if}}
+Exec=gritphoto-launch %F
+TryExec=gritphoto-launch
+Icon={{icon}}
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;
+Keywords=image;photo;layers;paint;retouch;psd;
+StartupWMClass={{exec}}
+MimeType=application/x-gritphoto;image/vnd.adobe.photoshop;image/x-psd;image/x-psb;image/openraster;image/png;image/jpeg;image/tiff;image/webp;image/x-exr;

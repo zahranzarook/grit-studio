@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+GRITCAD_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export GRITCAD_ROOT
+fc_say() { printf '[GritCAD] %s\n' "$*"; }
+fc_die() { printf '[GritCAD] error: %s\n' "$*" >&2; exit 1; }
+fc_os() {
+  case "$(uname -s 2>/dev/null)" in
+    Darwin) echo macos ;;
+    Linux) echo linux ;;
+    MINGW*|MSYS*|CYGWIN*|*_NT-*) echo windows ;;
+    *) echo unknown ;;
+  esac
+}
+fc_python() {
+  local c
+  for c in python3.14 python3.13 python3.12 python3 python; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 12) else 1)' 2>/dev/null; then
+      echo "$c"
+      return 0
+    fi
+  done
+  return 1
+}
+fc_venv() {
+  local act="$GRITCAD_ROOT/backend/venv/bin/activate"
+  [ -f "$act" ] || act="$GRITCAD_ROOT/backend/venv/Scripts/activate"
+  [ -f "$act" ] || fc_die "backend venv missing, run ./GritCAD install"
+  # shellcheck disable=SC1090
+  source "$act"
+}
+fc_kernel_venv() {
+  local act="$GRITCAD_ROOT/kernel/venv/bin/activate"
+  [ -f "$act" ] || act="$GRITCAD_ROOT/kernel/venv/Scripts/activate"
+  [ -f "$act" ] || fc_die "kernel venv missing, run ./GritCAD install-kernel"
+  # shellcheck disable=SC1090
+  source "$act"
+}
+fc_mesher_venv() {
+  local act="$GRITCAD_ROOT/mesher/venv/bin/activate"
+  [ -f "$act" ] || act="$GRITCAD_ROOT/mesher/venv/Scripts/activate"
+  [ -f "$act" ] || fc_die "mesher venv missing, run ./GritCAD install-mesher"
+  # shellcheck disable=SC1090
+  source "$act"
+}
+fc_node_ok() {
+  command -v node >/dev/null 2>&1 && node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)'
+}
+fc_native_path() {
+  if [ "$(fc_os)" = windows ] && command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s\n' "$1"; fi
+}
+fc_target_triple() {
+  if [ -n "${GRITCAD_TARGET:-}" ]; then echo "$GRITCAD_TARGET"; return 0; fi
+  command -v rustc >/dev/null 2>&1 || return 1
+  rustc -vV | awk '/^host:/ {print $2}'
+}
+fc_exe() { [ "$(fc_os)" = windows ] && echo ".exe" || echo ""; }
+fc_version() {
+  sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" "$GRITCAD_ROOT/frontend/src/version.ts" 2>/dev/null
+}
+fc_rust_env() {
+  [ -d "$HOME/.cargo/bin" ] && PATH="$HOME/.cargo/bin:$PATH"
+  export PATH
+  unset RUSTC RUSTC_WORKSPACE_WRAPPER RUSTFLAGS CARGO_ENCODED_RUSTFLAGS CARGO_BUILD_RUSTFLAGS CARGO_BUILD_TARGET CARGO_TARGET_DIR CARGO_BUILD_TARGET_DIR CARGO_BUILD_RUSTC
+  export RUSTC_WRAPPER="" CARGO_BUILD_RUSTC_WRAPPER=""
+  if [ -n "${GRITCAD_RUST_TOOLCHAIN:-}" ]; then
+    export RUSTUP_TOOLCHAIN="$GRITCAD_RUST_TOOLCHAIN"
+  elif [ -f "$GRITCAD_ROOT/rust-toolchain.toml" ]; then
+    unset RUSTUP_TOOLCHAIN
+  elif command -v rustup >/dev/null 2>&1 && rustup toolchain list 2>/dev/null | grep -q '^stable'; then
+    export RUSTUP_TOOLCHAIN=stable
+  fi
+}
+fc_rust_fresh() {
+  local target="${CARGO_TARGET_DIR:-$GRITCAD_ROOT/src-tauri/target}" now
+  now="$(rustc -vV 2>/dev/null | tr '\n' ' ')"
+  if [ -d "$target/release" ] && [ "$(cat "$target/.gritcad-rustc" 2>/dev/null)" != "$now" ]; then
+    fc_say "the Rust compiler differs from the one that built the Rust folder; cleaning it"
+    ( cd "$GRITCAD_ROOT/src-tauri" && cargo clean )
+  fi
+  mkdir -p "$target"
+  printf '%s' "$now" > "$target/.gritcad-rustc"
+}
+fc_flatten_frozen() {
+  local dir="$1" fw="$1/_internal/Python.framework" lib="$1/_internal/Python" link f links=0
+  while IFS= read -r f; do
+    case "$f" in "$fw"/*) continue ;; esac
+    if file -b "$f" | grep -q 'Mach-O' && otool -L "$f" 2>/dev/null | grep -q 'Python.framework'; then
+      fc_say "left as PyInstaller made it: $f links Python.framework"
+      return 0
+    fi
+  done < <(find "$dir" -type f)
+  if [ -d "$fw" ]; then
+    if [ ! -f "$fw/Python" ]; then
+      fc_say "left as PyInstaller made it: Python.framework has no Python library"
+      return 0
+    fi
+    rm -f "$lib"
+    cp "$fw/Python" "$lib"
+    rm -rf "$fw"
+    codesign --force --sign - "$lib"
+  fi
+  while IFS= read -r link; do
+    cp -RL "$link" "$link.flat" && rm -f "$link" && mv "$link.flat" "$link"
+    links=$((links + 1))
+  done < <(find "$dir" -type l)
+  fc_say "frozen folder flattened: Python library at _internal/Python, $links links replaced by copies"
+}

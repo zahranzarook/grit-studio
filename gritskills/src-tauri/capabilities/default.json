@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The gritskills window: the list of Grit apps that ship skills, and their released skills through the library, refresh, read_file and download commands, and the person's own edited copies through the edit commands.",
+  "windows": ["splash", "main"],
+  "permissions": ["core:default", "core:webview:allow-set-webview-zoom"]
+}

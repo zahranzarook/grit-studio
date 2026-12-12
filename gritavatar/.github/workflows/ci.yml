@@ -1,0 +1,184 @@
+name: ci
+
+on:
+  push:
+    branches: [main, 'compile_v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
+
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - name: Install the engine and build the character module
+        working-directory: .
+        run: |
+          setup/install_backend
+          setup/build_native --dev
+      - name: Compile every module
+        run: venv/bin/python -m compileall -q app gritavatar_engine.py
+      - name: Self check
+        run: venv/bin/python gritavatar_engine.py --selfcheck
+      - name: Window authority and MCP tests
+        env:
+          PYTHON_KEYRING_BACKEND: keyring.backends.fail.Keyring
+        run: |
+          venv/bin/python -m pip install -r requirements-dev.txt
+          venv/bin/python -m pytest -q -p no:cacheprovider tests
+      - name: Render a frame headless on Mesa's lavapipe
+        run: |
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
+          venv/bin/python -c "import favatar_core as c; g = c.gpu(); assert g['ok'], g; m = c.Character(open('app/data/characters/lan.clm', 'rb').read()); r = c.Render(m, 'idle', 128, 192); png = r.next_png(); assert png.startswith(b'\x89PNG') and r.frames > 1; print(g['name'], r.frames, len(png))"
+      - name: Boot the engine and probe it
+        run: |
+          venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8420 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8420/api/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8420/api/health
+
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: native/favatar-core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - name: Install the crate's pinned Rust
+        run: rustup toolchain install --no-self-update
+      - name: Format
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+  shell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - name: The desktop shell's system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libwebkit2gtk-4.1-dev libdbus-1-dev librsvg2-dev
+      - name: Build the window the shell carries
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Format
+        working-directory: src-tauri
+        run: cargo fmt --check
+      - name: Lint, with an empty engine folder in place of the frozen engine
+        working-directory: src-tauri
+        run: |
+          mkdir -p engine
+          cargo clippy --locked --all-targets -- -D warnings
+
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Shell syntax and executable bits
+        run: |
+          status=0
+          for f in $(git ls-files); do
+            case "$f" in *.bat|*.py|*.md|*.yml|*.json|*.ts|*.css|*.html|*.rs|*.toml|*.txt|*.png|*.ico|*.icns|*.svg|*.woff2|*.lock) continue ;; esac
+            [ -f "$f" ] || continue
+            head -n 1 "$f" | grep -q '^#!.*sh' || continue
+            bash -n "$f" || status=1
+            if [ "$(git ls-files -s "$f" | cut -c1-6)" != "100755" ]; then echo "not executable: $f"; status=1; fi
+          done
+          exit $status
+      - name: No long dash in tracked markdown, no pictograph in tracked text
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          bad = []
+          for path in subprocess.check_output(['git', 'ls-files'], text=True).split():
+              try:
+                  text = open(path, encoding='utf-8').read()
+              except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+                  continue
+              markdown = path.endswith('.md')
+              for ch in text:
+                  cp = ord(ch)
+                  if (markdown and cp in (0x2013, 0x2014)) or 0x1F000 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF:
+                      bad.append(f'{path}: U+{cp:04X}')
+                      break
+          print('\n'.join(bad) or 'clean')
+          sys.exit(1 if bad else 0)
+          PY
+
+  agents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the engine
+        run: setup/install_backend
+      - name: Check the catalogue, the manifest, the references and the mirrors
+        run: ./gritavatar agents check

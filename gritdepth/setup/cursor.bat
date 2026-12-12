@@ -1,0 +1,7 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+if not defined GRITDEPTH_CALLER_DIR set "GRITDEPTH_CALLER_DIR=%CD%"
+cd /d "%~dp0.."
+if not exist backend\venv\Scripts\python.exe ( echo [gritdepth] error: engine venv missing, run gritdepth.bat install 1>&2 & exit /b 1 )
+"backend\venv\Scripts\python.exe" setup\agent_launch.py cursor %*
+exit /b %ERRORLEVEL%

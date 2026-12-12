@@ -1,0 +1,142 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritChem",
+  "version": "0.16.0",
+  "identifier": "io.grittech.gritchem",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritChem",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "center": true,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Chemical structure drawing",
+    "longDescription": "GritChem is the structure drawing suite of Grit Studio: draw molecules and reactions, keep them in its own .fchem documents and .fcdb structure databases, and open common chemistry files such as MOL, SDF, RXN, ChemDraw CDXML and CDX, SMILES, PDB, CIF and mmCIF, and JCAMP-DX spectra.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritchem-engine"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE.md": "NOTICE.md",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "linux": {
+      "deb": {
+        "section": "science",
+        "desktopTemplate": "linux/gritchem.desktop",
+        "files": {
+          "/usr/share/mime/packages/io.grittech.gritchem.xml": "linux/io.grittech.gritchem.xml",
+          "/usr/share/icons/hicolor/16x16/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-16.png",
+          "/usr/share/icons/hicolor/32x32/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-32.png",
+          "/usr/share/icons/hicolor/48x48/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-48.png",
+          "/usr/share/icons/hicolor/64x64/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-64.png",
+          "/usr/share/icons/hicolor/128x128/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-128.png",
+          "/usr/share/icons/hicolor/256x256/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-256.png",
+          "/usr/share/icons/hicolor/512x512/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-512.png",
+          "/usr/share/icons/hicolor/16x16/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-16.png",
+          "/usr/share/icons/hicolor/32x32/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-32.png",
+          "/usr/share/icons/hicolor/48x48/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-48.png",
+          "/usr/share/icons/hicolor/64x64/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-64.png",
+          "/usr/share/icons/hicolor/128x128/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-128.png",
+          "/usr/share/icons/hicolor/256x256/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-256.png",
+          "/usr/share/icons/hicolor/512x512/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-512.png"
+        }
+      },
+      "rpm": {
+        "desktopTemplate": "linux/gritchem.desktop",
+        "files": {
+          "/usr/share/mime/packages/io.grittech.gritchem.xml": "linux/io.grittech.gritchem.xml",
+          "/usr/share/icons/hicolor/16x16/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-16.png",
+          "/usr/share/icons/hicolor/32x32/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-32.png",
+          "/usr/share/icons/hicolor/48x48/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-48.png",
+          "/usr/share/icons/hicolor/64x64/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-64.png",
+          "/usr/share/icons/hicolor/128x128/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-128.png",
+          "/usr/share/icons/hicolor/256x256/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-256.png",
+          "/usr/share/icons/hicolor/512x512/mimetypes/io.grittech.gritchem.document.png": "icons/documents/fchem-512.png",
+          "/usr/share/icons/hicolor/16x16/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-16.png",
+          "/usr/share/icons/hicolor/32x32/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-32.png",
+          "/usr/share/icons/hicolor/48x48/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-48.png",
+          "/usr/share/icons/hicolor/64x64/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-64.png",
+          "/usr/share/icons/hicolor/128x128/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-128.png",
+          "/usr/share/icons/hicolor/256x256/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-256.png",
+          "/usr/share/icons/hicolor/512x512/mimetypes/io.grittech.gritchem.database.png": "icons/documents/fcdb-512.png"
+        }
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": ["fchem"],
+        "name": "GritChem Document",
+        "description": "GritChem structure document",
+        "role": "Editor",
+        "mimeType": "application/x-gritchem",
+        "contentTypes": ["io.grittech.gritchem.document"],
+        "exportedType": { "identifier": "io.grittech.gritchem.document", "conformsTo": ["public.data", "public.content"] }
+      },
+      {
+        "ext": ["fcdb"],
+        "name": "GritChem Database",
+        "description": "GritChem structure database",
+        "role": "Editor",
+        "mimeType": "application/x-gritchem-database",
+        "contentTypes": ["io.grittech.gritchem.database"],
+        "exportedType": { "identifier": "io.grittech.gritchem.database", "conformsTo": ["public.database", "public.data"] }
+      },
+      { "ext": ["mol"], "name": "MDL Molfile", "description": "MDL molfile", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-mdl-molfile" },
+      { "ext": ["sdf"], "name": "Structure Data File", "description": "MDL structure data file", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-mdl-sdfile" },
+      { "ext": ["rxn"], "name": "MDL Reaction File", "description": "MDL reaction file", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-mdl-rxnfile" },
+      { "ext": ["cdxml"], "name": "ChemDraw XML", "description": "ChemDraw XML document", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-cdxml" },
+      { "ext": ["cdx"], "name": "ChemDraw Document", "description": "ChemDraw binary document", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-cdx" },
+      { "ext": ["smi"], "name": "SMILES", "description": "SMILES line notation", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-daylight-smiles" },
+      { "ext": ["pdb"], "name": "Protein Data Bank File", "description": "Protein Data Bank structure", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-pdb" },
+      { "ext": ["cif"], "name": "Crystallographic Information File", "description": "CIF structure", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-cif" },
+      { "ext": ["mmcif"], "name": "Macromolecular CIF", "description": "mmCIF structure", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-mmcif" },
+      { "ext": ["jdx", "jcamp"], "name": "JCAMP-DX Spectrum", "description": "JCAMP-DX spectrum", "role": "Viewer", "rank": "Alternate", "mimeType": "chemical/x-jcamp-dx" }
+    ],
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://dl.grittech.io/gritchem/updates/latest.json"]
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": ["gritstudio"]
+      }
+    }
+  }
+}

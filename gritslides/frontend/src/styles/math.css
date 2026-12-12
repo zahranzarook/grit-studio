@@ -1,0 +1,52 @@
+.fd-math {
+  white-space: nowrap;
+  text-indent: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fd-math math {
+  font-family: "Cambria Math", "STIX Two Math", "STIXTwoMath-Regular", "Latin Modern Math", "Noto Sans Math", math;
+  font-style: normal;
+  font-weight: inherit;
+  line-height: normal;
+  font-size: 1em;
+  color: inherit;
+  direction: ltr;
+}
+.fd-math math * { border-color: currentColor; }
+.fd-math mtd { padding: 0.2em 0.4em; }
+.fd-math-src { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8em; opacity: 0.8; }
+.fd-math menclose { position: relative; padding: 0.5ex 0; }
+.fd-math .tml-overline { padding: 0.1em 0 0 0; border-top: 0.065em solid; }
+.fd-math .tml-underline { padding: 0 0 0.1em 0; border-bottom: 0.065em solid; }
+.fd-math .tml-fbox { padding: 3pt; border: 0.065em solid; }
+.fd-math .tml-right { text-align: right; }
+.fd-math .tml-left { text-align: left; }
+.fd-math mtable.tml-jot > mtr > mtd { padding-top: 0.7ex; padding-bottom: 0.7ex; }
+.fd-math mtable.tml-small mtd { padding-top: 0.35ex; padding-bottom: 0.35ex; }
+@supports (not (-webkit-backdrop-filter: blur(1px))) {
+  .fd-math .chr-sml { transform: translate(0.07em, 0); }
+  .fd-math .chr-sml-vec { transform: scale(0.75) translate(0.07em, 0); }
+  .fd-math .chr-med { transform: translate(0.14em, 0); }
+  .fd-math .chr-med-vec { transform: scale(0.75) translate(0.14em, 0); }
+  .fd-math .chr-lrg { transform: translate(0.21em, 0); }
+  .fd-math .chr-lrg-vec { transform: scale(0.75) translate(0.21em, 0); }
+  .fd-math .tml-sml-pad { padding-left: 0.05em; }
+  .fd-math .tml-med-pad { padding-left: 0.1em; }
+  .fd-math .tml-lrg-pad { padding-left: 0.15em; }
+}
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .fd-math .wbk-acc { transform: translate(0, 0.431em); }
+  .fd-math .wbk-sml { transform: translate(0.07em, 0); }
+  .fd-math .wbk-sml-acc { transform: translate(0.07em, 0.431em); }
+  .fd-math .wbk-sml-vec { transform: scale(0.75) translate(0.07em, 0); }
+  .fd-math .wbk-med-acc { transform: translate(0.14em, 0.431em); }
+  .fd-math .wbk-med-vec { transform: scale(0.75) translate(0.14em, 0); }
+  .fd-math .wbk-lrg-acc { transform: translate(0.21em, 0.431em); }
+  .fd-math .wbk-lrg-vec { transform: scale(0.75) translate(0.21em, 0); }
+}
+.fd-stage .fd-flow[contenteditable="true"] .fd-math { cursor: pointer; border-radius: 2px; }
+.fd-stage .fd-flow[contenteditable="true"] .fd-math:hover { outline: 1px dashed color-mix(in srgb, currentColor 45%, transparent); outline-offset: 2px; }

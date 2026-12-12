@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Only the GritBoard main loopback page may change its own window modes.",
+  "windows": ["main"],
+  "platforms": ["macOS", "windows", "linux"],
+  "local": true,
+  "remote": {
+    "urls": ["http://127.0.0.1:*/*", "http://localhost:5320/*", "http://127.0.0.1:5320/*"]
+  },
+  "permissions": [
+    "core:default",
+    "gritboard-window-configure",
+    "gritboard-window-state",
+    "gritboard-window-start-drag",
+    "gritboard-window-layout",
+    "gritboard-app-ready",
+    "gritboard-desktop-entry",
+    "gritboard-ui-scale",
+    "core:webview:allow-set-webview-zoom",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

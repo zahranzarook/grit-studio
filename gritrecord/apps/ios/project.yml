@@ -1,0 +1,99 @@
+# XcodeGen spec: `xcodegen generate` makes GritRecord.xcodeproj (not kept in the repository).
+# Spec reference: https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md
+name: GritRecord
+options:
+  bundleIdPrefix: ai.nodemode
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.5.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your team (Xcode: Signing & Capabilities) or pass DEVELOPMENT_TEAM=... to xcodebuild.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+schemes:
+  GritRecord:
+    build:
+      targets:
+        GritRecord: all
+        GritRecordBroadcast: all
+    run:
+      config: Debug
+targets:
+  GritRecord:
+    type: application
+    platform: iOS
+    sources:
+      - path: GritRecord
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.grittech.gritrecord
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: GritRecord/Info.plist
+      properties:
+        CFBundleDisplayName: GritRecord
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # The App Group both targets share (settings and the upload spool), and the extension the picker offers.
+        GritRecordAppGroup: group.io.grittech.gritrecord
+        GritRecordBroadcastBundleID: io.grittech.gritrecord.broadcast
+        NSCameraUsageDescription: GritRecord uses the camera only to scan the QR code your computer shows.
+        NSLocalNetworkUsageDescription: GritRecord sends your recordings to your own computer on this network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: GritRecord/GritRecord.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.io.grittech.gritrecord
+    dependencies:
+      - target: GritRecordBroadcast
+        embed: true
+  GritRecordBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GritRecordBroadcast
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.grittech.gritrecord.broadcast
+        GENERATE_INFOPLIST_FILE: NO
+        # A broadcast upload extension may use about 50 MB: nothing here holds more than a few segments.
+    info:
+      path: GritRecordBroadcast/Info.plist
+      properties:
+        CFBundleDisplayName: GritRecord
+        GritRecordAppGroup: group.io.grittech.gritrecord
+        NSLocalNetworkUsageDescription: GritRecord sends your recordings to your own computer on this network.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: GritRecordBroadcast/GritRecordBroadcast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.io.grittech.gritrecord
+  GritRecordTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GritRecordTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.grittech.gritrecord.tests
+    dependencies:
+      - target: GritRecord

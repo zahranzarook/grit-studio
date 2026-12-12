@@ -1,0 +1,6 @@
+# gritencode for Codex in this repository (trusted projects only). From any folder: ./gritencode agents install codex.
+[mcp_servers.gritencode]
+command = "sh"
+args = ["-c", "exec \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/gritencode\" mcp --profile full"]
+startup_timeout_sec = 90
+tool_timeout_sec = 3600

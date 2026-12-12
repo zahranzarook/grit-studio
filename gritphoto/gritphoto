@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+set -e
+here="$(cd "$(dirname "$0")" && pwd)"
+case "${1:-}" in perf|corpus|mcp|headless|agents|cli) ;; *) cd "$here" ;; esac
+py="$here/backend/venv/bin/python"
+[ -x "$py" ] || py="$here/backend/venv/Scripts/python.exe"
+[ -x "$py" ] || py=python3
+usage() {
+  # The version in the first line (1.61.9): a copy that missed an update shows it at once, not as "unknown command".
+  printf 'gritphoto %s · layered image editor\n' "$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" frontend/src/version.ts 2>/dev/null)"
+  cat << 'EOF'
+
+usage: ./gritphoto [command] [options]
+
+  (none) | boot       boot backend (8190) and frontend (5190) together
+  install [--lite]    install backend, the ML extra (skipped with --lite) and frontend
+  install-ml          install rembg + onnxruntime and fetch the background model
+  install-desktop     install PyInstaller and check the Rust and Tauri toolchain
+  backend             boot the backend only
+  frontend            boot the frontend only
+  build               production build of the frontend into frontend/dist
+  serve               serve the built frontend from the backend on 127.0.0.1:8190
+  freeze              freeze the backend into the Tauri sidecar binary
+  desktop dev|build   run or bundle the desktop app
+  doctor              check the toolchain, installs and ports
+  libcheck [--dialogs] [BINARY]  Linux: name the shared libraries the desktop program cannot find, and what the file dialogs need
+  test [unit|backend|e2e]  run the tests (all three suites by default)
+  counts [--check]    the README's code sizes and blend-mode count (--check: exit 1 if README.md has drifted)
+  counts --commands [--check]  the command catalogue's size and any command without metadata (--check: exit 1 under 620 or while any lacks it)
+  bench [--frames N]  time gritphoto's drawing paths on this computer's real graphics; writes bench-results/ to send back
+  perf [--runs N] [--baseline FILE] [--save FILE]  budgeted scenario suite (24 MP open and blur, 150 layers, 16 bit, cancel): p50 and p95, peak memory, exit 1 over budget or baseline
+  corpus DIR [--engine URL]  open every picture in DIR through the engine, time it and list what fails (the real-file corpus check)
+  verify-local [--small]  run Krea 2 and FLUX.2 [klein] once here (licences and downloads asked first); writes bench-results/
+  mcp [--attach] [--headless] [--root DIR] [--where]  gritphoto over MCP's stdio transport, for Claude Desktop and other MCP clients (--attach: never start the engine; --headless: a window with no screen; --root: files confined to DIR; --where: print the launcher's address)
+  headless [--url URL]  a window with no screen (Playwright's Chromium) so document commands, the CLI and MCP run without a visible window; stays until Ctrl-C
+  cli list|describe|run|process|batch|droplet|info|convert|jobs|extensions|serve|version  the command catalogue of the open window: list [text], describe <id>, run <id> key=value ...; process <files|folder> --action NAME (file in, file out); droplet <action> (a script to drop files onto); info <file> and convert <in> <out> need only the engine; jobs list|cancel; serve (JSON lines on stdin and stdout); each takes --help
+  version             the version and build (also --version)
+  agents install|sync  set up Claude Code, Codex, Cursor, Antigravity and Grok for editing in plain language (install), or refresh every skill and its generated references (sync [--check])
+  clean [--all]       remove build output (--all also venv and node_modules)
+  help                this text
+EOF
+}
+cmd="${1:-boot}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  boot|dev) exec setup/boot_all "$@" ;;
+  install) exec setup/install_all "$@" ;;
+  install-ml) exec setup/install_ml "$@" ;;
+  install-desktop) exec setup/install_desktop "$@" ;;
+  backend) exec setup/boot_backend "$@" ;;
+  frontend) exec setup/boot_frontend "$@" ;;
+  build) exec setup/build_frontend "$@" ;;
+  serve) exec setup/serve "$@" ;;
+  freeze) exec setup/freeze_backend "$@" ;;
+  desktop)
+    sub="${1:-dev}"
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+      dev) exec setup/desktop_dev "$@" ;;
+      build) exec setup/desktop_build "$@" ;;
+      *) usage; exit 2 ;;
+    esac ;;
+  doctor) exec setup/doctor "$@" ;;
+  libcheck) exec bash setup/libcheck "$@" ;;
+  test) exec setup/test "$@" ;;
+  counts) exec setup/counts "$@" ;;
+  bench) exec setup/bench "$@" ;;
+  perf) exec python3 "$here/setup/perf.py" "$@" ;;
+  corpus) exec python3 "$here/setup/corpus.py" "$@" ;;
+  verify-local) exec setup/verify_local "$@" ;;
+  mcp) exec python3 "$here/setup/mcp_stdio.py" "$@" ;;
+  headless) exec python3 "$here/setup/headless.py" "$@" ;;
+  agents) exec python3 "$here/setup/agents.py" "$@" ;;
+  cli)
+    case "${1:-}" in stack|contact|fit|photomerge|hdr) exec "$py" "$here/setup/cli.py" "$@" ;; esac
+    exec python3 "$here/setup/cli.py" "$@" ;;
+  clean) exec setup/clean "$@" ;;
+  version|--version|-V)
+    printf 'gritphoto %s' "$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" frontend/src/version.ts 2>/dev/null)"
+    commit="$(git rev-parse --short HEAD 2>/dev/null || true)"
+    [ -n "$commit" ] && printf ' (%s)' "$commit"
+    printf '\n' ;;
+  help|-h|--help) usage ;;
+  *) printf '[gritphoto] unknown command: %s\n\n' "$cmd"; usage; exit 2 ;;
+esac

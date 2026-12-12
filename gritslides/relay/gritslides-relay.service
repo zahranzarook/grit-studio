@@ -1,0 +1,19 @@
+[Unit]
+Description=gritslides relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gritslides-relay
+WorkingDirectory=/opt/gritslides-relay
+EnvironmentFile=/etc/gritslides-relay.env
+ExecStart=/opt/gritslides-relay/venv/bin/python -I gritslides_relay.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

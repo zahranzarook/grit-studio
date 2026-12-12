@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+sign_engine() {
+  local ent="$GRITPHOTO_ROOT/src-tauri/entitlements.plist" f info signed=0 kept=0
+  local files=()
+  while IFS= read -r f; do
+    if file -b "$f" | grep -Eq 'Mach-O.*(executable|shared library|bundle)'; then files+=("$f"); fi
+  done < <(find "$1" -type f | awk -F/ '{print NF "\t" $0}' | sort -rn | cut -f2-)
+  for f in "${files[@]}"; do
+    info="$(codesign -d --verbose=4 "$f" 2>&1 || true)"
+    if printf '%s\n' "$info" | grep -q '^Timestamp=' \
+      && printf '%s\n' "$info" | grep -Eq '^CodeDirectory .*flags=[^ ]*runtime' \
+      && ! printf '%s\n' "$info" | grep -q '^Signature=adhoc' \
+      && codesign -d --entitlements - "$f" 2>/dev/null | grep -q 'com.apple.security.cs.disable-library-validation'; then
+      kept=$((kept + 1))
+      continue
+    fi
+    codesign --force --timestamp --options runtime --entitlements "$ent" --sign "$APPLE_SIGNING_IDENTITY" "$f"
+    signed=$((signed + 1))
+  done
+  for f in "${files[@]}"; do codesign --verify --strict "$f" || cv_die "engine file failed its signature check: $f"; done
+  cv_say "engine signed: ${#files[@]} Mach-O files, $signed signed here, $kept already signed by PyInstaller"
+}
+flatten_engine() {
+  # Tauri copies resources one file at a time: a linked file arrives as a plain copy and a linked folder is left out.
+  # PyInstaller links _internal/Python and Python.framework/Python to the framework's library, and a copy of a framework
+  # library keeps a signature bound to that framework, so Apple rejects both copies ("The signature of the binary is
+  # invalid"). The engine therefore leaves here with no links and no .framework, exactly as Tauri will ship it.
+  local dir="$1" fw="$1/_internal/Python.framework" lib="$1/_internal/Python" link f
+  if [ -d "$fw" ]; then
+    [ -f "$fw/Python" ] || cv_die "Python.framework has no Python library: $fw"
+    rm -f "$lib"
+    cp "$fw/Python" "$lib"
+    rm -rf "$fw"
+    codesign --force --sign - "$lib"
+  fi
+  while IFS= read -r link; do
+    cp -RL "$link" "$link.flat" && rm -f "$link" && mv "$link.flat" "$link"
+  done < <(find "$dir" -type l)
+  [ -z "$(find "$dir" -type l | head -1)" ] || cv_die "engine still holds symbolic links after flattening: $dir"
+  f="$(find "$dir" -name '*.framework' | head -1)"
+  [ -z "$f" ] || cv_die "engine holds a .framework that cannot ship as Tauri resources: $f"
+  while IFS= read -r f; do
+    [ "$f" = "$lib" ] && continue
+    if file -b "$f" | grep -q 'Mach-O' && otool -L "$f" | grep -q 'Python.framework'; then cv_die "$f links Python.framework, which the engine no longer ships"; fi
+  done < <(find "$dir" -type f)
+}
+cv_venv
+python -c "import PyInstaller" 2>/dev/null || cv_die "PyInstaller missing, run ./gritphoto install-desktop"
+triple="$(cv_target_triple)" || cv_die "rustc not found; install Rust or set GRITPHOTO_TARGET"
+[ -f "$GRITPHOTO_ROOT/frontend/dist/index.html" ] || "$GRITPHOTO_ROOT/setup/build_frontend"
+cd "$GRITPHOTO_ROOT/backend"
+sep=":"
+[ "$(cv_os)" = windows ] && sep=";"
+ext="$(cv_exe)"
+src="$(cv_native_path "$GRITPHOTO_ROOT")"
+extra=(--additional-hooks-dir "$src/setup/pyi_hooks")
+[ -z "${GRITPHOTO_PYI_ARCH:-}" ] || extra+=(--target-arch "$GRITPHOTO_PYI_ARCH")
+if [ "${GRITPHOTO_FREEZE_ML:-0}" = 1 ]; then extra+=(--collect-all rembg --hidden-import onnxruntime --hidden-import rembg); fi
+if [ "${GRITPHOTO_HEIF:-1}" = 0 ]; then
+  extra+=(--exclude-module pillow_heif)
+  cv_say "GRITPHOTO_HEIF=0: the engine is frozen without HEIC decoding (macOS falls back to sips)"
+else
+  python "$src/setup/heif_decode.py" || cv_die "HEIC decoding could not be built without GPL code (setup/heif_decode.py); fix the build, or set GRITPHOTO_HEIF=0 to freeze without HEIC"
+  extra+=(--hidden-import pillow_heif)
+  export GRITPHOTO_REQUIRE_HEIC=1
+fi
+mode=--onefile
+if [ "$(cv_os)" = macos ]; then
+  mode=--onedir
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || extra+=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$GRITPHOTO_ROOT/src-tauri/entitlements.plist")
+fi
+if [ "$(cv_os)" = windows ] && [ "${GRITPHOTO_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean "$mode" --name gritphoto-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$src/frontend/dist${sep}frontend_dist" \
+  --add-data "$src/backend/app/profiles${sep}profiles" \
+  --add-data "$src/backend/app/data${sep}data" \
+  --add-data "$src/setup/mcp_stdio.py${sep}setup" --add-data "$src/setup/agents.py${sep}setup" \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring --hidden-import cv2 --hidden-import OpenEXR \
+  "${extra[@]}" \
+  "$src/backend/gritphoto_engine.py"
+if [ "$(cv_os)" = macos ]; then
+  gpl="$(find dist-engine \( -iname 'libx264*' -o -iname 'libx265*' -o -iname 'librubberband*' -o -iname 'libvidstab*' -o -iname 'libpostproc*' \) | head -1)"
+  [ -z "$gpl" ] || cv_die "GPL FFmpeg library in the engine: $gpl. Run setup/opencv_macos, which builds OpenCV from source without FFmpeg (./build_app and ./gritphoto install-desktop run it), then freeze again"
+fi
+python "$src/setup/heif_decode.py" --check dist-engine build/pyinstaller || cv_die "a GPL codec library (x265 or x264) is in the frozen engine; see the lines above"
+if [ "$mode" = --onedir ]; then
+  out="$GRITPHOTO_ROOT/src-tauri/engine"
+  rm -rf "$out"
+  cp -R dist-engine/gritphoto-engine "$out"
+  flatten_engine "$out"
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || sign_engine "$out"
+  "$out/gritphoto-engine" --selfcheck || cv_die "the frozen engine failed its self-check; see the line above"
+  cv_say "engine folder ready: $out"
+  exit 0
+fi
+mkdir -p "$GRITPHOTO_ROOT/src-tauri/binaries"
+out="$GRITPHOTO_ROOT/src-tauri/binaries/gritphoto-engine-${triple}${ext}"
+cp "dist-engine/gritphoto-engine${ext}" "$out"
+"$out" --selfcheck || cv_die "the frozen engine failed its self-check; see the line above"
+cv_say "sidecar ready: $out"

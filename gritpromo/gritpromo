@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PY="python3"
+if [ -x "$ROOT/backend/venv/bin/python" ]; then PY="$ROOT/backend/venv/bin/python"; fi
+export PYTHONPATH="$ROOT/backend${PYTHONPATH:+:$PYTHONPATH}"
+usage() {
+  cat <<'EOF'
+gritpromo, promo films from your own media, style and sourced claims
+
+  ./gritpromo                      start the engine and open the window (dev: same)
+  ./gritpromo install              engine venv and window packages
+  ./gritpromo boot                 engine and window dev servers together (backend and frontend alone too)
+  ./gritpromo build-window         build the window into frontend/dist
+  ./gritpromo serve                serve the built window from the engine
+  ./gritpromo freeze               freeze the engine for the desktop app
+  ./gritpromo install-desktop      desktop build tools (Rust, Tauri, PyInstaller)
+  ./gritpromo desktop build|dev    build or run the desktop app (./build_app does the whole build)
+  ./gritpromo doctor               check what is installed
+  ./gritpromo mcp                  the MCP server over stdio, for agents
+  ./gritpromo agents install       set up Claude Code, Codex, Cursor, Antigravity and Grok for making promos in plain language
+  ./gritpromo agents uninstall     take GritPromo's MCP server out of the same agents' settings
+  ./gritpromo agents sync [--check]  regenerate and mirror the agent skills
+  ./gritpromo claude               Claude Code with GritPromo's tools
+  ./gritpromo packages [--check]   build the GritFX panel package
+  ./gritpromo paths-check          no fixed home or scratch paths
+  ./gritpromo lint-text            the text rules (no emoji, no em dash in Markdown)
+  ./gritpromo counts [--check]     lines of code, as the README's Code size table
+  ./gritpromo notices [--check]    THIRD-PARTY-NOTICES.txt, the licence texts of what ships
+  ./gritpromo test [layer]         run the tests: interface (vitest), engine (pytest), window (Playwright), or interface and engine
+  ./gritpromo clean [--all]        remove build output (--all: venv and node_modules too)
+  ./gritpromo kit|template|build|render|lint|film|music ...   promo commands (./gritpromo help-cli lists them)
+EOF
+}
+case "${1:-}" in
+  help|-h|--help) usage; exit 0 ;;
+  help-cli) shift; exec "$PY" -m app.cli --help ;;
+  boot) shift; exec "$ROOT/setup/boot_all" "$@" ;;
+  backend) shift; exec "$ROOT/backend/boot_backend" "$@" ;;
+  frontend) shift; exec "$ROOT/frontend/boot_frontend" "$@" ;;
+  build-window) shift; exec "$ROOT/setup/build_frontend" "$@" ;;
+  freeze) shift; exec "$ROOT/setup/freeze_backend" "$@" ;;
+  lint-text) shift; exec python3 "$ROOT/setup/lint_text.py" "$@" ;;
+  counts) shift; exec python3 "$ROOT/setup/line_counts.py" "$@" ;;
+  notices) shift; exec "$PY" "$ROOT/setup/notices.py" "$@" ;;
+  clean) shift; exec "$ROOT/setup/clean" "$@" ;;
+  test) shift; exec "$ROOT/setup/test" "$@" ;;
+esac
+case "${1:-}" in
+  ""|dev|--workspace|--workspace=*|--config|--config=*) exec "$PY" -m app.launch "$@" ;;
+  install) shift; exec "$ROOT/gritpromo_oc_install" "$@" ;;
+  install-desktop) shift; exec "$ROOT/setup/install_desktop" "$@" ;;
+  desktop)
+    sub="${2:-}"
+    [ $# -gt 0 ] && shift
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+      build) exec "$ROOT/setup/desktop_build" "$@" ;;
+      dev) exec "$ROOT/setup/desktop_dev" "$@" ;;
+      *) printf 'usage: ./gritpromo desktop build [--config FILE] [--target TRIPLE]\n       ./gritpromo desktop dev\n' >&2; exit 2 ;;
+    esac ;;
+  serve) shift; exec "$PY" -m app.server "$@" ;;
+  mcp) shift; exec "$PY" "$ROOT/setup/mcp_stdio.py" "$@" ;;
+  agents) shift; exec "$PY" "$ROOT/setup/agents.py" "$@" ;;
+  doctor) shift; exec "$PY" "$ROOT/setup/doctor.py" "$@" ;;
+  packages) shift; exec "$PY" "$ROOT/setup/build_packages.py" "$@" ;;
+  paths-check) shift; exec "$PY" "$ROOT/setup/paths_check.py" "$@" ;;
+  claude) shift; exec "$PY" -m app.agent.claude_code "$@" ;;
+  *) exec "$PY" -m app.cli "$@" ;;
+esac

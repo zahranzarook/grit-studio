@@ -1,0 +1,690 @@
+import * as THREE from 'three';
+import { sceneMatrix } from './axes';
+import { Batch, type Tint } from './batch';
+import type { ColourTable } from './colours';
+import type { ViewChanges, ViewDoc, ViewPlacement, ViewState, ViewSubmodel } from './doc-types';
+import type { Materials } from './materials';
+import { missingShape } from './missing';
+import type { ShapeStore } from './shapes';
+import type { SceneInk } from './tokens';
+
+const MAIN_COLOUR = 16;
+const FADE = 0.55;
+const LEFT_BEHIND = 0.7;
+const SELECT_FACE = 0.38;
+const HOVER_LINE = 0.85;
+const CLASH_FACE = 0.82;
+
+interface Context {
+  world: THREE.Matrix4;
+  colour: number;
+  prefix: string;
+  pick: string | null;
+  hidden: boolean;
+  step: number | null;
+  stack: string[];
+}
+
+interface Node {
+  key: string;
+  id: string;
+  ctx: Context;
+  world: THREE.Matrix4;
+  part: string;
+  colour: number;
+  pick: string | null;
+  hidden: boolean;
+  step: number | null;
+  use: string | null;
+  children: string[];
+  batch: Batch | null;
+  slot: number;
+}
+
+interface Sub {
+  key: string;
+  name: string;
+  ids: string[];
+}
+
+export interface SceneLook {
+  step: number | null;
+  lastStep: number | null;
+  fade: boolean;
+  plain: boolean;
+  fadeInk: THREE.Color | null;
+  alone?: boolean;
+  see?: string[];
+}
+
+export interface SceneStats {
+  instances: number;
+  triangles: number;
+  batches: number;
+  missing: Array<{ part: string; reason: string }>;
+}
+
+const NONE: Tint = [0, 0, 0, 0];
+
+export type Highlight = 'tint' | 'outline' | 'off';
+const lower = (s: string): string => s.toLowerCase();
+
+export class ModelScene {
+  readonly root = new THREE.Group();
+  private readonly placements = new Map<string, ViewPlacement>();
+  private readonly subs = new Map<string, Sub>();
+  private readonly nodes = new Map<string, Node>();
+  private readonly byId = new Map<string, Set<string>>();
+  private readonly byPick = new Map<string, Set<string>>();
+  private readonly usesOf = new Map<string, Set<string>>();
+  private readonly batches = new Map<string, Batch>();
+  private main = '';
+  private top = '';
+  private edited = '';
+  private step: number | null = null;
+  private selection = new Set<string>();
+  private hover: string | null = null;
+  private dragged = new Set<string>();
+  private fade = true;
+  private lastStep: number | null = null;
+  private plain = false;
+  private fadeInk: THREE.Color | null = null;
+  private lines = true;
+  private highlight: Highlight = 'tint';
+  private alone = false;
+  private firstUse: string | null = null;
+  private wire = false;
+  private see = new Set<string>();
+  private readonly scratch = new THREE.Matrix4();
+  private turned = new Set<string>();
+  private clashing = new Set<string>();
+  private readonly turn = new THREE.Matrix4();
+  private readonly posed = new THREE.Matrix4();
+
+  constructor(
+    private readonly shapes: ShapeStore,
+    private readonly table: ColourTable,
+    private readonly materials: Materials,
+    private ink: SceneInk,
+    private readonly changed: () => void,
+    private readonly tableReady: Promise<void>,
+  ) {
+    this.root.name = 'model';
+    this.root.matrixAutoUpdate = false;
+  }
+
+  setDoc(doc: ViewDoc): void {
+    this.placements.clear();
+    this.subs.clear();
+    const all: ViewSubmodel[] = [doc.model.main, ...doc.model.submodels];
+    for (const sub of all) {
+      const entry: Sub = { key: sub.key, name: sub.name, ids: [] };
+      this.subs.set(lower(sub.name), entry);
+      for (const p of sub.placements ?? []) {
+        this.placements.set(p.id, p);
+        entry.ids.push(p.id);
+      }
+    }
+    this.main = lower(doc.model.main.name);
+    this.readState(doc);
+    this.rebuild();
+  }
+
+  applyChanges(changes: ViewChanges): void {
+    if (changes.reset) {
+      if (changes.doc) this.setDoc(changes.doc);
+      return;
+    }
+    let structural = false;
+    for (const sub of changes.submodels ?? []) {
+      let entry = [...this.subs.values()].find((s) => s.key === sub.key);
+      if (entry && lower(entry.name) !== lower(sub.name)) {
+        this.subs.delete(lower(entry.name));
+        entry.name = sub.name;
+        this.subs.set(lower(sub.name), entry);
+        structural = true;
+      } else if (!entry) {
+        entry = { key: sub.key, name: sub.name, ids: [] };
+        this.subs.set(lower(sub.name), entry);
+      }
+      if (!sub.steps) continue;
+      entry.ids = sub.steps.flatMap((step) => step.placements);
+      for (const [at, step] of sub.steps.entries()) for (const id of step.placements) {
+        const p = this.placements.get(id);
+        if (!p || p.step === at + 1) continue;
+        const moved = { ...p, step: at + 1 };
+        this.placements.set(id, moved);
+        if (!structural) for (const key of [...(this.byId.get(id) ?? [])]) this.patch(key, moved);
+      }
+      for (const id of entry.ids) {
+        const p = this.placements.get(id);
+        if (!p || lower(p.submodel ?? '') === lower(sub.name)) continue;
+        this.placements.set(id, { ...p, submodel: sub.name });
+        structural = true;
+      }
+    }
+    for (const name of changes.removedSubmodels ?? []) {
+      if (this.subs.delete(lower(name))) structural = true;
+    }
+    if (changes.mainKey !== undefined) {
+      const main = [...this.subs.values()].find((s) => s.key === changes.mainKey);
+      if (main && lower(main.name) !== this.main) {
+        this.main = lower(main.name);
+        structural = true;
+      }
+    }
+    for (const id of changes.removed ?? []) {
+      const old = this.placements.get(id);
+      this.placements.delete(id);
+      if (old) this.moveBetween(id, old.submodel, null);
+      if (!structural) for (const key of [...(this.byId.get(id) ?? [])]) this.removeSubtree(key);
+    }
+    for (const p of changes.changed ?? []) {
+      const old = this.placements.get(p.id);
+      this.placements.set(p.id, p);
+      if (old && old.submodel !== p.submodel) {
+        this.moveBetween(p.id, old.submodel, p.submodel);
+        if (!structural) for (const key of [...(this.byId.get(p.id) ?? [])]) this.removeSubtree(key);
+        if (!structural) this.expandNew(p);
+      } else if (!structural) {
+        this.turned.delete(p.id);
+        for (const key of [...(this.byId.get(p.id) ?? [])]) this.patch(key, p);
+      }
+    }
+    for (const p of changes.added ?? []) {
+      this.placements.set(p.id, p);
+      const list = p.submodel ? this.listOf(p.submodel)?.ids : undefined;
+      if (list && !list.includes(p.id)) list.push(p.id);
+      if (!structural) this.expandNew(p);
+    }
+    const before = `${this.top}|${this.edited}`;
+    this.readState(changes);
+    if (structural || before !== `${this.top}|${this.edited}`) this.rebuild();
+    this.changed();
+  }
+
+  setStep(step: number | null): void {
+    if (step === this.step) return;
+    this.step = step;
+    this.refreshAll();
+  }
+
+  setFade(on: boolean): void {
+    if (on === this.fade) return;
+    this.fade = on;
+    this.refreshAll();
+  }
+
+  setLastStep(step: number | null): void {
+    if (step === this.lastStep) return;
+    this.lastStep = step;
+    this.refreshAll();
+  }
+
+  look(): SceneLook {
+    return { step: this.step, lastStep: this.lastStep, fade: this.fade, plain: this.plain, fadeInk: this.fadeInk, alone: this.alone, see: [...this.see] };
+  }
+
+  setLook(look: SceneLook): void {
+    this.step = look.step;
+    this.lastStep = look.lastStep;
+    this.fade = look.fade;
+    this.plain = look.plain;
+    this.fadeInk = look.fadeInk;
+    this.alone = look.alone ?? false;
+    this.setSee(look.see ?? []);
+    this.refreshAll();
+  }
+
+  setWire(on: boolean): void {
+    if (on === this.wire) return;
+    this.wire = on;
+    this.refreshAll();
+  }
+
+  setAlone(on: boolean): void {
+    if (on === this.alone) return;
+    this.alone = on;
+    this.refreshAll();
+  }
+
+  get isAlone(): boolean {
+    return this.alone;
+  }
+
+  private setSee(ids: string[]): void {
+    const next = new Set(ids);
+    if (next.size === this.see.size && [...next].every((id) => this.see.has(id))) return;
+    const touched = new Set([...this.see, ...next]);
+    this.see = next;
+    for (const node of this.nodes.values()) {
+      if (node.use || !(touched.has(node.id) || (node.pick !== null && touched.has(node.pick)))) continue;
+      this.hide(node);
+      this.show(node);
+    }
+  }
+
+  private seeThrough(node: Node): boolean {
+    return this.see.has(node.id) || (node.pick !== null && this.see.has(node.pick));
+  }
+
+  setHighlight(mode: Highlight): void {
+    if (mode === this.highlight) return;
+    this.highlight = mode;
+    this.refreshAll();
+  }
+
+  get linesShown(): boolean {
+    return this.lines;
+  }
+
+  showLines(on: boolean): void {
+    if (on === this.lines) return;
+    this.lines = on;
+    for (const batch of this.batches.values()) batch.showLines(on);
+  }
+
+  ready(): Promise<void> {
+    const parts = [...this.batches.values()].map((batch) => this.shapes.load(batch.part));
+    return Promise.all([...parts, this.tableReady]).then(() => undefined);
+  }
+
+  stats(): SceneStats {
+    let instances = 0;
+    let triangles = 0;
+    let drawn = 0;
+    const missing = new Map<string, string>();
+    for (const batch of this.batches.values()) {
+      instances += batch.count;
+      const why = this.shapes.failure(batch.part);
+      if (why) missing.set(batch.part, why);
+      else if (batch.shape) {
+        triangles += batch.shape.triangles * batch.count;
+        if (batch.count) drawn++;
+      }
+    }
+    return { instances, triangles, batches: drawn, missing: [...missing].map(([part, reason]) => ({ part, reason })) };
+  }
+
+  setSelection(ids: string[]): void {
+    const next = new Set(ids);
+    const touched = new Set<string>();
+    for (const id of this.selection) if (!next.has(id)) touched.add(id);
+    for (const id of next) if (!this.selection.has(id)) touched.add(id);
+    this.selection = next;
+    for (const id of touched) this.refreshPick(id);
+    if (touched.size) this.changed();
+  }
+
+  setDragged(ids: string[]): void {
+    if (!ids.length && !this.dragged.size) return;
+    const before = this.dragged;
+    this.dragged = new Set(ids);
+    for (const id of before) if (!this.dragged.has(id)) this.refreshPick(id);
+    for (const id of this.dragged) if (!before.has(id)) this.refreshPick(id);
+    this.changed();
+  }
+
+  setOverlaps(ids: string[]): void {
+    const next = new Set(ids);
+    const touched = [...this.clashing].filter((id) => !next.has(id)).concat(ids.filter((id) => !this.clashing.has(id)));
+    if (!touched.length) return;
+    this.clashing = next;
+    for (const id of touched) {
+      for (const key of this.byId.get(id) ?? []) {
+        const node = this.nodes.get(key);
+        if (node) this.refresh(node);
+      }
+    }
+    this.changed();
+  }
+
+  setTurn(ids: string[], matrix: THREE.Matrix4 | null): void {
+    const before = this.turned;
+    this.turned = matrix ? new Set(ids) : new Set();
+    if (matrix) this.turn.copy(matrix);
+    for (const id of new Set([...before, ...this.turned])) {
+      for (const key of this.byPick.get(id) ?? []) {
+        const node = this.nodes.get(key);
+        if (node?.batch) node.batch.setMatrix(node.slot, this.poseOf(node));
+      }
+    }
+    this.changed();
+  }
+
+  private poseOf(node: Node): THREE.Matrix4 {
+    return node.pick && this.turned.has(node.pick) ? this.posed.multiplyMatrices(this.turn, node.world) : node.world;
+  }
+
+  setHover(id: string | null): void {
+    if (id === this.hover) return;
+    const old = this.hover;
+    this.hover = id;
+    if (old) this.refreshPick(old);
+    if (id) this.refreshPick(id);
+    this.changed();
+  }
+
+  setInk(ink: SceneInk): void {
+    this.ink = ink;
+    this.refreshAll();
+  }
+
+  recolour(): void {
+    for (const batch of this.batches.values()) batch.recolour(this.table);
+    this.changed();
+  }
+
+  get selectionIds(): string[] {
+    return [...this.selection];
+  }
+
+  pickOf(key: string): string | null {
+    return this.nodes.get(key)?.pick ?? null;
+  }
+
+  drawn(): Iterable<Batch> {
+    return this.batches.values();
+  }
+
+  visibleBox(only?: Set<string>): THREE.Box3 {
+    const box = new THREE.Box3();
+    const part = new THREE.Box3();
+    for (const batch of this.batches.values()) {
+      for (let slot = 0; slot < batch.count; slot++) {
+        const node = this.nodes.get(batch.owners[slot] ?? '');
+        if (!node) continue;
+        if (only && !(node.pick && only.has(node.pick))) continue;
+        if (batch.shape) box.union(part.copy(batch.shape.box).applyMatrix4(node.world));
+        else box.expandByPoint(new THREE.Vector3().setFromMatrixPosition(node.world));
+      }
+    }
+    return box;
+  }
+
+  hiddenBox(): THREE.Box3 {
+    const box = new THREE.Box3();
+    const part = new THREE.Box3();
+    const point = new THREE.Vector3();
+    for (const node of this.nodes.values()) {
+      if (node.use || this.leftOut(node)) continue;
+      const shape = this.shapes.get(node.part) ?? (this.shapes.failure(node.part) ? missingShape() : null);
+      if (shape) box.union(part.copy(shape.box).applyMatrix4(node.world));
+      else box.expandByPoint(point.setFromMatrixPosition(node.world));
+    }
+    return box;
+  }
+
+  dispose(): void {
+    for (const batch of this.batches.values()) batch.dispose();
+    this.batches.clear();
+    this.nodes.clear();
+  }
+
+  private readState(state: ViewState): void {
+    const editing = state.editing?.map(lower).filter((name) => this.subs.has(name)) ?? [];
+    const sub = state.submodel ? lower(state.submodel) : null;
+    if (editing.length) this.top = editing[0] ?? this.main;
+    else if (sub && this.subs.has(sub)) this.top = sub;
+    else if (!this.subs.has(this.top)) this.top = this.main;
+    this.edited = sub && this.subs.has(sub) ? sub : (editing[editing.length - 1] ?? this.top);
+  }
+
+  private listOf(name: string): Sub | undefined {
+    return this.subs.get(lower(name));
+  }
+
+  private moveBetween(id: string, from: string | null, to: string | null): void {
+    if (from) {
+      const list = this.listOf(from)?.ids;
+      const at = list?.indexOf(id) ?? -1;
+      if (list && at >= 0) list.splice(at, 1);
+    }
+    const list = to ? this.listOf(to)?.ids : undefined;
+    if (list && !list.includes(id)) list.push(id);
+  }
+
+  private rebuild(): void {
+    for (const batch of this.batches.values()) batch.dispose();
+    this.batches.clear();
+    this.nodes.clear();
+    this.byId.clear();
+    this.byPick.clear();
+    this.usesOf.clear();
+    this.firstUse = null;
+    const top = this.subs.get(this.top);
+    if (top) this.expandSub(top, this.rootContext());
+    this.changed();
+  }
+
+  private rootContext(): Context {
+    return { world: new THREE.Matrix4(), colour: MAIN_COLOUR, prefix: '', pick: null, hidden: false, step: null, stack: [this.top] };
+  }
+
+  private expandNew(p: ViewPlacement): void {
+    const sub = p.submodel ? lower(p.submodel) : this.top;
+    if (sub === this.top) this.expandOne(p, this.rootContext());
+    for (const key of this.usesOf.get(sub) ?? []) {
+      const use = this.nodes.get(key);
+      if (use) this.expandOne(p, this.childContext(use, sub));
+    }
+  }
+
+  private childContext(use: Node, sub: string): Context {
+    return { world: use.world, colour: use.colour, prefix: use.key, pick: use.pick, hidden: use.hidden, step: use.step, stack: [...use.ctx.stack, sub] };
+  }
+
+  private expandSub(sub: Sub, ctx: Context): string[] {
+    const keys: string[] = [];
+    for (const id of sub.ids) {
+      const p = this.placements.get(id);
+      if (p) keys.push(this.expandOne(p, ctx));
+    }
+    return keys;
+  }
+
+  private useTarget(p: ViewPlacement, ctx: Context): Sub | null {
+    const name = lower(p.part);
+    const sub = this.subs.get(name) ?? this.subs.get(`${name}.ldr`) ?? null;
+    if (!sub || ctx.stack.includes(lower(sub.name))) return null;
+    return p.use === false ? null : sub;
+  }
+
+  private expandOne(p: ViewPlacement, ctx: Context): string {
+    const key = ctx.prefix ? `${ctx.prefix}/${p.id}` : p.id;
+    const inEdited = lower(p.submodel ?? this.top) === this.edited;
+    const target = this.useTarget(p, ctx);
+    const node: Node = {
+      key,
+      id: p.id,
+      ctx,
+      world: new THREE.Matrix4(),
+      part: p.part,
+      colour: p.colour === MAIN_COLOUR ? ctx.colour : p.colour,
+      pick: ctx.pick ?? (inEdited ? p.id : null),
+      hidden: ctx.hidden || p.hidden,
+      step: ctx.step ?? (inEdited ? p.step : null),
+      use: target ? lower(target.name) : null,
+      children: [],
+      batch: null,
+      slot: -1,
+    };
+    node.world.multiplyMatrices(ctx.world, sceneMatrix(p.matrix, this.scratch));
+    if (inEdited && this.firstUse === null) this.firstUse = ctx.prefix;
+    this.nodes.set(key, node);
+    this.index(this.byId, p.id, key);
+    if (node.pick) this.index(this.byPick, node.pick, key);
+    if (target) {
+      this.index(this.usesOf, lower(target.name), key);
+      node.children = this.expandSub(target, this.childContext(node, lower(target.name)));
+    } else {
+      this.show(node);
+    }
+    return key;
+  }
+
+  private patch(key: string, p: ViewPlacement): void {
+    const node = this.nodes.get(key);
+    if (!node) return;
+    const target = this.useTarget(p, node.ctx);
+    const wasUse = node.use;
+    if (wasUse || target) {
+      const ctx = node.ctx;
+      const parent = this.parentOf(node);
+      this.removeSubtree(key);
+      const fresh = this.expandOne(p, ctx);
+      if (parent) parent.children.push(fresh);
+      return;
+    }
+    const colour = p.colour === MAIN_COLOUR ? node.ctx.colour : p.colour;
+    const inEdited = lower(p.submodel ?? this.top) === this.edited;
+    node.world.multiplyMatrices(node.ctx.world, sceneMatrix(p.matrix, this.scratch));
+    node.hidden = node.ctx.hidden || p.hidden;
+    node.step = node.ctx.step ?? (inEdited ? p.step : null);
+    if (lower(p.part) !== lower(node.part) || colour !== node.colour) {
+      this.hide(node);
+      node.part = p.part;
+      node.colour = colour;
+    }
+    this.refresh(node);
+  }
+
+  private parentOf(node: Node): Node | null {
+    return node.ctx.prefix ? (this.nodes.get(node.ctx.prefix) ?? null) : null;
+  }
+
+  private removeSubtree(key: string): void {
+    const node = this.nodes.get(key);
+    if (!node) return;
+    for (const child of node.children) this.removeSubtree(child);
+    this.hide(node);
+    this.nodes.delete(key);
+    this.unindex(this.byId, node.id, key);
+    if (node.pick) this.unindex(this.byPick, node.pick, key);
+    if (node.use) this.unindex(this.usesOf, node.use, key);
+    const parent = this.parentOf(node);
+    if (parent) parent.children = parent.children.filter((k) => k !== key);
+  }
+
+  private index(map: Map<string, Set<string>>, id: string, key: string): void {
+    let set = map.get(id);
+    if (!set) map.set(id, (set = new Set()));
+    set.add(key);
+  }
+
+  private unindex(map: Map<string, Set<string>>, id: string, key: string): void {
+    const set = map.get(id);
+    if (!set) return;
+    set.delete(key);
+    if (!set.size) map.delete(id);
+  }
+
+  private leftOut(node: Node): boolean {
+    return this.alone && this.edited !== this.top && (node.pick === null || !node.key.startsWith(`${this.firstUse}/`));
+  }
+
+  private visible(node: Node): boolean {
+    if (node.hidden) return false;
+    if (this.leftOut(node)) return false;
+    if (this.step !== null && node.step !== null && node.step > this.step) return false;
+    return true;
+  }
+
+  private tints(node: Node): [Tint, Tint] {
+    const bg = this.fadeInk ?? this.ink.background;
+    const current = this.step ?? this.lastStep;
+    const faded = (this.edited !== this.top && node.pick === null) || (this.fade && current !== null && node.step !== null && node.step < current);
+    if (node.pick && this.dragged.has(node.pick)) return [[bg.r, bg.g, bg.b, LEFT_BEHIND], [bg.r, bg.g, bg.b, LEFT_BEHIND]];
+    if (this.plain) return [faded ? [bg.r, bg.g, bg.b, FADE] : NONE, faded ? [bg.r, bg.g, bg.b, FADE] : NONE];
+    if (this.clashing.has(node.id)) {
+      const w = this.ink.blocked;
+      return [[bg.r, bg.g, bg.b, CLASH_FACE], [w.r, w.g, w.b, 1]];
+    }
+    const face: Tint = faded ? [bg.r, bg.g, bg.b, FADE] : NONE;
+    if (node.pick && this.selection.has(node.pick) && this.highlight !== 'off') {
+      const s = this.ink.select;
+      return [this.highlight === 'tint' ? [s.r, s.g, s.b, SELECT_FACE] : face, [s.r, s.g, s.b, 1]];
+    }
+    if (node.pick && node.pick === this.hover && this.highlight !== 'off') {
+      const h = this.ink.hover;
+      return [face, [h.r, h.g, h.b, HOVER_LINE]];
+    }
+    if (this.wire) {
+      const c = this.table.solid(node.colour);
+      return [face, [c.r, c.g, c.b, faded ? 0.45 : 1]];
+    }
+    return [face, faded ? [bg.r, bg.g, bg.b, FADE] : NONE];
+  }
+
+  private refresh(node: Node): void {
+    if (node.use) {
+      for (const child of node.children) {
+        const c = this.nodes.get(child);
+        if (c) this.refresh(c);
+      }
+      return;
+    }
+    if (!this.visible(node)) {
+      this.hide(node);
+      return;
+    }
+    if (!node.batch) {
+      this.show(node);
+      return;
+    }
+    const [face, line] = this.tints(node);
+    node.batch.setMatrix(node.slot, this.poseOf(node));
+    node.batch.setTint(node.slot, face, line);
+    this.changed();
+  }
+
+  private refreshPick(id: string): void {
+    for (const key of this.byPick.get(id) ?? []) {
+      const node = this.nodes.get(key);
+      if (node) this.refresh(node);
+    }
+  }
+
+  private refreshAll(): void {
+    for (const node of this.nodes.values()) if (!node.use) this.refresh(node);
+    this.changed();
+  }
+
+  private show(node: Node): void {
+    if (node.batch || !this.visible(node)) return;
+    const batch = this.batchFor(node.part, node.colour, this.seeThrough(node));
+    const [face, line] = this.tints(node);
+    node.batch = batch;
+    node.slot = batch.add(node.key, node.world, face, line);
+    this.changed();
+  }
+
+  private hide(node: Node): void {
+    const batch = node.batch;
+    if (!batch) return;
+    const moved = batch.remove(node.slot);
+    if (moved) {
+      const other = this.nodes.get(moved);
+      if (other) other.slot = node.slot;
+    }
+    node.batch = null;
+    node.slot = -1;
+    this.changed();
+  }
+
+  private batchFor(part: string, colour: number, see = false): Batch {
+    const key = `${lower(part)}|${colour}${see ? '|see' : ''}`;
+    let batch = this.batches.get(key);
+    if (batch) return batch;
+    batch = new Batch(part, colour, this.root, this.materials, see ? this.materials.ghostFaces : this.materials.faces, this.materials.lines);
+    batch.showLines(this.lines);
+    this.batches.set(key, batch);
+    const made = batch;
+    void Promise.all([this.shapes.load(part), this.tableReady]).then(([shape]) => {
+      if (this.batches.get(key) !== made) return;
+      made.attach(shape ?? missingShape(), this.table);
+      this.changed();
+    });
+    return batch;
+  }
+}

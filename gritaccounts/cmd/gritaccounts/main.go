@@ -1,0 +1,228 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
+	_ "time/tzdata"
+
+	"github.com/nodemode-ai/gritaccounts"
+	"github.com/nodemode-ai/gritaccounts/internal/app"
+	"github.com/nodemode-ai/gritaccounts/internal/auth"
+	"github.com/nodemode-ai/gritaccounts/internal/cli"
+	"github.com/nodemode-ai/gritaccounts/internal/config"
+	"github.com/nodemode-ai/gritaccounts/internal/crypt"
+	"github.com/nodemode-ai/gritaccounts/internal/nowindow"
+	"github.com/nodemode-ai/gritaccounts/internal/printout"
+	"github.com/nodemode-ai/gritaccounts/internal/server"
+	"github.com/nodemode-ai/gritaccounts/internal/snapshot"
+	"github.com/nodemode-ai/gritaccounts/internal/startup"
+	"github.com/nodemode-ai/gritaccounts/internal/store"
+)
+
+func main() {
+	os.Exit(run(os.Args[1:]))
+}
+
+func run(args []string) int {
+	cmd := "serve"
+	if len(args) > 0 {
+		cmd = args[0]
+	}
+	switch cmd {
+	case "serve":
+		return serve()
+	case "cli":
+		return cli.Run(args[1:], os.Stdout, os.Stderr)
+	case "report":
+		return snapshot.Main(args[1:], os.Stdout, os.Stderr)
+	case "gritwriter-template":
+		if err := printout.TemplateCommand(args[1:], os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "gritaccounts:", err)
+			return 2
+		}
+		return 0
+	case "keygen":
+		fmt.Println(crypt.Generate())
+		return 0
+	case "encrypt":
+		return encrypt()
+	case "version", "--version", "-v":
+		fmt.Println(app.Version)
+		return 0
+	case "help", "--help", "-h":
+		usage(os.Stdout)
+		return 0
+	default:
+		fmt.Fprintf(os.Stderr, "gritaccounts: unknown command %q\n\n", cmd)
+		usage(os.Stderr)
+		return 2
+	}
+}
+
+func encrypt() int {
+	cfg, err := config.Load()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "gritaccounts:", err)
+		return 2
+	}
+	release, _, err := startup.Claim(cfg.DataDir, 0)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "gritaccounts encrypt:", err)
+		return 2
+	}
+	defer release()
+	copyPath, err := store.Encrypt(context.Background(), cfg.DataDir, cfg.KeyFile)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "gritaccounts encrypt:", err)
+		return 1
+	}
+	if copyPath == "" {
+		fmt.Println("the database was already encrypted with this key; nothing changed")
+		return 0
+	}
+	fmt.Println("encrypted the database; start GritAccounts with the same GRITACCOUNTS_KEY_FILE")
+	fmt.Println("the old plain database was kept at:", copyPath)
+	fmt.Println(store.PlainCopyNote)
+	fmt.Println(crypt.LossWarning)
+	return 0
+}
+
+func serve() int {
+	nowindow.OpenConsole()
+	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
+
+	cfg, err := config.Load()
+	if err != nil {
+		log.Error("config", "err", err)
+		return 2
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if cfg.Desktop() {
+		go func() {
+			_, _ = io.Copy(io.Discard, os.Stdin)
+			log.Info("the desktop app closed its pipe; stopping")
+			stop()
+		}()
+	}
+	if shell := startup.ShellPID(); shell > 0 {
+		startup.Watch(ctx, shell, func() {
+			log.Info("the desktop app's process is gone; stopping", "pid", shell)
+			stop()
+		})
+	}
+
+	release, replaced, err := startup.Claim(cfg.DataDir, startup.ShellPID())
+	if err != nil {
+		var held *startup.Busy
+		if errors.As(err, &held) {
+			log.Error(held.Error())
+			return 2
+		}
+		log.Error("data directory", "err", err)
+		return 1
+	}
+	defer release()
+	if replaced > 0 {
+		log.Info("an engine left running by an earlier start was stopped", "pid", replaced)
+	}
+	keyPath := crypt.KeyPath(cfg.KeyFile)
+	if keyPath == "" && cfg.KeyHome != "" {
+		path, made, err := crypt.EnsureHome(cfg.KeyHome)
+		if err != nil {
+			log.Error("encryption", "err", fmt.Errorf("making the desktop key: %w", err))
+			return 2
+		}
+		keyPath = path
+		if made {
+			log.Warn("made this computer's GritAccounts key", "key", path)
+			log.Warn(crypt.LossWarning)
+		}
+		if store.HasData(cfg.DataDir) && !crypt.Encrypted(cfg.DataDir) {
+			copyPath, err := store.Encrypt(ctx, cfg.DataDir, path)
+			if err != nil {
+				log.Error("encryption", "err", err)
+				return 1
+			}
+			log.Warn("encrypted the existing ledger; the old plain database was kept", "copy", copyPath)
+			log.Warn(store.PlainCopyNote)
+		}
+	}
+	key, err := crypt.Load(cfg.DataDir, keyPath, store.HasData(cfg.DataDir))
+	if err != nil {
+		log.Error("encryption", "err", err)
+		return 2
+	}
+	st, err := store.Open(ctx, cfg.DataDir, key)
+	if err != nil {
+		log.Error("storage", "err", err)
+		return 1
+	}
+	if key != nil {
+		log.Info("at-rest encryption on", "database", "xts-aes-256")
+	} else {
+		log.Info("at-rest encryption off: set GRITACCOUNTS_KEY_FILE to a key from gritaccounts keygen (an existing ledger needs gritaccounts encrypt first)")
+	}
+	defer func() {
+		if err := st.Close(); err != nil {
+			log.Error("storage close", "err", err)
+		}
+	}()
+
+	instanceID, err := st.Bootstrap(ctx, app.Version)
+	if err != nil {
+		log.Error("bootstrap", "err", err)
+		return 1
+	}
+
+	if !cfg.Desktop() {
+		silent, err := auth.SilentOwnerOnly(ctx, st)
+		if err != nil {
+			log.Error("accounts", "err", err)
+			return 1
+		}
+		if silent {
+			log.Error("this data folder belongs to the desktop app and its owner has not been claimed yet; open GritAccounts on the desktop, set an email and password under Account, then serve it")
+			return 2
+		}
+	}
+
+	srv, err := server.Build(ctx, cfg, log, st, gritaccounts.Dist(), instanceID)
+	if err != nil {
+		log.Error("startup", "err", err)
+		return 1
+	}
+	if err := srv.Run(ctx); err != nil {
+		log.Error("server", "err", err)
+		return 1
+	}
+	log.Info("stopped cleanly")
+	return 0
+}
+
+func usage(w io.Writer) {
+	fmt.Fprintf(w, "%s %s\n\nUsage: gritaccounts [command]\n\nCommands:\n", app.Product, app.Version)
+	fmt.Fprintln(w, "  serve                 run the server (default)")
+	fmt.Fprintln(w, "  cli <command>         ledger commands against the running server (gritaccounts cli --help)")
+	fmt.Fprintln(w, "  report snapshot       write a plain read-only SQLite snapshot (--out FILE, --force; server stopped)")
+	fmt.Fprintln(w, "  gritwriter-template      write GritAccounts's GritWriter template for KIND (quote, order, invoice, purchase-order, purchase-invoice, goods-receipt, statement; --a4 for non-USD pages; --out FILE), or --all --out DIR for every kind in both sizes")
+	fmt.Fprintln(w, "  keygen                print a new at-rest encryption key")
+	fmt.Fprintln(w, "  encrypt               encrypt an existing plain ledger with GRITACCOUNTS_KEY_FILE (server stopped)")
+	fmt.Fprintln(w, "  version               print the version")
+	fmt.Fprintln(w, "  help                  show this help")
+	fmt.Fprintln(w, "\nEnvironment:")
+	for _, v := range config.Vars {
+		def := v.Default
+		if def == "" {
+			def = "unset"
+		}
+		fmt.Fprintf(w, "  %s%-10s %s (default: %s)\n", config.EnvPrefix, v.Name, v.Purpose, def)
+	}
+}

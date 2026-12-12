@@ -1,0 +1,650 @@
+[
+  {
+    "name": "annotated-doc",
+    "version": "0.0.5",
+    "license": "MIT",
+    "license_files": [
+      "python/annotated-doc/LICENSE"
+    ]
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "license_files": [
+      "python/annotated-types/LICENSE"
+    ]
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1",
+    "license": "MIT",
+    "license_files": [
+      "python/anyio/LICENSE"
+    ]
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "license_files": [
+      "python/attrs/LICENSE"
+    ]
+  },
+  {
+    "name": "certifi",
+    "version": "2026.7.22",
+    "license": "MPL-2.0",
+    "license_files": [
+      "python/certifi/LICENSE"
+    ]
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "license_files": [
+      "python/cffi/LICENSE"
+    ]
+  },
+  {
+    "name": "click",
+    "version": "8.5.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/click/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "cryptography",
+    "version": "50.0.2",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "license_files": [
+      "python/cryptography/LICENSE",
+      "python/cryptography/LICENSE.APACHE",
+      "python/cryptography/LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "license": "PSFL",
+    "license_files": [
+      "python/defusedxml/LICENSE"
+    ]
+  },
+  {
+    "name": "fastapi",
+    "version": "0.143.0",
+    "license": "MIT",
+    "license_files": [
+      "python/fastapi/LICENSE"
+    ]
+  },
+  {
+    "name": "flatbuffers",
+    "version": "25.12.19",
+    "license": "Apache-2.0",
+    "license_files": [
+      "python/flatbuffers/LICENSE"
+    ]
+  },
+  {
+    "name": "fonttools",
+    "version": "4.68.0",
+    "license": "MIT",
+    "license_files": [
+      "python/fonttools/LICENSE"
+    ]
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "license_files": [
+      "python/h11/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/httpcore/LICENSE.md"
+    ]
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/httpx/LICENSE.md"
+    ]
+  },
+  {
+    "name": "httpx-sse",
+    "version": "0.4.3",
+    "license": "MIT",
+    "license_files": [
+      "python/httpx-sse/LICENSE"
+    ]
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/idna/LICENSE.md"
+    ]
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "license_files": [
+      "python/jsonschema/COPYING"
+    ]
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "license_files": [
+      "python/jsonschema-specifications/COPYING"
+    ]
+  },
+  {
+    "name": "keyring",
+    "version": "25.7.0",
+    "license": "MIT",
+    "license_files": [
+      "python/keyring/LICENSE"
+    ]
+  },
+  {
+    "name": "mcp",
+    "version": "1.30.0",
+    "license": "MIT",
+    "license_files": [
+      "python/mcp/LICENSE"
+    ]
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.4",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; wheel also bundles OpenBLAS (BSD-3-Clause), LAPACK (BSD-3-Clause-Open-MPI), libgfortran (GPL-3.0-or-later WITH GCC-exception-3.1) and libquadmath (LGPL-2.1-or-later)",
+    "license_files": [
+      "python/numpy/LICENSE.txt",
+      "python/numpy/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "python/numpy/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "python/numpy/numpy/_core/src/highway/LICENSE",
+      "python/numpy/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "python/numpy/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "python/numpy/numpy/_core/src/umath/svml/LICENSE",
+      "python/numpy/numpy/fft/pocketfft/LICENSE.md",
+      "python/numpy/numpy/linalg/lapack_lite/LICENSE.txt",
+      "python/numpy/numpy/ma/LICENSE",
+      "python/numpy/numpy/random/LICENSE.md",
+      "python/numpy/numpy/random/src/distributions/LICENSE.md",
+      "python/numpy/numpy/random/src/mt19937/LICENSE.md",
+      "python/numpy/numpy/random/src/pcg64/LICENSE.md",
+      "python/numpy/numpy/random/src/philox/LICENSE.md",
+      "python/numpy/numpy/random/src/sfc64/LICENSE.md",
+      "python/numpy/numpy/random/src/splitmix64/LICENSE.md"
+    ]
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.31.0",
+    "license": "MIT",
+    "license_files": [
+      "python/onnxruntime/LICENSE",
+      "python/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.45.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "python/opentelemetry-api/LICENSE"
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.3",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "license_files": [
+      "python/packaging/LICENSE",
+      "python/packaging/LICENSE.APACHE",
+      "python/packaging/LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0",
+    "license": "MIT-CMU",
+    "license_files": [
+      "python/pillow/LICENSE"
+    ]
+  },
+  {
+    "name": "protobuf",
+    "version": "7.36.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/protobuf/LICENSE"
+    ]
+  },
+  {
+    "name": "ptyprocess",
+    "version": "0.7.0",
+    "license": "ISC",
+    "license_files": [
+      "python/ptyprocess/LICENSE"
+    ]
+  },
+  {
+    "name": "pycparser",
+    "version": "3.11",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/pycparser/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.0",
+    "license": "MIT",
+    "license_files": [
+      "python/pydantic/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic-settings",
+    "version": "2.15.0",
+    "license": "MIT",
+    "license_files": [
+      "python/pydantic-settings/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.0",
+    "license": "MIT",
+    "license_files": [
+      "python/pydantic_core/LICENSE"
+    ]
+  },
+  {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "license": "GPL-2.0-or-later with the Bootloader exception (bootloader embedded in the frozen engine); runtime hooks Apache-2.0",
+    "license_files": [
+      "python/pyinstaller/COPYING.txt"
+    ]
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "license": "MIT",
+    "license_files": [
+      "python/PyJWT/AUTHORS.rst",
+      "python/PyJWT/LICENSE"
+    ]
+  },
+  {
+    "name": "pypdfium2",
+    "version": "5.14.0",
+    "license": "Apache-2.0 OR BSD-3-Clause; bundled PDFium BSD-3-Clause and its build-time libraries (abseil, AGG, fast_float, FreeType, ICU, Little CMS, libjpeg-turbo, OpenJPEG, libpng, LLVM libc, simdutf, zlib); documentation and data CC-BY-4.0",
+    "license_files": [
+      "python/pypdfium2/Apache-2.0.txt",
+      "python/pypdfium2/BSD-3-Clause.txt",
+      "python/pypdfium2/CC-BY-4.0.txt",
+      "python/pypdfium2/BUILD_LICENSES/abseil.txt",
+      "python/pypdfium2/BUILD_LICENSES/agg23.txt",
+      "python/pypdfium2/BUILD_LICENSES/fast_float.txt",
+      "python/pypdfium2/BUILD_LICENSES/freetype.txt",
+      "python/pypdfium2/BUILD_LICENSES/icu.txt",
+      "python/pypdfium2/BUILD_LICENSES/lcms.txt",
+      "python/pypdfium2/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "python/pypdfium2/BUILD_LICENSES/libjpeg_turbo.md",
+      "python/pypdfium2/BUILD_LICENSES/libopenjpeg.txt",
+      "python/pypdfium2/BUILD_LICENSES/libpng.txt",
+      "python/pypdfium2/BUILD_LICENSES/llvm-libc.txt",
+      "python/pypdfium2/BUILD_LICENSES/pdfium-binaries.txt",
+      "python/pypdfium2/BUILD_LICENSES/pdfium.txt",
+      "python/pypdfium2/BUILD_LICENSES/simdutf.txt",
+      "python/pypdfium2/BUILD_LICENSES/zlib.txt"
+    ]
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/python-dotenv/LICENSE"
+    ]
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.32",
+    "license": "Apache-2.0",
+    "license_files": [
+      "python/python-multipart/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "pywin32",
+    "version": "312",
+    "license": "PSF with BSD-style notices per component (Windows only, installed as a dependency of mcp; the version is the newest wheel that satisfies mcp's pywin32>=310 on the day it was fetched)",
+    "license_files": [
+      "python/pywin32/adodbapi/license.txt",
+      "python/pywin32/com/License.txt",
+      "python/pywin32/com/win32comext/mapi/src/MAPIStubLibrary/LICENSE",
+      "python/pywin32/isapi/README.txt",
+      "python/pywin32/pythonwin/License.txt",
+      "python/pywin32/pythonwin/Scintilla/License.txt",
+      "python/pywin32/pythonwin/pywin/idle/LICENSE.txt",
+      "python/pywin32/win32/License.txt"
+    ]
+  },
+  {
+    "name": "pywinpty",
+    "version": "3.0.5",
+    "license": "MIT; Windows wheel also bundles winpty (MIT) and the Windows Terminal ConPTY (conpty.dll, OpenConsole.exe, MIT)",
+    "license_files": [
+      "python/pywinpty/LICENSE.txt",
+      "python/pywinpty/winpty-LICENSE",
+      "python/pywinpty/terminal-LICENSE"
+    ]
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "license_files": [
+      "python/referencing/COPYING"
+    ]
+  },
+  {
+    "name": "resvg_py",
+    "version": "0.5.0",
+    "license": "MIT",
+    "license_files": [
+      "python/resvg_py/LICENSE",
+      "python/resvg_py/resvg-LICENSE-MIT",
+      "python/resvg_py/tiny-skia-LICENSE"
+    ]
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "license_files": [
+      "python/rpds-py/LICENSE"
+    ]
+  },
+  {
+    "name": "sse-starlette",
+    "version": "3.5.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/sse-starlette/AUTHORS",
+      "python/sse-starlette/LICENSE"
+    ]
+  },
+  {
+    "name": "starlette",
+    "version": "1.7.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/starlette/LICENSE.md"
+    ]
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.4",
+    "license": "MIT",
+    "license_files": [
+      "python/typing-inspection/LICENSE"
+    ]
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "license_files": [
+      "python/typing_extensions/LICENSE"
+    ]
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/uvicorn/LICENSE.md"
+    ]
+  },
+  {
+    "name": "websockets",
+    "version": "15.0.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python/websockets/LICENSE"
+    ]
+  },
+  {
+    "name": "@oxc-project/types",
+    "version": "0.153.0",
+    "license": "MIT",
+    "license_files": [
+      "node/@oxc-project_types/LICENSE"
+    ]
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-gnu",
+    "version": "1.2.13",
+    "license": "MIT",
+    "license_files": []
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-musl",
+    "version": "1.2.13",
+    "license": "MIT",
+    "license_files": []
+  },
+  {
+    "name": "@rolldown/pluginutils",
+    "version": "1.0.1",
+    "license": "MIT",
+    "license_files": [
+      "node/@rolldown_pluginutils/LICENSE"
+    ]
+  },
+  {
+    "name": "@tauri-apps/cli",
+    "version": "2.12.1",
+    "license": "Apache-2.0 OR MIT",
+    "license_files": [
+      "node/@tauri-apps_cli/LICENSE-MIT",
+      "node/@tauri-apps_cli/LICENSE-APACHE-2.0"
+    ]
+  },
+  {
+    "name": "@tauri-apps/cli-linux-x64-gnu",
+    "version": "2.12.1",
+    "license": "Apache-2.0 OR MIT",
+    "license_files": []
+  },
+  {
+    "name": "@typescript/typescript-linux-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "license_files": [
+      "node/@typescript_typescript-linux-x64/NOTICE.txt",
+      "node/@typescript_typescript-linux-x64/LICENSE"
+    ]
+  },
+  {
+    "name": "@xterm/addon-fit",
+    "version": "0.11.0",
+    "license": "MIT",
+    "license_files": [
+      "node/@xterm_addon-fit/LICENSE"
+    ]
+  },
+  {
+    "name": "@xterm/xterm",
+    "version": "6.0.0",
+    "license": "MIT",
+    "license_files": [
+      "node/@xterm_xterm/LICENSE"
+    ]
+  },
+  {
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "license": "Apache-2.0",
+    "license_files": [
+      "node/detect-libc/LICENSE"
+    ]
+  },
+  {
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT",
+    "license_files": [
+      "node/fdir/LICENSE"
+    ]
+  },
+  {
+    "name": "lightningcss",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "license_files": [
+      "node/lightningcss/LICENSE"
+    ]
+  },
+  {
+    "name": "lightningcss-linux-x64-gnu",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "license_files": [
+      "node/lightningcss-linux-x64-gnu/LICENSE"
+    ]
+  },
+  {
+    "name": "lightningcss-linux-x64-musl",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "license_files": [
+      "node/lightningcss-linux-x64-musl/LICENSE"
+    ]
+  },
+  {
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT",
+    "license_files": [
+      "node/nanoid/LICENSE"
+    ]
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "license_files": [
+      "node/picocolors/LICENSE"
+    ]
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "license": "MIT",
+    "license_files": [
+      "node/picomatch/LICENSE"
+    ]
+  },
+  {
+    "name": "polygon-clipping",
+    "version": "0.15.7",
+    "license": "MIT",
+    "license_files": [
+      "node/polygon-clipping/LICENSE.md"
+    ]
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.29",
+    "license": "MIT",
+    "license_files": [
+      "node/postcss/LICENSE"
+    ]
+  },
+  {
+    "name": "robust-predicates",
+    "version": "3.0.3",
+    "license": "Unlicense",
+    "license_files": [
+      "node/robust-predicates/LICENSE"
+    ]
+  },
+  {
+    "name": "rolldown",
+    "version": "1.2.13",
+    "license": "MIT",
+    "license_files": [
+      "node/rolldown/LICENSE"
+    ]
+  },
+  {
+    "name": "source-map-js",
+    "version": "1.2.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "node/source-map-js/LICENSE"
+    ]
+  },
+  {
+    "name": "splaytree",
+    "version": "3.2.3",
+    "license": "MIT",
+    "license_files": [
+      "node/splaytree/LICENSE"
+    ]
+  },
+  {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT",
+    "license_files": [
+      "node/tinyglobby/LICENSE"
+    ]
+  },
+  {
+    "name": "typescript",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "license_files": [
+      "node/typescript/NOTICE.txt",
+      "node/typescript/LICENSE"
+    ]
+  },
+  {
+    "name": "vscode-jsonrpc",
+    "version": "9.0.0",
+    "license": "MIT",
+    "license_files": [
+      "node/vscode-jsonrpc/License.txt"
+    ]
+  },
+  {
+    "name": "vite",
+    "version": "8.3.4",
+    "license": "MIT",
+    "license_files": [
+      "node/vite/LICENSE.md"
+    ]
+  }
+]

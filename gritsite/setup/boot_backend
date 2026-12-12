@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -x "$GRITSITE_ROOT/backend/venv/bin/python" ] || { fw_say 'run ./gritsite install-backend first' >&2; exit 1; }
+cd "$GRITSITE_ROOT/backend"
+exec "$GRITSITE_PYTHON" -m uvicorn app.main:app --reload --host 127.0.0.1 --port "${GRITSITE_PORT:-8240}"

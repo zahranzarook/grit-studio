@@ -1,0 +1,16 @@
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+maturin==1.9.6
+openpyxl==3.1.5
+xlrd==2.0.1
+reportlab==4.2.5
+pdfplumber==0.11.10
+pypdfium2==5.14.0
+msoffcrypto-tool==5.4.2
+PyMySQL==1.2.3
+psycopg[binary]==3.3.6
+pandas==2.3.3
+keyring==25.6.0
+fonttools==4.66.1
+ptyprocess==0.7.0; sys_platform != "win32"
+pywinpty==3.0.5; sys_platform == "win32"

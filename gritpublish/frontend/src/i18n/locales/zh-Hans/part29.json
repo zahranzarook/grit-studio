@@ -1,0 +1,7 @@
+{
+  "The site loads {0} from another host: {1} references on {2}.": "网站从其他主机加载 {0}：在 {2} 中引用了 {1} 次。",
+  "Choose the GritSite project to import.": "选择要导入的 GritSite 项目。",
+  "Unsaved site": "未保存的网站",
+  "Open in GritSite": "已在 GritSite 中打开",
+  "Saved {0}": "保存于 {0}"
+}

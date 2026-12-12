@@ -1,0 +1,21 @@
+[package]
+name = "gritskills-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "gritskills on the command line: the Grit apps that ship skills."
+
+[[bin]]
+name = "gritskills-cli"
+path = "src/main.rs"
+
+[dependencies]
+gritskills-core = { path = "../core" }
+serde_json = "1"
+
+[dev-dependencies]
+base64 = "0.22"
+ed25519-dalek = "2"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }

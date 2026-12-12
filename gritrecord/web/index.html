@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GritRecord</title>
+  <script src="/prepaint.js"></script>
+  <script src="/dock-prepaint.js"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-dark-32.png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/styles/player-bar.css">
+  <link rel="stylesheet" href="/styles/studio.css">
+  <link rel="stylesheet" href="/styles/record-pages.css">
+  <link rel="stylesheet" href="/styles/levels.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+  <link rel="stylesheet" href="/styles/annotate.css">
+  <link rel="stylesheet" href="/styles/edit.css">
+  <link rel="stylesheet" href="/styles/transcripts.css">
+  <link rel="stylesheet" href="/styles/ai.css">
+  <link rel="stylesheet" href="/styles/avatar.css">
+  <link rel="stylesheet" href="/styles/share.css">
+  <link rel="stylesheet" href="/styles/engage.css">
+  <link rel="stylesheet" href="/styles/library.css">
+  <link rel="stylesheet" href="/styles/documents.css">
+  <link rel="stylesheet" href="/styles/workspace.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="stylesheet" href="/styles/recsdk.css">
+  <link rel="stylesheet" href="/styles/mail.css">
+  <link rel="stylesheet" href="/styles/extension.css">
+  <link rel="stylesheet" href="/styles/desktop.css">
+  <link rel="stylesheet" href="/styles/desktop-native.css">
+  <link rel="stylesheet" href="/styles/agents.css">
+  <link rel="stylesheet" href="/styles/runner.css">
+  <link rel="stylesheet" href="/styles/phone.css">
+  <link rel="stylesheet" href="/styles/phone-capture.css">
+  <link rel="stylesheet" href="/styles/tunnel.css">
+  <link rel="stylesheet" href="/styles/relay.css">
+  <link rel="stylesheet" href="/styles/sso.css">
+  <link rel="stylesheet" href="/styles/roles.css">
+  <link rel="stylesheet" href="/styles/meetings.css">
+  <link rel="stylesheet" href="/styles/analytics.css">
+  <link rel="stylesheet" href="/styles/wtdiff.css">
+  <link rel="stylesheet" href="/styles/teamsync.css">
+  <link rel="stylesheet" href="/styles/zoom.css">
+  <link rel="stylesheet" href="/styles/interactive.css">
+  <link rel="stylesheet" href="/styles/live.css">
+  <link rel="stylesheet" href="/styles/autozoom.css">
+  <link rel="stylesheet" href="/styles/keycast.css">
+  <link rel="stylesheet" href="/styles/redact.css">
+  <link rel="stylesheet" href="/styles/clips.css">
+  <link rel="stylesheet" href="/styles/variants.css">
+  <link rel="stylesheet" href="/styles/voiceover.css">
+  <link rel="stylesheet" href="/styles/menu.css">
+  <link rel="stylesheet" href="/styles/dock-tokens.css">
+  <link rel="stylesheet" href="/styles/terminal.css">
+  <link rel="stylesheet" href="/styles/dock.css">
+  <link rel="stylesheet" href="/styles/home.css">
+  <link rel="stylesheet" href="/styles/prefs.css">
+  <script type="module" src="/app.js"></script>
+  <!-- The first frame waits for the whole shell: under CPU load Chrome otherwise paints a half-parsed title bar. -->
+  <link rel="expect" href="#shell-end" blocking="render">
+</head>
+<body>
+  <div class="shell">
+    <header class="titlebar">
+      <nav class="menubar" aria-label="Menus" data-menubar>
+        <div class="menu-bar-item" data-menu="app"><button class="menu-button menu-app" type="button" aria-haspopup="menu" aria-expanded="false"><img class="mark mark-dark" src="/brand/mark-dark-40.png" width="20" height="20" alt=""><img class="mark mark-light" src="/brand/mark-light-40.png" width="20" height="20" alt=""><span class="menu-bar-label">GritRecord</span></button></div>
+        <div class="menu-bar-item" data-menu="file"><button class="menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><span class="menu-bar-label">File</span></button></div>
+        <div class="menu-bar-item" data-menu="view"><button class="menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><span class="menu-bar-label">View</span></button></div>
+        <div class="menu-bar-item" data-menu="help"><button class="menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><span class="menu-bar-label">Help</span></button></div>
+      </nav>
+        <div class="menu menu-workspace menu-titlebar-end" data-menu="workspace" data-ws-switcher>
+          <button class="menu-button icon-btn icon-btn-text" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Workspace" title="Workspace" data-ws-switcher-button><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v5H4zM4 13h16v5H4z"/><path d="M7 8.5h.01M7 15.5h.01"/></svg><span class="ws-switcher-name" data-ws-switcher-name>Personal</span></button>
+          <div class="menu-list menu-list-end" role="menu" hidden>
+            <div class="menu-label">Workspaces</div>
+            <div class="ws-switcher-items" role="group" aria-label="Workspaces" data-ws-switcher-items></div>
+            <div class="menu-sep" role="separator"></div>
+            <p class="ws-switcher-note" role="status" data-ws-switcher-note>Each workspace has its own people, policies and relay.</p>
+            <button class="menu-item" role="menuitem" type="button" data-settings-open="profiles">Manage workspaces...</button>
+          </div>
+        </div>
+      <span class="titlebar-title" data-title>Home</span>
+      <div class="titlebar-tools">
+        <a class="icon-btn" href="#/" data-tool="home" title="Home" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></a>
+        <button class="icon-btn" type="button" data-tool="theme" title="Switch between dark and light" aria-label="Switch between dark and light"><svg class="ic ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+        <button class="icon-btn" type="button" data-dock-toggle data-tool="agent" aria-label="Agent dock" title="Agent dock" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 5v3M9.5 13h.01M14.5 13h.01"/></svg></button>
+        <button class="icon-btn" type="button" data-prefs-open data-settings-open="appearance" data-tool="settings" aria-label="Preferences" title="Preferences" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="GritRecord">
+        <a class="side-brand" href="#/" data-side="brand"><img class="mark mark-dark" src="/brand/mark-dark-64.png" width="32" height="32" alt=""><img class="mark mark-light" src="/brand/mark-light-64.png" width="32" height="32" alt=""><span class="side-brand-text"><strong>GritRecord</strong><small><span translate="no">by GRIT</span> <span class="mono" data-side-version>&nbsp;</span></small></span></a>
+        <nav class="tabs side-nav" aria-label="Views">
+          <a class="side-item" href="#/" data-route="home"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+          <a class="side-item" href="#/library" data-route="library"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Library</span><span class="side-count" data-count="library"></span></a>
+          <a class="side-item" href="#/record" data-route="record"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg><span>Studio</span></a>
+        </nav>
+        <div class="side-label">Share and follow</div>
+        <nav class="side-nav" aria-label="Share and follow">
+          <a class="side-item" href="#/shared" data-side-view="shared"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>Shared</span></a>
+          <a class="side-item" href="#/notifications" data-side-view="notifications"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span><span class="side-count" data-count="notifications"></span></a>
+          <a class="side-item" href="#/insights" data-side-view="insights"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Insights</span></a>
+          <a class="side-item" href="#/meetings" data-side-view="meetings"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meetings</span></a>
+          <a class="side-item" href="#/ask" data-side-view="ask"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.5 1.9V12M12 14.5v.01"/></svg><span>Ask your recordings</span></a>
+        </nav>
+        <div class="side-label">Record</div>
+        <nav class="side-nav" aria-label="Record">
+          <a class="side-item" href="#/record?mode=screen" data-side-start="screen"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Screen</span></a>
+          <a class="side-item" href="#/record?mode=camera" data-side-start="camera"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Camera</span></a>
+          <a class="side-item" href="#/record?mode=audio" data-side-start="audio"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Audio only</span></a>
+        </nav>
+        <div class="side-label">Learn</div>
+        <nav class="side-nav" aria-label="Learn">
+          <a class="side-item" href="#/demo/gritphoto-walkthrough" data-side-demo="gritphoto-walkthrough"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>A GritPhoto tour</span></a>
+          <a class="side-item" href="#/demo/gritstudio-walkthrough" data-side-demo="gritstudio-walkthrough"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>A Grit Studio tour</span></a>
+          <a class="side-item" href="#/demo/self-tour" data-side-demo="self-tour"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>A tour of GritRecord</span></a>
+          <a class="side-item" href="#/demo/studio-guest" data-side-demo="studio-guest"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>A take with a guest</span></a>
+          <a class="side-item" href="#/demo/podcast-episode" data-side-demo="podcast-episode"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>A podcast episode</span></a>
+        </nav>
+        <div class="side-foot">
+          <button class="side-item" type="button" data-settings-open="appearance" data-side="settings"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+          <button class="side-item" type="button" data-settings-open="about" data-side="about"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>About</span></button>
+        </div>
+      </aside>
+      <main id="view"></main>
+    </div>
+    <footer class="statusbar">
+      <span class="status-item status-where" data-status="where"><span class="status-dot" aria-hidden="true"></span>This computer only</span>
+      <span class="status-item" data-status="view">Home</span>
+      <span class="status-item" data-status="recordings"></span>
+      <span class="status-item" data-status="version"></span>
+    </footer>
+  </div>
+  <dialog class="cv-prefs-dlg" data-settings data-prefs aria-labelledby="settings-title">
+      <header class="cv-prefs-head">
+        <span class="cv-prefs-headicon"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span>
+        <h2 class="cv-prefs-title" id="settings-title">Preferences</h2>
+        <button class="cv-prefs-close" type="button" data-settings-close data-prefs-close title="Close" aria-label="Close preferences"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="cv-prefs-pages" data-settings-pages data-prefs-pages>
+        <section class="settings-page" data-settings-page="appearance" aria-labelledby="set-appearance">
+          <h3 class="settings-sechead" id="set-appearance">Appearance</h3>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-label"><strong>Theme</strong><span>Applied before the window draws, so it never flashes the other one.</span></div>
+              <div class="seg" role="group" aria-label="Theme">
+                <button class="seg-item" type="button" aria-pressed="false" data-theme-set="system"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>System</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-theme-set="dark"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Dark</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-theme-set="light"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light</span></button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>All themes</strong><span>GritRecord's own three and Grit Studio's themes, light and dark. New windows start in Grit Black; a theme you chose stays.</span></div>
+              <select id="set-theme" data-theme-select aria-label="Theme"><optgroup label="GritRecord"><option value="system">Match the System</option><option value="dark">Dark</option><option value="light">Light</option></optgroup><optgroup label="Dark"><option value="grit-black">Grit Black</option><option value="amoled">AMOLED Black</option><option value="classic-dark">Classic Dark</option><option value="github-dark">GitHub Dark</option><option value="midnight">Midnight Blue</option><option value="forest">Forest</option><option value="ember">Ember</option><option value="violet">Violet Haze</option><option value="slate">Slate</option><option value="mono">Mono Ink</option><option value="ocean">Deep Ocean</option><option value="rose">Rose Noir</option><option value="terminal">Terminal Green</option><option value="contrast">High Contrast</option><option value="graphite">Graphite</option><option value="dusk">Dusk</option><option value="fjord">Fjord</option><option value="aurora">Aurora</option></optgroup><optgroup label="Light"><option value="sand">Sand (light)</option><option value="paper">Paper (light)</option><option value="mist">Mist (light)</option><option value="sage">Sage (light)</option><option value="blossom">Blossom (light)</option></optgroup></select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Accent</strong><span>Buttons, links, the selection and the meters' marks. Applied before the window draws.</span></div>
+              <div class="seg prefs-accents" role="group" aria-label="Accent">
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#83a94b" title="Grit Lime" aria-label="Grit Lime"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#83a94b"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#b06cf0" title="GritRecord Violet" aria-label="GritRecord Violet"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#b06cf0"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#f97316" title="Orange" aria-label="Orange"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f97316"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#f59e0b" title="Amber" aria-label="Amber"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f59e0b"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#22c55e" title="Green" aria-label="Green"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#22c55e"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#14b8a6" title="Teal" aria-label="Teal"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#14b8a6"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#38bdf8" title="Sky" aria-label="Sky"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#38bdf8"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#a78bfa" title="Violet" aria-label="Violet"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#a78bfa"/></svg></button>
+                <button class="seg-item prefs-accent" type="button" aria-pressed="false" data-accent-set="#f472b6" title="Pink" aria-label="Pink"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f472b6"/></svg></button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Interface size</strong><span>Everything in the window, text and controls together. View, Zoom In, Zoom Out and Actual Size (Cmd or Ctrl with +, - and 0) change it too.</span></div>
+              <div class="seg" role="group" aria-label="Interface size"><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="0.75">75%</button><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="0.9">90%</button><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="1">100%</button><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="1.1">110%</button><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="1.25">125%</button><button class="seg-item" type="button" aria-pressed="false" data-ui-scale="1.5">150%</button></div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Custom size</strong><span>Any size from 50 to 200%.</span></div>
+              <input class="prefs-scale" type="number" min="50" max="200" step="5" inputmode="numeric" data-ui-scale-custom aria-label="Custom interface size in percent">
+            </div>
+          </div>
+          <p class="settings-note">System follows this computer's light or dark setting as it changes. The guest page always follows the guest's own system.</p>
+          <div class="settings-group" data-prefs-group="window">
+            <div class="settings-row">
+              <div class="settings-label"><strong>Menus in Window</strong><span data-menus-note>On macOS the desktop app puts the menus in the menu bar. Keep them in this window instead; applies at the next start.</span></div>
+              <div class="seg" role="group" aria-label="Menus in Window">
+                <button class="seg-item" type="button" aria-pressed="true" data-menus-set="bar"><span>Menu bar</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-menus-set="window"><span>In the window</span></button>
+              </div>
+            </div>
+            <div class="settings-row" data-desktop-entry-row hidden>
+              <div class="settings-label"><strong>Applications menu</strong><span>The AppImage adds GritRecord to your desktop's applications menu, with its icon, and keeps the entry pointing at the AppImage when you move it.</span></div>
+              <div class="seg" role="group" aria-label="Applications menu">
+                <button class="seg-item" type="button" aria-pressed="false" data-desktop-entry-set="on"><span>In the menu</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-desktop-entry-set="off"><span>Off</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="settings-page" data-settings-page="recording" aria-labelledby="set-recording">
+          <h3 class="settings-sechead" id="set-recording">General</h3>
+          <div class="settings-group">
+            <div class="settings-row">
+              <label class="settings-label" for="set-default-mode"><strong>Default mode</strong><span>What the Studio tab and File, New Recording open in. Home's Start actions choose their own.</span></label>
+              <select id="set-default-mode" data-pref="defaultMode">
+                <option value="screen">Screen, camera and microphone</option>
+                <option value="camera">Camera and microphone</option>
+                <option value="audio">Audio only (podcast)</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Tracks</strong><span>Every source is recorded to its own track and uploaded while it records, so a stopped take loses nothing.</span></div>
+              <a class="btn" href="#/record" data-settings-link="studio">Open the Studio</a>
+            </div>
+          </div>
+        </section>
+        <section class="settings-page" data-settings-page="guests" aria-labelledby="set-guests">
+          <h3 class="settings-sechead" id="set-guests">Guests</h3>
+          <div class="settings-group">
+            <div class="settings-row"><div class="settings-label"><strong>Guests</strong><span>Turned on and off in the Studio, for one take at a time.</span></div><span class="settings-value" data-settings-value="guests-state">Off</span></div>
+            <div class="settings-row"><div class="settings-label"><strong>Guest port</strong><span>HTTPS on this computer's network addresses, only while guests are on. 8771 unless GritRecord started with gritrecord serve --guest-port N.</span></div><span class="settings-value mono" data-settings-value="guests-port" data-titled>8771</span></div>
+            <div class="settings-row"><div class="settings-label"><strong>Paired devices</strong><span>Forget a device in the Studio's Guests panel.</span></div><span class="settings-value mono" data-settings-value="guests-devices">0</span></div>
+          </div>
+          <ol class="settings-steps">
+            <li>Turn guests on in the Studio. It shows a link for this network and a pairing code.</li>
+            <li>The guest opens the link on a phone or computer on the same Wi-Fi and accepts the certificate this computer made.</li>
+            <li>They enter the code and their name. Each guest records themselves and uploads as they go; nothing leaves this network.</li>
+          </ol>
+        </section>
+        <section class="settings-page" data-settings-page="library" aria-labelledby="set-library">
+          <h3 class="settings-sechead" id="set-library">Library</h3>
+          <div class="settings-group">
+            <div class="settings-row"><div class="settings-label"><strong>Data folder</strong><span>Set with GRITRECORD_DATA when GritRecord starts.</span></div><span class="settings-value mono" data-settings-value="data-dir" data-titled>~/gritrecord</span><button class="btn btn-copy" type="button" data-copy="data-dir"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button></div>
+            <div class="settings-row"><div class="settings-label"><strong>Recordings</strong><span>One folder per recording; folders 0700 and files 0600, private to you.</span></div><span class="settings-value mono" data-settings-value="recordings">0</span><a class="btn" href="#/library" data-settings-link="library">Open</a></div>
+          </div>
+        </section>
+        <section class="settings-page" data-settings-page="agents" aria-labelledby="set-agents">
+          <h3 class="settings-sechead" id="set-agents">Agents</h3>
+          <div class="settings-group" data-prefs-group="dock">
+            <div class="settings-row">
+              <div class="settings-label"><strong>Show the agent dock</strong><span>Terminals for Claude Code, Codex, Cursor, Antigravity and Grok when they are installed, a shell, and Ask your recordings, at the window's edge. View, Agent Dock (Cmd+J on a Mac, Ctrl+J elsewhere) shows or hides it too.</span></div>
+              <div class="seg" role="group" aria-label="Show the agent dock">
+                <button class="seg-item" type="button" aria-pressed="false" data-dock-set="show"><span>Show</span></button>
+                <button class="seg-item" type="button" aria-pressed="true" data-dock-set="hide"><span>Hide</span></button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Outside agents</strong><span>When an agent connected over MCP asks to change something, GritRecord asks you first (Allow once, Always, Deny), lets it, or refuses it. Reading is never asked about; agents started in the dock are yours and are not asked.</span></div>
+              <div class="seg" role="group" aria-label="Outside agents">
+                <button class="seg-item" type="button" aria-pressed="true" data-outside-set="ask"><span>Ask</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-outside-set="allowed"><span>Allowed</span></button>
+                <button class="seg-item" type="button" aria-pressed="false" data-outside-set="blocked"><span>Blocked</span></button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><strong>Always allowed</strong><span>Tools you chose Always for; any other change still asks.</span></div>
+              <span class="settings-value mono" data-outside-agents data-titled>None</span>
+              <button class="btn" type="button" data-outside-forget disabled>Forget</button>
+            </div>
+          </div>
+          <p class="settings-note">Connect an agent over MCP and it can record walkthroughs of any website or web app, list, read, rename and hand off your recordings, and use every feature's tools. Connect writes the client's settings for this user account and keeps a backup; Copy gives you the same text to paste. A codebase is optional: add <code>--codebase DIR</code> only for chapters linked to code.</p>
+          <div class="settings-group" data-agents>
+            <div class="settings-row"><div class="settings-label"><strong>Runs</strong><span data-agents-via>The GritRecord app when it is installed, else this Node.</span></div><span class="settings-value mono" data-settings-value="agents-server" data-titled>gritrecord mcp</span><button class="btn btn-copy" type="button" data-copy="agents-server"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button></div>
+          </div>
+          <div class="settings-code" data-agents-client="claude">
+            <div class="settings-code-head"><strong>Claude Code</strong><span class="agents-actions"><span class="agents-state" data-agents-state="claude">Checking</span><button class="btn btn-copy" type="button" data-copy="agents-claude"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect="claude">Connect</button></span></div>
+            <pre data-settings-value="agents-claude">claude mcp add --scope user gritrecord -- gritrecord mcp</pre>
+          </div>
+          <div class="settings-code" data-agents-client="codex">
+            <div class="settings-code-head"><strong>Codex</strong><span class="agents-actions"><span class="agents-state" data-agents-state="codex">Checking</span><button class="btn btn-copy" type="button" data-copy="agents-codex"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect="codex">Connect</button></span></div>
+            <pre data-settings-value="agents-codex">[mcp_servers.gritrecord]
+command = "gritrecord"
+args = ["mcp"]
+startup_timeout_sec = 60
+tool_timeout_sec = 1200</pre>
+          </div>
+          <div class="settings-code" data-agents-client="cursor">
+            <div class="settings-code-head"><strong>Cursor</strong><span class="agents-actions"><span class="agents-state" data-agents-state="cursor">Checking</span><button class="btn btn-copy" type="button" data-copy="agents-cursor"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect="cursor">Connect</button></span></div>
+            <pre data-settings-value="agents-cursor">{
+  "mcpServers": {
+    "gritrecord": {
+      "command": "gritrecord",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <div class="settings-code" data-agents-client="desktop">
+            <div class="settings-code-head"><strong>Claude Desktop</strong><span class="agents-actions"><span class="agents-state" data-agents-state="desktop">Checking</span><button class="btn btn-copy" type="button" data-copy="agents-desktop"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect="desktop">Connect</button></span></div>
+            <pre data-settings-value="agents-desktop">{
+  "mcpServers": {
+    "gritrecord": {
+      "command": "gritrecord",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <div class="settings-code" data-agents-client="vscode">
+            <div class="settings-code-head"><strong>VS Code</strong><span class="agents-actions"><span class="agents-state" data-agents-state="vscode">Checking</span><button class="btn btn-copy" type="button" data-copy="agents-vscode"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect="vscode">Connect</button></span></div>
+            <pre data-settings-value="agents-vscode">{
+  "servers": {
+    "gritrecord": {
+      "type": "stdio",
+      "command": "gritrecord",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <h4 class="settings-sechead">Over HTTP</h4>
+          <p class="settings-note">The same tools at a URL, for agents that connect by address instead of starting a program. Every request needs the MCP token as <code>Authorization: Bearer</code>; the endpoint answers on this computer only. Connect over HTTP replaces the client's <code>GritRecord</code> entry, so a client uses one way at a time. Rotate makes a new token and stops the old one at once. A link an agent gives you opens that recording's player only, never the rest of GritRecord; Rotate on Player links stops every link given so far.</p>
+          <div class="settings-group" data-agents-http>
+            <div class="settings-row"><div class="settings-label"><strong>Endpoint</strong><span>Streamable HTTP, also <code>gritrecord mcp --http</code> on port 8775.</span></div><span class="settings-value mono" data-settings-value="agents-http-url" data-titled>http://127.0.0.1:8770/mcp</span><button class="btn btn-copy" type="button" data-copy="agents-http-url"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><span class="agents-spacer" aria-hidden="true"></span></div>
+            <div class="settings-row"><div class="settings-label"><strong>MCP token</strong><span>Kept in the data folder, private to you.</span></div><span class="settings-value mono" data-settings-value="agents-http-token" data-titled>Loading</span><button class="btn btn-copy" type="button" data-copy="agents-http-token"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-rotate>Rotate</button></div>
+            <div class="settings-row" data-agents-player-links><div class="settings-label"><strong>Player links</strong><span>Links in agents' answers open one recording's player and nothing else.</span></div><span class="settings-value" data-settings-value="agents-player-links">One recording each</span><span class="agents-spacer" aria-hidden="true"></span><button class="btn agents-connect" type="button" data-agents-rotate-player-links>Rotate</button></div>
+            <div class="settings-row" data-agents-http-client="claude"><div class="settings-label"><strong>Claude Code</strong></div><span class="agents-state" data-agents-http-state="claude">Checking</span><pre hidden data-settings-value="agents-http-claude"></pre><button class="btn btn-copy" type="button" data-copy="agents-http-claude"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-http="claude">Connect</button></div>
+            <div class="settings-row" data-agents-http-client="codex"><div class="settings-label"><strong>Codex</strong></div><span class="agents-state" data-agents-http-state="codex">Checking</span><pre hidden data-settings-value="agents-http-codex"></pre><button class="btn btn-copy" type="button" data-copy="agents-http-codex"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-http="codex">Connect</button></div>
+            <div class="settings-row" data-agents-http-client="cursor"><div class="settings-label"><strong>Cursor</strong></div><span class="agents-state" data-agents-http-state="cursor">Checking</span><pre hidden data-settings-value="agents-http-cursor"></pre><button class="btn btn-copy" type="button" data-copy="agents-http-cursor"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-http="cursor">Connect</button></div>
+            <div class="settings-row" data-agents-http-client="vscode"><div class="settings-label"><strong>VS Code</strong></div><span class="agents-state" data-agents-http-state="vscode">Checking</span><pre hidden data-settings-value="agents-http-vscode"></pre><button class="btn btn-copy" type="button" data-copy="agents-http-vscode"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-http="vscode">Connect</button></div>
+          </div>
+          <h4 class="settings-sechead">Through the relay</h4>
+          <p class="settings-note">Agents that are not on this computer reach what you published on your relay. They sign in with the email you use on the relay (OAuth 2.1 with PKCE, no token to paste), see only what that person may open, and can comment and react as them. <strong>Reach this computer</strong> lets only you, signed in as the address below, use every GritRecord tool here through the relay while GritRecord is open; this computer only calls out, nothing connects in.</p>
+          <div class="settings-group" data-agents-relay>
+            <div class="settings-row"><div class="settings-label"><strong>Relay MCP address</strong><span data-agents-relay-note>Connect a relay in Settings, Relay first.</span></div><span class="settings-value mono" data-settings-value="agents-relay-url" data-titled>Not connected</span><button class="btn btn-copy" type="button" data-copy="agents-relay-url"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><span class="agents-spacer" aria-hidden="true"></span></div>
+            <div class="settings-row" data-agents-relay-client="claude"><div class="settings-label"><strong>Claude Code</strong></div><span class="agents-state" data-agents-relay-state="claude">Checking</span><pre hidden data-settings-value="agents-relay-claude"></pre><button class="btn btn-copy" type="button" data-copy="agents-relay-claude"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-relay="claude">Connect</button></div>
+            <div class="settings-row" data-agents-relay-client="codex"><div class="settings-label"><strong>Codex</strong></div><span class="agents-state" data-agents-relay-state="codex">Checking</span><pre hidden data-settings-value="agents-relay-codex"></pre><button class="btn btn-copy" type="button" data-copy="agents-relay-codex"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-relay="codex">Connect</button></div>
+            <div class="settings-row" data-agents-relay-client="cursor"><div class="settings-label"><strong>Cursor</strong></div><span class="agents-state" data-agents-relay-state="cursor">Checking</span><pre hidden data-settings-value="agents-relay-cursor"></pre><button class="btn btn-copy" type="button" data-copy="agents-relay-cursor"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-relay="cursor">Connect</button></div>
+            <div class="settings-row" data-agents-relay-client="vscode"><div class="settings-label"><strong>VS Code</strong></div><span class="agents-state" data-agents-relay-state="vscode">Checking</span><pre hidden data-settings-value="agents-relay-vscode"></pre><button class="btn btn-copy" type="button" data-copy="agents-relay-vscode"><span class="copy-label">Copy</span><span class="copied-label">Copied</span></button><button class="btn agents-connect" type="button" data-agents-connect-relay="vscode">Connect</button></div>
+            <div class="settings-row"><div class="settings-label"><strong>Reach this computer</strong><span data-agents-bridge-note>Off. Only the relay's owner key can turn it on.</span></div><select data-agents-bridge aria-label="Reach this computer through the relay"><option value="off">Off</option><option value="on">On</option></select></div>
+            <div class="settings-row"><div class="settings-label"><strong>Your email on the relay</strong><span>Only this signed-in account may use the bridge. It is also the address the owner's sign-in link goes to.</span></div><input class="agents-input" data-agents-owner-email type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-label="Your email on the relay"><button class="btn agents-connect" type="button" data-agents-bridge-save>Save</button></div>
+            <div class="settings-row"><div class="settings-label"><strong>What the bridge offers</strong><span>Everything is every tool. No destructive tools leaves out any tool that may remove or overwrite something, and any tool that does not say. Read only offers only tools that read. Applies to the next call of a connected agent.</span></div><select data-agents-scope aria-label="What the bridge offers a remote agent"><option value="all">Everything</option><option value="no-destructive">No destructive tools</option><option value="read-only">Read only</option></select></div>
+            <div class="settings-row"><div class="settings-label"><strong>Never offer these tools</strong><span>Tool names separated by commas, left out whatever the choice above. Save applies it.</span><span class="agents-deny-note" data-agents-deny-note></span></div><input class="agents-input" data-agents-deny type="text" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="gritrecord_record, gritrecord_rename" aria-label="Tools the bridge never offers"></div>
+          </div>
+          <h4 class="settings-sechead">Connected remote agents</h4>
+          <div class="settings-group" data-agents-remote>
+            <div class="settings-row" data-agents-remote-row><div class="settings-label"><strong data-agents-remote-name>No agents connected</strong><span data-agents-remote-detail>Agents that sign in through the relay appear here.</span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+            <div class="settings-row" data-agents-remote-row data-empty><div class="settings-label"><strong data-agents-remote-name></strong><span data-agents-remote-detail></span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+            <div class="settings-row" data-agents-remote-row data-empty><div class="settings-label"><strong data-agents-remote-name></strong><span data-agents-remote-detail></span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+            <div class="settings-row" data-agents-remote-row data-empty><div class="settings-label"><strong data-agents-remote-name></strong><span data-agents-remote-detail></span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+            <div class="settings-row" data-agents-remote-row data-empty><div class="settings-label"><strong data-agents-remote-name></strong><span data-agents-remote-detail></span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+            <div class="settings-row" data-agents-remote-row data-empty><div class="settings-label"><strong data-agents-remote-name></strong><span data-agents-remote-detail></span></div><button class="btn agents-connect" type="button" data-agents-revoke disabled>Revoke</button></div>
+          </div>
+          <p class="agents-result" data-agents-result role="status" aria-live="polite"></p>
+          <div class="agents-tools"><strong class="settings-note">Tools</strong><p class="agents-tool-list mono" data-settings-value="agents-tools">gritrecord_guide, gritrecord_validate, gritrecord_record, gritrecord_list, gritrecord_get, gritrecord_rename, gritrecord_delete, gritrecord_open_in_gritcut, gritrecord_demos</p></div>
+        </section>
+        <section class="settings-page" data-settings-page="about" aria-labelledby="set-about">
+          <h3 class="settings-sechead" id="set-about">About</h3>
+          <div class="about">
+            <img class="mark mark-dark" src="/brand/mark-dark-128.png" width="64" height="64" alt="GritRecord">
+            <img class="mark mark-light" src="/brand/mark-light-128.png" width="64" height="64" alt="GritRecord">
+            <div class="about-text">
+              <strong class="about-name">GritRecord</strong>
+              <span>Version <span class="mono" data-settings-value="version">0.0.0</span></span>
+              <span class="muted">Recording for walkthroughs, podcasts and messages. Part of Grit Studio by GRIT.</span>
+            </div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-row"><div class="settings-label"><strong>Licence</strong><span>Free and open source.</span></div><span class="settings-value mono">Apache-2.0</span></div>
+            <div class="settings-row"><div class="settings-label"><strong>Source</strong><span>Issues, the README and the notices.</span></div><a class="btn" href="https://github.com/zahranzarook/grit-studio/tree/main/gritrecord#readme" target="_blank" rel="noopener noreferrer" data-settings-link="github">GitHub</a></div>
+          </div>
+          <details class="settings-notices" data-notices>
+            <summary>Third-party notices</summary>
+            <p class="muted">The licence texts of the software GritRecord ships and downloads. NOTICE.md lists why each one is there.</p>
+            <pre class="settings-notices-text mono" tabindex="0" data-notices-text>Loading the notices...</pre>
+          </details>
+        </section>
+      </div>
+      <footer class="cv-prefs-foot">
+        <button class="btn btn-primary" type="button" data-prefs-done>Done</button>
+      </footer>
+      <div class="cv-prefs-rail">
+        <nav class="cv-prefs-nav" role="tablist" aria-label="Preferences sections" aria-orientation="vertical" data-prefs-nav>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="general"><span class="cv-prefs-raillabel" aria-hidden="true">General</span>
+            <button class="cv-prefs-railtab is-active" type="button" role="tab" aria-selected="true" data-settings-tab="appearance" title="Appearance"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span><span class="cv-prefs-tablabel">Appearance</span></button>
+            <button class="cv-prefs-railtab" type="button" role="tab" aria-selected="false" data-settings-tab="recording" title="General"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></span><span class="cv-prefs-tablabel">General</span></button>
+            <button class="cv-prefs-railtab" type="button" role="tab" aria-selected="false" data-settings-tab="library" title="Library"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="cv-prefs-tablabel">Library</span></button>
+          </div>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="recording"><span class="cv-prefs-raillabel" aria-hidden="true">Recording</span>
+            <button class="cv-prefs-railtab" type="button" role="tab" aria-selected="false" data-settings-tab="guests" title="Guests"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="cv-prefs-tablabel">Guests</span></button>
+          </div>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="sharing"><span class="cv-prefs-raillabel" aria-hidden="true">Sharing</span></div>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="workspace"><span class="cv-prefs-raillabel" aria-hidden="true">Workspace</span></div>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="connections"><span class="cv-prefs-raillabel" aria-hidden="true">Agents and connections</span>
+            <button class="cv-prefs-railtab" type="button" role="tab" aria-selected="false" data-settings-tab="agents" title="Agents"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 5v3M9.5 13h.01M14.5 13h.01"/></svg></span><span class="cv-prefs-tablabel">Agents</span></button>
+          </div>
+          <div class="cv-prefs-railgroup" role="none" data-prefs-railgroup="more"><span class="cv-prefs-raillabel" aria-hidden="true">More</span>
+            <button class="cv-prefs-railtab" type="button" role="tab" aria-selected="false" data-settings-tab="about" title="About"><span class="cv-prefs-tabicon"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span class="cv-prefs-tablabel">About</span></button>
+          </div>
+        </nav>
+        <button class="cv-prefs-fold" type="button" data-prefs-rail-fold aria-expanded="true" aria-label="Collapse tabs" title="Collapse tabs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button>
+      </div>
+      <svg class="cv-prefs-wire" aria-hidden="true" focusable="false"><path class="cv-prefs-wire-shade" d=""></path><path class="cv-prefs-wire-line" d=""></path></svg>
+      <span class="cv-prefs-port" aria-hidden="true"></span>
+  </dialog>
+  <span id="shell-end" hidden></span>
+</body>
+</html>

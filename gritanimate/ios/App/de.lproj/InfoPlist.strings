@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate verwendet das Mikrofon nur, wenn du eine Sprecherspur oder einen Ton in einen Film aufnimmst.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate sichert die Filme und Bilder, die du exportierst, in deiner Fotomediathek, wenn du das auswählst.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate verwendet die Spracherkennung auf diesem iPad nur, wenn du Untertitel aus einem Ton schreiben lässt. Der Ton bleibt auf diesem iPad.";
+"NSLocalNetworkUsageDescription" = "GritAnimate verwendet dein lokales Netzwerk nur, um den Sprachserver zu erreichen, den du für KI-Stimme angibst.";

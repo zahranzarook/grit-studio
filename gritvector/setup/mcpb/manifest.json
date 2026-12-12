@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.2",
+  "name": "gritvector",
+  "display_name": "gritvector",
+  "version": "0.0.0",
+  "description": "Draw in gritvector, the vector illustration editor, in plain language: paths, shapes, type, paint, effects, layers, artboards and export.",
+  "long_description": "Connects Claude Desktop to gritvector running on this computer. Start gritvector first (the desktop app, or ./gritvector boot); this extension never starts it. Until gritvector answers, only a ping tool is offered, and the full tool list appears once it does. Every change is one undoable step, and the first one asks you, in the gritvector window, to allow outside agents.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/mcp_stdio.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["${__dirname}/server/mcp_stdio.py", "--attach"],
+      "env": { "GRITVECTOR_MCP_URL": "${user_config.engine_url}" },
+      "platform_overrides": {
+        "win32": {
+          "command": "python"
+        }
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "engine_url": {
+      "type": "string",
+      "title": "gritvector engine address",
+      "description": "Where the gritvector engine listens. The default suits a gritvector started on this computer.",
+      "default": "http://127.0.0.1:8230/mcp",
+      "required": false
+    }
+  },
+  "keywords": ["vector", "illustration", "svg", "drawing", "design"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "python": ">=3.10" }
+  }
+}

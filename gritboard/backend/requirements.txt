@@ -1,0 +1,16 @@
+fastapi==0.143.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1
+mcp==1.30.0
+Pillow==12.3.0
+resvg-py==0.5.0
+pypdfium2==5.14.0
+fonttools==4.68.0
+defusedxml==0.7.1
+onnxruntime==1.31.0
+numpy==2.5.4
+websockets==15.0.1
+keyring==25.7.0
+ptyprocess==0.7.0; sys_platform != "win32"
+pywinpty==3.0.5; sys_platform == "win32"

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITCODE_ROOT/frontend/dist/index.html" ] || ( cd "$GRITCODE_ROOT/frontend" && npm run build )
+sf_venv
+cd "$GRITCODE_ROOT/backend"
+export GRITCODE_DIST="$GRITCODE_ROOT/frontend/dist"
+sf_say "serving http://127.0.0.1:${GRITCODE_PORT:-5655}"
+exec uvicorn app.main:app --host 127.0.0.1 --port "${GRITCODE_PORT:-5655}"

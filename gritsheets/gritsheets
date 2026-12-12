@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+
+usage() {
+  cat << 'EOF'
+usage: ./gritsheets [command]
+
+  (none) | boot          boot the engine (8199) and the window (5199) together
+  mcp [--where]          GritSheets over MCP's stdio transport, for Claude Code, Codex, Cursor, Antigravity and Claude Desktop
+  agents sync | check    mirror .claude/skills into .agents/skills; check the mirror, the skills and the MCP configs
+  agents install [--dry-run] [claude|codex|cursor|antigravity]  register GritSheets with those clients for this user
+  cli list [text] | describe ID | run ID [key=value ...]  the window's commands from a shell
+  mcpb check | build DIR validate the Claude Desktop extension manifest; write gritsheets.mcpb into DIR
+  help                   this text
+EOF
+}
+cmd="${1:-boot}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  boot) ;;
+  mcp) exec python3 setup/mcp_stdio.py "$@" ;;
+  agents) exec python3 setup/agents.py "$@" ;;
+  cli) exec python3 setup/catalogue.py "$@" ;;
+  mcpb)
+    sub="${1:-check}"
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+      check) exec python3 setup/mcpb.py --check ;;
+      build) exec python3 setup/mcpb.py --build "$@" ;;
+      *) usage; exit 2 ;;
+    esac ;;
+  help|-h|--help) usage; exit 0 ;;
+  *) printf '[gritsheets] unknown command: %s\n\n' "$cmd"; usage; exit 2 ;;
+esac
+
+GRITSHEETS_WINDOW_URL="${GRITSHEETS_WINDOW_URL:-http://localhost:${GRITSHEETS_WEB_PORT:-5199}}"
+export GRITSHEETS_WINDOW_URL
+unset GRITSHEETS_WINDOW_CLAIM_CODE
+if [ -t 1 ] && [ -t 2 ]; then
+  GRITSHEETS_WINDOW_CLAIM_CODE="$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')"
+  export GRITSHEETS_WINDOW_CLAIM_CODE
+  printf '[gritsheets] window %s/#claim=%s\n' "$GRITSHEETS_WINDOW_URL" "$GRITSHEETS_WINDOW_CLAIM_CODE"
+else
+  printf '[gritsheets] window %s (no terminal: open the GritSheets app instead)\n' "$GRITSHEETS_WINDOW_URL"
+fi
+pids=()
+if [ -d backend ]; then
+  ( cd backend && ./boot_backend ) &
+  pids+=($!)
+fi
+if [ -d frontend ]; then
+  ( cd frontend && exec env -u GRITSHEETS_WINDOW_CLAIM_CODE ./boot_frontend ) &
+  pids+=($!)
+fi
+
+kill_tree() {
+  local p
+  for p in $(pgrep -P "$1"); do kill_tree "$p"; done
+  kill "$1" 2>/dev/null || true
+}
+trap 'for p in "${pids[@]}"; do kill_tree "$p"; done' EXIT
+wait

@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+say() { printf '[gritpromo] %s\n' "$*"; }
+die() { printf '[gritpromo] error: %s\n' "$*" >&2; exit 1; }
+MODE="--onefile"
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*) SEP=";"; EXT=".exe" ;;
+  Darwin) SEP=":"; EXT=""; MODE="--onedir" ;;
+  *) SEP=":"; EXT="" ;;
+esac
+SIGN=()
+if [ "$MODE" = "--onedir" ] && [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
+  SIGN=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$ROOT/src-tauri/entitlements.plist")
+fi
+sign_folder() {
+  local list f info tab
+  tab="$(printf '\t')"
+  list="$(mktemp)"
+  find "$1" -type f -print | while IFS= read -r f; do
+    case "$(file -b "$f")" in
+      *Mach-O*object*|*dSYM*) ;;
+      *Mach-O*) printf '%s\t%s\n' "$(printf '%s' "$f" | tr -cd '/' | wc -c | tr -d ' ')" "$f" ;;
+    esac
+  done | sort -t "$tab" -k1,1nr > "$list"
+  while IFS="$tab" read -r _ f; do
+    info="$(codesign -dvv "$f" 2>&1 || true)"
+    case "$info" in
+      *"Signature=adhoc"*) ;;
+      *"(runtime)"*) case "$info" in *Timestamp=*) continue ;; esac ;;
+    esac
+    codesign --force --options runtime --timestamp --entitlements "$ROOT/src-tauri/entitlements.plist" -s "$APPLE_SIGNING_IDENTITY" "$f" || { rm -f "$list"; die "could not sign $f"; }
+  done < "$list"
+  rm -f "$list"
+  codesign --verify --strict "$1/gritpromo-engine" || die "the engine's signature does not verify"
+}
+flatten_engine() {
+  local dir="$1" fw="$1/_internal/Python.framework" lib="$1/_internal/Python" link f
+  if [ -d "$fw" ]; then
+    [ -f "$fw/Python" ] || die "Python.framework has no Python library: $fw"
+    rm -f "$lib"
+    cp "$fw/Python" "$lib"
+    rm -rf "$fw"
+    codesign --force --sign - "$lib"
+  fi
+  while IFS= read -r link; do
+    cp -RL "$link" "$link.flat" && rm -f "$link" && mv "$link.flat" "$link"
+  done < <(find "$dir" -type l)
+  [ -z "$(find "$dir" -type l | head -1)" ] || die "engine still holds symbolic links after flattening: $dir"
+  f="$(find "$dir" -name '*.framework' | head -1)"
+  [ -z "$f" ] || die "engine holds a .framework that cannot ship as Tauri resources: $f"
+  while IFS= read -r f; do
+    [ "$f" = "$lib" ] && continue
+    if file -b "$f" | grep -q 'Mach-O' && otool -L "$f" | grep -q 'Python.framework'; then die "$f links Python.framework, which the engine no longer ships"; fi
+  done < <(find "$dir" -type f)
+}
+[ -f "$ROOT/backend/venv/bin/activate" ] || die "engine venv missing, run ./gritpromo_oc_install"
+# shellcheck disable=SC1091
+source "$ROOT/backend/venv/bin/activate"
+python -c "import PyInstaller" 2>/dev/null || die "PyInstaller missing, run setup/install_desktop"
+for mod in numpy playwright; do
+  python -c "import $mod" 2>/dev/null || die "$mod missing (the frozen film renderer needs it), run setup/install_desktop"
+done
+if [ -n "${GRITPROMO_TARGET:-}" ]; then
+  TRIPLE="$GRITPROMO_TARGET"
+else
+  command -v rustc >/dev/null 2>&1 || die "rustc not found; install Rust or set GRITPROMO_TARGET"
+  TRIPLE="$(rustc -vV | awk '/^host:/ {print $2}')"
+fi
+[ -f "$ROOT/frontend/dist/index.html" ] || "$ROOT/setup/build_frontend"
+cd "$ROOT/backend"
+rm -rf build/pyinstaller dist-engine
+DATA=(
+  --add-data "$ROOT/frontend/dist${SEP}frontend_dist"
+  --add-data "$ROOT/backend/app/agent/templates${SEP}app/agent/templates"
+  --add-data "$ROOT/.claude/skills${SEP}.claude/skills"
+  --add-data "$ROOT/contracts${SEP}contracts"
+  --add-data "$ROOT/templates/builtin${SEP}templates/builtin"
+  --add-data "$ROOT/pipeline/film${SEP}pipeline/film"
+  --add-data "$ROOT/pipeline/render${SEP}pipeline/render"
+  --add-data "$ROOT/pipeline/timeline${SEP}pipeline/timeline"
+  --add-data "$ROOT/pipeline/audio${SEP}pipeline/audio"
+  --add-data "$ROOT/pipeline/config.py${SEP}pipeline"
+  --add-data "$ROOT/gritpromo.config.json${SEP}."
+  --add-data "$ROOT/VERSION${SEP}."
+  --add-data "$ROOT/THIRD-PARTY-NOTICES.txt${SEP}."
+  --add-data "$ROOT/data${SEP}data"
+  --add-data "$ROOT/setup/agents.py${SEP}setup"
+  --add-data "$ROOT/setup/doctor.py${SEP}setup"
+  --add-data "$ROOT/assets${SEP}assets"
+)
+[ -d "$ROOT/examples/gritpromo-sample" ] && DATA+=(--add-data "$ROOT/examples/gritpromo-sample${SEP}examples/gritpromo-sample")
+pyinstaller --noconfirm --clean "$MODE" --name gritpromo-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  "${DATA[@]}" ${SIGN[@]+"${SIGN[@]}"} \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules websockets \
+  --collect-submodules jsonschema --collect-data jsonschema --collect-data jsonschema_specifications \
+  --collect-all playwright --collect-submodules numpy --collect-submodules PIL \
+  --hidden-import python_multipart --hidden-import multipart \
+  --hidden-import filecmp --hidden-import bisect --hidden-import csv --hidden-import wave --hidden-import glob --hidden-import math --hidden-import multiprocessing \
+  "$ROOT/backend/gritpromo_engine.py"
+if [ "$MODE" = "--onedir" ]; then
+  folder="$ROOT/src-tauri/engine"
+  rm -rf "$folder"
+  if command -v ditto >/dev/null 2>&1; then ditto dist-engine/gritpromo-engine "$folder"; else cp -RP dist-engine/gritpromo-engine "$folder"; fi
+  flatten_engine "$folder"
+  if [ ${#SIGN[@]} -gt 0 ]; then sign_folder "$folder"; say "every Mach-O in $folder signed with hardened runtime and a timestamp"; fi
+  "$folder/gritpromo-engine" --selfcheck
+  say "one-folder engine ready: $folder (shipped as Resources/engine by tauri.macos.conf.json)"
+  exit 0
+fi
+mkdir -p "$ROOT/src-tauri/binaries"
+out="$ROOT/src-tauri/binaries/gritpromo-engine-${TRIPLE}${EXT}"
+rm -f "$out"
+cp "dist-engine/gritpromo-engine${EXT}" "$out"
+chmod +x "$out"
+"$out" --selfcheck
+say "sidecar ready: $out"

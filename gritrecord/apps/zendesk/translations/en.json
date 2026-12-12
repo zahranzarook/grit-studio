@@ -1,0 +1,18 @@
+{
+  "app": {
+    "name": "GritRecord",
+    "short_description": "Record, and insert GritRecord recordings into a ticket reply.",
+    "long_description": "Record a screen walkthrough with GritRecord, then insert it in your reply as a linked animated preview. Recordings already linked in the ticket play right in the sidebar. Recordings stay on your own computer or your own server; the sidebar talks only to your GritRecord relay.",
+    "installation_instructions": "Enter the address of your GritRecord relay (a host name such as gritrecord.example.com, without https://) and the same shared secret you saved in GritRecord Settings, Apps, Zendesk.",
+    "parameters": {
+      "relayHost": {
+        "label": "Relay address",
+        "helpText": "The host name of your GritRecord relay, without https://."
+      },
+      "sharedSecret": {
+        "label": "Shared secret",
+        "helpText": "The same value saved in GritRecord Settings, Apps, Zendesk. Zendesk keeps it out of the browser."
+      }
+    }
+  }
+}

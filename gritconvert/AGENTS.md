@@ -1,0 +1,11 @@
+# AGENTS
+
+Rules for any coding agent (Claude Code, Codex, Cursor, Antigravity, Grok) working in this repository. `CLAUDE.md` is the full rule set; read it first.
+
+- Stage: released (v0.16.1), built and released for macOS, Windows and Linux. `./gritconvert agents sync` mirrors `.claude/skills` into `.agents/skills`; `./gritconvert agents check` (also in CI) fails on drift. The plan of record is `DEV_PLAN.md` in the planning sidecar. Code changes route through `.claude/skills/gritconvert-harness`; using the app through MCP routes through `.claude/skills/gritconvert-driving`.
+- You are an outside agent to the running app. Tools that only read always work. Any other tool (including the ones behind `./gritconvert cli convert`, `resize` and `rename --apply`) is asked about in the gritconvert window (Deny, Allow once, Always allow) unless the person chose Allowed in Settings, Integration, Outside agents, and is refused under Blocked or when no window is open to ask. Only the window can change that choice: when a call is refused, tell the person what the refusal says and stop. `agents/manifest.json` lists every tool and which ones ask.
+- Research lives in `docs/encyclopedia/` (start at `INDEX.md`). Paraphrase only; every page keeps its Sources list.
+- Before adding a dependency, check `docs/encyclopedia/engines/engine-licensing-matrix.md` and add a `NOTICE.md` row in the same commit.
+- Edits are surgical and hand-made. No emoji. No em dash in Markdown. Versions are `v*.*.*`.
+- Tests are added when the owner asks; a change in behaviour updates its tests in the same pull request; every test follows the five rules in `docs/TESTING.md`. `./gritconvert test` runs them.
+- Commits: author and committer `nodemode-ai <mackin@nodemode.ai>`, no attribution trailers of any kind.

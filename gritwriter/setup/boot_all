@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITWRITER_ROOT"
+pids=()
+export GRITWRITER_WINDOW_URL="http://localhost:${GRITWRITER_UI_PORT:-5210}"
+unset GRITWRITER_WINDOW_CLAIM_CODE
+if [ -t 1 ] && [ -t 2 ]; then
+  GRITWRITER_WINDOW_CLAIM_CODE="$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)"
+  export GRITWRITER_WINDOW_CLAIM_CODE
+fi
+( cd backend && exec ./boot_backend ) &
+pids+=($!)
+( cd frontend && exec env -u GRITWRITER_WINDOW_CLAIM_CODE ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+ft_say "frontend http://localhost:${GRITWRITER_UI_PORT:-5210} · engine http://127.0.0.1:${GRITWRITER_ENGINE_PORT:-8210}"
+if [ -n "${GRITWRITER_WINDOW_CLAIM_CODE:-}" ]; then
+  ft_say "window ${GRITWRITER_WINDOW_URL}/#claim=${GRITWRITER_WINDOW_CLAIM_CODE}"
+else
+  ft_say "no terminal here, so no window address with a claim code: open the GritWriter app instead"
+fi
+wait

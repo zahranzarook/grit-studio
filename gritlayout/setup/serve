@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITLAYOUT_ROOT/frontend/dist/index.html" ] || "$GRITLAYOUT_ROOT/setup/build_frontend"
+fd_venv
+cd "$GRITLAYOUT_ROOT/backend"
+export GRITLAYOUT_DIST="$GRITLAYOUT_ROOT/frontend/dist"
+fd_say "serving http://127.0.0.1:${GRITLAYOUT_PORT:-8196}"
+exec uvicorn app.main:app --host "${GRITLAYOUT_HOST:-127.0.0.1}" --port "${GRITLAYOUT_PORT:-8196}"

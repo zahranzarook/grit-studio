@@ -1,0 +1,33 @@
+{
+  "skill": "grittexture-painting",
+  "evaluations": [
+    {
+      "request": "Make the model in GritTexture look like dark gunmetal with a brass band around the middle.",
+      "expected": "Calls grittexture_status first, sets the base material, adds a named layer, sets paint material with metallic on, takes a screenshot to aim, paints a stroke whose points_on_surface is above zero, checks a second angle and reports the layer name."
+    },
+    {
+      "request": "Paint a red stripe in GritTexture.",
+      "expected": "When status fails with no editor linked, tells the person to open the editor and press Agent link instead of retrying."
+    },
+    {
+      "request": "Export the texture maps from GritTexture.",
+      "expected": "Calls grittexture_export_maps and reports the returned folder and five map names."
+    },
+    {
+      "request": "Export this GritTexture model for Unreal.",
+      "expected": "Bakes mesh maps if status shows they are missing, then calls grittexture_export_maps with template unreal and reports BaseColor, OcclusionRoughnessMetallic and the DirectX Normal per texture set."
+    },
+    {
+      "request": "In GritTexture, make the robot's body matte blue and its trim gold.",
+      "expected": "Reads texture_sets from grittexture_status, calls grittexture_select_texture_set for the body set and sets its base material, then selects the trim set and sets gold there, and reports which set got which material."
+    },
+    {
+      "request": "Change how the GritTexture brush shader computes falloff.",
+      "expected": "Does not trigger; source changes belong to grittexture-harness."
+    }
+  ],
+  "trigger_test": {
+    "should_trigger": ["paint this model in grittexture", "add wear to the edges in grittexture", "export pbr maps from grittexture", "grittexture_paint_stroke missed the mesh"],
+    "should_not_trigger": ["refactor fs-engine", "paint this photo in gritphoto", "what is a normal map"]
+  }
+}

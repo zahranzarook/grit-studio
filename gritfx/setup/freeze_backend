@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fx_venv
+python -c "import PyInstaller" 2>/dev/null || fx_die "PyInstaller missing, run ./gritfx install-desktop"
+python -c "import fvx_core" 2>/dev/null || fx_die "the compositing engine is not built, run ./gritfx install-native"
+triple="$(fx_target_triple)" || fx_die "rustc not found; install Rust or set GRITFX_TARGET"
+[ -f "$GRITFX_ROOT/frontend/dist/index.html" ] || "$GRITFX_ROOT/setup/build_frontend"
+cd "$GRITFX_ROOT/backend"
+sep=":"
+[ "$(fx_os)" = windows ] && sep=";"
+ext="$(fx_exe)"
+extra=()
+if [ "$(fx_os)" = windows ] && [ "${GRITFX_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean --onefile "${extra[@]}" --name gritfx-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$GRITFX_ROOT/frontend/dist${sep}frontend_dist" \
+  --add-data "$GRITFX_ROOT/backend/app/agent/templates${sep}agent_templates" \
+  --add-data "$GRITFX_ROOT/.claude/skills${sep}skills" \
+  --add-data "$GRITFX_ROOT/presets${sep}presets" \
+  --add-data "$GRITFX_ROOT/python${sep}python" \
+  --add-data "$GRITFX_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-all fvx_core --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring \
+  "$GRITFX_ROOT/backend/gritfx_engine.py"
+mkdir -p "$GRITFX_ROOT/src-tauri/binaries"
+out="$GRITFX_ROOT/src-tauri/binaries/gritfx-engine-${triple}${ext}"
+rm -f "$out"
+cp "dist-engine/gritfx-engine${ext}" "$out"
+chmod +x "$out"
+"$out" --selfcheck
+fx_say "sidecar ready: $out"

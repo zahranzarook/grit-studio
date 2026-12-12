@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritconvert": {
+      "type": "stdio",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/gritconvert",
+      "args": ["mcp"]
+    }
+  }
+}

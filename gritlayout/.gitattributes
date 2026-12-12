@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+gritlayout text eol=lf
+setup/* text eol=lf
+setup/*.bat text eol=crlf
+*.png binary
+*.icns binary
+*.ico binary

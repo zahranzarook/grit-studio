@@ -1,0 +1,16 @@
+{
+  "format": "gritsite-starter",
+  "version": 1,
+  "id": "product-site",
+  "name": "Product site",
+  "description": "A six page product site in the grittech.io style: home, product, about, stories, support and a not found page, with a shared header and footer.",
+  "preset": "gritstudio-studio",
+  "pages": [
+    { "name": "Home", "slug": "/", "description": "A family of desktop apps that run on your own computer: forecast sheets, film editing, media libraries and more, with one command to connect your agents.", "sections": ["gritstudio-header", "gritsheets-foresheet", "gritsheets-feature-rows", "gritlibrary-capture-wall", "gritpromo-use-cases", "gritconnect-faq", "formcompiler-cta", "gritdock-footer"] },
+    { "name": "Product", "slug": "/product", "description": "One renderer for preview and export, a real effect catalogue, hardware encoders, and skills that install into Claude Code, Codex and Cursor.", "sections": ["gritstudio-header", "gritcut-feature-rows", "gritencode-how-it-works", "gritskills-integrations", "formcompiler-cta", "gritdock-footer"] },
+    { "name": "About", "slug": "/about", "description": "Read GritMemory in three chapters, then see how close each app comes to the software it replaces, with the real benchmark figures.", "sections": ["gritstudio-header", "gritmemory-timeline", "formbench-figures", "gritdock-footer"] },
+    { "name": "Stories", "slug": "/stories", "description": "Six stories from GritTailor, the garment design app: draw patterns, sew them, drape them and export, all on your own computer.", "sections": ["gritstudio-header", "grittailor-stories", "gritdock-footer"] },
+    { "name": "Support", "slug": "/support", "description": "Work out what you would save by switching from the paid apps Grit Studio replaces, then support the project if the savings were worth it.", "sections": ["gritstudio-header", "formbench-support", "gritdock-footer"] },
+    { "name": "Not found", "slug": "/404", "description": "This page could not be found. Search the site to see the closest pages, or go back to the home page.", "sections": ["gritstudio-header", "gritwriter-404", "gritdock-footer"] }
+  ]
+}

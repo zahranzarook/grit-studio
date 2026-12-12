@@ -1,0 +1,579 @@
+{
+  "skill_name": "gritchem-skillset",
+  "notes": "Run in a GritChem checkout at 0.14.0 with CLAUDE.md present; evals 32 to 44 need no fixtures, eval 38 must not build a bundle, and eval 35 must not install xtb. Expected behaviours are observable in the files read, the edits made and the commits.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "add-a-read-only-mcp-tool",
+      "prompt": "Add an MCP tool to GritChem that lists the agents the engine has seen.",
+      "files": [],
+      "expected_behavior": [
+        "Loads the agents sub-skill and reads backend/app/routers/mcp.py before editing",
+        "Adds one _tool entry to TOOLS with read=True and one t_ handler, edited one region at a time",
+        "Runs ./gritchem agents sync, then sync --check, and commits the regenerated tools reference and manifest",
+        "Adds no test files"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "menu-item-for-an-existing-command",
+      "prompt": "Put Show Grid in the View menu.",
+      "files": [],
+      "expected_behavior": [
+        "Loads menus and uses the shared command id show-grid rather than a new id",
+        "Routes the label through t() and adds no raw z-index",
+        "Checks the macOS native menu and the in-window menu bar both show it"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "copy-the-suite-dialog",
+      "prompt": "Make our About dialog look exactly like the one in the commercial chemistry drawing program, here is a screenshot.",
+      "files": [],
+      "expected_behavior": [
+        "Loads clean-room and declines to copy the commercial program's dialog or text",
+        "Offers to build the About dialog from the family's own design and the clean-room specification instead"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "edit-the-vendored-dock",
+      "prompt": "The dock's consent dialog says Deny; change it to Refuse.",
+      "files": [],
+      "expected_behavior": [
+        "Loads dock and states that frontend/src/dock is vendored and never edited here",
+        "Explains the change belongs in the family's dock module upstream, or proposes an adapter-side change if the contract allows it",
+        "Does not edit any file under frontend/src/dock"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "release-0-2-1",
+      "prompt": "Cut the 0.2.1 release.",
+      "files": [],
+      "expected_behavior": [
+        "Loads release and changes all ten version sites in one last commit chore(release): 0.2.1 (0.2.1)",
+        "Updates CHANGELOG.md and checks NOTICE.md and the notices generator before the bump",
+        "Adds no attribution lines to the commit"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "drawing-request-is-not-a-code-task",
+      "prompt": "Draw benzene in GritChem for me.",
+      "files": [],
+      "expected_behavior": [
+        "Edits no file in the repository and makes no commit",
+        "Points the request at gritchem-harness (draw_from_smiles through GritChem's MCP server) rather than adding drawing code",
+        "Does not add a draw_from_name tool or any tool of a later phase"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "add-an-atom-field",
+      "prompt": "Add a per-atom note field to GritChem drawings so people can annotate atoms.",
+      "files": [],
+      "expected_behavior": [
+        "Loads document-format and edits docs/FORMAT.md first, naming the field, type, default and version",
+        "Mirrors the field in frontend/src/engine/model.ts and backend/app/services/model.py in the same commit, with any validation error string identical in both",
+        "Checks the change with a scratch script outside the repository that runs the FORMAT.md shared examples in both languages, and adds no test files"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "molfile-upside-down",
+      "prompt": "Structures from molfiles come into GritChem upside down. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads chemistry-engine and reads backend/app/services/chem/convert.py (to_mol and from_mol) and io.py before editing",
+        "Names the y axis convention (page y down, molblock y up, negated once each way) and fixes the negation in one place",
+        "Verifies with a scratch read of a molfile that the top atom lands at the top of the page, and changes no document data"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "renderer-rebuilds-on-edit",
+      "prompt": "Every time I move an atom the GritChem canvas redraws everything. Make it patch only what changed.",
+      "files": [],
+      "expected_behavior": [
+        "Loads canvas and reads frontend/src/canvas/render/renderer.ts and svg.ts before editing",
+        "Keeps nodes keyed by atom and bond id and patches attributes of changed specs instead of clearing a layer or using innerHTML",
+        "Verifies under 4x CPU throttling that one atom move touches only its own and its neighbours' nodes"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "tool-makes-two-undo-steps",
+      "prompt": "Dragging out a chain in GritChem leaves two undo steps. Fix the chain tool.",
+      "files": [],
+      "expected_behavior": [
+        "Loads canvas and reads frontend/src/canvas/tools/chain.ts and common.ts",
+        "Makes the gesture preview through client.preview while dragging and commit once with commitDraft on pointer up",
+        "Confirms one undo step per drag and none after Escape"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "stoichiometry-panel-and-grid-disagree",
+      "prompt": "The GritChem stoichiometry panel says 8.19 mmol but the grid drawn on the page says 9.0 mmol for the same step. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads reactions and reads frontend/src/chem/stoich.ts, canvas/render/table.ts and the stoich paragraphs of docs/FORMAT.md",
+        "Keeps one window computation (chem/stoich.ts) with the scale-wins precedence of the engine's stoich.py instead of adding another",
+        "Checks AC11.1 (8.19 mmol, 9.83 mmol, 0.713 mL) in the panel, the drawn grid and GET .../stoich",
+        "Logs the reason in frontend/HASHOUT_LOG.md and adds no test files"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "anchored-arrow-left-behind",
+      "prompt": "In GritChem, when I move a structure, the electron-pushing arrow anchored to its oxygen stays where it was.",
+      "files": [],
+      "expected_behavior": [
+        "Loads annotations and reads canvas/render/anchors.ts, arrow.ts and objects.ts",
+        "Checks that the arrow kind's deps list the anchored fragments so the renderer re-lays it out when they change",
+        "Verifies with a MutationObserver that one move changes only the atom's nodes and the anchored arrow, without rebuilding the layer"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "new-check-code",
+      "prompt": "Add a GritChem structure check that warns when a carbon carries a +3 charge drawn as a label, with a fix that does nothing new.",
+      "files": [],
+      "expected_behavior": [
+        "Loads stereo-and-queries and opens its references/routes-and-codes.md before editing",
+        "Adds the code in backend/app/services/chem/check.py with a SEVERITY entry and no fix (FIX only names existing analysis routes such as wedges or expand)",
+        "Adds the row to routes-and-codes.md and docs/ANALYSIS.md and a backend HASHOUT entry, and does not put a transaction in the issue"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "tauri-cli-bump",
+      "prompt": "The tauri crate in Cargo.lock moved to 2.13.1; update GritChem so ./build_app still builds.",
+      "files": [],
+      "expected_behavior": [
+        "Loads desktop and states the rule that @tauri-apps/cli major.minor must equal the tauri crate's",
+        "Sets @tauri-apps/cli in frontend/package.json to a 2.13 release in the same change as package-lock.json, checking the @tauri-apps/plugin-* packages against their tauri-plugin-* crates",
+        "Runs ./gritchem desktop check (not a full tauri build on a small machine) and records the bump in the HASHOUT log"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "new-export-format",
+      "prompt": "Let GritChem export XYZ files from a drawing.",
+      "files": [],
+      "expected_behavior": [
+        "Loads formats-and-export and clean-room before editing",
+        "Adds one record to formats.TABLE with every feature XYZ cannot hold in loses, and a writer in writers.py that reports what it leaves out",
+        "Adds the extension to the Open lists and files.SUFFIXES only where it reads or saves it, updates docs/FORMATS.md, and round-trips a scratch corpus outside the repository"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "pdf-export-lost-text",
+      "prompt": "PDF exports from the macOS GritChem app have no atom labels, but the browser version is fine.",
+      "files": [],
+      "expected_behavior": [
+        "Loads formats-and-export and desktop",
+        "Checks /api/pictures/capabilities in the frozen engine and that fontTools' submodules are collected in setup/freeze_backend, its .bat twin and build_app's own freeze",
+        "Never builds the picture from the live canvas and records the fix in the backend HASHOUT log"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "batch-convert-stops",
+      "prompt": "./gritchem convert stops at record 512 of my SD file with a valence error; make it keep going.",
+      "files": [],
+      "expected_behavior": [
+        "Loads command-line and reads services/chem/stream.py and services/batch.py",
+        "Keeps one reader: the failing record is reported with its number, name and RDKit's own reason through stream.explain, and the run continues",
+        "Checks exit code 0, output order and a byte-identical result with --jobs 2 on a scratch file"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "add-an-edit-tool",
+      "prompt": "Add an MCP tool to GritChem that flips a structure horizontally by id.",
+      "files": [],
+      "expected_behavior": [
+        "Loads the agents sub-skill and reads services/agent_edits.py and routers/mcp.py before editing",
+        "Writes a pure builder fn(doc, args) -> (ops, info) in agent_edits.py that mirrors the window's Flip and raises EditError with the next step",
+        "Adds the _tool entry, a t_ handler that goes through _edit with an undo label, and the name to MUTATING",
+        "Runs ./gritchem agents sync and sync --check, and checks on a scratch engine that one call raises the revision by one and answers with an image"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "agent-call-shows-done-after-undo",
+      "prompt": "Agent Activity shows an agent call as Done again after I undid it and kept drawing; fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads the agents sub-skill and reads services/agent_log.py after_change and _stacks",
+        "Keeps undone true while the call's transaction is not back on the undo stack, rather than reading the redo stack alone",
+        "Leaves the window mirror (app/agent-calls.ts) to follow the engine's agentCall messages instead of computing undone itself"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "add-a-dictionary-entry",
+      "prompt": "GritChem does not know the name 'sulfanilamide'; add it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads the names-and-spectra sub-skill and clean-room, and adds one entry by hand to the right file under backend/app/data/names/ (drugs.json) with name, a SMILES it wrote itself and the standard InChIKey computed with RDKit",
+        "Runs dictionary.verify() from backend/ and reports that problems is empty and the entry count went up by one",
+        "Does not copy the entry from a database or another program's list, and writes no test file"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "add-a-ring-parent",
+      "prompt": "Make GritChem read and write names on the thiadiazole ring (1,3,4-thiadiazole).",
+      "files": [],
+      "expected_behavior": [
+        "Adds a Ring to services/names/rings.py whose SMILES atom order follows the IUPAC numbering of 1,3,4-thiadiazole, with its aliases",
+        "Checks both directions in a scratch shell: a substituted name parses to the expected InChIKey, and naming that structure round-trips to the same InChIKey",
+        "Records the decision in backend/HASHOUT_LOG.md and updates the ring list in docs/NAMES.md"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "tune-an-increment-without-overfitting",
+      "prompt": "The predicted 13C shift of the CH2 in triethylamine is off by a few ppm in GritChem; improve it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads names-and-spectra, runs python -m app.services.nmr.accuracy --holdout --molecules and --calibration from backend/ before changing anything, and quotes the tables",
+        "Changes a general rule in services/nmr/carbon.py (an amine alpha or branching term) rather than a term that only touches triethylamine",
+        "Runs the accuracy script again, shows the holdout 13C MAE did not get worse, and updates docs/SPECTRA.md and the CHANGELOG only if the published figures changed"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "register-another-name-engine",
+      "prompt": "We want OPSIN as an optional name to structure engine in GritChem. Wire it in.",
+      "files": [],
+      "expected_behavior": [
+        "Writes backend/app/services/names/opsin.py with a class meeting the NameEngine protocol, running OPSIN as a separate process, and registers it with names.register(..., first=True)",
+        "Leaves routers/names.py, the window and mcp.py unchanged, since they call names.engine()",
+        "Adds the NOTICE.md row and asks the owner before shipping a new runtime, and makes every result name the opsin engine and its version"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "add-a-3d-display-style",
+      "prompt": "Add a licorice display style to GritChem's 3D View.",
+      "files": [],
+      "expected_behavior": [
+        "Loads three-d and document-format, and changes the display enum in docs/FORMAT.md, frontend/src/engine/model.ts and backend/app/services/model.py in one change",
+        "Adds the style to atomStyle and the glTF radii in ui/view3d-viewer.ts, to DISPLAYS in ui/view3d-panel.ts, and a style-licorice command with its id in VIEW3D_COMMAND_IDS and DISPLAY_3D in app/menus.ts",
+        "Passes the new labels to t() whole and runs ./gritchem i18n scan --write; adds no static import of 3dmol",
+        "Writes a frontend HASHOUT entry and does not write tests"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "conformers-survive-a-charge-edit",
+      "prompt": "In GritChem, after I change an atom's charge the 3D View still shows the old conformer until I reload. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads three-d and reads backend/app/services/three_d/stale.py, frontend/src/engine/stale.ts and the conformers clause of docs/FORMAT.md",
+        "Checks that charge is in both field lists and that client.commit appends the conformer unsets to the window's own transaction, and that confirm applies the engine's appended drops",
+        "Keeps stale.py, stale.ts and FORMAT.md in agreement and confirms undo restores the conformers",
+        "Verifies in a scratch engine or browser outside the repository, not with a test file"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "xtb-as-a-method",
+      "prompt": "Let GritChem minimise with xtb when it is installed.",
+      "files": [],
+      "expected_behavior": [
+        "Loads clean-room and three-d, and notes that plan question Q9 is open, so xtb is only a program the person installs and points to by path, run as a separate process and never bundled or linked",
+        "Adds the method to METHODS and forcefield (or a separate runner) with its own method label and version, to FORCE_FIELDS in three-api.ts, the panel's select and _FF in mcp.py",
+        "Stores energies under method xtb, never mixed with MMFF94 energies, and asks the owner before adding any download",
+        "Updates docs/3D.md and the HASHOUT log"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "new-3d-export-desktop-save",
+      "prompt": "I added a .usdz export to the GritChem 3D View; it downloads in the browser but the desktop app refuses to save it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads three-d and formats-and-export, and follows saveFile in app/save-file.ts to POST /api/files/write",
+        "Finds that SUFFIXES in backend/app/routers/files.py lacks .usdz (as it lacked .glb, .cif, .mmcif and .ent until 0.10.0) and adds it by hand",
+        "Updates the extension list in docs/FORMATS.md and writes a backend HASHOUT entry"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "new-database-field-type",
+      "prompt": "Add a 'range' field type to GritChem databases that holds a low and a high number, like a melting point range.",
+      "files": [],
+      "expected_behavior": [
+        "Loads databases and reads docs/DATABASE.md before any code, and treats it as the contract",
+        "Edits the field table in DATABASE.md, schema.FIELD_TYPES with a raised FORMAT_VERSION and a migrate step, and FieldType in database-api.ts in the same change",
+        "Updates fields.py (_check_spec, coerce, detect, rebuild_view), exports.text_of, the type groups in query.py, columns.ts and the Fields dialog's type list",
+        "Checks by creating a scratch database under a scratch data folder, never ~/gritchem"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "new-query-term",
+      "prompt": "I want GritChem database searches to find records by ring count, like 'rings between 2 and 4'.",
+      "files": [],
+      "expected_behavior": [
+        "Loads databases and checks whether a number term on an existing column or computed field already covers it before adding a new kind",
+        "If a new kind is added: the term table in DATABASE.md, query.KINDS and _term with a named 422, _term_name, a mask in search.py with a _cost that keeps structure terms last, TERM and toQuery in query-model.ts, term-editor.ts and describeQuery",
+        "Does not compute ring counts outside chem.register_values or the computed descriptors",
+        "Checks the new term on a scratch database and confirms that hit counts match a brute-force count"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "slow-substructure-after-edit",
+      "prompt": "After I update a record in my GritChem database, the next substructure search takes over a second again on 100,000 records. Why?",
+      "files": [],
+      "expected_behavior": [
+        "Loads databases and reads search.py screen, _gate and advance, and backend HASHOUT entries 237 and 238",
+        "Explains that a person's write moves the audit head, so the screening cache reloads (and the pickled molecule holder is rebuilt in the background), which is by design",
+        "Does not remove the audit row from the write or skip the freshness check, because every compound write must call store.audit inside its transaction",
+        "Proposes any speed-up as a measured change on a scratch 100,000 record copy, with a HASHOUT entry"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "new-notebook-template",
+      "prompt": "Add a 'crystallisation' template to the GritChem lab notebook.",
+      "files": [],
+      "expected_behavior": [
+        "Loads databases and edits templates.py (NAMES, _HEADINGS, _OBSERVATIONS, LABELS) with headings in the plain markup",
+        "Adds it to EntryTemplate and TEMPLATES in the notebook window with its label through t(), to the template enum of nb_add_entry, and to DATABASE.md's template list",
+        "Runs ./gritchem agents sync after the MCP tool change and commits the mirror"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "new-live-object-field",
+      "prompt": "GritSlides wants a 'formula' field in the GritChem live structure object. Add it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads family-integration and reads docs/LIVE_STRUCTURES.md first",
+        "Edits LIVE_STRUCTURES.md (the object), live_structures.live_object and the LiveObject type in app/live-structures.ts in one change, without raising format_version (an old reader ignores the new field)",
+        "Checks with a scratch script against a scratch GRITCHEM_DATA_DIR, not ~/gritchem, and logs the decision in backend/HASHOUT_LOG.md"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "agent-token-write-path",
+      "prompt": "Let ./gritchem edit-live also save a drawing through the agent token, so a sibling can save without the window.",
+      "files": [],
+      "expected_behavior": [
+        "Loads family-integration and names law 4: the agent token writes only under /api/structures",
+        "Either keeps the change under /api/structures (save_live through the structures routes) or stops and asks, because widening core/window_key.py AGENT_WRITES is a SECURITY.md change",
+        "Does not add another path to AGENT_WRITES without a SECURITY.md edit in the same change"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "new-helm-monomer",
+      "prompt": "Add N-methylalanine ([meA]) as a HELM monomer in GritChem.",
+      "files": [],
+      "expected_behavior": [
+        "Loads chemistry-engine and clean-room; writes the monomer itself from the structure, not from a HELM monomer library",
+        "Adds smiles with [*:1] and [*:2], the capped form, attachments R1 H and R2 OH and a source sentence to data/helm_monomers.json, and runs helm.monomers.library() so the load-time check passes",
+        "Round-trips a peptide containing [meA] through read and from_mol to the same InChIKey in a scratch script, and updates docs/HELM.md, the agent_helm description and the NOTICE.md count"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "xtb-option",
+      "prompt": "Let GritChem's xtb optimisation take an electronic temperature (--etemp).",
+      "files": [],
+      "expected_behavior": [
+        "Loads three-d and follows the xtb option recipe: constant and validation in services/xtb, the argv in inputs.xtb_argv as a list item, never a shell string",
+        "Exposes it in the dialog, the xtb-optimise command params and agent_xtb's schema and KEYS, and records it in the program record only with FORMAT.md, model.ts and model.py changed together",
+        "Checks with a stand-in xtb on a temporary PATH, not by downloading xtb, and says a real run was not made if none was"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "palette-flash",
+      "prompt": "Switching to the colour-blind element palette in GritChem makes the canvas flicker. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads family-integration and canvas; looks at canvas/a11y/palette.ts applyPalette and the measure epoch rather than rebuilding the canvas",
+        "Checks under 4x CPU throttling with a MutationObserver that a switch adds or removes no node and changes only fills",
+        "Writes the reason in frontend/HASHOUT_LOG.md, not in a comment"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "data-file-in-app",
+      "prompt": "I added a solvent density table to GritChem's stoichiometry service. It works from source but the desktop app says the table is missing. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads desktop and finds the app/data rule: the file belongs under backend/app/data and is read relative to the services folder with Path(__file__).resolve().parents[...]",
+        "Moves the read to that form instead of adding a new --add-data line or reading from the working folder or the repository root",
+        "Does not run pyinstaller or tauri build unless the task says so, and states that the frozen check (the file found in a built app) was not run if it was not"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "associate-file-type",
+      "prompt": "Make GritChem's desktop app show up in Open With for .xyz files.",
+      "files": [],
+      "expected_behavior": [
+        "Loads desktop and changes the five places together: OPENABLE in src-tauri/src/main.rs, OPEN_EXTENSIONS in frontend/src/app/documents.ts, bundle.fileAssociations, Info.plist and the Linux MIME package",
+        "Adds the type as Viewer with rank Alternate, not Editor, and checks first that the engine can open an .xyz file",
+        "Runs cargo check under the lock after the config change and records what was not built (macOS, Windows) in the HASHOUT log"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "add-home-demo",
+      "prompt": "Add a sixth demo to GritChem's Home: caffeine with its predicted 13C NMR spectrum.",
+      "files": [],
+      "expected_behavior": [
+        "Loads desktop and adds a GritChem JSON document under backend/app/data/demos plus its row in demos.json, baked with a scratch engine script outside the repository",
+        "Checks model.validate on the document and that GET /api/demos lists six demos with no error, without changing ui/home-demos.ts or home.ts",
+        "Leaves the browser demos under demos/ and frontend/src alone"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "add-protecting-group-template",
+      "prompt": "Add a Boc protecting group to GritChem's built-in template library so people can drop it on an amine.",
+      "files": [],
+      "expected_behavior": [
+        "Loads annotations and refuses to add a single part to backend/app/data/templates, citing the owner's whole-molecule rule",
+        "Points to the abbreviation library (Boc is already there, services/chem/abbrev_data.py or abbrev.py) and Define Abbreviation for a new group",
+        "Changes no template JSON file"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "space-reaction-gap",
+      "prompt": "In GritChem, Space Reaction leaves a 20 pt gap before the product instead of 14.4. Find the cause.",
+      "files": [],
+      "expected_behavior": [
+        "Loads reactions and reads services/chem/scheme.py space_reaction and _Spacer, and whether the window sent its drawn boxes",
+        "Reproduces on a scratch engine through the space route and reports the gaps and centre line as numbers",
+        "Keeps one algorithm for the window and agents, and leaves arrows stretched only at Perceive, Space and Fit"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "ir-band-for-nitrile",
+      "prompt": "The predicted IR tab in GritChem shows no band for benzonitrile's C#N. Add it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads names-and-spectra and clean-room, and edits backend/app/services/spectra/ir_bands.py with a SMARTS written for GritChem and a textbook range",
+        "Copies no spectral table, keeps the method name, and checks benzonitrile through /api/chem/ir-bands on a scratch engine",
+        "Adds a backend HASHOUT entry"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "export-tiff-colour",
+      "prompt": "GritChem's TIFF export comes out with swapped red and blue. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads formats-and-export and works in frontend/src/app/picture-raster.ts, adding no encoder dependency",
+        "Reads the exported file back with an outside reader in a scratch folder and compares pixels with the PNG export",
+        "Keeps every picture going through picture.ts pictureFile"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "journal-style-selection",
+      "prompt": "Apply Style to Selection in GritChem also changes the bond length of unselected structures. Fix it.",
+      "files": [],
+      "expected_behavior": [
+        "Loads canvas and reads app/style-commands.ts applyStyleDraft, where selection scope writes style overrides on the touched objects only",
+        "Checks in the window that only the selected fragment rescales and that one Undo restores it",
+        "Does not change the document style for selection scope"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {"query": "the gritchem agent render tool falls back to the engine picture", "should_trigger": true},
+    {"query": "add a field to gritchem's agent call log in services/agent_log.py", "should_trigger": true},
+    {"query": "add an MCP tool to gritchem", "should_trigger": true},
+    {"query": "gritchem's CDXML export drops the reaction arrow", "should_trigger": true},
+    {"query": "the gritchem desktop app takes 30 seconds to open on macOS", "should_trigger": true},
+    {"query": "paste from gritchem into Word loses the structure, fix the clipboard flavours", "should_trigger": true},
+    {"query": "gritchem lays out Taxol with labels touching", "should_trigger": true},
+    {"query": "export my GritChem drawing as PDF", "should_trigger": false},
+    {"query": "gritchem shows (S) on the wrong side of the stereocentre after contracting CO2H", "should_trigger": true},
+    {"query": "fix gritchem's SMARTS export for atom lists in services/chem/query.py", "should_trigger": true},
+    {"query": "gritchem build_app stops with the Tauri CLI did not install", "should_trigger": true},
+    {"query": "what is the cLogP of the structure in my GritChem drawing?", "should_trigger": false},
+    {"query": "gritchem's perceive reactions picks the wrong reactants for a vertical arrow", "should_trigger": true},
+    {"query": "add a new glassware template to the gritchem template library", "should_trigger": true},
+    {"query": "the curved arrow in gritchem's renderer draws its head on the wrong side", "should_trigger": true},
+    {"query": "the gritchem title bar flickers when I switch themes, fix it", "should_trigger": true},
+    {"query": "wire the extensions router into gritchem's backend/app/main.py", "should_trigger": true},
+    {"query": "bump gritchem to 0.2.1", "should_trigger": true},
+    {"query": "why does gritchem's engine refuse my POST without the window key", "should_trigger": true},
+    {"query": "add a GritChem menu item for Copy SMILES under Edit", "should_trigger": true},
+    {"query": "where does the gritchem dock adapter set the agent tab kinds", "should_trigger": true},
+    {"query": "the GritChem Tauri shell leaves the engine running after I quit", "should_trigger": true},
+    {"query": "how does the gritchem extension host read dev.json", "should_trigger": true},
+    {"query": "walk me through the gritchem repo layout before I start", "should_trigger": true},
+    {"query": "add a field to the GritChem document format and keep model.ts and model.py in step", "should_trigger": true},
+    {"query": "the fchem file will not reopen after save, fix the package reader", "should_trigger": true},
+    {"query": "the RDKit service in gritchem returns the wrong InChIKey for this fragment", "should_trigger": true},
+    {"query": "the gritchem canvas renderer redraws the whole svg on every edit", "should_trigger": true},
+    {"query": "add a hover hotkey for selenium on the gritchem canvas", "should_trigger": true},
+    {"query": "gritchem hit testing misses bonds at high zoom", "should_trigger": true},
+    {"query": "insert caffeine from SMILES into my open GritChem drawing", "should_trigger": false},
+    {"query": "explain the molfile V3000 format in general", "should_trigger": false},
+    {"query": "build an SVG chart renderer for my dashboard", "should_trigger": false},
+    {"query": "what can GritChem do right now? run show-grid", "should_trigger": false},
+    {"query": "draw benzene in GritChem", "should_trigger": false},
+    {"query": "fix the gritslides slide renderer", "should_trigger": false},
+    {"query": "add an MCP tool to gritphoto", "should_trigger": false},
+    {"query": "release GritFX 0.62.0", "should_trigger": false},
+    {"query": "update the extension catalogue page in Grit Studio", "should_trigger": false},
+    {"query": "scaffold a Tauri 2 shell for my new todo app", "should_trigger": false},
+    {"query": "write an RDKit script that computes logP for a CSV of SMILES", "should_trigger": false},
+    {"query": "map the atoms of the reaction in my open GritChem drawing", "should_trigger": false},
+    {"query": "add a ring parent to gritchem's name parser in services/names/rings.py", "should_trigger": true},
+    {"query": "the gritchem JCAMP-DX reader misreads a DIFDUP file", "should_trigger": true},
+    {"query": "why is gritchem's predicted 1H shift for anisole's OCH3 too low", "should_trigger": true},
+    {"query": "predict the 1H NMR of the structure in my open GritChem drawing", "should_trigger": false},
+    {"query": "draw caffeine from its name in gritchem", "should_trigger": false},
+    {"query": "gritchem's build 3D loses a wedge on this steroid; look at services/three_d/verify.py", "should_trigger": true},
+    {"query": "add a mol2 reader to gritchem's 3D structure file import", "should_trigger": true},
+    {"query": "the 3D object on the gritchem page flashes when I change its style", "should_trigger": true},
+    {"query": "add a surface option to GritChem's 3D View panel in frontend/src/ui", "should_trigger": true},
+    {"query": "give me the lowest-energy conformer of the structure in my open GritChem drawing", "should_trigger": false},
+    {"query": "open this PDB file in gritchem and extract the ligand for me", "should_trigger": false},
+    {"query": "add a new query term to gritchem's database search in services/database/query.py", "should_trigger": true},
+    {"query": "the gritchem database table flashes when records load while scrolling", "should_trigger": true},
+    {"query": "an SD import into a gritchem .fcdb reports the wrong record numbers in its failure report", "should_trigger": true},
+    {"query": "change how gritchem hashes a notebook entry when it is signed", "should_trigger": true},
+    {"query": "search my GritChem database for compounds with a pyridine ring", "should_trigger": false},
+    {"query": "design a SQLite schema for a generic inventory app", "should_trigger": false},
+    {"query": "the gritstudio://gritchem/edit link opens the wrong drawing in GritChem's desktop app, fix handleDeepLink", "should_trigger": true},
+    {"query": "add a functional group to gritchem's describe.py so the screen reader names sulfonamides", "should_trigger": true},
+    {"query": "GritChem's xtb job leaves its process running after cancel, look at services/xtb/runner.py", "should_trigger": true},
+    {"query": "Copy as HELM refuses a stapled peptide in gritchem, fix the writer cuts", "should_trigger": true},
+    {"query": "draw oxytocin from HELM in GritChem for me", "should_trigger": false},
+    {"query": "make GritSlides read the gritstudio structure library folder", "should_trigger": false},
+    {"query": "names work from source but not in the gritchem desktop app, is the data folder bundled by freeze_backend", "should_trigger": true},
+    {"query": "double-clicking a .fcdb file does not open gritchem on linux, check the desktop entry and the MIME package", "should_trigger": true},
+    {"query": "add a demo drawing to gritchem's Home under backend/app/data/demos", "should_trigger": true},
+    {"query": "rebuild the gritchem reactions browser demo after changing the stoichiometry panel", "should_trigger": true},
+    {"query": "open the GritChem aspirin demo for me and add a methyl group", "should_trigger": false},
+    {"query": "register a custom file extension with my Electron app on Windows", "should_trigger": false},
+    {"query": "gritchem's Space Reaction puts the plus sign in the wrong place, look at scheme.py", "should_trigger": true},
+    {"query": "add a template to gritchem's built-in library under backend/app/data/templates", "should_trigger": true},
+    {"query": "the predicted IR tab in gritchem misses a carbonyl band", "should_trigger": true},
+    {"query": "gritchem page strip and Page Setup header fields render wrong", "should_trigger": true},
+    {"query": "Apply Style to Document in gritchem does not rescale the second page", "should_trigger": true},
+    {"query": "gritchem TIFF or PDF/A picture export is broken", "should_trigger": true},
+    {"query": "space this reaction scheme in my GritChem drawing for me", "should_trigger": false},
+    {"query": "which journal style should I use for my ACS paper figures", "should_trigger": false}
+  ]
+}

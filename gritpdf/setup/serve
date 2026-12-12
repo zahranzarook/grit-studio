@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITPDF_ROOT/frontend/dist/index.html" ] || "$GRITPDF_ROOT/setup/build_frontend"
+fp_venv
+cd "$GRITPDF_ROOT/backend"
+export GRITPDF_DIST="$GRITPDF_ROOT/frontend/dist"
+fp_say "serving http://${GRITPDF_HOST:-127.0.0.1}:${GRITPDF_PORT:-8198}"
+exec uvicorn app.main:app --host "${GRITPDF_HOST:-127.0.0.1}" --port "${GRITPDF_PORT:-8198}"

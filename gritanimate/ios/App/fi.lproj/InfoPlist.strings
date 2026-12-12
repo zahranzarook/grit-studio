@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate käyttää mikrofonia vain, kun äänität selostusta tai ääntä elokuvaan.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate tallentaa viemäsi elokuvat ja kuvat kuvakirjastoosi, kun valitset sen.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate käyttää tämän iPadin puheentunnistusta vain, kun pyydät sitä kirjoittamaan tekstitykset äänestä. Ääni pysyy tässä iPadissa.";
+"NSLocalNetworkUsageDescription" = "GritAnimate käyttää lähiverkkoasi vain tavoittaakseen puhepalvelimen, jonka annat Tekoälyäänelle.";

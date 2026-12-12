@@ -1,0 +1,170 @@
+import { api, type DocChanges, type DocState, type ModelDoc, type Placement, type SubmodelInfo } from '../io/api';
+import { live } from '../io/live';
+
+export interface DocChange {
+  reset: boolean;
+  snapshot: ModelDoc | null;
+  changes: DocChanges | null;
+  touched: Set<string>;
+  removed: Set<string>;
+  submodels: boolean;
+  before: DocState | null;
+}
+
+const EMPTY: DocState = { selection: [], step: 1, steps: 1, submodel: '', editing: [], path: null, kind: null, dirty: false, undo: null, redo: null, revision: -1 };
+
+function stateOf(d: DocState): DocState {
+  return { selection: d.selection, step: d.step, steps: d.steps, submodel: d.submodel, editing: d.editing, path: d.path, kind: d.kind, dirty: d.dirty, undo: d.undo, redo: d.redo, revision: d.revision };
+}
+
+function infoOf(s: SubmodelInfo): SubmodelInfo {
+  return { key: s.key, name: s.name, title: s.title, main: s.main, uses: s.uses, steps: s.steps };
+}
+
+export class DocStore {
+  private st: DocState = EMPTY;
+  private loaded = false;
+  private loading = false;
+  private again = false;
+  readonly placements = new Map<string, Placement>();
+  readonly submodels = new Map<string, SubmodelInfo>();
+  private order: string[] = [];
+  private mainKey = '';
+  private readonly listeners = new Set<(change: DocChange) => void>();
+  private readonly failures = new Set<(err: unknown) => void>();
+
+  get state(): DocState { return this.st; }
+  get ready(): boolean { return this.loaded; }
+
+  onChange(fn: (change: DocChange) => void): () => void {
+    this.listeners.add(fn);
+    return () => { this.listeners.delete(fn); };
+  }
+
+  onFailure(fn: (err: unknown) => void): () => void {
+    this.failures.add(fn);
+    return () => { this.failures.delete(fn); };
+  }
+
+  start(): void {
+    live.onDoc((e) => { if (e.revision !== this.st.revision) void this.load(); });
+    live.onState((s) => { if (s === 'open') void this.load(true); });
+    void this.load(true);
+  }
+
+  main(): SubmodelInfo | undefined { return this.submodels.get(this.mainKey); }
+
+  allSubmodels(): SubmodelInfo[] {
+    return this.order.map((k) => this.submodels.get(k)).filter((s): s is SubmodelInfo => !!s);
+  }
+
+  byName(name: string): SubmodelInfo | undefined {
+    const low = name.toLowerCase();
+    for (const s of this.submodels.values()) if (s.name.toLowerCase() === low || s.key.toLowerCase() === low) return s;
+    return undefined;
+  }
+
+  editing(): SubmodelInfo | undefined { return this.byName(this.st.submodel) ?? this.main(); }
+
+  placementsOf(sub: SubmodelInfo | undefined): Placement[] {
+    if (!sub) return [];
+    const out: Placement[] = [];
+    for (const step of sub.steps) for (const id of step.placements) {
+      const p = this.placements.get(id);
+      if (p) out.push(p);
+    }
+    return out;
+  }
+
+  isSelected(id: string): boolean { return this.st.selection.includes(id); }
+
+  snapshot(): ModelDoc | null {
+    const main = this.main();
+    if (!main) return null;
+    const full = (s: SubmodelInfo) => ({ ...s, placements: this.placementsOf(s) });
+    return { ...this.st, model: { main: full(main), submodels: this.allSubmodels().filter((s) => s.key !== this.mainKey).map(full) } };
+  }
+
+  async load(full = false): Promise<void> {
+    if (this.loading) { this.again = true; return; }
+    this.loading = true;
+    try {
+      let whole = full || !this.loaded;
+      do {
+        this.again = false;
+        try {
+          if (whole) this.reset(await api.doc());
+          else {
+            const ch = await api.changes(this.st.revision);
+            if (ch.reset && ch.doc) this.reset(ch.doc);
+            else if (ch.reset) this.reset(await api.doc());
+            else this.patch(ch);
+          }
+        } catch (err) {
+          for (const fn of this.failures) fn(err);
+          return;
+        }
+        whole = false;
+      } while (this.again);
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  private emit(change: DocChange): void {
+    for (const fn of this.listeners) {
+      try {
+        fn(change);
+      } catch (err) {
+        queueMicrotask(() => { throw err; });
+      }
+    }
+  }
+
+  private reset(doc: ModelDoc): void {
+    const before = this.loaded ? this.st : null;
+    const removed = new Set(this.placements.keys());
+    this.placements.clear();
+    this.submodels.clear();
+    const all = [doc.model.main, ...doc.model.submodels];
+    for (const s of all) {
+      this.submodels.set(s.key, infoOf(s));
+      for (const p of s.placements) { this.placements.set(p.id, p); removed.delete(p.id); }
+    }
+    this.order = all.map((s) => s.key);
+    this.mainKey = doc.model.main.key;
+    this.st = stateOf(doc);
+    this.loaded = true;
+    this.emit({ reset: true, snapshot: doc, changes: null, touched: new Set(this.placements.keys()), removed, submodels: true, before });
+  }
+
+  private patch(ch: DocChanges): void {
+    const before = this.st;
+    if (ch.revision === before.revision && !ch.added.length && !ch.changed.length && !ch.removed.length) return;
+    const touched = new Set<string>();
+    const removed = new Set<string>();
+    for (const p of [...ch.added, ...ch.changed]) { this.placements.set(p.id, p); touched.add(p.id); }
+    for (const id of ch.removed) { this.placements.delete(id); removed.add(id); }
+    for (const s of ch.submodels) {
+      this.submodels.set(s.key, infoOf(s));
+      for (const step of s.steps) for (const id of step.placements) {
+        const p = this.placements.get(id);
+        if (p && p.step !== step.number) { this.placements.set(id, { ...p, step: step.number }); touched.add(id); }
+      }
+    }
+    for (const name of ch.removedSubmodels) {
+      const s = this.byName(name);
+      if (s) this.submodels.delete(s.key);
+    }
+    if (ch.order) this.order = ch.order;
+    else {
+      for (const k of this.submodels.keys()) if (!this.order.includes(k)) this.order.push(k);
+      this.order = this.order.filter((k) => this.submodels.has(k));
+    }
+    if (ch.mainKey) this.mainKey = ch.mainKey;
+    this.st = stateOf(ch);
+    this.emit({ reset: false, snapshot: null, changes: ch, touched, removed, submodels: ch.submodels.length > 0 || ch.removedSubmodels.length > 0, before });
+  }
+}
+
+export const docStore = new DocStore();

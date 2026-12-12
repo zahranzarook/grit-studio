@@ -1,0 +1,6 @@
+# gritphoto for Codex in this repository (trusted projects only). From any folder: ./gritphoto agents install codex.
+[mcp_servers.gritphoto]
+command = "sh"
+args = ["-c", "exec \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/gritphoto\" mcp"]
+startup_timeout_sec = 90
+tool_timeout_sec = 600

@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "gritdepth_link"
+version = "0.7.0"
+name = "GritDepth Link"
+tagline = "Bring GritDepth's depth as a displaced plane, mesh or points"
+maintainer = "nodemode-ai"
+type = "add-on"
+website = "https://github.com/zahranzarook/grit-studio/tree/main/gritdepth"
+tags = ["Import-Export", "Camera"]
+
+# Tested against Blender 5.3.0 (the bpy module); older releases are not claimed.
+blender_version_min = "5.2.0"
+
+license = ["SPDX:Apache-2.0"]
+copyright = ["2026 NodeAgentc, Inc."]
+
+[permissions]
+network = "Talks to GritDepth's engine on this computer"
+files = "Reads what GritDepth sends from its data folder"

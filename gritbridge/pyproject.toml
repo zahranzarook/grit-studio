@@ -1,0 +1,16 @@
+[project]
+name = "comfy-gritbridge-suite"
+version = "0.1.1"
+description = "GritBridge: a versioned bridge that lets apps send inputs to a ComfyUI server, run bundled workflows, check models and fetch results."
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["OpenEXR", "opencolorio"]
+
+[project.urls]
+Repository = "https://github.com/zahranzarook/grit-studio/tree/main/gritbridge"
+
+[tool.comfy]
+PublisherId = "nodemode-dev"
+DisplayName = "Comfy-GritBridge-Suite"
+Icon = ""
+includes = ["workflows"]

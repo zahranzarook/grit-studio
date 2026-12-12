@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fc_venv
+python -c "import PyInstaller" 2>/dev/null || fc_die "PyInstaller missing, run ./gritchem install-desktop"
+triple="$(fc_target_triple)" || fc_die "rustc not found; install Rust or set GRITCHEM_TARGET"
+[ -f "$GRITCHEM_ROOT/frontend/dist/index.html" ] || "$GRITCHEM_ROOT/setup/build_frontend"
+[ -f "$GRITCHEM_ROOT/THIRD-PARTY-NOTICES.txt" ] || fc_die "THIRD-PARTY-NOTICES.txt missing, run python3 setup/notices.py"
+cd "$GRITCHEM_ROOT/backend"
+sep=":"
+[ "$(fc_os)" = windows ] && sep=";"
+ext="$(fc_exe)"
+extra=()
+if [ -d "$GRITCHEM_ROOT/backend/app/fonts" ]; then extra+=(--add-data "$GRITCHEM_ROOT/backend/app/fonts${sep}fonts"); fi
+mode=--onefile
+if [ "$(fc_os)" = macos ]; then
+  mode=--onedir
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || extra+=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$GRITCHEM_ROOT/src-tauri/entitlements.plist")
+fi
+if [ "$(fc_os)" = windows ] && [ "${GRITCHEM_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean "$mode" --name gritchem-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$GRITCHEM_ROOT/frontend/dist${sep}frontend_dist" \
+  --add-data "$GRITCHEM_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
+  --add-data "$GRITCHEM_ROOT/backend/app/data/templates${sep}templates" \
+  --add-data "$GRITCHEM_ROOT/backend/app/data${sep}app/data" \
+  --collect-submodules app --collect-submodules uvicorn \
+  --collect-all rdkit --collect-all indigo --collect-submodules fontTools \
+  ${extra[@]+"${extra[@]}"} \
+  "$GRITCHEM_ROOT/backend/gritchem_engine.py"
+if [ "$mode" = --onedir ]; then
+  fc_engine_folder dist-engine/gritchem-engine
+  exit 0
+fi
+mkdir -p "$GRITCHEM_ROOT/src-tauri/binaries"
+out="$GRITCHEM_ROOT/src-tauri/binaries/gritchem-engine-${triple}${ext}"
+cp "dist-engine/gritchem-engine${ext}" "$out"
+"$out" --selfcheck
+fc_say "sidecar ready: $out"

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritPhoto",
+ "version": "2.11.1",
+  "identifier": "io.grittech.gritphoto",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritPhoto",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Layered image editor",
+ "longDescription": "gritphoto is a layered image editor in the Grit Studio design system: layers, folders, masks, clipping, blend modes, selections, painting, and its own .fvd project files.",
+ "publisher": "GRIT Technologies FZE LLC",
+ "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+ "license": "Apache-2.0",
+ "licenseFile": "../LICENSE",
+    "externalBin": ["binaries/gritphoto-engine"],
+    "resources": { "../licenses": "licenses" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "fileAssociations": [
+      { "ext": ["fvd", "fmv", "gritphoto"], "name": "gritphoto Project", "description": "gritphoto layered image project", "role": "Editor", "mimeType": "application/x-gritphoto" },
+      { "ext": ["psd", "psb", "png", "jpg", "jpeg", "tif", "tiff", "webp", "exr", "ora"], "name": "Picture", "description": "Picture gritphoto can open", "role": "Editor" }
+    ],
+    "linux": {
+      "deb": {
+        "recommends": ["xdg-desktop-portal-gtk | xdg-desktop-portal", "fonts-dejavu-core"],
+        "desktopTemplate": "../packaging/linux/gritphoto-deb.desktop",
+        "files": { "/usr/share/gritphoto/libcheck": "../setup/libcheck", "/usr/bin/gritphoto-launch": "../packaging/linux/gritphoto-launch" }
+      },
+      "rpm": {
+        "desktopTemplate": "../packaging/linux/gritphoto-deb.desktop",
+        "files": { "/usr/share/gritphoto/libcheck": "../setup/libcheck", "/usr/bin/gritphoto-launch": "../packaging/linux/gritphoto-launch" }
+      },
+      "appimage": {
+        "files": { "/usr/bin/gritphoto-launch": "../packaging/linux/gritphoto-launch" }
+      }
+    },
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "wix": { "fragmentPaths": ["wix/app-paths.wxs"], "componentRefs": ["AppPathsRegistration"] },
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    },
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://dl.grittech.io/gritphoto/updates/latest.json"]
+    }
+  }
+}

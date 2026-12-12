@@ -1,0 +1,90 @@
+name: e2e
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A second run started on the same branch replaces the first instead of running beside it.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: e2e (${{ matrix.shard }}/12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        # 12, not 26: each shard repeats about 70 s of setup and rounds up to a whole billed minute, so fewer, fuller
+        # shards spend fewer minutes for the same tests (about 15 minutes of tests each instead of 7).
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - name: Apt mirror fallback
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            grep -q mirrors.edge.kernel.org /etc/apt/apt-mirrors.txt || printf 'http://mirrors.edge.kernel.org/ubuntu/\tpriority:1\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+            grep -q '//archive.ubuntu.com' /etc/apt/apt-mirrors.txt || printf 'http://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee -a /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          printf 'Acquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-retries >/dev/null
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: '3.12'
+      - run: npm ci
+        working-directory: frontend
+      # The whole test environment is cached, not only pip's downloads, so a shard with unchanged requirements skips
+      # the install. Playwright is pinned here so the key names exactly what is inside.
+      - name: Test environment (restored whole while the requirements are unchanged)
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: ~/e2e-venv
+          key: e2e-venv-${{ runner.os }}-py${{ steps.py.outputs.python-version }}-${{ hashFiles('backend/requirements.txt', 'backend/requirements-test.txt') }}-playwright-1.64.1
+      - name: Install the test environment
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv ~/e2e-venv
+          ~/e2e-venv/bin/pip install -r backend/requirements.txt -r backend/requirements-test.txt playwright==1.64.1
+      - run: echo "$HOME/e2e-venv/bin" >> "$GITHUB_PATH"
+      - name: Playwright version (the browser cache key)
+        id: pw
+        run: echo "version=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - run: python -m playwright install --with-deps chromium
+      - name: ffmpeg (the video footage tests make their clips with it; Render Video and Export MP4 call it)
+        run: sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Start the engine on 8190 (the dev build proxies /api to it)
+        working-directory: backend
+        env:
+          GRITPHOTO_DATA_DIR: ${{ runner.temp }}/gritphoto-data
+        run: |
+          nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8190 > "$RUNNER_TEMP/engine.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8190/api/health; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/engine.log"
+          exit 1
+      - name: Browser tests against the dev build, shard ${{ matrix.shard }} of 12
+        env:
+          GRITPHOTO_E2E_SHARD: ${{ matrix.shard }}/12
+        run: python -m pytest -q -rfER --reruns 1 --reruns-delay 2 --durations=15 e2e
+      - name: Engine log
+        if: failure()
+        run: cat "$RUNNER_TEMP/engine.log"

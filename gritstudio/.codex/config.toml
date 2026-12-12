@@ -1,0 +1,6 @@
+# Grit Studio for Codex in this repository (trusted projects only). From any folder: ./gritstudio agents install codex.
+[mcp_servers.gritstudio]
+command = "sh"
+args = ["-c", "exec \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/gritstudio\" mcp"]
+startup_timeout_sec = 600
+tool_timeout_sec = 3600

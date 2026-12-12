@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+act=venv/bin/activate
+[ -f "$act" ] || act=venv/Scripts/activate
+[ -f "$act" ] || { echo "[gritpdf] backend venv missing, run ./gritpdf install" >&2; exit 1; }
+# shellcheck disable=SC1090
+source "$act"
+if [ -t 2 ] && [ -z "${GRITPDF_WINDOW_CLAIM_CODE:-}" ]; then
+  GRITPDF_WINDOW_CLAIM_CODE="$(python -c 'import secrets; print(secrets.token_urlsafe(18))')"
+  export GRITPDF_WINDOW_CLAIM_CODE
+fi
+exec uvicorn app.main:app --reload --host "${GRITPDF_HOST:-127.0.0.1}" --port "${GRITPDF_PORT:-8198}"

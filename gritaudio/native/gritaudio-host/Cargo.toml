@@ -1,0 +1,20 @@
+[workspace]
+members = [".", "fixtures/clap-gain", "fixtures/clap-sine", "fixtures/vst3-gain", "fixtures/vst3-sine", "fixtures/clap-knob"]
+
+[package]
+name = "fwhost"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+clap-sys = "0.5"
+vst3 = "0.3"
+libloading = "0.8"
+x11rb = "0.13"
+libc = "0.2"
+
+# Not stripped, for the same reason as the core's (macOS 27's dyld refuses a Mach-O whose LINKEDIT strip misaligned)
+[profile.release]
+strip = false

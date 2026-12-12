@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+cd "$GRITSLIDES_ROOT"
+GRITSLIDES_WINDOW_URL="${GRITSLIDES_WINDOW_URL:-http://localhost:5197}"
+export GRITSLIDES_WINDOW_URL
+window="${GRITSLIDES_WINDOW_URL} (no terminal: open the gritslides app instead)"
+if [ -t 1 ] && [ -t 2 ]; then
+  GRITSLIDES_WINDOW_CLAIM_CODE="${GRITSLIDES_WINDOW_CLAIM_CODE:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')}"
+  export GRITSLIDES_WINDOW_CLAIM_CODE
+  window="${GRITSLIDES_WINDOW_URL}/#claim=${GRITSLIDES_WINDOW_CLAIM_CODE}"
+fi
+pids=()
+( cd backend && ./boot_backend ) &
+pids+=($!)
+( cd frontend && ./boot_frontend ) &
+pids+=($!)
+trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
+fd_say "window ${window} · backend http://127.0.0.1:${GRITSLIDES_PORT:-8197}"
+wait

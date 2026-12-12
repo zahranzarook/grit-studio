@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate koristi mikrofon samo kada snimate naraciju ili zvuk u film.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate čuva filmove i slike koje izvezete u vašu biblioteku fotografija kada to izaberete.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate koristi prepoznavanje govora na ovom iPadu samo kada zatražite da napiše titlove iz zvuka. Zvuk ostaje na ovom iPadu.";
+"NSLocalNetworkUsageDescription" = "GritAnimate koristi vašu lokalnu mrežu samo da bi došao do servera za govor koji navedete za AI glas.";

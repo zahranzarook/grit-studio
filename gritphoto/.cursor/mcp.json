@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gritphoto": {
+      "command": "${workspaceFolder}/gritphoto",
+      "args": ["mcp"],
+      "env": { "GRITPHOTO_MCP_TOOLS": "core" }
+    }
+  }
+}

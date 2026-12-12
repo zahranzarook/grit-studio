@@ -1,0 +1,25 @@
+node_modules/
+frontend/dist/
+# The browser engine is built by ./gritsculpt engine wasm.
+frontend/public/engine/
+backend/venv/
+backend/build/
+backend/dist-engine/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+native/target/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/*
+!src-tauri/binaries/.gitkeep
+bench-results/
+.DS_Store
+*.log
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+.claude/settings.local.json

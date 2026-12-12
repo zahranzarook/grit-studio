@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+ffb_rust_env
+sign_engine() {
+  local ent="$FFB_ROOT/src-tauri/entitlements.plist" f link files=()
+  while IFS= read -r link; do
+    [ "${link#*.framework/}" = "$link" ] || continue
+    [ -f "$link" ] || continue
+    cp -L -p "$link" "$link.ffb-real"
+    rm -f "$link"
+    mv -f "$link.ffb-real" "$link"
+  done < <(find "$1" -type l)
+  while IFS= read -r f; do
+    if file -b "$f" | grep -Eq 'Mach-O.*(executable|shared library|bundle)'; then files+=("$f"); fi
+  done < <(find "$1" -type f | awk -F/ '{print NF "\t" $0}' | sort -rn | cut -f2-)
+  for f in "${files[@]}"; do
+    if file -b "$f" | grep -q 'Mach-O.*executable'; then
+      codesign --force --timestamp --options runtime --entitlements "$ent" --sign "$APPLE_SIGNING_IDENTITY" "$f"
+    else
+      codesign --force --timestamp --options runtime --sign "$APPLE_SIGNING_IDENTITY" "$f"
+    fi
+  done
+  find "$1" -type l -path '*.framework/*' -exec rm -f {} +
+  for f in "${files[@]}"; do
+    codesign --verify --strict "$f" || ffb_die "engine file failed its signature check: $f"
+  done
+  codesign -d --entitlements - "$1/grittailor-engine" 2>/dev/null | grep -q 'com.apple.security.cs.disable-library-validation' \
+    || ffb_die "the engine lost its entitlements while signing"
+  [ -z "$(find "$1" -type l)" ] || ffb_say "links left outside frameworks (folders or broken), which tauri drops: $(find "$1" -type l | wc -l | tr -d ' ')"
+  ffb_say "engine signed: ${#files[@]} Mach-O files, each in place; framework links removed"
+}
+ffb_venv
+python -c "import PyInstaller" 2>/dev/null || ffb_die "PyInstaller missing, run ./grittailor install-desktop"
+triple="$(ffb_target_triple)" || ffb_die "rustc not found; install Rust or set FFB_TARGET"
+[ -f "$FFB_ROOT/frontend/dist/index.html" ] || "$FFB_ROOT/setup/build_frontend"
+( cd "$FFB_ROOT/backend" && python -c "import ffb_engine, app; assert ffb_engine.version() == app.__version__" ) 2>/dev/null || "$FFB_ROOT/setup/engine_build"
+cd "$FFB_ROOT/backend"
+sep=":"
+[ "$(ffb_os)" = windows ] && sep=";"
+ext="$(ffb_exe)"
+src="$(ffb_native_path "$FFB_ROOT")"
+extra=()
+[ -z "${FFB_PYI_ARCH:-}" ] || extra+=(--target-arch "$FFB_PYI_ARCH")
+[ ! -f "$FFB_ROOT/setup/agents.py" ] || extra+=(--add-data "$src/setup/agents.py${sep}setup")
+[ ! -d "$FFB_ROOT/.claude/skills" ] || extra+=(--add-data "$src/.claude/skills${sep}.claude/skills")
+[ -z "$(ls "$FFB_ROOT/backend/plugins"/*.py 2>/dev/null)" ] || extra+=(--add-data "$src/backend/plugins${sep}plugins")
+[ ! -d "$FFB_ROOT/assets/samples" ] || extra+=(--add-data "$src/assets/samples${sep}assets/samples")
+if [ "$(ffb_os)" = windows ]; then extra+=(--hidden-import winpty); else extra+=(--hidden-import ptyprocess); fi
+if [ "$(ffb_os)" = windows ] && [ "${FFB_ENGINE_WINDOWED:-1}" != 0 ]; then extra+=(--noconsole); fi
+mode=--onefile
+if [ "$(ffb_os)" = macos ]; then
+  mode=--onedir
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || extra+=(--codesign-identity "$APPLE_SIGNING_IDENTITY" --osx-entitlements-file "$FFB_ROOT/src-tauri/entitlements.plist")
+fi
+rm -rf build/pyinstaller dist-engine
+pyinstaller --noconfirm --clean "$mode" --name grittailor-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --add-data "$src/frontend/dist${sep}frontend_dist" \
+  --add-data "$src/THIRD-PARTY-NOTICES.txt${sep}." \
+  --collect-submodules app --collect-submodules uvicorn --collect-all ffb_engine --collect-submodules keyring \
+  --paths "$src/python" --collect-submodules grittailor \
+  --hidden-import app.services.cmd_terminal --hidden-import app.services.claude_code --hidden-import app.services.cmd_chat \
+  "${extra[@]}" \
+  "$src/backend/grittailor_engine.py"
+if [ "$mode" = --onedir ]; then
+  out="$FFB_ROOT/src-tauri/engine"
+  rm -rf "$out"
+  cp -R dist-engine/grittailor-engine "$out"
+  [ -z "${APPLE_SIGNING_IDENTITY:-}" ] || sign_engine "$out"
+  "$out/grittailor-engine" --selfcheck
+  ffb_say "engine folder ready: $out"
+  exit 0
+fi
+mkdir -p "$FFB_ROOT/src-tauri/binaries"
+out="$FFB_ROOT/src-tauri/binaries/grittailor-engine-${triple}${ext}"
+cp "dist-engine/grittailor-engine${ext}" "$out"
+"$out" --selfcheck
+ffb_say "sidecar ready: $out"

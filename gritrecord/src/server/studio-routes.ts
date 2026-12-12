@@ -1,0 +1,225 @@
+/**
+ * The studio's routes on the loopback server (behind the run's token):
+ *   POST   /api/sessions                      { title, mode } -> session (and the room follows it)
+ *   GET    /api/sessions/:id                  { session, now, guests }
+ *   POST   /api/sessions/:id/control          { action: start | pause | resume | stop }
+ *   POST   /api/sessions/:id/tracks           { kind, mime, startedAt } -> the host's track
+ *   POST   /api/sessions/:id/tracks/:t/chunks ?seq=n, body = WebM bytes
+ *   POST   /api/sessions/:id/tracks/:t/end    { durationMs }
+ *   POST   /api/sessions/:id/save             PersonRecording JSON -> recording
+ *   GET    /api/sessions?unsaved=1            { takes }: takes that never became recordings (crash recovery)
+ *   POST   /api/sessions/:id/recover          { title?, summary? } -> recording (an unsaved take, closed at its last write)
+ *   DELETE /api/sessions/:id[?cancel=1]       discard an unsaved take explicitly (cancel=1: the studio's own live take)
+ *   POST   /api/sessions/:id/tracks?source=system  the computer's sound as its own track (host-system)
+ *   POST   /api/sessions/:id/tracks?source=phone   a phone's sound as its own track (host-phone)
+ *   GET    /api/rtc?after=n | POST /api/rtc   the host's signalling
+ *   GET    /api/guests | PUT /api/guests      the guest listener: state, { enabled }
+ *   POST   /api/guests/code                   a one-time pairing code
+ *   DELETE /api/guests/devices/:id            forget a paired device
+ *   POST   /api/recordings/:id/gritcut        open the recording in GritCut
+ */
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { z } from 'zod'
+import type { ApiRoutes } from './http.js'
+import { sendJson } from './http.js'
+import { readJsonBody } from './files.js'
+import { EndTrackSchema, NewSessionSchema, NewTrackSchema } from '../model/session.js'
+import { PersonRecordingSchema } from '../model/person.js'
+import { SessionError, type Sessions } from '../store/sessions.js'
+import { BadId } from '../store/library.js'
+import { finishSession } from '../studio/finish.js'
+import { recoverSession } from '../studio/recover.js'
+import { codebaseContext } from '../anchors/codebase.js'
+import { SignalError, type Room } from '../guests/room.js'
+import type { GuestListener } from '../guests/server.js'
+import { PairingError, type Devices } from '../guests/devices.js'
+import { engineRpc, findEngine, HandoffError, openInGritCut } from '../handoff/gritcut.js'
+
+export interface StudioDeps {
+  sessions: Sessions
+  room: Room
+  devices: Devices
+  guests: GuestListener
+  codebase?: { root: string; repoUrl?: string }
+  gritcut?: typeof openInGritCut
+  engine?: () => Promise<string>
+}
+
+const ControlSchema = z.object({ action: z.enum(['start', 'pause', 'resume', 'stop']) })
+const SignalSchema = z.object({ to: z.string().min(1).max(40), data: z.unknown() })
+const EnableSchema = z.object({ enabled: z.boolean() })
+const RecoverSchema = z.object({ title: z.string().min(1).max(200).optional(), summary: z.string().max(4000).optional() })
+
+export function studioRoutes(deps: StudioDeps): ApiRoutes {
+  return async (req, res, parts, url) => {
+    const [, kind] = parts
+    const method = req.method ?? 'GET'
+    try {
+      if (kind === 'sessions') return await sessionRoute(deps, req, res, parts, url, method)
+      if (kind === 'rtc') return await rtcRoute(deps, req, res, url, method)
+      if (kind === 'guests') return await guestsRoute(deps, req, res, parts, method)
+      if (kind === 'recordings' && parts[3] === 'gritcut' && method === 'POST') return await gritcutRoute(deps, res, parts[2]!)
+      return false
+    } catch (error) {
+      sendJson(res, statusOf(error), { error: (error as Error).message, ...(error instanceof SessionError ? error.extra : {}) })
+      return true
+    }
+  }
+}
+
+export function statusOf(error: unknown): number {
+  if (error instanceof SessionError || error instanceof PairingError || error instanceof SignalError) return error.status
+  if (error instanceof z.ZodError || error instanceof SyntaxError) return 400
+  if (error instanceof HandoffError) return 502
+  if (error instanceof BadId) return 404
+  return 500
+}
+
+async function json<T>(req: IncomingMessage, schema: z.ZodType<T>): Promise<T> {
+  return schema.parse(await readJsonBody(req))
+}
+
+async function sessionRoute(deps: StudioDeps, req: IncomingMessage, res: ServerResponse, parts: string[], url: URL, method: string): Promise<boolean> {
+  const [, , id, sub, trackId, action] = parts
+  const { sessions, room } = deps
+  if (!id && method === 'GET' && url.searchParams.get('unsaved') === '1') {
+    // Takes that never became recordings (P-04); the room's live take is flagged live by its recent writes.
+    const takes = await sessions.list()
+    sendJson(res, 200, { takes: takes.map((t) => ({ ...t, live: t.live || (room.session === t.id && t.state !== 'stopped') })) })
+    return true
+  }
+  if (id && !sub && method === 'DELETE') {
+    const current = await sessions.get(id)
+    if (room.session === id && (current.state === 'recording' || current.state === 'paused') && url.searchParams.get('cancel') !== '1') {
+      throw new SessionError(409, 'this take is recording; stop or cancel it in the studio first')
+    }
+    await sessions.discard(id)
+    if (room.session === id) room.open(undefined)
+    sendJson(res, 200, { discarded: id })
+    return true
+  }
+  if (sub === 'recover' && method === 'POST') {
+    if (room.session === id) throw new SessionError(409, 'this take is open in the studio; save it there')
+    const input = await json(req, RecoverSchema)
+    const codebase = deps.codebase ? await codebaseContext(deps.codebase, [deps.codebase.root]) : {}
+    sendJson(res, 200, await recoverSession(sessions, id!, input, codebase))
+    return true
+  }
+  if (!id && method === 'POST') {
+    const input = await json(req, NewSessionSchema)
+    const session = await sessions.create(input.title, input.mode)
+    room.open(session.id)
+    sendJson(res, 201, session)
+    return true
+  }
+  if (!id) return false
+  if (!sub && method === 'GET') {
+    sendJson(res, 200, { session: await sessions.get(id), now: sessions.now(), guests: room.session === id ? room.guests() : [] })
+    return true
+  }
+  if (sub === 'control' && method === 'POST') {
+    const { action: what } = await json(req, ControlSchema)
+    sendJson(res, 200, await sessions.control(id, what))
+    return true
+  }
+  if (sub === 'tracks' && !trackId && method === 'POST') {
+    const input = await json(req, NewTrackSchema)
+    // ?source=system: the computer's own sound (a call, a video), a microphone-kind track of its own (R1-29, R1-46).
+    const system = url.searchParams.get('source') === 'system' && input.kind === 'mic'
+    // ?source=phone: a phone's own sound (the phone feature's capture), apart from the microphone (issue #7).
+    const phone = url.searchParams.get('source') === 'phone' && input.kind === 'mic'
+    const track = await sessions.addTrack(id, {
+      ...input,
+      id: system ? 'host-system' : phone ? 'host-phone' : `host-${input.kind}`,
+      person: system ? 'System audio' : phone ? 'Phone audio' : input.person ?? 'Host',
+      host: true,
+      owner: 'host',
+    })
+    sendJson(res, 201, track)
+    return true
+  }
+  if (sub === 'tracks' && trackId && action === 'chunks' && method === 'POST') {
+    sendJson(res, 200, await sessions.appendChunk(id, trackId, 'host', seqOf(url), req))
+    return true
+  }
+  if (sub === 'tracks' && trackId && action === 'end' && method === 'POST') {
+    const { durationMs } = await json(req, EndTrackSchema)
+    sendJson(res, 200, await sessions.endTrack(id, trackId, 'host', durationMs))
+    return true
+  }
+  if (sub === 'save' && method === 'POST') {
+    const details = await json(req, PersonRecordingSchema)
+    const codebase = deps.codebase ? await codebaseContext(deps.codebase, [deps.codebase.root]) : {}
+    const session = await sessions.beginSave(id)
+    let recording
+    try {
+      recording = await finishSession({ session, details, library: sessions.library, codebase, now: sessions.now() })
+    } catch (error) {
+      await sessions.abandonSave(id)
+      throw error
+    }
+    await sessions.markSaved(id)
+    if (room.session === id) room.open(undefined)
+    sendJson(res, 200, recording)
+    return true
+  }
+  return false
+}
+
+export function seqOf(url: URL): number {
+  const seq = Number(url.searchParams.get('seq'))
+  if (!Number.isInteger(seq) || seq < 0) throw new SessionError(400, 'seq must be a whole number')
+  return seq
+}
+
+async function rtcRoute(deps: StudioDeps, req: IncomingMessage, res: ServerResponse, url: URL, method: string): Promise<boolean> {
+  if (method === 'GET') {
+    sendJson(res, 200, { now: deps.sessions.now(), signals: deps.room.receive('host', Number(url.searchParams.get('after') ?? 0) || 0) })
+    return true
+  }
+  if (method === 'POST') {
+    const { to, data } = await json(req, SignalSchema)
+    sendJson(res, 200, deps.room.send('host', to, data))
+    return true
+  }
+  return false
+}
+
+async function guestsRoute(deps: StudioDeps, req: IncomingMessage, res: ServerResponse, parts: string[], method: string): Promise<boolean> {
+  const [, , sub, deviceId] = parts
+  if (!sub && method === 'GET') {
+    sendJson(res, 200, { ...deps.guests.status(), devices: await deps.devices.list(), here: deps.room.guests() })
+    return true
+  }
+  if (!sub && method === 'PUT') {
+    const { enabled } = await json(req, EnableSchema)
+    if (enabled) await deps.guests.start()
+    else {
+      await deps.guests.stop()
+      deps.room.forgetAll()
+    }
+    sendJson(res, 200, deps.guests.status())
+    return true
+  }
+  if (sub === 'code' && method === 'POST') {
+    if (!deps.guests.status().enabled) throw new SessionError(409, 'turn on guests first')
+    sendJson(res, 201, deps.devices.newCode())
+    return true
+  }
+  if (sub === 'devices' && deviceId && method === 'DELETE') {
+    const removed = await deps.devices.remove(deviceId)
+    deps.room.forget(deviceId)
+    sendJson(res, removed ? 200 : 404, { removed })
+    return true
+  }
+  return false
+}
+
+async function gritcutRoute(deps: StudioDeps, res: ServerResponse, id: string): Promise<boolean> {
+  const recording = await deps.sessions.library.get(id)
+  if (!recording) throw new SessionError(404, `no recording ${id}`)
+  const engine = await (deps.engine ?? findEngine)()
+  const result = await (deps.gritcut ?? openInGritCut)(recording, deps.sessions.library, engineRpc(engine))
+  sendJson(res, 200, result)
+  return true
+}

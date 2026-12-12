@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Grit Studio",
+  "version": "0.80.1",
+  "identifier": "io.grittech.gritstudio",
+  "build": {
+    "frontendDist": "../frontend/dist",
+    "devUrl": "http://localhost:3250"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "splash",
+        "title": "Grit Studio",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false,
+        "focus": true
+      },
+      {
+        "label": "main",
+        "title": "Grit Studio",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 880,
+        "minHeight": 600,
+        "center": true,
+        "create": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' blob:; frame-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://dl.grittech.io/gritstudio/updates/latest.json", "https://dl.grittech.io/gritstudio/updates/latest.json"]
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": ["gritstudio"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "fileAssociations": [
+      {
+        "ext": ["formpkg"],
+        "name": "Form package",
+        "description": "An extension for a Grit app",
+        "role": "Viewer",
+        "mimeType": "application/x-formpkg"
+      }
+    ],
+    "shortDescription": "Installs, opens and updates every Grit app",
+    "longDescription": "Grit Studio installs, opens, updates and rolls back Grit Studio's apps, keeps their beta builds beside the stable ones, and adds extensions from an open catalogue. No account and no background process.",
+    "publisher": "GRIT Technologies FZE LLC",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/icon.png"],
+    "resources": { "../LICENSE": "LICENSE", "../LICENSES.md": "LICENSES.md", "../NOTICE": "NOTICE", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt" },
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": "-"
+    }
+  }
+}

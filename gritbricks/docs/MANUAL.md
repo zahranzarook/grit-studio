@@ -1,0 +1,660 @@
+# GritBricks manual
+
+This manual is for a person who wants to build with bricks on a computer. It describes GritBricks 0.12.1 as it runs in its window, and it says plainly at the end what does not work yet. Nothing here needs you to read code. Words in **bold** are the names you see on screen; keys are written as Ctrl+S (on a Mac read Ctrl as Cmd and Alt as Option).
+
+Contents: [Starting](#starting-and-the-parts-library) · [The window](#the-window) · [A first model](#a-first-model-a-little-car) · [Finding parts and colours](#finding-parts-and-colours) · [Placing, snapping and the grid](#placing-snapping-and-the-grid) · [Moving, turning and deleting](#moving-turning-and-deleting) · [Selecting](#selecting) · [Submodels](#submodels) · [Steps](#steps) · [The Parts tab](#the-parts-tab-and-its-csv) · [The Info tab](#the-info-tab) · [Save Picture](#save-picture) · [Files](#files) · [Preferences and themes](#preferences-and-themes) · [Keys and mouse](#keys-and-mouse) · [The agent dock](#the-agent-dock) · [What does not work yet](#what-does-not-work-yet)
+
+## Starting and the parts library
+
+GritBricks is a brick building app that runs on your own computer. From its folder, `./gritbricks_oc_install` sets it up once (the engine's Python packages and the window's packages), and `./gritbricks` starts it. The launcher opens no browser: it prints the two addresses it is serving and you open `http://localhost:5410` in a browser yourself, or you use the desktop app, which has a window of its own. Keep the terminal open while you build; closing it stops GritBricks. `./gritbricks doctor` says what is missing if it does not start. It has no account and no telemetry, and it reaches the internet only when you ask it to fetch the parts library.
+
+`./gritbricks serve` is the other way to run it: the engine serves the built window itself on `http://127.0.0.1:8410` (it builds the window first when there is no build). The engine gives its key to the first page that loads, so use one browser tab; a second tab or window opened on that address shows "The engine did not answer". Starting `serve` again gives the key to a new first page.
+
+The bricks themselves are not part of GritBricks. They are the **LDraw Parts Library**, an open collection of brick shapes made by many people and kept at `library.ldraw.org`. A model you save is an ordinary LDraw file that refers to parts by number, so other LDraw programs open it too.
+
+### The first start
+
+On the first start GritBricks has no library, so the viewport shows a card called **The parts library** and the palette on the left says "No parts library yet". The card offers two ways forward and does nothing until you choose.
+
+1. **Use a library folder on this computer.** If you already have an LDraw library, type the folder's full path (it must hold `parts`, `p` and `LDConfig.ldr`) and press **Use this folder**. GritBricks reads it where it is and never writes into it.
+2. **Fetch the library.** The card shows exactly what will happen before it happens:
+   - **From**: `https://library.ldraw.org/library/updates/complete.zip`, the only address it will contact.
+   - **Size**: "147 MB at the last check", the size GritBricks was last told, until you press **Ask the server**, which asks `library.ldraw.org` how big the archive is now and downloads nothing.
+   - **Licence**: CC BY 2.0 and CC BY 4.0. The parts are the work of the library's many authors; each part's own file names its author and licence, and the card ends with the credit line, which is also in Preferences under Library and agents.
+   - A paragraph in plain words saying that GritBricks will download the library and keep it on this computer, and that it fetches nothing else.
+
+   The download starts only when you press **Fetch the library**. That press is your consent. The status bar then reports the stages (starting, downloading, unpacking, reading the release, indexing parts). An agent program cannot press it for you: the engine refuses a fetch that an agent asks for, even one that quotes the address and the licence.
+
+A fetched library is kept in the `library` folder inside GritBricks' data folder, which is `~/Library/Application Support/GritBricks` on macOS, `%APPDATA%\GritBricks` on Windows and `~/.local/share/GritBricks` on Linux (or the folder named by `XDG_DATA_HOME`). Nothing is checked for updates by itself; **Check for an update** in Preferences asks the server whether a newer archive exists and downloads nothing.
+
+The first time a library is used, GritBricks reads every part's file once to build its index of about 20,000 parts. The palette says "Reading the parts library" and the status bar counts "Indexing parts" up as a percentage; it takes a little while, and the palette fills when it is done. The index is kept in the data folder, so later starts do not repeat it, and it is built again only when the library changes.
+
+When a library is in place the card goes away, the palette lists the library's categories (83 in release 2026-10), and a card called **Start building** offers **New model** and **Open...**.
+
+### When GritBricks will not start
+
+The engine checks three things before it takes the model: that it can write its data folder, that no other GritBricks has that folder, and that the port is free. When one fails it stops at once and prints one line that starts with `gritbricks-start-error:` and says what to do. Two that were run from source: with the data folder under `/proc` the line said GritBricks "cannot write its data folder" and named `--user-data-dir` as the way out (the engine ended with exit code 4), and with the port already taken it said "Port 9260 on 127.0.0.1 is taken by another program, perhaps another GritBricks" and named `GRITBRICKS_PORT` (exit code 3; set it to 0 and the engine chooses a free port). A second copy on the same data folder is named in the same way.
+
+The desktop app shows that line in a dialog and then closes, instead of showing nothing; an engine folder missing from the install, an engine that stops before it is ready (the dialog gives its exit code) and one that does not answer within 90 seconds are named too. The dialogs were seen in the Linux package under a virtual display only.
+The engine inside the desktop app listens on this computer alone: if `GRITBRICKS_HOST` names any other address it stops with a line saying so (exit code 6), which the dialog shows. The desktop app asks for the same address at every start when it is free, so what the window remembers (the dock's side and size, the parts list's sort, the picture options) is still there after a restart; when that address is taken it uses another and starts with those empty.
+The installers carry `LICENSE`, `NOTICE.md` and the licence texts of the dependencies they ship. `./gritbricks serve` and the launcher run the engine's Python directly and print a Python traceback for an unwritable data folder instead.
+
+### Using GritBricks without the window
+
+The same engine answers a command line and an MCP server, so a script or an agent program can do what the window does. `./gritbricks help` lists the commands; `./gritbricks cli help` lists the command line's own. Only you can give the consent to fetch the library.
+What the window changes is changed the same way from outside: the camera and saved views (`camera.*`, `views.*`), hidden parts (`part.hide`, `part.hidden`), and the keys (`keys.list`, `keys.set`, `keys.reset`). `./gritbricks cli commands` prints every command with its sentence, and a command run from outside the window that changes the model waits for your answer in the window.
+
+## The window
+
+The window has five regions, and each one is where it is whatever you are doing, so nothing jumps when something new arrives.
+
+**Top bar.** At the left is the menu button, which opens every window command in groups (File, Edit, View, Select, Model, Step, Window, Help) with its key beside it, and then the model's name. A coloured dot after the name means there are changes not saved yet. In the middle are the file buttons: **New Model**, **Open...**, **Save**, **Save As...** and **Save Picture**. Beside them is a quiet row of tool buttons: **Stamp** (C), **Brush** (B), **Sampler** (I), **Move Handles** (M), **Pivot Tool** (J), **Hide Tool** (K) and **Next Pick Mode** (Q).
+Pressing one starts that tool or switches it off, and its tooltip says what it does and its key; the key and the button are the same command. On a window narrower than 1152 pixels the row folds into one **Tools** button that opens the same list. At the right are **Clear View** (hides or brings back both side columns so the model fills the window), **Undo** and **Redo** (their tooltips name what they would undo), **Search Commands**, the theme switch, and the **Agent Dock** button.
+
+**Parts palette (left column).** A search box, three lists (**Categories**, **Favourites**, **Recent**), a count line with three thumbnail sizes, and a switch that shows or hides printed and stickered parts. At the foot, pointing at a thumbnail shows that part's number, description, category, keywords, author and licence.
+
+**Viewport (the middle).** The 3D view of the model on a ground grid, with the red X axis and the blue Z axis drawn through the origin. A path at its top left (for example "Main model › Base") appears while you edit a submodel, and a **Show all** button at its top right appears while anything is hidden. Under it is the **step strip**: first, previous, next and last buttons, "Step 2 of 3", one chip for each step, a button that dims earlier steps, and the **New Step** button.
+
+**Right column.** Three sections, each with a header. At the top the **Colours** section: the **current colour** (a large swatch with its name and LDraw number), a colour search, hue families, and the colours themselves. In the middle the tabs, **Model** (the model tree and the list of submodels), **Steps**, **Parts** and **Info** (the model's own facts, see "The Info tab"). At the bottom **Details**, which describes the selected part.
+
+The middle section is the one that grows: it takes all the height the other two leave, because the list you are working in is the one that needs rows. The Colours and Details sections keep the height you drag them to, between a least and a greatest height. A divider between sections is dragged, or moved one row at a time with Up and Down when it has the focus, and a double-click puts it back to its first height. Both sections grow and shrink in whole rows, so neither shows half a row (the Colours section starts 264 pixels high; Down on its divider made it 292, one row of swatches more; dragging the divider 60 pixels down from the start made it 320, two rows more; and a double-click made it 264 again).
+
+Click a section's header, or press Enter on it, to fold the section to its header. The Colours header says the current colour ("Red · 4") and the Details header names the selection, so a folded section still tells you what is in it. The tab bar is the middle section's header: the fold button at its right end folds the tabs down to the bar, and a click on any tab opens them again. A folded section gives its height to the sections still open, and the tabs take it first. When the window is too short for every open section, Details and then Colours are shown folded without losing your choice. The heights, the folded sections and the tab shown are kept from one start to the next and are in place before the window first draws, so nothing moves when it opens. **Reset Right Column** in Search Commands puts the heights and the folds back to their first values.
+
+**Status bar.** From the left: a dot that is green while the window is connected to the engine and red when it is not; a summary of the selection ("2 parts selected in 2 colours"); notices such as "Holding 3001: click or Space to drop, R to turn, Esc to stop"; the step and submodel shown ("Step 2 of 3 · Main model"); the pointer's place in LDU while a part is held or dragged; and five switches you can click, **Snap**, the **grid step** (Stud, Plate or Fine), the **angle step** (90°, 45°, 22.5°, 15°, 5° or 1°), **Overlap** and **Nested**. The version is at the far right.
+
+Everything you see is the engine's model. The window draws it and sends your clicks and keys to the engine, which does the work. That is why the model is still there after you reload the page, and why an agent program's changes appear at once.
+
+### Start card, menus and the command palette
+
+With an empty model the viewport shows **Start building**, which says what to do first and offers **New Model** and **Open...** (and your recent files, once you have some). The menu button lists the window commands; **Search Commands** (Ctrl+K) opens a box where typing finds any command by name, including the engine's own, such as **Pack** and **Unpack** for submodels, and runs it. A command that needs values asks for them in a small form.
+
+## A first model: a little car
+
+This walk takes you from an empty window to a saved model with a parts list and a picture. It builds a small car: a blue base plate, a yellow cab, a red roof, a hood on a hinge, a clip on a bar and four wheels, in six steps. Every part number below is a real part of the library, and every key and button is described in the sections that follow, so read on when you want the whole story of one of them. The car was built this way with the real pointer and keyboard in the window.
+
+1. **Start and wait for the parts.** Start GritBricks and open the window (see Starting). When the palette lists categories, the library is ready.
+2. **Choose a colour first.** The colour you have chosen is the colour of the next part. In **Search colours** at the top of the right column type `blue` and click the swatch called **Blue · 1** under **Solid**. Nothing may be selected when you do this, because choosing a colour with parts selected recolours them.
+3. **Place the base.** Click the palette's search box, type `plate 4 x 8` and press Enter (or click the picture of part 3035). A ghost of the plate follows the pointer over the viewport. Click to drop it, then press Esc, because another copy waits under the pointer after every drop. The part you dropped is now selected, and a second Esc clears the selection. Do that after every drop in this walk before you choose a colour: a colour chosen while a part is selected recolours it (in one test the second brick came out red because red was chosen with it still selected).
+4. **Look from above.** Click on empty space in the viewport so the keys reach it, press **Alt+5** for the top view and **F** to fit the model to the view. From above, the studs form a square grid and it is easy to aim. Changing the view never changes the model, and the camera stays as you left it when you reload the page.
+5. **Build the cab in steps.** Press **Ctrl+Enter** for step 2. Choose Yellow · 14 the same way, search `brick 2 x 4` and drop one brick on the back of the plate, then a second beside it. Press **Ctrl+Enter** for step 3, drop a third brick across the joint of the two, choose Red · 4 and drop a `plate 4 x 4` on top as the roof. While a part is held the status bar shows where the ghost would go in LDU, and small violet marks on the studs show the joins it will make.
+6. **Make the hood hinge.** Press **Ctrl+Enter** for step 4 and choose Black · 0. Place a `44302a` (a hinge plate with two fingers) on the free studs at the front, then search `44301a` (the half with one finger) and press **R** twice to turn it a half turn about the vertical axis, because a half seats only when its fingers run the other way. Bring it up to the first half's fingers; when marks show the two joined, click. Then place a red `plate 2 x 2` on the studs of the free half as the hood. A hinge half seats on a half of its own family only; the table under "Clips, bars and hinges" lists them.
+7. **Add a bar and a clip.** Press **Ctrl+Enter** for step 5. Choose Light Bluish Grey · 71 (the library spells grey with an e: typing `gray` finds no colour) and drop a `2540`, the plate 1 x 2 with a handle, on the roof. Choose Black again, search `4085c`, the plate 1 x 1 with a clip, and hold it with its jaws at the handle. When the marks show the clip on the bar, click.
+8. **Give it wheels.** Press **Ctrl+Enter** for step 6. A wheel is two parts, a rim (`4624`) and a tyre (`3641`), each placed on its own. Drop them anywhere on the ground, and with the part selected type its exact place in the **Details** panel: X, Y and Z, each followed by Enter. A rim and its tyre share one place; the first wheel went to X -50, Y -18, Z -52, and the others to X 50 and Z 52 in the same way. Parts that nest like this are counted as nested pairs and never block anything.
+9. **Save.** Press **Ctrl+Shift+S**, type the full path of a `.fblk` file, for example `/home/you/littlecar.fblk`, and press Enter. The dot after the name goes away. After this **Ctrl+S** saves again. Open the **Info** tab and change **Name**: the model's own name stays `untitled.ldr` after a Save As until you change it there.
+10. **Walk the steps.** Open the **Steps** tab, or use the step strip under the view: first, previous, next and last, or a chip for each step. Earlier steps are drawn faded so the new parts stand out. An empty step that you did not mean to make (the car had one) is removed with its delete button on the Steps tab.
+11. **Count the parts.** Open the **Parts** tab: one row per part and colour. The car built for this walk read "18 parts in 12 rows"; yours reads differently where you chose other colours. The button at the foot, **Save as CSV**, asks for a file name and writes a spreadsheet; the box starts with a name beside your model.
+12. **Take a picture.** Press **Ctrl+Shift+P**. The box starts with the model's file name and `.png`; press **Save**. The picture is the view as you see it, without the selection outline.
+
+Things you will meet, and what to do. A ghost that will not seat where you point may be over a part that is higher than the ground: seen from above, a raised part's studs sit a little off the place the pointer is over, so move a stud or two and watch the status bar. A part that landed in the wrong place is moved by dragging it, by the arrow keys or by typing its place in Details, and Ctrl+Z takes back any change. The overlap count on the **Info** tab says how many places parts cut into one another; **Show Overlaps** in the Model menu selects them.
+
+## Finding parts and colours
+
+### Parts
+
+Click in the search box at the top of the palette (or press `/` or Ctrl+F when the cursor is not in a text field) and type. The list narrows as you type and the order of the words does not matter: `brick 2 x 4` finds 157 parts in the 2026-10 library with the plain **Brick 2 x 4**, number 3001, first. A part number alone, such as `3022`, finds that part. Press Down in the box to move into the results, Enter to pick the highlighted part, and Esc to clear the box.
+
+With the box empty, the palette shows one of three lists, chosen with the tabs under the box:
+
+- **Categories**: the library's own categories (Brick, Plate, Slope, Tile and so on) with a count each. Choosing one opens a grid of its parts, and the arrow at the left of the count line goes back. A star at the right of a category's row keeps it near the top.
+- **Favourites**: parts you starred. Pointing at a thumbnail shows a star at its corner; press it, or press S while the thumbnail is highlighted, to add or remove the part.
+- **Recent**: the parts you placed last, newest first. Pointing at a thumbnail in this list shows a pin at its corner; press it, or press P while the thumbnail is highlighted, and the part stays at the top however many others you place (press again to unpin). Pins belong to you, not to the model.
+- **This build**: the parts in the model's parts bin, the parts gathered for this model before building (see "Planning a model and gathering its parts"). Empty until the bin has parts; it belongs to the model and is kept in its `.fblk` file.
+
+A part you do not want to see again can be hidden from the palette with the crossed eye at the other corner of its thumbnail; a **Hidden** tab then appears, from which you can bring parts back. Printed and stickered parts are left out of the lists by default so the plain shapes are easy to find; the switch beside the size buttons shows them. Favourites, recent parts and hidden parts belong to you, not to the model, and are the same for every model.
+
+The three size buttons change how large the thumbnails are. Thumbnails are drawn by GritBricks from the part's own file, so the first time a list is shown they appear a moment after the names.
+
+Clicking a thumbnail (or pressing Enter on it) **picks** the part: the palette marks it and a half transparent ghost of it follows the pointer over the viewport. The next sections say what to do with the ghost.
+
+### Colours
+
+The right column's top panel holds the colours. The big swatch at the top is the **current colour**: the colour the next part you place gets. Under it:
+
+- a search box in which word order does not matter (`light blue`), and a row of hue families (reds, blues, greys and so on, and **All**) that narrows the list. The library's names are spelt as the library spells them, so the greys are **Light Grey**, **Light Bluish Grey** and so on, and typing `gray` finds no colour; the first swatch listed is not always the one you mean (a search for `blue` can list Maersk Blue before Blue), so point at a swatch to read its name and number before you click;
+- one row whose heading chooses what it shows: **Recent**, the colours you used last, **In this model**, the colours the model uses, or **Starred**, the colours you starred. Point at a swatch and press **S**, or right click it, to star it or take the star off; stars belong to you and stay from one start to the next;
+- every colour of the library, grouped by finish: **Solid**, **Transparent**, **Chrome**, **Pearl**, **Metallic**, **Rubber**, and **Glitter, speckle and fabric**. Transparent colours are drawn over a light check so they look transparent.
+
+Pointing at a swatch writes its name, LDraw number, value and finish into the big swatch's second line. Clicking a swatch makes it the current colour, **and also recolours the parts that are selected**, as one change you can undo. The colours are the ones in the library's colour file; GritBricks adds none of its own.
+
+## Placing, snapping and the grid
+
+### Units
+
+GritBricks measures in LDU, the LDraw unit. One stud is 20 LDU across (8 mm), a plate is 8 LDU high and a brick is 24 LDU, three plates, high. The ground is the plane Y = 0 and **up is minus Y**, so a brick standing on the ground has its origin at Y = -24. You rarely need the numbers: the **Details** panel also says a part's height in plates and bricks ("3 plates up (1 brick)").
+
+### Placing a part
+
+1. Pick a part in the palette. The status bar says "Holding 3001: click or Space to drop, R to turn, Esc to stop." and a ghost of the part, in the current colour and half transparent, follows the pointer.
+2. Move over the viewport. The status bar shows the ghost's place in LDU.
+3. Click, or press Space, to drop it. The part is placed in the step that is shown, becomes the selection, and appears in the model tree.
+4. By default **another copy waits** under the pointer after a drop, so you can lay a row of bricks with a click each. Press Esc to stop, or right click. The behaviour is the first switch in Preferences, **Another copy waits after a drop**.
+
+While the ghost is held you can still orbit, pan and zoom the camera, turn the ghost with R, T and Y (see the next section), change the current colour in the right column, and pick a different part, which replaces the one held. Moving the pointer out of the viewport hides the ghost without losing the pick.
+
+### Where the ghost goes
+
+With **Snap** on, which is the usual state, the ghost seats itself:
+
+- **On studs.** Over another part, the ghost jumps onto the nearest free studs that fit its underside, and small violet marks show the connections it will make. It stays in that seat while the pointer wanders a little, rather than flickering between two equal seats.
+- **On the ground.** Over empty ground it stands with its lowest point on the ground. A brick with a hollow underside lines up with the ground's stud lattice, so bricks set down side by side match stud for stud.
+- **Over a gap.** A part never stands inside another part. When the place under the pointer would cut into another part, the ghost rests instead on the highest surface under the whole of its footprint where it fits. A 1 x 8 brick held over the space between two 2 x 4 bricks lies across both tops, seated on the studs of each (tried with the 1 x 8, number 3008, and two 2 x 4 bricks four studs apart).
+- **Snap off.** Nothing seats. The ghost follows surfaces and the ground in grid steps only, and may be left floating.
+
+Snapping never turns a part: it seats only in the turn you gave it. To seat crosswise, press R and the snap runs again.
+
+### The three grid steps
+
+When a part does not seat, it moves in grid steps, and the same steps size the arrow key nudges. The status bar names the step in use; press **G** (or click the step in the status bar) to go through them.
+
+| Step | Across (X and Z) | Up and down (Y) |
+| --- | --- | --- |
+| **Stud** | 20 LDU, one stud | 8 LDU, one plate |
+| **Plate** | 10 LDU, half a stud | 8 LDU, one plate |
+| **Fine** | 1 LDU | 1 LDU |
+
+Stud is the step at the first start; the last one you chose is kept. Up and down is one plate even at the Stud step, because a brick is three plates high and any mix of bricks and plates then lands on the grid.
+
+### Snap, grid and the overlap check
+
+The switches in the status bar are also keys: **S** turns snapping on and off, **G** goes to the next grid step, **O** turns the **overlap check** on and off. The overlap check is off at the first start. With it on, a place where the held part (or a dragged part) would go inside another part is not taken: the ghost stays at the last free place, its outline turns to the warning colour, and a click there says "That place overlaps another part." Holding Ctrl while you drag a part turns snapping off for that drag only.
+
+The check compares the parts' real shapes, studs included. Two parts overlap when they cut more than 1 LDU into each other; parts that only touch, parts joined through their connectors, and a stud standing in the hollow of the part above never count. A part resting in a hollow it fits with no connector holding it, such as a rim in its tyre or a pin in its hole, is a **nested pair**: it never blocks placing, dragging or turning, and it is counted apart so nothing is hidden. Two hinge halves or a clip on a bar, seated, are joined by their connectors and are neither. While the check is on, every part of a real overlap already in the model is drawn washed out with edges in the warning colour, and is drawn as before once the overlap is gone or the check is off. The check is still a guide and not a proof that a model can be built: a part whose surface is not closed, or a part the library lacks, can be reported wrongly.
+
+**Show Overlaps** (Model menu, or Search Commands) looks over the whole model, selects the parts of every overlapping pair and says the result in the status bar, for example "1 overlap, 24 LDU deep · 0 nested". It works whether or not the overlap check is on. The **Nested** switch at the right of the status bar, and **Report nested pairs** on the General page of Preferences, choose whether nested pairs are listed too; it is off at the first start, and only changes what is reported. The sample car in the library's `models` folder has 0 overlaps and 19 nested pairs (rims in tyres, pins and hinge halves).
+
+### Clips, bars and hinges
+
+Besides studs, GritBricks seats three more kinds of join, found from the shapes of the parts themselves: clips on bars, and hinge halves on each other. They are not drawn as marks of their own; the small violet marks show where parts join, as for studs. Nothing here needs a setting.
+
+**A clip on a bar.** A clip is a pair of jaws that closes round a rod 8 LDU across, and a bar is any free rod of that size with room round it for the jaws: the handle of a plate with a handle, the arm of a Bar 3L (`87994`), the rods many accessories carry.
+Hold a part with a clip (a Plate 1 x 1 with Clip, `4085c`) with its clip at the side of a bar and it seats with the clip's centre on the bar's line. The clip then slides: along the bar it takes the places that are whole grid steps from the bar's middle. On the Bar 3L, whose free length is 60 LDU, a clip held near the bar's middle seats there or 20 LDU either side of it at the Stud step, in steps of 10 at the Plate step, and anywhere along the free part at the Fine step (a clip held 63 LDU up the bar came to rest at 70 at Stud, 60 at Plate and 63 at Fine). One bar holds several clips side by side, but two clips cannot share the same stretch: a second clip held where the first sits is not seated. A clip turns on its bar: select it and the pivot dial shows one ring about the bar.
+
+**Plates that carry a clip, a handle or a hinge finger.** A plate with a side piece (`4085c` with its clip, `2540` with its handle, the hinge plates) seats on studs from above like any other plate, by the anti-studs on its underside. A `4085c` and a `2540` each held over a 2 x 4 brick came to rest on its studs. A clip also seats on a bar only with its body, the neck and the part it hangs from, turned away from the bar's own part; held the other way round it stays unseated, so turn the clip a half turn first. That second rule comes from the specification and has not been tried in the window.
+
+**Hinge halves.** A hinge is two halves on one pivot line, the fingers of one between the fingers of the other. GritBricks knows five families, and a half seats only on the other half of its own family:
+
+| Family | The two halves | Example parts |
+| --- | --- | --- |
+| Click hinge | single finger, dual finger | the click-lock hinge plates, `44301a` and `44302a` |
+| Plate hinge | two fingers, three fingers | `4276b` and `4275b` |
+| Arm hinge | two fingers, three fingers | the hinge arms with discs of radius 10 |
+| Brick hinge | base, top | the 1 x 2 hinge brick, `3937` and `3938` |
+| Swivel plate | base, top | the 1 x 4 swivel hinge plates, `2429` and `2430` |
+
+Two halves of the same kind never seat (two three-finger halves would occupy the same places). Snapping never turns a part, so turn the half first until its pivot line runs the same way as its partner's, then bring it up: it moves so the two pivot lines meet, the middles of the fingers together, and small marks show where they join. A half whose pivot line runs the other way, or that would fold flat onto its partner, does not seat. A `44301a` held near a `44302a`, turned a half turn about the up axis, came to rest against it with one pair of joins and the two parts side by side, 60 LDU apart.
+
+Once seated, a hinge half turns about the hinge, not about the middle of its box: select the half and the pivot dial shows one ring about the hinge's own line, and dragging it opens or closes the hinge in angle steps (the status bar says "Turning 1 part 45° about the hinge: let go to put down, Shift for whole degrees, Esc to put back."). A hinge turns all the way round; the overlap check, when on, is what stops a half cutting into another part. Parts joined through a seated hinge are not reported as overlapping each other. The parts GritBricks finds hinge halves and clips on are those drawn with the library's own hinge and clip pieces, together with a short list of corrections kept in GritBricks for the 1 x 2 hinge brick, the swivel plates and the 1 x 1 tile with a clip; a hinge or clip drawn some other way is not found and simply does not snap.
+
+### Pins and axles
+
+Beams with holes, pins and axles seat the same way, from the shapes of the parts: nothing to set. A **pin** is a round shaft that turns freely in a **pin hole**, the round hole of a beam, 20 LDU deep. A friction pin is a pin with ribs; GritBricks seats it as a pin and does not hold its angle. An **axle** is a cross-shaped shaft that goes through a pin hole (it turns there) or a cross-shaped hole such as a bush's (it slides there). A pin does not go into a cross-shaped hole, and neither goes into a stud.
+
+Hold a beam over a pin that stands upright, or a pin over a beam's hole, and the ghost takes the hole's line and the small violet marks show the join. A pin standing in the middle hole of a `32524` (Technic Beam 7) came out with its tip at the beam's lower face and its collar at the upper face, and a second beam held over the pin's free end sat on top of the first with the pin through its own hole. As with a hinge, snapping never turns a part: turn the pin first with **R** or the dial so that it runs along the hole, or it does not seat. An axle is seated the same way and slides along the hole in steps from its middle (a `3705`, Axle 4, 80 LDU long, turned upright and held near the middle hole of a beam came to rest in it, centred on the hole).
+
+A beam seated on a pin turns about the pin: select it and turn it, and the turn is about the pin's line. The status bar says what a part turns about ("Turning 1 part 45° about the pin: ..."), the pin, the axle, the bar or the hinge, and so does the angle box. It turns all the way round, and the overlap check does not count a pin fitted in its holes as an overlap.
+
+What is not here yet: ball joints, a bar into a hole made for it, limits on how far a hinge or a pin turns, a friction pin holding the angle it was turned to, click positions on a click hinge or an axle, gears turning one another, and flexible parts. Parts whose pins or holes are not drawn with the library's own round and cross pieces are not found; place them by position.
+
+## Moving, turning and deleting
+
+Everything in this section acts on the **selection**, or on the held part when you are holding one. The next section says how to select.
+
+### Dragging a placed part
+
+Press on a part and pull. After about six pixels of travel the part comes loose, so an ordinary click never nudges it. If the part is selected, the whole selection moves together; if it is not, it becomes the selection and moves alone. Hold Shift at the press to add it to the selection first.
+
+While you drag, the parts stay drawn where they are, faded, and a ghost of each shows where it would land, seated, resting or on the ground by the same rules as a part you are placing. The status bar reads "Moving 2 parts: let go to put down, R to turn, Ctrl for no snapping, Esc to put back." Let go to put the parts down in one step you can undo. Press Esc to put them back. Ctrl held while dragging turns snapping off for that drag; R, T and Y turn what you are dragging about the point where you hold it.
+
+Hold **Alt** at the press to drag copies instead: the status bar says "Copying 1 part", the originals stay, and letting go drops the copies, which become the selection. A use of a submodel has no studs to seat by, so pulling on one does not move it; the window says so and suggests the arrow keys or the Details panel.
+
+### Nudging and typing places
+
+- **Left** and **Right** move the selection one grid step to the left and right of the screen; **Up** and **Down** move it away from you and towards you.
+- **Shift+Up** and **Shift+Down** move it up and down, 8 LDU (one plate) at a time at the Stud and Plate steps.
+- Hold **Alt** with any of these to move by exactly 1 LDU whatever the grid step.
+- In **Details**, the X, Y and Z fields hold the place of the selected part, or the centre of several. Type a number and press Enter to move there exactly; Esc puts the old number back. A nudge or a typed place ignores the studs: the part goes exactly where you sent it. With the overlap check on, a nudge or a typed place that would put the part into another part is refused and nothing moves. The **Turn** row holds three angles in degrees, about LDraw's X, Y and Z, each from -360 to 360: type one and press Enter to turn the part to it.
+A typed turn is one undo step, turns about the part's own origin, follows every rule of a turn (lifted off the ground, refused into another part with the overlap check on), and the row reads "Several turns" and cannot be typed into when the selected parts have different turns. The **Colour** row is a list of the library's colours (it reads "7 colours" when the selection has seven): choosing one recolours the selection, as one undo step. On the sample car, typing 90 into the X turn of the right door turned it and lifted it 18 LDU, and all 61 parts selected read "Several turns". **Ctrl+Z** while you are dragging or holding a part cancels that drag or lets go of the part; it does not undo an earlier change.
+
+### Turning
+
+**R** turns a quarter turn about the vertical axis (clockwise seen from above), **Shift+R** the other way. **T** tips a quarter turn about the left to right axis, **Shift+T** back. **Y** rolls a quarter turn about the front to back axis, **Shift+Y** back. They work on a held part, on a dragged selection and on a selection that is standing still. Details shows a single part's turn as three angles, and "Several turns" when more than one part is selected.
+
+Those keys turn by the **angle step**, which starts at 90°, a quarter turn, because a quarter turn leaves a part where its studs can seat again. The step is one of 90°, 45°, 22.5°, 15°, 5° and 1°. Press **A**, or click the angle in the status bar, to go to the next one; it is your setting like the grid step and is kept from one start to the next. Hold **Alt** with R, T or Y (Alt+Shift reverses) to turn by the angle step instead of a quarter turn, on a part you hold, a selection you are dragging or a selection standing still. Each key press on a standing selection is one step you can undo.
+
+The arrow keys turn too, with **Ctrl** (Cmd on a Mac): **Ctrl+Left** and **Ctrl+Right** turn a quarter turn about the vertical axis, **Ctrl+Up** and **Ctrl+Down** tip a quarter turn about the left to right axis, and **Ctrl+Shift** with an arrow does the same by 45°. If you come from a program where the plain arrows turn the part, switch on **Arrow keys turn parts** on the Keys page of Preferences: then the arrows turn, Shift with an arrow turns by 45°, Ctrl with an arrow nudges and Ctrl+Shift+Up or Down nudges up or down. Switching it off puts those keys back.
+
+### Turning with the pointer
+
+Whenever parts are selected and nothing is held or dragged, a **pivot dial** shows in the viewport: one green ring lying flat about the vertical axis through the middle of the selection, a little wider than the selection. Press on the ring and drag along it to turn the selection about that axis in angle steps; hold **Shift** to turn in whole degrees. The parts turn in place as you drag, and the status bar says "Turning 1 part 45° about Y: let go to put down, Shift for whole degrees, Esc to put back." Letting go is one undo step, "Rotate"; Esc, or losing the pointer, puts the parts back and leaves no step.
+
+**J**, the pivot tool, shows three rings, about LDraw's X, Y and Z, each in its own colour, so a part can be tipped or rolled; J again, or Esc with no drag, goes back to the one ring. With the pivot tool on, a click on a part sets the pivot there: on the nearest connector, a stud for example, when there is one within 8 LDU of the click, else on the point itself. The rings move to that point and stay there for that selection; they go back to the middle of the parts when you select something else. A selection that is one part joined by a hinge turns about the hinge's own axis, see the next part.
+
+**Typing an angle.** A small box at the foot of the viewport shows the dial's angle (for example "0° Y") whenever parts are selected, in place from the first paint. With the pivot tool on (J), click the box, or just type digits: the status bar says "Type an angle in degrees about Y, Enter to turn, Esc to stop." Type a number, with a minus sign for the other way, and press **Enter** to turn the selection by exactly that angle about the ring you last used (the up axis when you have used none). The turn ignores the angle step, is one undo step, and follows the rules below: lifted off the ground, refused into another part with the overlap check on. **Esc**, or a value that is not a number, turns nothing. Without the pivot tool on, typed digits do nothing. Checked in the window: 30 and -30 degrees turned a plate and a brick, digits without the pivot tool turned nothing, and `abc` turned nothing.
+
+Two rules hold for every turn, by key, by pointer or from an agent. A turn never leaves a part below the ground: if it would, the whole turned selection is lifted straight up until it rests on the ground (a brick tipped a quarter turn on its side is raised by the difference). And with the overlap check on, a turn that would push a turning part into a part that does not turn is refused, and while you drag a ring the parts stay at the last free angle, drawn in the warning colour, until the pointer comes back to a free one. Snapping never turns a part and a turn never seats one: a turned part stays where the turn puts it.
+
+### Copying, deleting and undoing
+
+- **Ctrl+D** holds copies of the selection under the pointer: a click or Space drops them (and they become the selection), Esc stops. Another set waits under the pointer after each drop until you press Esc.
+- **Ctrl+C**, **Ctrl+X** and **Ctrl+V** copy, cut and paste. A copy puts the selection on the clipboard as LDraw part lines, text that other LDraw programs paste too, and the status bar says "Copied 1 part to the clipboard."; if the page may not use the system clipboard it says so and Ctrl+V still pastes inside this window. Paste holds the parts under the pointer, seated like a drag of copies ("Holding copies of 1 part: click or Space to drop, R to turn, Esc to stop."), and a click or Space drops them in the step shown. Lines that are not part lines give "The clipboard holds no LDraw part lines to paste." Cut is a copy followed by removing the parts. Seen in the window: a brick copied and pasted, held under the pointer on its studs with the status bar words above; cut, pasting into another program and the "no part lines" refusal were not tried.
+- **Delete** or **Backspace** removes the selection.
+- **Ctrl+Z** undoes the last change, **Ctrl+Shift+Z** or **Ctrl+Y** redoes it. While a part is held, Ctrl+Z lets go of it instead. The Undo button's tooltip names the change it would undo ("Undo Place 3001.dat").
+
+### Hiding
+
+**H** hides the selected parts, **Shift+H** shows every hidden part again, and **Alt+H** hides everything except the selection so you can work on one area. Hiding changes only what is drawn: hidden parts stay in the model and in the parts list, and cannot be picked in the view. While anything is hidden a **Show all (n)** button sits at the viewport's top right. Each row of the model tree has an eye that hides or shows that part.
+
+**The hide tool.** Press **K** (or choose **Hide Tool** in Search Commands, the Edit menu or the viewport's right-click menu) and a sign at the top of the viewport says "Hide tool: click or box parts to hide them · Esc stops". Click a part to hide it, or drag a box on the view to hide every part the box touches, in either direction; nothing needs selecting first. While the tool is on a drag never moves a part. Press **K** again, **V** or **Esc** to stop; starting the stamp, brush, sampler or pivot tool stops it too. Each hide is one change that Ctrl+Z takes back, and **Show all (n)** at the viewport's top right counts every hidden part of the whole model and brings them all back. A project file (`.fblk`) keeps which parts are hidden; an exported `.ldr` or `.mpd` does not. On the sample car, a box over the roof and body hid 39 parts and the button read "Show all (40)" with the one part hidden earlier.
+
+### The right-click menu
+
+Click the right button on the viewport without dragging (a right drag still orbits) and a menu opens beside the pointer. Over a part it first selects that part, unless it is already in the selection, then offers **Copy**, **Cut**, **Paste Here**, **Duplicate**, **Delete**, **Hide**, **Hide Others**, **Select Attached**, **Select Same Part and Colour**, **Take Its Colour** and **Details** (which opens the Details panel), each with its key; a use of a submodel adds **Edit Submodel**. Over empty space it offers **Paste Here**, **Show All** with the number hidden, **Select All**, **Fit**, the **Corner View** and the six preset views (Front, Back, Left, Right, Top, Bottom), the **Hide Tool**, and **Leave Submodel** while you are inside one.
+The menu key or **Shift+F10** opens it from the keyboard, for the selection or for the view; the arrow keys, Home and End move through it and Enter chooses. Esc, a click elsewhere, the wheel or a camera move closes it, and it always fits inside the window. Hidden parts are passed through, so a right click over one answers for what is behind it. While a part is held, a right click lets go of it instead. Opened on a part and on empty space of the sample car, both menus held the items above.
+
+## Selecting
+
+The selection is what the keys act on. The status bar counts it ("3 parts selected in 2 colours") and **Details** describes it.
+
+- **Click** a part in the viewport to select it alone; click empty space or the ground to clear the selection.
+- **Shift+click** adds a part. **Ctrl+click** adds it if it is not selected and removes it if it is.
+- **Drag from empty space** to draw a box. Dragged **left to right** it selects the parts that are wholly inside it; dragged **right to left** it selects every part it touches. Hold Shift or Ctrl to add to the selection instead of replacing it.
+- **Ctrl+A** selects every visible part of the submodel being edited, **Ctrl+I** inverts the selection, and **Esc** steps back: it lets go of a held part first, then clears the selection, then leaves a submodel.
+- A click on a row of the **Model** tab or of the **Parts** tab selects the part or parts it stands for, and selecting in the viewport scrolls the lists to the row. A click on a row of the **Steps** tab shows that step.
+- **Shift+F** moves the camera so the selection fills the view; **F** does the same for every visible part.
+
+The selection belongs to the engine like the rest of the model, so it is still there if you reload the page.
+
+### Selecting by kind, and the tools
+
+- The **Select** menu selects by what parts are: **Same Colour** (every visible part in the colours of the selection), **Same Part**, **Same Part and Colour**, and **Attached**, which adds every part joined to the selection through seated connectors, however far the chain goes. The same four are commands in Search Commands, and an agent can ask each to add to the selection instead of replacing it.
+- **Q** goes to the next pick mode: one part, same colour, same part, same part and colour, or attached. The status bar says "A click selects: same colour." and a plain click then selects that kind from the part you click; Shift adds.
+- **B**, the brush, recolours each part you click with the current colour; dragging across parts recolours every part the stroke crosses, as one undo step. **I**, the sampler, makes the colour of the next part you click the current colour, selects nothing and ends. **C**, the stamp, holds copies of the selection under the pointer, or with nothing selected of the next part you click, and each click drops another set. **V**, the select tool, or Esc, ends the brush, the sampler or the stamp. In the status bar a notice says what each is waiting for ("Click a part to take its colour, Esc to stop."). The sampler and, with a part clicked, the select tool were tried in the window.
+- **M** shows move handles on the selection: three arrows along X, up and Z, three small squares between them, and the pivot dial's three rings. Dragging an arrow moves the selection along it in grid steps ("Moving 1 part 20 LDU along X: let go to put down, Esc to put back."); dragging a square moves it in that square's plane, along two axes at once ("Moving 1 part 40 LDU along X and 20 LDU along Z: ..."); dragging a ring turns it about that axis by the angle step. A drop is one undo step and Esc puts everything back. A square seen edge on cannot be taken; turn the view a little. M again hides them.
+- **P** switches the view between perspective, where far parts look smaller, and orthographic, where every part keeps its size; **Ctrl+=** and **Ctrl+-** zoom towards and away from the centre of the view. The view is only a view: no switch changes the model. P and the orthographic notice were tried.
+- A part dragged from the palette into the viewport is placed where you let go, seated like a click.
+- A double click on empty space inside a submodel leaves it, as **Leave Submodel** in Search Commands and Esc with nothing selected do.
+
+### Display: styles, background, highlight and lighting
+
+The round half-filled button above the view menu button (or **D**) opens the **Display** panel:
+
+- **Style**: **Edges** (shaded with edge lines, the usual look), **Shaded** (no edge lines), **Flat** (even light, like printed instructions), **Wireframe** (only the edges, each in its part's colour) and **See-through** (every part partly transparent, to see what is inside or behind). **W** switches Wireframe on and off, **X** See-through, and **E** the edge lines.
+- **Background**: the theme's own, **White**, **Solid** (the colour below) or **Gradient** (that colour fading down to near black). Choosing a colour switches to Solid.
+- **Selection**: **Tint** washes selected parts in the accent colour, **Outline** draws only their edges in it, and **Off** marks nothing (and nothing lights up under the pointer). With the edges off, Outline falls back to Tint so a selection never disappears.
+- **Lighting**: **Studio**, **Bright** or **Dramatic**.
+- **Ground**: the **Grid** and the **Axes** lines, each on or off.
+
+**Reset display** puts everything back. Your choice is kept for the next start and is the same for every model; pictures you save follow the style, the highlight and the lighting.
+
+### A camera for each step
+
+Turn the view the way a step is best seen and press **Shift+C** (**Set Step Camera**): from then on, showing that step, with the step strip, the Steps tab or the keys, slides the camera there. **Clear Step Camera** in Search Commands takes it away. Step cameras are saved with the model, in `.fblk`, `.ldr` and `.mpd` files, so a booklet made from the model uses them too.
+
+### Showing a submodel alone
+
+While you edit a submodel in place, **Shift+O** (**Show Submodel Alone**) hides the faded rest of the model so you see only the submodel (every use of it), and fits the view to it. Leaving the submodel shows everything again.
+
+### The view cube and several views
+
+The small cube at the top right of the viewport turns as the camera turns, with its faces named. Click the middle of a face to look straight at it, an edge to look along that edge, or a corner to look down at that corner; the camera slides there and fits the model.
+
+Four buttons left of the view menu button choose how many views the viewport shows: **Single View** (Alt+7), **Quad View** (Alt+8), **Split Horizontal** (Alt+9, one view above the other) and **Split Vertical** (side by side). The first view is yours as you left it; the others look flat from Top, Front and Right (Top alone in a split) and keep the model framed. The view you work in has a thin accent outline. Click another view to work in it; from then on it keeps its own camera. Each view has its own cube. Changing the layout keeps the first view's camera, so going back to Single View shows the first view. The window remembers the layout for the next start.
+
+### The view menu and saved views
+
+A small button at the bottom right of the viewport opens the **view menu**. It lists, in this order: the **Corner View** and the six preset views (Front, Back, Left, Right, Top, Bottom) with their Alt keys; **Fit** and **Fit Selection**; **Perspective** and **Orthographic**, the one in use ticked; **Single View**, **Quad View**, **Split Horizontal** and **Split Vertical**, the one in use ticked; your saved views; **Save this view**, **Rename a saved view...** and **Delete a saved view...**; and **Snapping**, **Overlap check** and **Fade earlier steps**, each ticked when on. Open it with a click, or with Enter or Space on its button; the arrow keys move through it, Enter chooses and Esc closes it. Nothing else in the window moves when it opens.
+
+**Save this view** keeps the camera as it is (its place, the point it looks at, which way is up, the field of view and the projection) under a name, "View 1", "View 2" and so on; the status bar says "Saved this view as View 1." Choosing a saved view slides the camera to it. Rename and Delete ask which view in a small form. A name is 1 to 80 characters and two views never share one, whatever their capitals; a model keeps at most 100. Saved views belong to the model and are written into a `.fblk` file, so they come back when it is opened; an `.ldr` or `.mpd` export leaves them out. Saving, renaming or deleting one is a change you can undo and marks the model unsaved; going to a saved view only moves the camera and is never an undo step.
+
+The camera itself is kept too: the engine remembers where it was, so reloading the page leaves the view as you left it, and a `.fblk` file reopens looking from where it was saved. The same camera is reached from the command line and by agents, `camera.get` to read it and `camera.set`, `camera.view`, `camera.fit`, `camera.orbit`, `camera.pan`, `camera.zoom` and `camera.projection` to move it, and `views.save`, `views.list`, `views.goto`, `views.rename`, `views.move` and `views.delete` for saved views; `./gritbricks cli commands camera` lists them. Moving the camera never asks the person's leave, but saving a view from outside the window does.
+
+## Submodels
+
+A submodel is a group of parts that you build once and use as many times as you like, such as a wall or a wheel. Every use shows the same contents, so a change inside it shows in all its uses. In an LDraw file a submodel is one more `0 FILE` section.
+
+### Making one
+
+Select the parts, open the command palette with **Ctrl+K**, choose **Pack** and type a name in the form (the name is required and `.ldr` is added for you; the ids box can stay empty, and then the selection is used). The selected parts are replaced, in the same place, by one **use** of the new submodel, which becomes the selection.
+
+The tree shows it with the word `submodel`, and the **Submodels** list under the tree names each submodel with the number of uses. **Unpack** (also in the palette) puts a selected use's parts back into the model at the same places, and **Make Independent** copies a submodel for one use so it can be changed alone. **Ctrl+G** packs the selection (it asks for the name) and **Ctrl+Shift+G** unpacks the selected use. Each row of the model tree also has a menu with actions for it: pack, rename (Enter keeps the new name, Esc puts the old one back, and every use is renamed), make independent, unpack, hide or show, and delete, which asks first when the submodel is still used and is one change that Undo puts back.
+
+### Editing a submodel in place
+
+Double-click a use in the viewport, or select it and press **Enter** (or choose **Edit Submodel** in the command palette). The rest of the model stays drawn but faded and cannot be picked, a path at the viewport's top left reads "Main model › Base", the tree and the Steps tab show only that submodel, and the step strip shows the submodel's own steps. Click "Main model" in the path to go back, or press **Esc** with nothing selected.
+
+New parts, steps, hiding and the Parts tab's "This submodel" scope all act on the submodel being edited. A use of a submodel has no studs of its own to seat by, so it moves with the arrow keys or the Details fields, or by pressing on one of the other selected parts.
+
+## Steps
+
+A model is built in **steps**, as in a set's instruction booklet. Every submodel has its own steps, numbered from 1. A new model has one empty step.
+
+### Walking through the steps
+
+The step strip under the viewport shows "Step 2 of 3" and a chip for each step; the chip of a step later than the one shown has a dashed outline. Use the first, previous, next and last buttons, click a chip, or press **Home**, **,** (comma), **.** (full stop) and **End** when the cursor is not in a text field. A mouse with back and forward buttons walks the steps with them: back shows the previous step and forward the next, with the pointer anywhere in the window.
+
+Showing step k draws the parts of steps 1 to k and hides every later part. The parts added in step k are drawn as they are and **the parts of earlier steps are drawn faded**, so the new parts stand out; once you have walked to a step this also holds at the last step, where the whole model is shown with the earlier steps faded. A model you have just opened is drawn plainly, with nothing faded, until you move to another step. The button at the right of the strip (**Dim Earlier Steps**, also in the command palette) turns the fading off, and then every part is drawn plainly. The model tree and the Parts tab still list the parts of later steps, which you can select, but they are not drawn until their step is shown. A model you open starts at its last step, so you see all of it.
+
+### Building in steps
+
+- New parts go into the step that is shown.
+- **Ctrl+Enter** (or the **New Step** button) adds an empty step after the one shown and shows it.
+- **Shift+,** and **Shift+.** move the selected parts one step back or on. Past the last step, moving on starts a new step.
+- The **Steps** tab lists the steps of the submodel being edited, each with the number of parts. Click a row to show that step, double-click to name it (Enter keeps the name, Esc drops it), open the row with the arrow at its left to see its parts, use the eye on a row to hide or show every part of that step, and use the row's delete button to delete the step; its parts move into the next one. The filter box narrows the rows to parts whose name, number or colour matches. The arrow keys move through the list; **F2** names the highlighted step and **Delete** deletes it.
+- **Putting steps in order.** Drag a step's row to move the whole step, or highlight it and press **Alt+Up** or **Alt+Down**; drag a part's row onto another step, or use the same keys on a part, to move that part there. **Ctrl+Shift+Enter** moves the selected parts into a new step after the one shown. The engine commands are `step.reorder` and `step.move_to_new`.
+- Step names are saved in the file, as a line of GritBricks' own that other LDraw programs ignore.
+
+## The Parts tab and its CSV
+
+The **Parts** tab in the right column is the shopping list: every part and colour the model needs, with how many of each.
+
+Each row shows a small picture of the part in its colour, the description and number, the colour (swatch, name and LDraw number) and the count. The foot says what is counted and the total, for example "Whole model · 5 parts in 4 rows". At the top are a filter box (name, number or colour), two buttons, a menu that chooses **which parts to count**, and a button that chooses how submodels count.
+
+- **Whole model** counts everything. **This submodel** counts only the submodel being edited. **Up to this step** counts the step shown and the steps before it. **This step only** counts the step shown alone.
+- A submodel's parts count once for each use, so the list is what you would need to build the whole model. The button at the right of the menu switches to **Count each submodel as one row**, where a submodel is a row of its own.
+- Click a column heading (**Number**, **Description**, **Colour**, **Count**) to sort by it, and again to turn the order round.
+- Clicking a row selects the placements it counts, when they are in the submodel being edited; otherwise the tab says to enter the submodel or choose **This submodel**. A row whose parts are all hidden says to show them first.
+- Parts the library does not have are listed first and marked **Not in this library**, with the number the file gives them; the foot counts them. A part whose number moved in the library is counted under the number it moved to.
+- Hidden parts are counted like any other.
+
+### Copy and save
+
+The first button, **Copy as text**, puts the list on the clipboard as tab separated text with a header row, ready to paste into a spreadsheet. The second, **Save as CSV**, asks for the full path of the file (a path ending in `.tsv` writes tab separated text instead), writes it, and says "Saved the parts list as parts.csv." in the status bar. The same two actions are in the command palette.
+
+The CSV has a header row and then one row for each part and colour, with five columns and nothing else:
+
+```
+Part,Description,Colour,Colour name,Count
+3001,Brick 2 x 4,1,Blue,1
+3001,Brick 2 x 4,2,Green,1
+3001,Brick 2 x 4,4,Red,2
+3022,Plate 2 x 2,14,Yellow,1
+```
+
+The **Part** and **Colour** columns are LDraw part and colour numbers, the numbers every LDraw program uses; there are no shop numbers yet. The file is UTF-8 with a byte order mark so spreadsheet programs read the characters correctly, and its lines end in CR LF. A cell that starts with `=`, `+`, `-` or `@` is written after an apostrophe so a spreadsheet reads it as text and never as a formula. The save uses whatever the tab is set to count, so choose **Whole model** first if you want the whole list. The file and **Copy as text** follow the order the table shows, the engine deciding it once for all three: the column you sorted by and its direction, colours ordered by their name (Black before Blue, not by number), rows that tie by part number and then colour number, and parts the library lacks first.
+
+## The Info tab
+
+The **Info** tab, the fourth tab of the right column after Parts, is the model's own information: what the model is called, who made it and how big it is. It is about the model, not the app; **About GritBricks** in the Help group of the menu is about the app. The tab has four groups, and every value has its place from the start, so a value arriving or changing moves nothing else.
+
+- **Model**: **Name**, **Description**, **Author** and **Licence**, which you can change in place. The name is the main model's `Name:` line (renaming it renames every use of it too); the description is the title line an LDraw file starts with; the licence is chosen from a list (None, CC BY 4.0, CC BY-SA 4.0, CC BY-NC 4.0, CC BY-NC-SA 4.0, CC BY-ND 4.0, CC BY-NC-ND 4.0 and CC0 1.0). Press Enter or leave the field to set it, Esc to put the old value back. Each change is one undo step ("Change model information"), so Ctrl+Z takes it back. The licence line describes your model only; the parts keep their own.
+- **Counts**: **Placements** (as written in the file), **Parts in all** (counting through every use of a submodel), **Different parts**, **Colours**, **Parts list rows** (a part in a colour is one row), **Submodels**, **Steps** (of the main model), **Not in library** and **Overlaps** (pairs, counted as the overlap check counts them, so nested pairs are not in it). The library's sample car reads 61 placements, 26 different parts, 7 colours, 32 parts list rows, 8 steps and 0 overlaps.
+- **Size**: **Across**, **Deep** and **High** in studs, in studs and bricks or plates, and in millimetres (an LDU is 0.4 mm). The sample car is 4.5 studs (36 mm) across, 10.8 studs (86.4 mm) deep and 5.17 bricks, 15.5 plates or 49.6 mm high.
+- **File**: the **Path** the model was opened from or saved to, its **Format**, the library update it was last saved with ("Not recorded in the file" for an LDraw file that did not come from GritBricks), and the library update now in use. When the file's name and the model inside it differ, a line under the file says so ("Saved as littlecar.fblk · named untitled.ldr inside"); nothing is renamed unless you change **Name** above, so a model saved under a new file name keeps its old inside name until you do.
+
+Under the groups, **Not in this library** names each part number the library lacks and how many the model needs of it, or says "Every part is in the library." A model of one 2 x 4 brick and two copies of an unknown `99999x.dat` listed "99999x · 2 needed".
+
+The same values come from `model.info` and are changed with `model.set_info` and `submodel.rename`, so an agent reads and edits what the tab shows. The values are counted by the engine and the tab only shows them.
+
+Under the groups, **Plan** shows the model's building plan when it has one: the title, the goal, who builds it, the size, the sections and sub-assemblies and the step outline, and whether you agreed to it.
+
+## Planning a model and gathering its parts
+
+An agent asked to build something for you starts by asking you a few questions and writing down what you agreed as the model's **plan** (`plan.set`): what it is and for whom, its size, its colours, its sections in building order, the groups built on the side and a step outline. You see it on the Info tab and the agent asks you before marking it agreed. It then builds against the plan, and stops to ask when the build shows the plan was wrong.
+
+The model can also keep a **parts bin**: the parts and colours gathered for it, with counts, as you would sort the bricks for a model out of the box. `bin.add` gathers a part, `bin.fill` makes the bin exactly what a finished model uses, and `bin.list` says for each how many were gathered, how many the model already uses and how many are left, and which parts are short. The palette's **This build** tab shows only the bin's parts, and a manual made by an agent opens with a page of them to gather. The plan and the bin are kept only in `.fblk` files; an `.ldr` or `.mpd` keeps the model alone. Changing either is one undo step, and an outside agent asks you first.
+
+## Export and Send to GritRender
+
+**Export Model** (the cube button in the top bar, or Ctrl+E) writes the whole model for other 3D programs. Give the file a name ending in:
+
+- `.glb` for most 3D programs and renderers: submodels stay grouped, every LDraw colour is a material with its transparency and finish, your saved views and step cameras come along as cameras, and the model's lights as lights. Real size, in metres: a 16 x 16 baseplate is 12.8 cm across.
+- `.obj` with a `.mtl` of the same name beside it, in metres.
+- `.stl` for 3D printing: one mesh in millimetres with Z up. Colours are not kept.
+
+Hidden parts are left out, and so are parts not in your library (the message says how many).
+
+**Send to GritRender** (the camera-and-arrow button, or Ctrl+Shift+E) exports the model as a `.glb` into the Grit apps' shared hand-off folder (`GritSculpt/GoF` in your home folder), writes it into that folder's list for GritRender, and starts GritRender with it, so one press takes the model into the renderer. If GritRender is not found, the file waits in the folder and GritRender offers it when it starts. **Keep GritRender in Sync** (Search Commands) sends the model again a moment after every change until you turn it off; with GritRender's Hand-offs set to always allow GritBricks, the render follows your building.
+
+**Lights** are kept with the model (`lights.add`, `lights.set`, `lights.remove` and `lights.list`, for agents and Search Commands): point, spot or sun, with a place, a target, a colour and a strength in the units glTF uses (candela, or lux for the sun; at model scale a few candela is plenty). Lights and saved views are written into `.ldr` and `.mpd` files too, so other programs that read GritBricks' lines find them.
+
+## Save Picture
+
+**Save Picture** writes a PNG picture of the viewport. Open it from the camera button in the top bar, from the **File** group of the menu, or with **Ctrl+Shift+P**. The panel asks:
+
+- **Size**: **View** (the viewport's own size in pixels, shown in the two boxes), **2x** or **4x** that size, or **Typed**, where you give the width and height. Each side may be 16 to 8192 pixels; anything else is refused before anything is drawn.
+- **Background**: **Scene** (the window's own background), **White** or **Transparent**.
+- **Ground**: whether the ground grid and axes are drawn.
+- **Steps**: the step shown ("Step 2 of 3") or **Whole model**.
+- **File**: the full path of the PNG file to write, ending in `.png`. For a model that has been saved the box starts with the model's own file name and `.png` in the same folder (`littlecar.fblk` offers `littlecar.png`); for a model that was never saved, type a path.
+
+**Save** draws the picture and writes it; the status bar says "Saved whole.png". **Copy** puts the picture on the clipboard instead, where the window is allowed to do that. The picture is what the viewport shows, from the same camera, with the same colours and edge lines, but without selection outlines, ghosts or buttons. A step picture draws the parts of earlier steps faded, as the viewport does while you walk through the steps. Saving a picture changes nothing in the model and is not an undo step.
+
+**Each Step** writes one picture for every step of the submodel being edited, into the folder of the file you named, numbered after it: with `/home/you/car.png` you get `car-01.png`, `car-02.png`, `car-03.png` for a model of three steps. Picture *n* shows the steps up to *n*, which is what an instruction booklet needs.
+
+The window draws the picture off screen in tiles, so a large size works, but it takes the time a large picture takes; the panel says "Drawing 872 by 794 pixels." and, for each step, "Drawing step 2 of 3." while it works.
+
+A picture is always drawn by the open window. A command line or an agent program that asks for a picture (`./gritbricks cli run picture.save path=/home/you/car.png`) is refused when no window is open ("No GritBricks window is open, and the engine cannot draw by itself"), and when a window is open it draws the picture for them.
+
+## Files
+
+### The three kinds of model file
+
+- **`.ldr`** is an LDraw model: plain text, one line for each part (its colour number, its place and turn, and its part file), with `0 STEP` between steps. Every LDraw program opens it.
+- **`.mpd`** is the same format holding several models in one file, one `0 FILE` section for the main model and one for each submodel.
+- **`.fblk`** is GritBricks' project file. It is the same LDraw text, so other programs can still read the model, plus a few lines beginning `0 !GRITBRICKS` that other programs skip: the library update the model was built with, the snap and grid step, and the step shown. Keep your work in `.fblk`; export `.ldr` or `.mpd` when you want to give the model to another program. Exported files do not carry GritBricks' own lines.
+
+A model never contains a library part's own lines: it refers to `3001.dat` by name, and the file that holds the shape is in the parts library. Opening a file whose parts are not in your library still works; those parts are marked **Not in this library** in the lists.
+
+### New, open, save
+
+- **New Model** (Ctrl+N) starts a model called Untitled with one empty step.
+- **Open...** (Ctrl+O) opens a `.fblk`, `.ldr`, `.mpd` or `.dat` file. A small box asks for its full path and lists your **recent files** under it; the start card lists them too. A `.dat` file, which is a single part, opens as a new model holding one of that part.
+- **Save** (Ctrl+S) writes to the file the model came from when it is a `.fblk`. A model that was never saved, or that came from an LDraw file, asks where first.
+- **Save As...** (Ctrl+Shift+S) asks for a path. The box starts with the path of the file the model came from, already selected, so typing replaces it. Its text says: a path ending in `.fblk` is the project file; `.ldr` or `.mpd` exports LDraw without GritBricks' own state. After saving, the status bar says "Saved house.ldr."
+- A dot after the model's name in the top bar means unsaved changes. Starting a new model or opening another one with unsaved changes asks **Save**, **Discard** or **Cancel**.
+
+The engine keeps the open model, so reloading the window shows the same model and the same selection. That is not a save: nothing is written to your file until you save.
+
+### When a file will not open or save
+
+Every refusal is one sentence that names the file, says what to do next, and leaves the open model and the file on disk as they were. A file of more than 64 MB is refused before it is read.
+A path that is not there is refused with "path names no file ... It may have been moved or deleted; choose it again where it is now."
+A file with more than 25,000 part lines (every submodel counted) is not refused but asked about: before it is read the window says how many lines it holds, that opening it may take minutes and much of the computer's memory and that the view may be slow, and offers **Open anyway** or **Cancel**, and Cancel leaves the open model as it was.
+From the command line or an agent, `model.open` answers that sentence ("path holds 25,001 part lines, more than the 25,000 that open quickly ... open it again with large true to open it anyway.") until it is asked again with `large` true.
+An empty file opens as an empty model named after the file.
+A file that is not UTF-8 is read as code page 1252 and saved as UTF-8, and the open report says so.
+A line GritBricks cannot read is kept as it is and listed in the open report; the rest of the file opens.
+A submodel that uses itself opens, with the use that closes the loop kept, saved unchanged and drawn as a marked box, and the report names it.
+A save that cannot write (a locked or read-only place) changes nothing and offers **Save As**.
+Every model GritBricks saves starts with a title line, so other programs show a description; an empty model gets its name without the extension.
+The 25,001-line question and the answer with `large` true (25,001 placements opened in half a second), the missing path and the empty file were run on a running engine. In a headless window under 4x CPU the question appeared, Discard came first for the unsaved car, and after **Open anyway** the engine had the file open in about 11 seconds; the other cases are as the specification says and were not tried here.
+
+## Preferences and themes
+
+**Preferences** (Ctrl+, or the menu) is a box with a search field and five pages. Changes take effect at once, and **Reset this page** puts the page back to its first-start values.
+
+- **General**: **Another copy waits after a drop** (on at first start), **Snap**, **Grid step** (Stud, Plate or Fine) and **Overlap check**. Snap, grid step and overlap are the same switches as in the status bar, and the engine keeps them from one start to the next.
+- **Building**: the **Angle step** (90, 45, 22.5, 15, 5 or 1 degrees, the same setting as the status bar's and the A key) and **Dim earlier steps**, the same switch as the step strip's button.
+- **General** also has **Add to the applications menu (AppImage)** when GritBricks runs as a Linux AppImage: on, the app keeps an entry with its icon in your applications menu; off removes it.
+- **Appearance**: **Theme** (26 themes, Grit Black first), **Accent colour** (GritBricks orange, Classic violet, six more or Custom) and **Interface size** (75, 90, 100, 110, 125 or 150%, or Custom from 50 to 200%).
+- **Keys**: a list of every command and the key it answers to, and where you change a key. Click a command's key, press the new one (Esc leaves it as it is) and the command answers to it from then on, with no reload. If the key already belongs to another command the page says so, as in "E is already the key of Next Pick Mode. Swap gives Next Pick Mode C instead; Cancel leaves both as they are.", and waits for **Swap** or **Cancel**. A command with no key shows **No key** and can be given one the same way.
+The arrow beside a changed key puts its first key back, **Reset this page** puts every command back ("Every command is back to its first key."), and a key the window needs for itself (one that moves the focus, opens a menu, reloads the window or opens the agent dock) is refused with a sentence. Your keys are kept in `settings.json` in the data folder. The keys work when the cursor is not in a text field. In the window, giving Next Pick Mode the key E worked and showed the arrow, and then giving Stamp the same key brought up the Swap and Cancel question quoted above (with Stamp's key C); pressing Swap, the reset buttons and the refused keys were not tried.
+- **Library and agents**: **Library in use** (the update and the folder it is read from), **Whose work the parts are** (the library's credit and licence text), **Use another folder** (a folder holding `parts`, `p` and `LDConfig.ldr`), and **Check for an update**, which asks `library.ldraw.org` whether the archive has changed and downloads nothing. The choices about outside agent programs are not on this page; they are in the agent dock's menu (see below).
+  Under them, **Shadow library (optional)**: a community-made library of connection data that you may add. Nothing is read until you **Fetch** it, after the consent shown beside the button, or choose a folder of yours with **Shadow library folder**. When it is in use and a model uses a part it covers, GritBricks reads that part's data to add pins, pin holes, axles, axle holes, bars and clips it would otherwise miss; parts it does not cover connect as before. It is made and kept by a third party, not by GritBricks: it may lag behind the parts library, may or may not be maintained, and a change on its side may break or change how parts connect. That is on its maintainers, not GritBricks. **Remove** goes back to GritBricks' own connections. An agent can read whether it is in use (`shadow.status`) but cannot fetch, choose or remove it.
+
+### Themes
+
+GritBricks starts on **Grit Black**, Grit Studio's black theme, with an orange accent; if you used GritBricks before 0.12.0 it keeps the dark theme and violet accent you had. Preferences, Appearance offers 26 themes, six of them light, among them **AMOLED Black**, black on every surface. The sun or moon button in the top bar and the command **Switch Theme** switch to **Light**, or from a light theme back to Grit Black. Text on the accent colour turns black or white, whichever reads better. The choices are kept for the next start. The window reads the theme from one set of colour tokens, so everything changes together, the viewport's ground and background included. **Clear View** (Ctrl+\) hides or brings back both side columns when you want the model to fill the window.
+
+The settings you choose are kept in `settings.json` in the data folder, together with your favourites, recent parts and the library folder.
+
+## Keys and mouse
+
+### Every key
+
+On a Mac read **Ctrl** as **Cmd** and **Alt** as **Option**: the window writes the keys that way there, and a key made with Control on a Mac (or with the Super key elsewhere) runs nothing, so it cannot toggle a switch by accident. That was written from the specification and the code and was not run on a Mac. All of these work when the cursor is not in a text field; only the keys with Ctrl also work inside one, and the editing keys among them (Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V) stay with the field: Ctrl+A in the parts search box selects the field's text and no part. The same list, as the window itself reports it, is on the **Keys** page of Preferences. Each key below, and each mouse action after it, was tried in the running window.
+
+| Key | What it does |
+| --- | --- |
+| Ctrl+N | New model |
+| Ctrl+O | Open a model |
+| Ctrl+S | Save |
+| Ctrl+Shift+S | Save As |
+| Ctrl+E | Export Model (GLB, OBJ or STL) |
+| Ctrl+Shift+E | Send to GritRender |
+| Ctrl+Shift+P | Save Picture |
+| Ctrl+Z | Undo (while a part is held, let go of it) |
+| Ctrl+Shift+Z, Ctrl+Y | Redo |
+| Ctrl+K | Search commands |
+| Ctrl+, | Preferences |
+| Ctrl+J | Show or hide the agent dock |
+| Ctrl+F, `/` | Put the cursor in the parts search box |
+| Ctrl+A | Select all visible parts of the submodel being edited |
+| Ctrl+I | Invert the selection |
+| Esc | Step back: drop the held part, then clear the selection, then leave the submodel |
+| Delete, Backspace | Delete the selection |
+| Ctrl+D | Hold copies of the selection under the pointer |
+| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut and paste parts as LDraw lines; paste holds the copies under the pointer |
+| Space | Drop the held part or copies |
+| R, Shift+R | Turn a quarter turn about the vertical axis, and back |
+| T, Shift+T | Tip a quarter turn about the left to right axis, and back |
+| Y, Shift+Y | Roll a quarter turn about the front to back axis, and back |
+| Alt+R, Alt+T, Alt+Y (with Shift to reverse) | The same turns by the angle step instead of a quarter turn |
+| Ctrl+Left, Ctrl+Right | Turn a quarter turn about the vertical axis, anticlockwise or clockwise seen from above |
+| Ctrl+Up, Ctrl+Down | Tip a quarter turn about the left to right axis |
+| Ctrl+Shift with an arrow | The same turns and tips by 45° |
+| A | Next angle step: 90°, 45°, 22.5°, 15°, 5°, 1° |
+| J | Pivot tool: three rings, and a click sets the pivot; J again goes back to one ring |
+| Left, Right | Nudge one grid step left or right |
+| Up, Down | Nudge one grid step away from you or towards you |
+| Shift+Up, Shift+Down | Nudge up or down (8 LDU at the Stud and Plate steps) |
+| Alt+Left, Alt+Right, Alt+Up, Alt+Down | The same nudges by exactly 1 LDU |
+| Alt+Shift+Up, Alt+Shift+Down | Nudge up or down by exactly 1 LDU |
+| K | Hide tool: click or box parts to hide them; K, V or Esc stops |
+| ContextMenu key, Shift+F10 | Open the viewport's right-click menu from the keyboard |
+| H | Hide the selection |
+| Shift+H | Show every hidden part |
+| Alt+H | Hide everything except the selection |
+| Enter | Edit the selected use of a submodel |
+| Ctrl+G, Ctrl+Shift+G | Pack the selection into a submodel, unpack the selected use |
+| Q | Next pick mode: one part, same colour, same part, same part and colour, attached |
+| B, I, C, V | Brush, colour sampler, stamp, and back to the select tool |
+| M | Show or hide move handles on the selection |
+| P | Perspective or orthographic view |
+| Ctrl+=, Ctrl+- | Zoom in and out at the centre of the view |
+| S (over a colour swatch) | Star or unstar the colour |
+| digits, with J on | Type an angle for the pivot dial; Enter turns, Esc stops |
+| Ctrl+Shift+Enter | Move the selected parts to a new step after the one shown |
+| F2, Delete (on a step in the Steps tab) | Name the step, delete it |
+| Alt+Up, Alt+Down (on a step or part in the Steps tab) | Move it earlier or later |
+| S | Snap on or off |
+| G | Next grid step (Stud, Plate, Fine) |
+| O | Overlap check on or off |
+| F | Fit the camera to every visible part |
+| Shift+F | Fit the camera to the selection |
+| Alt+1, Alt+2, Alt+3, Alt+4 | Front, back, left and right views |
+| Alt+5, Alt+6 | Top and bottom views |
+| Alt+0 | Corner view, the starting view |
+| D | The Display panel |
+| W, X, E | Wireframe, See-through, edge lines on or off |
+| Shift+C | Set the shown step's camera |
+| Shift+O | Show the submodel being edited alone |
+| Ctrl+\ | Clear View: hide or bring back both side columns |
+| Home, End | First step, last step |
+| `,` (comma), `.` (full stop) | Previous step, next step |
+| Ctrl+Enter | New step after the one shown |
+| Shift+`,`, Shift+`.` | Move the selected parts one step back, one step on |
+
+Keys that have no key of their own are reached through **Search Commands**: Switch Theme, Dim Earlier Steps, Show Parts Tab, Copy Parts List, Save Parts List as CSV, About GritBricks, and every engine command.
+
+### The mouse
+
+| Action | What it does |
+| --- | --- |
+| Click | Select a part; click empty space to clear. While a part is held, drop it |
+| Shift+click | Add a part to the selection |
+| Ctrl+click | Add a part, or remove it if it is selected |
+| Drag from empty space | Draw a selection box (left to right: wholly inside; right to left: touching) |
+| Press on a part and pull | Move it, or the selection it is in |
+| Alt+press on a part and pull | Drag copies |
+| Press on a ring of the pivot dial and drag along it | Turn the selection about that ring's axis in angle steps; Shift for whole degrees; Esc puts it back |
+| Ctrl while dragging a part | No snapping for that drag |
+| Right button drag, or Alt+left drag | Orbit the camera |
+| Shift+right drag, Alt+Shift+left drag, or middle drag | Pan the camera |
+| Wheel | Zoom towards the pointer (Ctrl makes it faster) |
+| Two finger scroll on a trackpad | Orbit; with Shift, pan |
+| Middle click | Centre the view on the point |
+| Right click while a part is held | Let go of it |
+| Right click, without dragging | Open the menu for the part under the pointer, or for the view over empty space |
+| Back and forward buttons | Previous step, next step |
+
+## The agent dock
+
+You can build everything in this manual by hand. You can also ask an **agent** to build for you. This part is for someone who has never used one.
+
+### What an agent program is
+
+An agent program is a separate program from another company that you talk to in words. You type "place a red 2 x 4 brick on the ground" and it works out the steps and does them. It does not draw on the screen; it sends commands to GritBricks' engine, exactly the commands this window sends when you click, and the window shows each change as it happens. Everything it does can be undone with **Ctrl+Z** like your own work. GritBricks works with five such programs:
+
+| Program | Made by | Started with |
+| --- | --- | --- |
+| **Claude Code** | Anthropic | `claude` |
+| **Codex** | OpenAI | `codex` |
+| **Cursor** | Cursor (Anysphere) | `cursor-agent` |
+| **Antigravity** | Google | `agy` |
+| **Grok** (Grok Build) | xAI | `grok` |
+
+GritBricks does not contain them and installs one only when you press its **Install** button. They are the makers' programs, and each may ask you to sign in to an account with its maker before it will work (Grok needs a SuperGrok or X Premium+ plan); GritBricks has no account of its own and never sees your sign-in. If a program is missing, the dock shows the line that installs it, a **Copy** button and an **Install** button, and runs nothing until you press it.
+
+### The dock
+
+Press the **Agent Dock** button at the right of the top bar, or **Ctrl+J**. A panel opens at the bottom of the window (the button at its right edge moves it to the right side and back; drag its edge to resize it; **Hide** closes it). The first time, a five step guide offers to show you round; **Show me around** in the dock's menu brings it back.
+
+- **Chat** is a conversation with Claude Code in a single line: type under "Ask Claude Code about your model" and press Enter. A menu picks **Ask**, **Auto-accept edits** or **Plan** (Plan makes it propose before it acts), **Stop** stops it, **New Chat** starts over, and **Continue in Claude Code** carries the conversation into a terminal tab.
+- **Terminal tabs** run a real terminal inside the dock. **New Terminal** (the plus) opens a plain shell. The robot button opens **Claude Code** in its own tab, and the **More agents** menu (three dots) opens **Codex**, **Cursor**, **Antigravity** and **Grok** the same way. A program that is not on your computer has an **Install** button there (and Claude Code's note has one too): it runs the maker's own installer in a new tab, where you see the command, and opens the program when it is done. The command palette has **Install Claude Code**, **Install Codex**, **Install Cursor**, **Install Antigravity** and **Install Grok** as well. The tab starts the program in the right folder with GritBricks connected, so you can type to it as you would in any terminal. **Restart this tab** starts the program again.
+- When Claude Code is installed but you have not signed in, the Chat line says so ("not signed in: run claude in a terminal and sign in with /login"). Open the Claude Code tab, type `/login` and follow the steps once.
+
+Each tab gets its own pass to GritBricks, made when the tab opens and thrown away when it closes. The pass lets the program use the engine's commands and nothing else: it cannot reach your files through the window's own routes, and it cannot press the button that fetches the parts library.
+
+### Agent programs you start yourself
+
+You can also start a program in your own terminal, outside the window, and have it use the running GritBricks:
+
+```
+./gritbricks claude        # or codex, cursor, antigravity, grok
+./gritbricks claude --print-config    # show how it would be started, and start nothing
+```
+
+Each starts that program in the current folder with GritBricks attached. Claude Code and Codex are given the connection on their command line and no file is changed. Cursor, Antigravity and Grok read a configuration file, so GritBricks adds a `gritbricks` entry to `.cursor/mcp.json`, `.agents/mcp_config.json` or `.mcp.json` in the folder you are in, leaving every other entry as it was. `./gritbricks agents status` says, for each program, whether it was found, its version, and where GritBricks is registered with it; `./gritbricks agents install` registers GritBricks with Claude Code, Codex, Cursor and Antigravity for your user (`--dry-run` shows what it would do).
+
+An outside agent can read your model without asking. **When it asks to change the model, the window stops and asks you**, in a box in the middle of the window: "Allow an agent calling itself (name) to make changes in GritBricks?" with **Deny**, **Allow once** and **Always allow all outside agents**. Nothing changes until you answer, and a question nobody answers within 90 seconds is a refusal. The box lists every argument of the call in full; a call too long to show is refused without asking. The name is only what the program calls itself, so GritBricks never trusts it: **Always allow** allows this one tool, for every outside agent, until you set **Ask me each time** again. It is not offered for running a command by name or for a step that asks every time, such as Send to GritRender. An outside agent reads and writes files only in the open model's folder and GritBricks' own agent folder, and never over a file that is already there.
+
+The dock's **More agents** menu has an **Outside agents** entry that opens a box with the standing choice: **Ask me each time** (the usual), **Allow every outside agent**, or **Block every agent**, which also refuses the dock's own tabs and Chat.
+Every call an outside agent makes is written into a read-only **Outside agents** tab in the dock, which appears at the first call: the time, the agent's name, the command and its outcome ("done"). Nothing typed there is sent anywhere.
+
+### What was tried
+
+All four programs were real programs when this manual was checked, and none was signed in, so no turn with a model was run with any of them: Claude Code 2.1.332 was on the computer, Codex 0.172.0 came from the npm registry into a scratch folder, and Cursor's agent (2026.11.22) and Antigravity (1.5.18) came from their own installers into a scratch home folder. For each, GritBricks found it and said its version, started it from a dock tab and from the launcher in the right folder, gave it a token that was in its environment and on no command line, and that token opened the engine's `/mcp` and was refused everywhere else and after its tab closed. How well each program then works with GritBricks once you sign in has not been seen. `docs/AGENT_DOCK.md` has the full table.
+
+## What does not work yet
+
+Here is what GritBricks does not do yet, and what is not proven.
+
+**Not built in the window yet**
+
+- The stamp takes the selection or one clicked part, not every part in a dragged box.
+- Putting saved views in another order with the pointer: the view menu lists them in the order kept, and only `views.move` (Search Commands, the command line or an agent) changes it.
+- Preferences for strict seating, edge lines, the ground, reduced motion, the thumbnail size, the field of view, the wheel's direction and how often a safety copy is made.
+- In the model tree, a small picture on each row (drawing them made the window stall for about 90 milliseconds at a time on the software renderer it was measured on, so they were left out), dragging a submodel's row into the viewport, and keeping which rows are open in the project file. In Details, a turn that differs between several selected parts cannot be typed.
+- Any limit on how far a hinge opens or a beam turns on a pin.
+- Ball joints, a bar into a hole made for it, the click positions of a click hinge or an axle, gears turning one another, a pin that holds its angle, and flexible parts such as hoses and strings. Pins and axles are described under "Pins and axles".
+- Opening a submodel alone as if it were the main model, with its own steps panel: since 0.9.0 Shift+O shows it alone while you edit it in place, but the steps panel stays the submodel's place in the model.
+- Safety copies of a model that was not saved, and an Export LDraw command with its own key; Save As with an `.ldr` or `.mpd` path is the export.
+- Saving the parts list in another catalogue's numbers: the list has LDraw part and colour numbers only.
+- Instruction pages in the window itself: since 0.8.0 an agent with the `gritbricks-manual` skill pack makes a printable booklet (HTML and PDF, landscape since 0.10.0, in full colour with see-through parts at hidden joins, turn callouts from step cameras and a pick list) from a model's steps, but there is no booklet view in the window.
+- The shadow library's data was mapped from its line syntax without reading its files, and checked only against test files written for GritBricks; the real library has not been fetched or read here.
+- Photoreal rendering inside GritBricks (Send to GritRender does it in GritRender), lights shown in the viewport, a check that a model could stand, a part designer and flexible parts. These are described in `spec/SPEC.md` as later work.
+- Send to GritRender has not been run against a real GritRender here: the GoF folder and its list were written and checked, and the exported `.glb` was read back by another glTF reader, but GritRender was not installed.
+- Several views: a view that is not the one worked in is drawn flat and cannot be changed to perspective until it is clicked; the layout is kept in the window, not in the project file.
+
+**Not proven**
+
+- GritBricks is built and released for macOS, Windows and Linux by FormCompiler. The app has no updater: a new version is a new download.
+- The window was run headless with software drawing, so how fast it draws on a real graphics card is not measured.
+- No agent program has been run signed in for this manual, so no real conversation with any of the five is described here.
+- A very large model has not been timed in the window: a file of 25,001 part lines was opened by the engine in under a second, and in a headless window **Open anyway** was pressed and the engine had it open in about 11 seconds, but how long the window takes to draw it was not measured.
+
+**Rough edges**
+
+The rough edges seen while this manual was written were fixed before this version. If you see anything else, it is a bug and not a feature: please say so.

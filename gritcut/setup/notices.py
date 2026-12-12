@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write or check THIRD-PARTY-NOTICES.txt, the full licence text of the third-party software formcut ships.
+"""Write or check THIRD-PARTY-NOTICES.txt, the full licence text of the third-party software gritcut ships.
 
     python setup/notices.py            regenerate it from what is installed here
     python setup/notices.py --check    fail when it does not cover what ships (run in the CI engine job)
 
-Modelled on FormDAM's and formcraft's setup/notices.py. Sources: the Python runtime and PyInstaller's bootloader, the
+Modelled on GritLibrary's and gritgen's setup/notices.py. Sources: the Python runtime and PyInstaller's bootloader, the
 Python packages the engine freezes (backend/requirements.txt and what they pull in, on macOS, Linux and Windows), the
 production npm packages built into the window, the Rust crates of the desktop shell and of the engine's native kernels,
-and the FFmpeg and OpenH264 binaries formcut carries or downloads. A package published without a licence file takes
+and the FFmpeg and OpenH264 binaries gritcut carries or downloads. A package published without a licence file takes
 the text kept for it in setup/licence_texts (setup/notices_vendored.py).
 """
 
@@ -43,7 +43,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "THIRD-PARTY-NOTICES.txt")
 REQUIREMENTS = "backend/requirements.txt"
 BUILD_ONLY = frozenset({"pytest", "maturin", "pyyaml"})
-CRATE_ROOTS = (("src-tauri", "formcut"), ("backend/native", "formcut-native"), ("backend/native", "formcut-plughost"))
+CRATE_ROOTS = (("src-tauri", "gritcut"), ("backend/native", "gritcut-native"), ("backend/native", "gritcut-plughost"))
 TARGETS = tuple(
     {
         "sys_platform": sp,
@@ -68,9 +68,9 @@ CODE_SUFFIXES = (".py", ".pyc", ".pyi", ".so", ".dylib", ".pyd", ".dll")
 FFMPEG_RECORD = "src-tauri/binaries/ffmpeg-licence.json"
 FFMPEG_RELEASE = "https://github.com/nodemode-dev/formai-binaries/releases/tag/ffmpeg-{release}"
 LGPL_URL = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
-INTRO = """formcut third-party notices
+INTRO = """gritcut third-party notices
 
-formcut is Apache-2.0, Copyright 2026 NodeAgentc, Inc. (see LICENSE and
+gritcut is Apache-2.0, Copyright 2026 NodeAgentc, Inc. (see LICENSE and
 NOTICE). This file holds the licence texts of the third-party software that
 ships with it: the Python runtime, the PyInstaller bootloader and the Python
 packages frozen into the engine, the JavaScript packages built into the window,
@@ -100,7 +100,7 @@ BOOTLOADER = "pyinstaller-bootloader"
 BOOTLOADER_NOTE = (
     "Only PyInstaller's bootloader ships, as the start of the frozen engine; PyInstaller itself is a build tool. "
     "Its licence grants the bootloader exception printed in the text below, which permits distributing the frozen "
-    "engine under formcut's own licence."
+    "engine under gritcut's own licence."
 )
 
 
@@ -351,7 +351,7 @@ def binary_sections() -> list[Section]:
     lgpl = ("LGPL-2.1.txt", _read(os.path.join(folder, "LGPL-2.1.txt")))
     url = FFMPEG_RELEASE.format(release=release)
     sidecar = (
-        f"The ffmpeg and ffprobe programs and their shared libraries, formcut's LGPL build (--disable-gpl --disable-nonfree "
+        f"The ffmpeg and ffprobe programs and their shared libraries, gritcut's LGPL build (--disable-gpl --disable-nonfree "
         f"--disable-version3) from {url}, checked against {FFMPEG_RECORD}. The macOS and Windows installers carry it in "
         "ffmpeg/; elsewhere it is fetched on first run unless an ffmpeg is already on the computer, which keeps its own "
         f"licence. The release carries its source; the LGPL-2.1 text is also at {LGPL_URL}."

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+root="$(pwd)"
+which="${1:-all}"
+[ $# -gt 0 ] && shift
+case "$which" in
+  all|unit|native|notices) ;;
+  *) echo "unknown test layer: $which (use unit, native, notices or nothing for all)"; exit 2 ;;
+esac
+fail=0
+run() { echo "$1"; shift; "$@" || fail=1; }
+wants() { [ "$which" = all ] || [ "$which" = "$1" ]; }
+if wants unit; then
+  [ -d "$root/frontend/node_modules" ] || { echo "The interface is not installed. Run ./gritdock_oc_install first."; exit 1; }
+  cd "$root/frontend"
+  run "interface logic (vitest)" npx vitest run "$@"
+fi
+if wants native; then
+  command -v cargo >/dev/null || { echo "Rust is required: https://rustup.rs. Then run ./gritdock_oc_install"; exit 1; }
+  cd "$root"
+  run "engine and command line (cargo test)" cargo test --locked -p gritdock-core -p gritdock-cli "$@"
+fi
+if wants notices; then
+  command -v python3 >/dev/null || { echo "Python 3.11 or newer is required for the notices check."; exit 1; }
+  cd "$root"
+  run "third-party notices (unittest, then the check)" env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s setup/tests "$@"
+  run "third-party notices cover what ships" python3 setup/notices.py --check
+fi
+exit "$fail"

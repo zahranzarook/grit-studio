@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "grittexture": {
+      "command": "${workspaceFolder}/grittexture",
+      "args": ["mcp"]
+    }
+  }
+}

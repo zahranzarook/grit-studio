@@ -1,0 +1,7 @@
+{
+  "The site loads {0} from another host: {1} references on {2}.": "Site {0} dosyasını başka bir ana bilgisayardan yüklüyor: {2} üzerinde {1} başvuru.",
+  "Choose the GritSite project to import.": "İçe aktarılacak GritSite projesini seçin.",
+  "Unsaved site": "Kaydedilmemiş site",
+  "Open in GritSite": "GritSite'de açık",
+  "Saved {0}": "Kaydedildi: {0}"
+}

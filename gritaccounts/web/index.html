@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-route="home" data-screen="pending">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="GritAccounts" />
+    <title>GritAccounts</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#08080a" />
+    <script>(function(){var d=document.documentElement,p="grit-matte",a="lime",w=false,t,hr=new Date().getHours(),K="grit-matte grit-maroon grit-light grit-black dark light amoled studio classic-dark github-dark midnight forest ember violet slate mono ocean rose terminal contrast graphite dusk fjord aurora sand paper mist sage blossom".split(" "),L=" grit-light light sand paper mist sage blossom ";d.setAttribute("data-daypart",hr<12?"morning":hr<18?"afternoon":"evening");try{var s=localStorage.getItem("gritaccounts.theme");if(s==="auto"||K.indexOf(s)>=0)p=s;var c=localStorage.getItem("gritaccounts.accent");if(c==="lime"||c==="violet"||c==="orange"||c==="blue"||c==="green"||c==="rose"||c==="amber")a=c;w=localStorage.getItem("gritaccounts.menusInWindow")==="1";var z=Number(localStorage.getItem("gritstudio.uiScale"));if(!("__TAURI_INTERNALS__" in window)&&z>=0.5&&z<=2&&z!==1)d.style.zoom=String(Math.round(z*100)/100)}catch(e){}t=p==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):L.indexOf(" "+p+" ")>=0?"light":"dark";d.setAttribute("data-theme",t);if(p!=="auto"&&p!=="dark"&&p!=="light")d.setAttribute("data-skin",p);d.setAttribute("data-theme-pref",p);d.setAttribute("data-accent",a);d.setAttribute("data-menus","__TAURI_INTERNALS__" in window&&/Mac/.test(navigator.platform)&&!w?"native":"window");if("__TAURI_INTERNALS__" in window&&/Mac/.test(navigator.platform))d.setAttribute("data-fl-lights","inset");if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#f3f1ed"}})()</script>
+    <link rel="preload" href="/src/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/home.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="gate gate--setup" aria-labelledby="setup-title">
+      <form class="card" data-form="setup" novalidate>
+        <span class="auth__brand"><img class="auth__mark" src="/favicon.png" alt="" width="20" height="20" /><span>GritAccounts</span></span>
+        <h1 class="card__title" id="setup-title">Create your account</h1>
+        <p class="card__lead">Welcome! You will be the owner of these books and can invite others later.</p>
+        <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="username" required /></label>
+        <label class="field"><span class="field__label">Name</span><input class="input" name="name" type="text" autocomplete="name" required /></label>
+        <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /><span class="field__hint">At least 8 characters.</span></label>
+        <p class="form__error" data-error role="alert"></p>
+        <button class="btn btn--primary" type="submit">Create account</button>
+      </form>
+    </main>
+    <main class="gate gate--signin" aria-labelledby="signin-title">
+      <form class="card" data-form="signin" novalidate>
+        <span class="auth__brand"><img class="auth__mark" src="/favicon.png" alt="" width="20" height="20" /><span>GritAccounts</span></span>
+        <h1 class="card__title" id="signin-title">Sign in</h1>
+        <p class="card__lead">Welcome back. Sign in to open your books.</p>
+        <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="username" required /></label>
+        <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="form__error" data-error role="alert"></p>
+        <button class="btn btn--primary" type="submit">Sign in</button>
+      </form>
+    </main>
+    <main class="gate gate--unlock" aria-labelledby="unlock-title">
+      <form class="card" data-form="unlock" novalidate>
+        <span class="auth__brand"><img class="auth__mark" src="/favicon.png" alt="" width="20" height="20" /><span>GritAccounts</span></span>
+        <h1 class="card__title" id="unlock-title">Locked</h1>
+        <p class="card__lead">Enter the owner's password to open this window.</p>
+        <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="form__error" data-error role="alert"></p>
+        <button class="btn btn--primary" type="submit">Unlock</button>
+      </form>
+    </main>
+    <main class="gate gate--invite" aria-labelledby="invite-title">
+      <form class="card" data-form="invite" novalidate>
+        <span class="auth__brand"><img class="auth__mark" src="/favicon.png" alt="" width="20" height="20" /><span>GritAccounts</span></span>
+        <h1 class="card__title" id="invite-title">Join these books</h1>
+        <p class="card__lead" data-ref="invite-lead"></p>
+        <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="username" required /></label>
+        <label class="field"><span class="field__label">Name</span><input class="input" name="name" type="text" autocomplete="name" required /></label>
+        <label class="field"><span class="field__label">Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /><span class="field__hint">At least 8 characters.</span></label>
+        <p class="form__error" data-error role="alert"></p>
+        <button class="btn btn--primary" type="submit">Create my account</button>
+      </form>
+    </main>
+    <header class="fl-menubar-host fl-menubar" data-ref="menubar-host" aria-label="Menu bar" data-tauri-drag-region="deep"></header>
+    <div id="app" class="app">
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__inner">
+          <header class="sidebar__head" data-tauri-drag-region="deep">
+            <span class="ws-switch">
+              <img class="ws-tile" src="/favicon.png" alt="" width="24" height="24" />
+              <span class="ws-switch__text"><span class="ws-switch__name">GritAccounts</span><span class="ws-switch__by" translate="no">by GRIT</span></span>
+            </span>
+            <span class="sidebar__version" data-ref="status" data-phase="idle" role="status" aria-live="polite">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="sidebar__version-text" data-ref="status-version"></span>
+              <span class="visually-hidden" data-ref="status-text"></span>
+            </span>
+          </header>
+          <div class="sidebar__top">
+            <button class="sb-item" type="button" data-ref="nav-search" aria-keyshortcuts="Control+Shift+P Meta+Shift+P">
+              <span class="sb-icon"><i data-icon="search"></i></span><span class="sb-label">Search</span>
+            </button>
+            <a class="sb-item" href="/" data-ref="nav-home" aria-current="page">
+              <span class="sb-icon"><i data-icon="home"></i></span><span class="sb-label">Home</span>
+            </a>
+            <a class="sb-item" href="#/dashboards">
+              <span class="sb-icon"><i data-icon="dashboard"></i></span><span class="sb-label">Dashboards</span>
+            </a>
+          </div>
+          <nav class="sidebar__nav" aria-label="Main">
+            <div class="sb-views" data-ref="nav-views"></div>
+          </nav>
+          <footer class="sidebar__foot">
+            <div class="sb-foot-links">
+              <a class="sb-item" href="#/reports">
+                <span class="sb-icon"><i data-icon="report"></i></span><span class="sb-label">Reports</span>
+              </a>
+              <a class="sb-item" href="#/setup">
+                <span class="sb-icon"><i data-icon="settings"></i></span><span class="sb-label">Setup</span>
+              </a>
+              <a class="sb-item" href="#/templates">
+                <span class="sb-icon"><i data-icon="template"></i></span><span class="sb-label">Templates</span>
+              </a>
+            </div>
+            <button class="user-chip" type="button" data-ref="user-chip" aria-haspopup="menu" aria-expanded="false">
+              <span class="avatar" data-ref="user-avatar"></span>
+              <span class="user-chip__name" data-ref="who-name"></span>
+              <i data-icon="more" class="user-chip__more"></i>
+            </button>
+          </footer>
+        </div>
+      </aside>
+      <main class="sheet">
+        <header class="topbar" data-tauri-drag-region="deep">
+          <span class="topbar__nav">
+            <button class="icon-btn" type="button" data-ref="nav-back" aria-label="Back" disabled><i data-icon="back"></i></button>
+            <button class="icon-btn" type="button" data-ref="nav-forward" aria-label="Forward" disabled><i data-icon="forward"></i></button>
+          </span>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <span class="crumbs__group" data-ref="topbar-group"></span>
+            <span class="crumbs__tile" aria-hidden="true"></span>
+            <span class="topbar__title" data-ref="topbar-title">Home</span>
+          </nav>
+          <span class="topbar__tools">
+            <button class="icon-btn" type="button" data-ref="dock-toggle" aria-label="Agent dock" title="Agent dock" aria-pressed="false" aria-keyshortcuts="Control+J Meta+J"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 5v3M9.5 13h.01M14.5 13h.01"/></svg></button>
+            <button class="icon-btn" type="button" data-prefs-open aria-label="Preferences" title="Preferences" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+          </span>
+        </header>
+        <div class="scroller" data-ref="views">
+          <section class="view view--home" aria-labelledby="home-title">
+            <div class="home home--dash">
+              <header class="home__head">
+                <div class="home__intro">
+                  <p class="home__brand"><img class="home__brand-mark" src="/favicon.png" alt="" width="26" height="26" /><span>GritAccounts</span><span class="home__brand-by" translate="no">by GRIT</span></p>
+                  <h1 class="home__title" id="home-title"><span data-daypart="morning">Good morning</span><span data-daypart="afternoon">Good afternoon</span><span data-daypart="evening">Good evening</span></h1>
+                  <p class="home__lead">What customers owe you, what you owe suppliers, your cash, and the last invoices on each side.</p>
+                </div>
+                <div class="home__actions">
+                  <button class="btn btn--quiet" type="button" data-prefs-open>Preferences</button>
+                </div>
+              </header>
+              <nav class="home-start" aria-label="Start">
+                <a class="home-start__card" href="#/sales-doc?kind=invoice" data-primary><span class="home-start__icon"><i data-icon="receipt"></i></span><span class="home-start__name">New sales invoice</span><span class="home-start__about">Bill a customer</span></a>
+                <a class="home-start__card" href="#/sales-doc?kind=quote"><span class="home-start__icon"><i data-icon="quote"></i></span><span class="home-start__name">New quote</span><span class="home-start__about">Price work before it is sold</span></a>
+                <a class="home-start__card" href="#/purchase-doc?kind=invoice"><span class="home-start__icon"><i data-icon="document"></i></span><span class="home-start__name">New purchase invoice</span><span class="home-start__about">Record a supplier's bill</span></a>
+                <a class="home-start__card" href="#/payment-in?new=1"><span class="home-start__icon"><i data-icon="scales"></i></span><span class="home-start__name">Record payment</span><span class="home-start__about">Money received from a customer</span></a>
+                <a class="home-start__card" href="#/general-ledger"><span class="home-start__icon"><i data-icon="report"></i></span><span class="home-start__name">Open the general ledger</span><span class="home-start__about">Every posting, account by account</span></a>
+                <a class="home-start__card" href="#/templates"><span class="home-start__icon"><i data-icon="template"></i></span><span class="home-start__name">Start from a template</span><span class="home-start__about">Documents you use again</span></a>
+              </nav>
+              <div class="empty" data-ref="home-body">
+                <p class="empty__title">Nothing here yet</p>
+              </div>
+            </div>
+          </section>
+          <section class="view view--account" aria-labelledby="account-title">
+            <div class="home">
+              <h1 class="home__title" id="account-title">Account</h1>
+              <dl class="facts">
+                <dt>Name</dt><dd data-ref="acct-name"></dd>
+                <dt>Email</dt><dd data-ref="acct-email"></dd>
+                <dt>Role</dt><dd data-ref="acct-role"></dd>
+              </dl>
+              <section class="panel" data-ref="claim" hidden aria-labelledby="claim-title">
+                <h2 class="panel__title" id="claim-title">Claim this copy</h2>
+                <p class="card__lead">This window opened without an account. Give the owner an email and a password so this copy can be locked and other people can be invited.</p>
+                <form class="form" data-form="claim" novalidate>
+                  <label class="field"><span class="field__label">Email</span><input class="input" name="email" type="email" autocomplete="username" required /></label>
+                  <label class="field"><span class="field__label">Name</span><input class="input" name="name" type="text" autocomplete="name" /></label>
+                  <label class="field"><span class="field__label">Password, 8 characters or more</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                  <p class="form__error" data-error role="alert"></p>
+                  <button class="btn btn--primary" type="submit">Claim this copy</button>
+                </form>
+              </section>
+              <section class="panel" data-ref="lock" hidden aria-labelledby="lock-title">
+                <h2 class="panel__title" id="lock-title">App lock</h2>
+                <form class="form" data-form="lock" novalidate>
+                  <label class="switch"><input type="checkbox" name="enabled" role="switch" /><span class="switch__text">Ask for the owner's password when the window opens</span></label>
+                  <p class="form__error" data-error role="alert"></p>
+                </form>
+              </section>
+              <section class="panel" data-ref="people" hidden aria-labelledby="people-title">
+                <h2 class="panel__title" id="people-title">People</h2>
+                <form class="form form--row" data-form="invite-new" novalidate>
+                  <label class="field"><span class="field__label">Email, optional</span><input class="input" name="email" type="email" autocomplete="off" /></label>
+                  <label class="field"><span class="field__label">Role</span><select class="input" name="role"><option value="accountant">accountant</option><option value="sales">sales</option><option value="purchasing">purchasing</option><option value="stock">stock</option><option value="viewer" selected>viewer</option></select></label>
+                  <button class="btn btn--primary" type="submit">Invite</button>
+                  <p class="form__error" data-error role="alert"></p>
+                </form>
+                <div class="link-row">
+                  <input class="input" data-ref="invite-link" readonly aria-label="Invitation link" placeholder="The link to send appears here" />
+                  <button class="btn" type="button" data-ref="invite-copy" disabled>Copy link</button>
+                </div>
+                <ul class="invites" data-ref="invites" aria-label="Open invitations"><li class="invite-empty" data-ref="invites-empty">No open invitations</li></ul>
+              </section>
+              <section class="panel" data-ref="tokens" hidden aria-labelledby="tokens-title">
+                <h2 class="panel__title" id="tokens-title">App tokens</h2>
+                <p class="card__lead">An app token lets the command line, an MCP server or a script use these books as you. The agent dock makes one for each agent tab and withdraws it when the tab closes.</p>
+                <form class="form form--row" data-form="token-new" novalidate>
+                  <label class="field"><span class="field__label">Name</span><input class="input" name="name" type="text" autocomplete="off" maxlength="80" required /></label>
+                  <label class="field"><span class="field__label">Scope</span><select class="input" name="scope"><option value="read">read</option><option value="write" selected>write</option></select></label>
+                  <button class="btn btn--primary" type="submit">Make token</button>
+                  <p class="form__error" data-error role="alert"></p>
+                </form>
+                <div class="link-row">
+                  <input class="input" data-ref="token-value" readonly aria-label="New app token" placeholder="A new token appears here once" />
+                  <button class="btn" type="button" data-ref="token-copy" disabled>Copy token</button>
+                </div>
+                <ul class="invites" data-ref="tokens-list" aria-label="App tokens"><li class="invite-empty" data-ref="tokens-empty">No app tokens</li></ul>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="menu" role="menu" data-ref="user-menu" data-side="top" hidden>
+      <a class="menu__item" role="menuitem" href="/" data-ref="nav-account"><i data-icon="user"></i><span class="menu__label">Account</span><span class="menu__hint" data-ref="who-role"></span></a>
+      <button class="menu__item" role="menuitem" type="button" data-prefs-open><i data-icon="settings"></i><span class="menu__label">Preferences</span></button>
+      <div class="menu__sep" role="separator"></div>
+      <button class="menu__item" role="menuitemradio" type="button" data-theme-choice="auto"><i data-icon="monitor"></i><span class="menu__label">System theme</span><span class="menu__check">&#10003;</span></button>
+      <button class="menu__item" role="menuitemradio" type="button" data-theme-choice="light"><i data-icon="sun"></i><span class="menu__label">Light</span><span class="menu__check">&#10003;</span></button>
+      <button class="menu__item" role="menuitemradio" type="button" data-theme-choice="dark"><i data-icon="moon"></i><span class="menu__label">Dark</span><span class="menu__check">&#10003;</span></button>
+      <div class="menu__sep" role="separator"></div>
+      <button class="menu__item" role="menuitem" type="button" data-ref="signout"><i data-icon="logout"></i><span class="menu__label">Sign out</span></button>
+    </div>
+    <div class="fl-dock-host" data-ref="dock-host"></div>
+    <div id="overlay-root"></div>
+    <div id="toast-root" aria-live="polite"></div>
+  </body>
+</html>

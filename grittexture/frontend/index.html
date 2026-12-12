@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GritTexture</title>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('shell-pending');
+      if (/Mac/.test(navigator.platform) && '__TAURI_INTERNALS__' in window) root.classList.add('has-overlay-titlebar');
+      try {
+        if (root.classList.contains('has-overlay-titlebar') && localStorage.getItem('grittexture.menusInWindow') !== '1') root.classList.add('has-native-menus');
+        var lang = localStorage.getItem('grittexture.language');
+        if (lang && lang !== 'en') { root.classList.add('i18n-pending'); root.lang = lang; }
+      } catch (e) { root.classList.remove('i18n-pending'); }
+      var open = false, h = 280, w = 440, side = 'bottom';
+      try {
+        var dock = JSON.parse(localStorage.getItem('grittexture.agentDock') || localStorage.getItem('grittexture.dock') || '{}') || {};
+        open = dock.open === true;
+        if (dock.side === 'right') side = 'right';
+        if (typeof dock.h === 'number' && dock.h >= 140 && dock.h <= 2000) h = Math.round(dock.h);
+        if (typeof dock.w === 'number' && dock.w >= 320 && dock.w <= 4000) w = Math.round(dock.w);
+      } catch (e) {}
+      root.setAttribute('data-ft-dock', open ? 'open' : 'closed');
+      root.setAttribute('data-ft-dock-side', side);
+      root.setAttribute('data-ft-dock-h', String(h));
+      root.setAttribute('data-ft-dock-w', String(w));
+      root.style.setProperty('--ft-dock-size', h + 'px');
+      root.style.setProperty('--ft-dock-wsize', w + 'px');
+      try {
+        var THEMES = {
+          'grit-matte': [0, '#101211', '#171c18', '#252a26', '#2d332e', '#3a413b', '#e9ece7', '#aab1a9', '#8f968e', '#0d0f0e'],
+          'grit-maroon': [0, '#140b0d', '#201215', '#321e22', '#3f262b', '#50323a', '#eee4e3', '#bcaaa9', '#a08c8e', '#100809'],
+          'grit-light': [1, '#f5f5f7', '#ffffff', '#ececef', '#d9d9de', '#c4c4cb', '#1d1d1f', '#4a4a4f', '#636368', '#ececef'],
+          'grit-black': [0, '#000000', '#000000', '#141414', '#262626', '#3a3a3a', '#ededed', '#a6a6a6', '#858585', '#000000'],
+          'classic-dark': [0, '#0a0a0a', '#121218', '#1a1a24', '#2a2a35', '#3a3a48', '#e8e8ee', '#a8a8b8', '#6a6a7a', '#0a0a0a'],
+          'light': [1, '#ecebe6', '#f7f6f1', '#e2e0d8', '#d1cdc1', '#beb9aa', '#26241d', '#4c4a40', '#8b887a', '#e7e5dd'],
+          'github-dark': [0, '#0d1117', '#161b22', '#21262d', '#30363d', '#3d444d', '#e6edf3', '#9198a1', '#656c76', '#0d1117'],
+          'midnight': [0, '#0b1020', '#101830', '#182242', '#25325c', '#324274', '#e4e9f7', '#9fabd0', '#63709a', '#0b1020'],
+          'forest': [0, '#0c130e', '#121c15', '#1a281e', '#2a4030', '#375441', '#e4efe7', '#a4bdac', '#6a8674', '#0c130e'],
+          'ember': [0, '#140d0a', '#1d1310', '#2a1c16', '#452e22', '#5a3d2e', '#f2e8e2', '#c7ab9c', '#8f7263', '#140d0a'],
+          'violet': [0, '#100b1c', '#171129', '#221a3c', '#382c5e', '#493b78', '#ece6f9', '#b3a6d8', '#7a6da3', '#100b1c'],
+          'slate': [0, '#101418', '#171d23', '#212a32', '#32404c', '#415260', '#e7edf2', '#a3b2bf', '#6b7a87', '#101418'],
+          'mono': [0, '#0e0e0e', '#161616', '#202020', '#333333', '#454545', '#f0f0f0', '#ababab', '#6e6e6e', '#0e0e0e'],
+          'sand': [1, '#efe8da', '#f8f3e9', '#e6dcc8', '#d4c7ab', '#c2b28e', '#2a2418', '#59503c', '#8d8168', '#eae2d1'],
+          'ocean': [0, '#06131c', '#0a1c29', '#10293c', '#1d425e', '#285578', '#e2eef7', '#96b6cc', '#5b7d94', '#06131c'],
+          'rose': [0, '#170b10', '#211117', '#301a22', '#4d2b38', '#653a49', '#f5e7ec', '#cfa5b3', '#966b7b', '#170b10'],
+          'terminal': [0, '#050d05', '#0a140a', '#102010', '#1f3d1f', '#2b522b', '#d8f5d8', '#8fce8f', '#568a56', '#050d05'],
+          'contrast': [0, '#000000', '#0a0a0a', '#161616', '#555555', '#777777', '#ffffff', '#d8d8d8', '#9a9a9a', '#000000'],
+          'amoled': [0, '#000000', '#000000', '#0d0d0d', '#1f1f1f', '#333333', '#f2f2f2', '#a6a6a6', '#7a7a7a', '#000000'],
+          'nineties': [1, '#c0c0c0', '#d4d0c8', '#b4b0a8', '#808080', '#ffffff', '#000000', '#202020', '#585858', '#008080'],
+          'duck': [1, '#e9e4f7', '#f4f1fc', '#d9d2ef', '#c7bde6', '#b3a6dc', '#2b2540', '#4f4770', '#7a7299', '#e2dcf2'],
+          'pro-dark': [0, '#1f1f1f', '#2b2b2b', '#363636', '#4a4a4a', '#818181', '#ececec', '#bdbdbd', '#a0a0a0', '#181818'],
+          'pro-medium-grey': [0, '#3a3a3a', '#454545', '#505050', '#666666', '#a0a0a0', '#f4f4f4', '#d6d6d6', '#c3c3c3', '#2e2e2e'],
+          'pro-light-grey': [1, '#b9b9b9', '#c9c9c9', '#aeaeae', '#8c8c8c', '#5a5a5a', '#121212', '#2a2a2a', '#414141', '#a4a4a4'],
+          'pro-light': [1, '#e3e3e3', '#f2f2f2', '#d6d6d6', '#b5b5b5', '#767676', '#1a1a1a', '#383838', '#545454', '#d0d0d0'],
+          'classic': [1, '#d1d4d9', '#e1e4e8', '#c2c6cc', '#9ea4ad', '#666c76', '#14171c', '#2c323a', '#4a515b', '#c0c4ca'],
+          'solarized-dark': [0, '#002b36', '#073642', '#0d4452', '#1b5563', '#768e97', '#fdf6e3', '#bcc6c6', '#9bb0b3', '#00212b'],
+          'adwaita-light': [1, '#ebebeb', '#fafafa', '#dedde0', '#c0bfbc', '#77767b', '#241f31', '#3d3846', '#5e5c64', '#f6f5f4'],
+          'adwaita-dark': [0, '#242424', '#303030', '#3a3a3a', '#4a4a4a', '#858585', '#ffffff', '#deddda', '#b4b3b0', '#1e1e1e'],
+          'breeze-dark': [0, '#232629', '#31363b', '#3b4045', '#4d5359', '#828c94', '#eff0f1', '#c5cacd', '#a4adb3', '#1b1e20'],
+          'soft-light': [1, '#e8ebef', '#f4f6f8', '#dce0e6', '#c3c9d2', '#777d89', '#2b323c', '#454d59', '#5b6370', '#dfe3e8'],
+          'soft-dark': [0, '#22262b', '#2b3036', '#353b43', '#454c56', '#7c8693', '#e1e6ec', '#b9c1cb', '#9ca6b2', '#1b1e22']
+        };
+        var OLED = { 'grit-black': 1, 'amoled': 1 };
+        var TOKENS = ['--bg', '--surface', '--surface-2', '--border', '--surface-3', '--text', '--text-muted', '--text-faint', '--canvas-bg'];
+        var choice = JSON.parse(localStorage.getItem('nodemode_ui_settings') || 'null');
+        var theme = choice && choice.theme ? choice.theme : 'grit-matte';
+        var p = THEMES[theme];
+        if (p) {
+          for (var i = 0; i < TOKENS.length; i++) root.style.setProperty(TOKENS[i], p[i + 1]);
+          root.style.colorScheme = p[0] ? 'light' : 'dark';
+          root.style.background = p[1];
+          if (p[0]) root.classList.add('theme-light');
+          if (OLED[theme]) root.setAttribute('data-oled', '');
+        }
+        if (choice && /^#[0-9a-fA-F]{6}$/.test(choice.accentColor || '')) {
+          root.style.setProperty('--accent', choice.accentColor);
+          var lin = function (c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+          var n = parseInt(choice.accentColor.slice(1), 16);
+          var lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+          root.style.setProperty('--accent-contrast', (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) ? '#000000' : '#ffffff');
+        }
+        if (choice && typeof choice.intensity === 'number') root.style.setProperty('--accent-intensity', String(Math.min(1.5, Math.max(0, choice.intensity))));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/grittexture-logo.png" as="image">
+  <link rel="icon" type="image/png" href="/grittexture-logo.png">
+  <style>
+    html, body { background: #0a0a0a; }
+    html[data-oled], html[data-oled] body { background: #000000; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path fill="currentColor" d="M12 12 20 7.4v9.2L12 21.2z" opacity=".55"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5 19.5 9.5 11 18 6 13zM6 13c-2 0-3 1.5-3 3.5 0 1.2-.5 2-1 2.5 3 .5 6.5-.5 7-3.5"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m4 15 9.5-9.5 6 6L12 19H8zM9 10l6 6M8 19h12"/></symbol>
+  <symbol id="i-clone" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="15" r="5.5" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="i-polyfill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 19 12 4l8 15z"/><path fill="currentColor" d="M8 15.5 12 8l4 7.5z" opacity=".55"/></symbol>
+  <symbol id="i-path" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 18C7 6 11 6 12 12s5 6 8-6"/><circle cx="4" cy="18" r="2" fill="currentColor"/><circle cx="20" cy="6" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-uv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M7 7h5l-5 6zM13 11h4v6h-6z" opacity=".55"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M9 7 4 12l5 5zM15 7l5 5-5 5z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7V5.5A1.5 1.5 0 0 1 4.5 4H9l2 2h8.5A1.5 1.5 0 0 1 21 7.5V18.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-shape" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12c3 2.5 13 2.5 16 0M12 4c-2.5 3-2.5 13 0 16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM4 20 20 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12.5 5.8M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.1-1.1"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 12 11 5l8 8-7 7z"/><path fill="currentColor" d="M5.5 13.5h12L12 19z" opacity=".55"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 16s1.5 1.8 1.5 3a1.5 1.5 0 0 1-3 0c0-1.2 1.5-3 1.5-3z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 6h14M8 12h8M11 18h2"/><circle cx="9" cy="6" r="1.8" fill="currentColor"/><circle cx="14" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-bake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z" opacity=".55"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h11l4 4v12H4V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand" translate="no" role="button" tabindex="0" title="Home" data-cmd="file.home"><img src="/grittexture-logo.png" width="18" height="18" alt="" draggable="false">GritTexture</div>
+    <nav class="cv-menubar" aria-label="Menu"></nav>
+    <button class="btn" id="open-mesh" title="Open a mesh (glTF, GLB, OBJ, FBX, USD, USDA, USDC, USDZ, PLY, Collada)"><svg><use href="#i-open"/></svg>Open mesh</button>
+    <div class="menu">
+      <button class="btn" id="sample-toggle" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-shape"/></svg>Sample mesh</button>
+      <div class="menu-list" id="sample-menu" hidden>
+        <button data-sample="sphere">Sphere</button>
+        <button data-sample="knot">Torus knot (many UV seams)</button>
+        <button data-sample="torus">Torus</button>
+        <button data-sample="capsule">Capsule</button>
+        <button data-sample="sets">Figure (2 materials, UDIM 1001 and 1002)</button>
+        <button data-sample="pair">Two spheres with high-poly pair (match by name)</button>
+        <button data-sample="uv2">Sphere with a second UV channel</button>
+      </div>
+    </div>
+    <div class="row" style="grid-template-columns:auto 96px;width:auto;gap:6px"><label for="tex-size">Texture</label>
+      <select id="tex-size"><option value="1024">1024</option><option value="2048" selected>2048</option><option value="4096">4096</option></select>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" data-cmd="edit.palette" title="Command Palette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>
+    <button class="icon-btn" data-cmd="view.terminal" title="Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg></button>
+    <button class="icon-btn" data-cmd="agent.claude" title="Claude Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7.5" width="16" height="12" rx="4"/><path d="M12 7.5V4.5"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.3" cy="13.3" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13.3" r="1.35" fill="currentColor" stroke="none"/><path d="M2 12.2v2.8M22 12.2v2.8"/></svg></button>
+    <button class="icon-btn" data-cmd="agent.chat" title="Chat with Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h12a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-6.5L7 21v-3.5H6A3.5 3.5 0 0 1 2.5 14V8A3.5 3.5 0 0 1 6 4.5z"/><circle cx="9.2" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+    <button class="icon-btn" data-cmd="file.preferences" title="Preferences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="btn" id="agent-link" aria-pressed="false" title="Let MCP agents (Claude Code, Codex, Cursor, Antigravity, Grok) drive this editor through the local service"><svg><use href="#i-link"/></svg><span id="agent-label">Agent link off</span></button>
+    <button class="btn" id="screenshot" title="Save a PNG of the viewport"><svg><use href="#i-frame"/></svg>Screenshot</button>
+    <button class="btn" id="save-project" title="Save textures to the local GritTexture service"><svg><use href="#i-save"/></svg>Save</button>
+    <button class="btn primary" id="export" title="Export texture maps as PNG"><svg><use href="#i-export"/></svg>Export maps</button>
+    <span class="version" id="version"></span>
+    <input type="file" id="mesh-file" accept=".glb,.gltf,.obj,.fbx,.usd,.usda,.usdc,.usdz,.ply,.dae" hidden>
+    <input type="file" id="image-file" accept="image/*" hidden>
+  </header>
+  <script>
+    if (document.documentElement.classList.contains('has-overlay-titlebar')) {
+      var bar = document.querySelector('.topbar');
+      [bar].concat(Array.prototype.slice.call(bar.querySelectorAll('.spacer, .sep, .version'))).forEach(function (n) { n.setAttribute('data-tauri-drag-region', ''); });
+    }
+  </script>
+
+  <nav class="tools" aria-label="Tools">
+    <button class="icon-btn" id="tool-paint" aria-pressed="true" title="Paint (B)"><svg><use href="#i-brush"/></svg></button>
+    <button class="icon-btn" id="tool-erase" aria-pressed="false" title="Eraser (E)"><svg><use href="#i-eraser"/></svg></button>
+    <button class="icon-btn" id="tool-clone" aria-pressed="false" title="Clone (C): Ctrl+click sets the source, then strokes copy what is visible there, keeping that offset"><svg><use href="#i-clone"/></svg></button>
+    <button class="icon-btn" id="tool-polyfill" aria-pressed="false" title="Polygon fill (P): click a triangle, polygon, mesh part or UV chunk to fill it with the paint material"><svg><use href="#i-polyfill"/></svg></button>
+    <button class="icon-btn" id="tool-path" aria-pressed="false" title="Path (L): click points on the surface, then Enter strokes a smooth curve through them; Backspace removes the last point, Esc clears"><svg><use href="#i-path"/></svg></button>
+    <hr>
+    <button class="icon-btn" id="tool-mirror" aria-pressed="false" title="Mirror X symmetry (M)"><svg><use href="#i-mirror"/></svg></button>
+    <button class="icon-btn" id="view-2d" aria-pressed="false" title="2D view (U): show and paint the active texture set's UV layout"><svg><use href="#i-uv"/></svg></button>
+    <hr>
+    <button class="icon-btn" id="undo" title="Undo (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+    <button class="icon-btn" id="redo" title="Redo (Ctrl+Shift+Z)"><svg><use href="#i-redo"/></svg></button>
+    <button class="icon-btn" id="frame" title="Frame mesh (F)"><svg><use href="#i-frame"/></svg></button>
+  </nav>
+
+  <main class="viewport" id="viewport">
+    <canvas id="canvas" tabindex="0"></canvas>
+    <canvas id="soft-present" class="soft-present" aria-hidden="true" hidden></canvas>
+    <canvas id="path-overlay" class="path-overlay" aria-hidden="true"></canvas>
+    <div class="notice" id="notice">Starting the GPU engine</div>
+    <div class="overlay" id="overlay">LMB paint · Alt+LMB or RMB orbit · MMB pan · wheel zoom · [ ] size</div>
+  </main>
+
+  <aside class="panel" aria-label="Properties">
+    <section class="section">
+      <h2>Brush</h2>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="pf-mode">Polygon fill</label><select id="pf-mode"><option value="0">Triangle</option><option value="1">Polygon (flat faces)</option><option value="2">Mesh part</option><option value="3">UV chunk</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="qm-mode">Quick mask</label><select id="qm-mode" title="T toggles editing and using the quick mask"><option value="0">Off</option><option value="1">Edit (paint where paint may land)</option><option value="2">On (limits painting)</option></select></div>
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" id="qm-clear" style="justify-content:center">Clear</button><button class="btn" id="qm-all" style="justify-content:center">Allow all</button><button class="btn" id="qm-invert" style="justify-content:center">Invert</button></div>
+      <div class="row"><label for="b-size">Size</label><input id="b-size" type="range" min="2" max="400" value="40"><output for="b-size">40</output></div>
+      <div class="row"><label for="b-hardness">Hardness</label><input id="b-hardness" type="range" min="0" max="1" step="0.01" value="0.6"><output for="b-hardness">0.60</output></div>
+      <div class="row"><label for="b-flow">Flow</label><input id="b-flow" type="range" min="0.01" max="1" step="0.01" value="0.6"><output for="b-flow">0.60</output></div>
+      <div class="row"><label for="b-opacity">Stroke opacity</label><input id="b-opacity" type="range" min="0" max="1" step="0.01" value="1"><output for="b-opacity">1.00</output></div>
+      <div class="row"><label for="b-spacing">Spacing</label><input id="b-spacing" type="range" min="0.02" max="1" step="0.01" value="0.12"><output for="b-spacing">0.12</output></div>
+      <div class="row"><label for="b-align">Alignment</label><select id="b-align">
+        <option value="camera">Camera</option><option value="tangent_wrap" selected>Tangent wrap</option><option value="tangent_planar">Tangent planar</option><option value="uv">UV</option>
+      </select><output></output></div>
+      <div class="row"><label for="b-space">Size space</label><select id="b-space"><option value="screen" selected>Screen</option><option value="object">Object</option></select><output></output></div>
+      <div class="row"><label for="b-angle">Angle</label><input id="b-angle" type="range" min="-180" max="180" step="1" value="0"><output for="b-angle">0</output></div>
+      <label class="check"><input type="checkbox" id="b-follow">Follow path</label>
+      <div class="row"><label for="b-tip">Tip</label><select id="b-tip">
+        <option value="round" selected>Round</option><option value="square">Square</option><option value="spray">Spray</option><option value="image" disabled>Image alpha</option>
+      </select><button class="icon-btn" id="b-alpha-load" title="Load a brush alpha image (white paints)"><svg><use href="#i-open"/></svg></button></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="b-clone-src">Clone from</label><select id="b-clone-src" title="What the clone tool copies: everything visible, or one layer"><option value="0">All layers (what you see)</option></select></div>
+      <div class="row"><label for="b-density">Spray density</label><input id="b-density" type="range" min="0.02" max="1" step="0.01" value="0.35"><output for="b-density">0.35</output></div>
+      <div class="row"><label for="b-lazy">Lazy mouse</label><input id="b-lazy" type="range" min="0" max="120" step="1" value="0"><output for="b-lazy">0</output></div>
+      <div class="row"><label for="b-jsize">Size jitter</label><input id="b-jsize" type="range" min="0" max="1" step="0.01" value="0"><output for="b-jsize">0.00</output></div>
+      <div class="row"><label for="b-jangle">Angle jitter</label><input id="b-jangle" type="range" min="0" max="1" step="0.01" value="0"><output for="b-jangle">0.00</output></div>
+      <div class="row"><label for="b-jpos">Position jitter</label><input id="b-jpos" type="range" min="0" max="2" step="0.01" value="0"><output for="b-jpos">0.00</output></div>
+      <div class="row"><label for="b-jflow">Flow jitter</label><input id="b-jflow" type="range" min="0" max="1" step="0.01" value="0"><output for="b-jflow">0.00</output></div>
+      <label class="check"><input type="checkbox" id="b-cull" checked>Backface culling</label>
+      <label class="check"><input type="checkbox" id="b-psize" checked>Pen pressure controls size</label>
+      <label class="check"><input type="checkbox" id="b-pflow">Pen pressure controls flow</label>
+    </section>
+    <section class="section">
+      <h2>Symmetry</h2>
+      <div class="row"><label for="b-sym">Mode</label><select id="b-sym"><option value="off" selected>Off</option><option value="mirror">Mirror</option><option value="radial">Radial</option></select><output></output></div>
+      <div class="row"><label for="b-axis">Axis</label><select id="b-axis" title="Mirror across one axis or several at once (up to eight copies of each stamp); radial symmetry turns around the single axis, Z for combined choices"><option value="0" selected>X</option><option value="1">Y</option><option value="2">Z</option><option value="3">X and Y</option><option value="4">X and Z</option><option value="5">Y and Z</option><option value="6">X, Y and Z</option></select><output></output></div>
+      <div class="row"><label for="b-radial">Radial count</label><input id="b-radial" type="range" min="2" max="32" step="1" value="6"><output for="b-radial">6</output></div>
+    </section>
+    <section class="section">
+      <h2>Stencil
+        <span><button class="icon-btn" id="s-load" title="Load a stencil image (white paints, black blocks)"><svg><use href="#i-open"/></svg></button></span>
+      </h2>
+      <label class="check"><input type="checkbox" id="s-on" disabled>Use stencil</label>
+      <div class="row"><label for="s-scale">Scale</label><input id="s-scale" type="range" min="0.1" max="4" step="0.01" value="1"><output for="s-scale">1.00</output></div>
+      <div class="row"><label for="s-angle">Rotation</label><input id="s-angle" type="range" min="-180" max="180" step="1" value="0"><output for="s-angle">0</output></div>
+      <div class="row"><label for="s-x">Offset X</label><input id="s-x" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output for="s-x">0.00</output></div>
+      <div class="row"><label for="s-y">Offset Y</label><input id="s-y" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output for="s-y">0.00</output></div>
+    </section>
+    <section class="section">
+      <h2>Path</h2>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="p-mode">Mode</label><select id="p-mode" title="Paint stamps the brush along the path; Ribbon lays the brush alpha or a hardness profile along it as one strip; Filled fills the inside of the closed path"><option value="paint">Paint</option><option value="ribbon">Ribbon</option><option value="filled">Filled</option></select></div>
+      <label class="check"><input type="checkbox" id="p-closed">Closed loop</label>
+      <label class="check"><input type="checkbox" id="p-smooth" checked>Smooth curve through the points</label>
+      <label class="check"><input type="checkbox" id="p-erase">Erase along the path</label>
+      <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="p-stroke" style="justify-content:center">Stroke path</button><button class="btn" id="p-clear" style="justify-content:center">Clear points</button></div>
+    </section>
+    <section class="section">
+      <h2>Python</h2>
+      <textarea id="py-code" spellcheck="false" aria-label="Python script" style="width:100%;min-height:96px;resize:vertical;font:12px var(--mono);background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md);padding:var(--space-2)">from grittexture_api import project, layerstack
+print(project.status()["mesh"])</textarea>
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" id="py-run" style="justify-content:center" title="Run the script inside the editor with grittexture_api (project, textureset, layerstack, baking, export, resource, display, event, ui)">Run</button><button class="btn" id="py-plugins" style="justify-content:center" title="Run every .py file in the workspace scripts folder, for example plugins that add buttons and event handlers">Run scripts</button><button class="btn" id="py-clear" style="justify-content:center">Clear output</button></div>
+      <div id="py-buttons" style="display:flex;flex-wrap:wrap;gap:var(--space-2)"></div>
+      <div id="py-out" role="log" style="max-height:160px;overflow:auto;font:11px var(--mono);white-space:pre-wrap;color:var(--text-muted)"></div>
+    </section>
+    <section class="section">
+      <h2>Text
+        <span><button class="icon-btn" id="t-font-load" title="Load a font file (TTF, OTF, WOFF)"><svg><use href="#i-open"/></svg></button></span>
+      </h2>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="t-text">Text</label><input id="t-text" type="text" value="GRITTEXTURE" maxlength="120" style="min-width:0"></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="t-font">Font</label><select id="t-font"><option value="sans-serif">Sans serif</option><option value="serif">Serif</option><option value="monospace">Monospace</option></select></div>
+      <label class="check"><input type="checkbox" id="t-bold" checked>Bold</label>
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" id="t-alpha" style="justify-content:center" title="Use the text as the brush tip">Brush</button><button class="btn" id="t-stencil" style="justify-content:center" title="Use the text as a screen stencil">Stencil</button><button class="btn" id="t-fill" style="justify-content:center" title="Project the text with the active fill layer">Fill</button></div>
+      <input type="file" id="font-file" accept=".ttf,.otf,.woff,.woff2" hidden>
+    </section>
+    <section class="section">
+      <h2>Material</h2>
+      <div class="channel"><input type="checkbox" id="c-use-color" checked aria-label="Paint base color"><label for="c-color">Base color</label><input id="c-color" type="color" value="#b82e1f"><output></output></div>
+      <div class="channel"><input type="checkbox" id="c-use-rough" checked aria-label="Paint roughness"><label for="c-rough">Roughness</label><input id="c-rough" type="range" min="0" max="1" step="0.01" value="0.45"><output for="c-rough">0.45</output></div>
+      <div class="channel"><input type="checkbox" id="c-use-metal" checked aria-label="Paint metallic"><label for="c-metal">Metallic</label><input id="c-metal" type="range" min="0" max="1" step="0.01" value="0"><output for="c-metal">0.00</output></div>
+      <div class="channel"><input type="checkbox" id="c-use-height" aria-label="Paint height"><label for="c-height">Height</label><input id="c-height" type="range" min="0" max="1" step="0.01" value="0.75"><output for="c-height">0.75</output></div>
+      <div class="channel"><input type="checkbox" id="c-use-extra" aria-label="Paint the extra channel" disabled><label for="c-extra" id="c-extra-label">Extra channel</label><input id="c-extra" type="range" min="0" max="1" step="0.01" value="1" disabled><output for="c-extra">1.00</output></div>
+      <div class="channel" id="c-extra2-row" hidden><input type="checkbox" id="c-use-extra2" aria-label="Paint user channel 2"><label for="c-extra2" id="c-extra2-label">user1</label><input id="c-extra2" type="range" min="0" max="1" step="0.01" value="1"><output for="c-extra2">1.00</output></div>
+      <div class="channel" id="c-extra3-row" hidden><input type="checkbox" id="c-use-extra3" aria-label="Paint user channel 3"><label for="c-extra3" id="c-extra3-label">user2</label><input id="c-extra3" type="range" min="0" max="1" step="0.01" value="1"><output for="c-extra3">1.00</output></div>
+    </section>
+    <section class="section">
+      <h2>Texture sets</h2>
+      <div class="sets" id="texture-sets"></div>
+      <label class="check" style="margin-top:6px" title="UV tiles workflow: the UDIM tiles of a material share one layer stack and a stroke paints across them"><input type="checkbox" id="uv-tiles"> UV tiles: one layer stack per material</label>
+      <label class="check" title="A stroke that crosses onto another texture set keeps painting there, into its layer of the same name and kind; sets without such a layer are left alone; undo takes the stroke back everywhere at once"><input type="checkbox" id="ts-cross"> Paint across texture sets</label>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="ts-size">Set size</label><select id="ts-size" title="Resolution of the active texture set or UV tile; its layers are resampled, undo is cleared and bakes need re-running"><option value="256">256</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option><option value="4096">4096</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr 96px"><label for="ts-extra">Extra channel</label><select id="ts-extra" title="A fifth channel for the active texture set: a named user channel, opacity, ambient occlusion, emissive strength, transmission (glass) or scattering (subsurface)"><option value="off">Off</option><option value="user">User (named)</option><option value="opacity">Opacity</option><option value="ambient_occlusion">Ambient occlusion</option><option value="emissive">Emissive</option><option value="transmission">Transmission</option><option value="scattering">Scattering</option></select><input id="ts-extra-name" type="text" value="user0" aria-label="User channel name" hidden style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="ts-user2-name"><input type="checkbox" id="ts-user2" aria-label="Add user channel 2"> User 2</label><input id="ts-user2-name" type="text" value="user1" aria-label="User channel 2 name" title="A further named grayscale channel for the active texture set, painted, filled and exported on its own" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="ts-user3-name"><input type="checkbox" id="ts-user3" aria-label="Add user channel 3"> User 3</label><input id="ts-user3-name" type="text" value="user2" aria-label="User channel 3 name" title="A further named grayscale channel for the active texture set, painted, filled and exported on its own" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"></div>
+      <label class="check" title="When you open a new version of the mesh, carry the first texture set's paint and masks over by surface position instead of by UV"><input type="checkbox" id="m-reproject"> Reproject layers on mesh reload</label>
+      <label class="check" title="Move the layer stacks and undo history of texture sets you are not working on out of GPU memory; their finished look stays on screen and they come back when you select, export or bake them"><input type="checkbox" id="ts-page"> Page out idle texture sets</label>
+      <p class="check" id="ts-memory" style="margin:2px 0 0">Layer storage: 0.0 MB on the GPU, 0.0 MB paged out</p>
+      <div class="row" style="grid-template-columns:1fr auto auto" title="Parts hidden with View > Hide Part Under Cursor (H); brushes reach the surface behind them, exports keep them"><span class="check" id="hp-info">No parts hidden</span><button class="btn" id="hp-undo" disabled title="Go back one hide or show step">Step back</button><button class="btn" id="hp-show" disabled>Show all</button></div>
+    </section>
+    <section class="section">
+      <h2>Layers
+        <span>
+          <button class="icon-btn" id="layer-add" title="Add paint layer"><svg><use href="#i-plus"/></svg></button>
+          <button class="icon-btn" id="layer-add-fill" title="Add fill layer"><svg><use href="#i-fill"/></svg></button>
+          <button class="icon-btn" id="layer-add-filter" title="Add filter layer (adjusts everything below)"><svg><use href="#i-filter"/></svg></button>
+          <button class="icon-btn" id="layer-add-folder" title="Add folder (new layers go inside while it is selected)"><svg><use href="#i-open"/></svg></button>
+          <button class="icon-btn" id="layer-delete" title="Delete layer"><svg><use href="#i-trash"/></svg></button>
+        </span>
+      </h2>
+      <div class="layers" id="layers"></div>
+      <div class="layer-props">
+        <div class="row"><label for="l-blend">Blend</label><select id="l-blend">
+          <option value="normal">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option>
+          <option value="add">Linear dodge (add)</option><option value="subtract">Subtract</option><option value="inverse_subtract">Inverse subtract</option><option value="darken">Darken</option><option value="lighten">Lighten</option>
+          <option value="disable">Disable</option><option value="replace">Replace</option><option value="divide">Divide</option><option value="inverse_divide">Inverse divide</option>
+          <option value="difference">Difference</option><option value="exclusion">Exclusion</option><option value="signed_addition">Signed addition</option><option value="linear_burn">Linear burn</option>
+          <option value="color_burn">Color burn</option><option value="color_dodge">Color dodge</option><option value="soft_light">Soft light</option><option value="hard_light">Hard light</option>
+          <option value="vivid_light">Vivid light</option><option value="linear_light">Linear light</option><option value="pin_light">Pin light</option><option value="tint">Tint</option>
+          <option value="saturation">Saturation</option><option value="color">Color</option><option value="value">Value</option>
+          <option value="normal_map_combine">Normal map combine (height)</option><option value="normal_map_detail">Normal map detail (height)</option><option value="normal_map_inverse_detail">Normal map inverse detail (height)</option>
+        </select><output></output></div>
+        <div class="row"><label for="l-opacity">Opacity</label><input id="l-opacity" type="range" min="0" max="1" step="0.01" value="1"><output for="l-opacity">1.00</output></div>
+        <div class="row"><label for="l-mask">Mask</label><select id="l-mask">
+          <option value="none">No mask</option><option value="white">White mask (shows all)</option><option value="black">Black mask (hides all)</option><option value="keep" disabled>Mask on</option>
+        </select><output></output></div>
+        <div class="row"><label for="l-target">Paint into</label><select id="l-target"><option value="layer">Layer</option><option value="mask">Mask</option></select><output></output></div>
+        <div class="row"><label for="l-msrc">Mask from</label><select id="l-msrc"><option value="">Choose a source</option><option value="cavity">Cavity (baked AO)</option><option value="edges">Edges (baked curvature)</option><option value="thin">Thin parts</option><option value="top">From top</option><option value="light">Light (direction)</option><option value="position">Position gradient</option><option value="noise">Noise (3D)</option><option value="mask_builder">Mask builder</option><option value="dirt">Dirt</option><option value="metal_edge_wear">Metal edge wear</option><option value="id">ID color (click the mesh)</option><option value="image">Image file</option></select><output></output></div>
+        <div class="row" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" id="l-flatten" style="justify-content:center;min-width:0" title="Replace every layer of this texture set with one paint layer holding what you see">Flatten stack</button><button class="btn" id="l-flatten-folder" style="justify-content:center;min-width:0" title="Turn the active folder into one paint layer, keeping its opacity and mask">Flatten folder</button></div>
+        <div class="row" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" id="l-merge" style="justify-content:center;min-width:0" title="Merge the active paint or fill layer into the layer below it">Merge down</button><button class="btn" id="l-export" style="justify-content:center;min-width:0" title="Save the active layer's color, roughness, metallic and height as PNGs with its coverage in alpha">Export layer</button></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr)"><button class="btn" id="l-mask-export" style="justify-content:center;min-width:0" title="Save the active layer's mask as a PNG">Export mask</button></div>
+        <div class="row" style="grid-template-columns:84px 1fr 64px"><label for="mfx-kind">Mask effect</label><select id="mfx-kind"><option value="fill">Fill</option><option value="generator">Generator</option><option value="levels">Levels</option><option value="invert">Invert</option><option value="blur">Blur</option><option value="compare">Compare mask</option><option value="group">Group</option></select><button class="btn" id="mfx-add" style="justify-content:center" title="Stack an effect on the active layer's mask; effects apply top to bottom over the mask and its paint">Add</button></div>
+        <div id="mfx-list"></div>
+        <div class="row"><label for="l-instance">Instance into</label><select id="l-instance" title="Fill and filter layers: put a live copy in another texture set; changes to either update both"><option value="">Choose a texture set</option></select><output></output></div>
+        <div class="row"><label for="l-parent">In folder</label><select id="l-parent"><option value="0">None (top level)</option></select><output></output></div>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Intelligent materials</h2>
+      <div class="row" style="grid-template-columns:1fr 104px"><input id="ab-search" type="search" placeholder="Search assets" aria-label="Search intelligent materials and masks" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"><select id="ab-kind" aria-label="Asset kind"><option value="all">All</option><option value="material">Materials</option><option value="mask">Masks</option></select></div>
+      <div id="ab-grid" class="asset-grid" role="listbox" aria-label="Intelligent materials and intelligent masks"></div>
+      <div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn" id="ab-apply" style="justify-content:center;min-width:0" title="Apply the selected intelligent material, or the selected intelligent mask to the active layer">Apply</button><button class="btn" id="ab-export" style="justify-content:center;min-width:0" title="Save the selected asset as a .fsasset.json file to share">Share</button><button class="btn" id="ab-import" style="justify-content:center;min-width:0" title="Import shared .fsasset.json files into the workspace library">Import</button></div>
+      <input type="file" id="ab-file" accept=".json,application/json" multiple hidden>
+      <div class="row" style="grid-template-columns:1fr 64px"><select id="sm-list" aria-label="Intelligent material"></select><button class="btn" id="sm-apply" style="justify-content:center">Apply</button></div>
+      <div class="row" style="grid-template-columns:1fr 64px"><input id="sm-name" type="text" placeholder="Save fill and filter layers as" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"><button class="btn" id="sm-save" style="justify-content:center">Save</button></div>
+      <div class="row" style="grid-template-columns:1fr 64px"><select id="sm-mask" aria-label="Intelligent mask"></select><button class="btn" id="sm-mask-apply" style="justify-content:center" title="Apply to the active layer: a fill layer takes it as its generator, any other layer as its mask">Mask</button></div>
+      <div class="row" style="grid-template-columns:1fr 64px"><input id="sm-mask-name" type="text" placeholder="Save the layer's generator as" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)"><button class="btn" id="sm-mask-save" style="justify-content:center" title="Save the active layer's generator or generator mask as an intelligent mask">Save</button></div>
+    </section>
+    <section class="section" id="fill-section">
+      <h2>Fill layer
+        <span><button class="icon-btn" id="f-image-load" title="Load an image for the fill pattern"><svg><use href="#i-open"/></svg></button></span>
+      </h2>
+      <div class="row"><label for="f-proj">Projection</label><select id="f-proj">
+        <option value="uv">UV</option><option value="triplanar">Tri-planar</option><option value="planar">Planar</option><option value="spherical">Spherical</option><option value="cylindrical">Cylindrical</option><option value="warp">Warp</option><option value="tile_match">Fill (match per UV tile)</option>
+      </select><output></output></div>
+      <div class="row"><label for="f-uvset">UV set</label><select id="f-uvset" title="With UV projection, lay the pattern out on the first UV channel or on the mesh's second one (lightmap or trim UVs)"><option value="0">UV0</option><option value="1" id="f-uvset1">UV1 (second channel)</option></select><output></output></div>
+      <div class="row" style="grid-template-columns:1fr 96px"><span style="font-size:11px;color:var(--text-muted)">One image per UDIM tile, named with its tile (wood.1001.png)</span><button class="btn" id="f-tiles-load" style="justify-content:center" title="Load an image sequence: each file goes to the UV tile its name carries">Tile images</button></div>
+      <input type="file" id="tiles-file" accept="image/*" multiple hidden>
+      <div class="row"><label for="f-axis">Planar axis</label><select id="f-axis"><option value="0">X</option><option value="1">Y</option><option value="2" selected>Z</option></select><output></output></div>
+      <div class="row" style="grid-template-columns:1fr 96px"><label class="check" title="With Warp projection, drag the 4 by 4 grid points in the viewport to bend the pattern"><input type="checkbox" id="f-warp-edit">Edit warp grid</label><button class="btn" id="f-warp-reset" style="justify-content:center">Reset grid</button></div>
+      <div class="row"><label for="f-pattern">Pattern</label><select id="f-pattern">
+        <option value="solid">Solid</option><option value="checker">Checker</option><option value="stripes">Stripes</option><option value="noise">Noise</option><option value="image" disabled>Image</option>
+      </select><output></output></div>
+      <label class="check"><input type="checkbox" id="f-imgcolor">Use image color</label>
+      <div class="row"><label for="f-scale">Scale</label><input id="f-scale" type="range" min="0.25" max="64" step="0.25" value="8"><output for="f-scale">8.00</output></div>
+      <div class="row"><label for="f-rot">Rotation</label><input id="f-rot" type="range" min="-180" max="180" step="1" value="0"><output for="f-rot">0</output></div>
+      <div class="row"><label for="f-ox">Offset U</label><input id="f-ox" type="range" min="-1" max="1" step="0.01" value="0"><output for="f-ox">0.00</output></div>
+      <div class="row"><label for="f-oy">Offset V</label><input id="f-oy" type="range" min="-1" max="1" step="0.01" value="0"><output for="f-oy">0.00</output></div>
+      <div class="row"><label for="f-sharp">Blend sharpness</label><input id="f-sharp" type="range" min="1" max="32" step="0.5" value="4"><output for="f-sharp">4.00</output></div>
+      <div class="channel"><input type="checkbox" id="f-use-color" checked aria-label="Fill base color"><label for="f-color">Base color</label><input id="f-color" type="color" value="#787d87"><output></output></div>
+      <div class="channel"><input type="checkbox" id="f-use-rough" checked aria-label="Fill roughness"><label for="f-rough">Roughness</label><input id="f-rough" type="range" min="0" max="1" step="0.01" value="0.55"><output for="f-rough">0.55</output></div>
+      <div class="channel"><input type="checkbox" id="f-use-metal" checked aria-label="Fill metallic"><label for="f-metal">Metallic</label><input id="f-metal" type="range" min="0" max="1" step="0.01" value="0"><output for="f-metal">0.00</output></div>
+      <div class="channel"><input type="checkbox" id="f-use-height" aria-label="Fill height"><label for="f-height">Height</label><input id="f-height" type="range" min="0" max="1" step="0.01" value="0.5"><output for="f-height">0.50</output></div>
+      <div class="channel"><input type="checkbox" id="f-use-extra" aria-label="Fill the extra channel" disabled><label for="f-extra" id="f-extra-label">Extra channel</label><input id="f-extra" type="range" min="0" max="1" step="0.01" value="1" disabled><output for="f-extra">1.00</output></div>
+      <div class="channel" id="f-extra2-row" hidden><input type="checkbox" id="f-use-extra2" aria-label="Fill user channel 2"><label for="f-extra2" id="f-extra2-label">user1</label><input id="f-extra2" type="range" min="0" max="1" step="0.01" value="1"><output for="f-extra2">1.00</output></div>
+      <div class="channel" id="f-extra3-row" hidden><input type="checkbox" id="f-use-extra3" aria-label="Fill user channel 3"><label for="f-extra3" id="f-extra3-label">user2</label><input id="f-extra3" type="range" min="0" max="1" step="0.01" value="1"><output for="f-extra3">1.00</output></div>
+      <div class="row"><label for="f-opacity">Fill amount</label><input id="f-opacity" type="range" min="0" max="1" step="0.01" value="1"><output for="f-opacity">1.00</output></div>
+      <div class="row"><label for="f-gen">Generator</label><select id="f-gen">
+        <option value="none">None</option><option value="cavity">Cavity dirt (AO)</option><option value="edges">Edge wear (curvature)</option><option value="thin">Thin areas (thickness)</option><option value="top">From top (position)</option>
+        <option value="light">Light (from a direction)</option><option value="position">Position gradient (along a direction)</option><option value="noise">Noise (3D)</option><option value="mask_builder">Mask builder (AO, curvature, noise)</option><option value="dirt">Dirt (AO with grunge)</option><option value="metal_edge_wear">Metal edge wear (curvature with grunge)</option>
+      </select><output></output></div>
+      <div class="row"><label for="f-glevel">Level</label><input id="f-glevel" type="range" min="0" max="1" step="0.01" value="0.5"><output for="f-glevel">0.50</output></div>
+      <div class="row"><label for="f-gsoft">Softness</label><input id="f-gsoft" type="range" min="0.01" max="0.5" step="0.01" value="0.1"><output for="f-gsoft">0.10</output></div>
+      <label class="check"><input type="checkbox" id="f-ginvert">Invert generator</label>
+      <div class="row"><label for="f-gnoise">Noise breakup</label><input id="f-gnoise" type="range" min="0" max="1" step="0.01" value="0"><output for="f-gnoise">0.00</output></div>
+      <div class="row"><label for="f-gscale">Noise scale</label><input id="f-gscale" type="range" min="0.5" max="32" step="0.5" value="4"><output for="f-gscale">4.00</output></div>
+      <div class="row"><label for="f-gyaw">Direction yaw</label><input id="f-gyaw" type="range" min="-180" max="180" step="1" value="59"><output for="f-gyaw">59</output></div>
+      <div class="row"><label for="f-gpitch">Direction pitch</label><input id="f-gpitch" type="range" min="-90" max="90" step="1" value="53"><output for="f-gpitch">53</output></div>
+      <div class="row"><label for="f-bao">Builder AO</label><input id="f-bao" type="range" min="0" max="1" step="0.01" value="1"><output for="f-bao">1.00</output></div>
+      <div class="row"><label for="f-bcurv">Builder curvature</label><input id="f-bcurv" type="range" min="0" max="1" step="0.01" value="0"><output for="f-bcurv">0.00</output></div>
+      <div class="row"><label for="f-bnoise">Builder noise</label><input id="f-bnoise" type="range" min="0" max="1" step="0.01" value="0"><output for="f-bnoise">0.00</output></div>
+    </section>
+    <section class="section" id="filter-section" aria-disabled="true">
+      <h2>Filter layer</h2>
+      <div class="row"><label for="x-bright">Brightness</label><input id="x-bright" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output for="x-bright">0.00</output></div>
+      <div class="row"><label for="x-contrast">Contrast</label><input id="x-contrast" type="range" min="-1" max="1" step="0.01" value="0"><output for="x-contrast">0.00</output></div>
+      <div class="row"><label for="x-hue">Hue</label><input id="x-hue" type="range" min="-180" max="180" step="1" value="0"><output for="x-hue">0</output></div>
+      <div class="row"><label for="x-sat">Saturation</label><input id="x-sat" type="range" min="0" max="2" step="0.01" value="1"><output for="x-sat">1.00</output></div>
+      <div class="row"><label for="x-gamma">Gamma</label><input id="x-gamma" type="range" min="0.2" max="3" step="0.01" value="1"><output for="x-gamma">1.00</output></div>
+      <div class="row"><label for="x-rough">Roughness +</label><input id="x-rough" type="range" min="-1" max="1" step="0.01" value="0"><output for="x-rough">0.00</output></div>
+      <div class="row"><label for="x-metal">Metallic +</label><input id="x-metal" type="range" min="-1" max="1" step="0.01" value="0"><output for="x-metal">0.00</output></div>
+      <div class="row"><label for="x-blur">Blur</label><input id="x-blur" type="range" min="0" max="32" step="0.5" value="0"><output for="x-blur">0.00</output></div>
+      <div class="row"><label for="x-sharp">Sharpen</label><input id="x-sharp" type="range" min="0" max="4" step="0.05" value="0"><output for="x-sharp">0.00</output></div>
+      <div class="row"><label for="x-lin-lo">Levels in black</label><input id="x-lin-lo" type="range" min="0" max="1" step="0.01" value="0"><output for="x-lin-lo">0.00</output></div>
+      <div class="row"><label for="x-lin-hi">Levels in white</label><input id="x-lin-hi" type="range" min="0" max="1" step="0.01" value="1"><output for="x-lin-hi">1.00</output></div>
+      <div class="row"><label for="x-lout-lo">Levels out black</label><input id="x-lout-lo" type="range" min="0" max="1" step="0.01" value="0"><output for="x-lout-lo">0.00</output></div>
+      <div class="row"><label for="x-lout-hi">Levels out white</label><input id="x-lout-hi" type="range" min="0" max="1" step="0.01" value="1"><output for="x-lout-hi">1.00</output></div>
+      <div class="row"><label for="x-poster">Posterize</label><input id="x-poster" type="range" min="0" max="32" step="1" value="0"><output for="x-poster">0</output></div>
+      <div class="row"><label for="x-pixel">Pixelate</label><input id="x-pixel" type="range" min="0" max="64" step="1" value="0"><output for="x-pixel">0</output></div>
+      <label class="check"><input type="checkbox" id="x-invert">Invert color</label>
+    </section>
+    <section class="section">
+      <h2>Baking</h2>
+      <div class="row"><label for="k-dirs">Samples</label><select id="k-dirs"><option value="32">32 directions</option><option value="64" selected>64 directions</option><option value="128">128 directions</option></select><output></output></div>
+      <div class="row"><label for="k-method">AO and thickness</label><select id="k-method" title="Depth maps rasterize the mesh from many directions; ray traced casts rays through the mesh on the GPU per texel"><option value="depth" selected>Depth maps</option><option value="traced" id="k-method-traced">Ray traced (GPU)</option></select><output></output></div>
+      <div class="row"><label for="k-rays">Rays per texel</label><input id="k-rays" type="range" min="4" max="128" step="4" value="32"><output for="k-rays">32</output></div>
+      <button class="btn" id="k-bake" style="width:100%;justify-content:center" title="Bake ambient occlusion, curvature, thickness, position and world normal for every texture set"><svg><use href="#i-bake"/></svg>Bake mesh maps</button>
+      <p class="check" id="k-state" style="min-height:28px;margin:6px 0 0">Not baked</p>
+      <div class="row" style="grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn" id="k-high-load" style="justify-content:center"><svg><use href="#i-open"/></svg>High-poly</button>
+        <button class="btn" id="k-high-sample" style="justify-content:center"><svg><use href="#i-shape"/></svg>Bumpy sample</button>
+      </div>
+      <div class="row"><label for="k-front">Cage front</label><input id="k-front" type="range" min="0" max="0.2" step="0.001" value="0.05"><output for="k-front">0.05</output></div>
+      <div class="row"><label for="k-rear">Cage rear</label><input id="k-rear" type="range" min="0" max="0.2" step="0.001" value="0.05"><output for="k-rear">0.05</output></div>
+      <div class="row"><label for="k-ao-rays">High AO rays</label><input id="k-ao-rays" type="range" min="0" max="64" step="1" value="16" title="Rays per texel for ambient occlusion and bent normal from the high-poly mesh; 0 skips them"><output for="k-ao-rays">16</output></div>
+      <label class="check" title="Pair low and high parts by mesh name, ignoring _low and _high, so rays never land on a neighbouring part"><input type="checkbox" id="k-match">Match by mesh name (_low / _high)</label>
+      <div class="row" style="grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn" id="k-cage-load" style="justify-content:center" title="A copy of the low-poly mesh with its vertices pushed out; rays then run from the cage to the low-poly surface"><svg><use href="#i-open"/></svg>Cage mesh</button>
+        <button class="btn" id="k-cage-clear" style="justify-content:center" title="Go back to the distance cage (Cage front and rear)">Distance cage</button>
+      </div>
+      <p class="check" id="k-cage-state" style="margin:4px 0 0">Distance cage</p>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="k-offset">Cage offset</label><select id="k-offset" title="Paint where rays need more reach into a user channel of the texture set: black keeps Cage front and rear, white pushes them out four times"><option value="0" selected>None</option><option value="2">User channel 2</option><option value="3">User channel 3</option></select></div>
+      <input type="file" id="cage-file" accept=".glb,.gltf,.obj,.fbx,.usd,.usda,.usdc,.usdz,.ply,.dae" hidden>
+      <button class="btn" id="k-bake-high" style="width:100%;justify-content:center;margin-top:6px"><svg><use href="#i-bake"/></svg>Bake maps from high-poly</button>
+      <p class="check" id="k-high-state" style="min-height:28px;margin:6px 0 0">No high-poly mesh</p>
+      <input type="file" id="high-file" accept=".glb,.gltf,.obj,.fbx,.usd,.usda,.usdc,.usdz,.ply,.dae" hidden>
+    </section>
+    <section class="section">
+      <h2>Base material</h2>
+      <div class="row"><label for="m-color">Color</label><input id="m-color" type="color" value="#8a8a8a"><output></output></div>
+      <div class="row"><label for="m-rough">Roughness</label><input id="m-rough" type="range" min="0" max="1" step="0.01" value="0.6"><output for="m-rough">0.60</output></div>
+      <div class="row"><label for="m-metal">Metallic</label><input id="m-metal" type="range" min="0" max="1" step="0.01" value="0"><output for="m-metal">0.00</output></div>
+    </section>
+    <section class="section">
+      <h2>Display</h2>
+      <div class="row"><label for="d-exposure">Exposure</label><input id="d-exposure" type="range" min="0.2" max="3" step="0.05" value="1"><output for="d-exposure">1.00</output></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-view">View transform</label><select id="d-view" title="Display transform from scene light to the screen"><option value="aces" selected>ACES (filmic fit)</option><option value="standard">Standard (sRGB, clipped)</option><option value="agx">AgX</option><option value="filmic">Filmic (Hable)</option><option value="ocio" disabled>OpenColorIO view</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-working">Working space</label><select id="d-working" title="The color space shading, painting and compositing happen in. Switching converts every painted layer; undo history is cleared."><option value="linear_rec709" selected>Linear Rec.709 (sRGB)</option><option value="acescg">ACEScg</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-ocio">OCIO config</label><select id="d-ocio" title="An OpenColorIO 2 config: the built-in ACES configs, or an .ocio file in the workspace ocio folder"><option value="">None (built-in transforms)</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-ocio-display">Display</label><select id="d-ocio-display" disabled></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-ocio-view">View</label><select id="d-ocio-view" disabled></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-ocio-look">Look</label><select id="d-ocio-look" disabled><option value="">None</option></select></div>
+      <p class="check" id="d-ocio-state" style="margin:2px 0 0">Color management: built-in view transforms</p>
+      <div class="row"><label for="d-normal">Height bump</label><input id="d-normal" type="range" min="0" max="4" step="0.05" value="1"><output for="d-normal">1.00</output></div>
+      <div class="row"><label for="d-env">Environment</label><select id="d-env"><option value="">Studio sky (built in)</option></select><button class="icon-btn" id="d-env-load" title="Load an HDR environment (Radiance .hdr, equirectangular)"><svg><use href="#i-open"/></svg></button></div>
+      <div class="row"><label for="d-env-rot">Rotation</label><input id="d-env-rot" type="range" min="-180" max="180" step="1" value="0"><output for="d-env-rot">0</output></div>
+      <div class="row"><label for="d-env-blur">Background blur</label><input id="d-env-blur" type="range" min="0" max="1" step="0.01" value="0"><output for="d-env-blur">0.00</output></div>
+      <label class="check"><input type="checkbox" id="d-env-bg" checked>Show environment as background</label>
+      <label class="check" title="Progressive path tracing of the painted model: soft shadows, bounced light and reflections of itself. Strokes show the raster view while painting."><input type="checkbox" id="d-path">Path trace the viewport</label>
+      <div class="row"><label for="d-path-bounces">Bounces</label><input id="d-path-bounces" type="range" min="1" max="12" step="1" value="4"><output for="d-path-bounces">4</output></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-path-max">Samples</label><select id="d-path-max"><option value="64">64</option><option value="256">256</option><option value="1024" selected>1024</option><option value="4096">4096</option></select></div>
+      <label class="check" title="Edge-aware filter guided by the traced albedo, normals and depth; it smooths noise while samples are few and keeps texture detail"><input type="checkbox" id="d-path-denoise">Denoise the traced image</label>
+      <div class="row"><label for="d-path-aperture">Lens aperture</label><input id="d-path-aperture" type="range" min="0" max="1" step="0.01" value="0"><output for="d-path-aperture">0.00</output></div>
+      <div class="row"><label for="d-path-focus">Focus offset</label><input id="d-path-focus" type="range" min="-1" max="1" step="0.01" value="0"><output for="d-path-focus">0.00</output></div>
+      <div class="row"><label for="d-path-scatter" title="Mean free path of subsurface scattering as a share of the mesh radius">Scatter radius</label><input id="d-path-scatter" type="range" min="0.005" max="0.5" step="0.005" value="0.05"><output for="d-path-scatter">0.05</output></div>
+      <p class="check" id="d-path-state" style="margin:2px 0 0">Raster viewport</p>
+      <div class="row" style="grid-template-columns:84px 1fr 1fr"><label for="d-render-w">Render size</label><input id="d-render-w" type="number" min="16" max="3840" step="1" value="1920" style="min-width:0;width:100%"><input id="d-render-h" type="number" min="16" max="3840" step="1" value="1080" aria-label="Render height" style="min-width:0;width:100%"></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-render-samples">Render samples</label><select id="d-render-samples"><option value="64">64</option><option value="256" selected>256</option><option value="1024">1024</option><option value="4096">4096</option></select></div>
+      <button class="btn" id="d-render" style="width:100%;justify-content:center;margin-top:6px" title="Path trace the current view at this size and save it as a PNG">Render to file</button>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="d-2d-channel">2D view shows</label><select id="d-2d-channel"><option value="0">Base color</option><option value="1">Roughness</option><option value="2">Metallic</option><option value="3">Height</option><option value="4">Extra channel</option><option value="5">User channel 2</option><option value="6">User channel 3</option></select></div>
+      <input type="file" id="env-file" accept=".hdr" hidden>
+    </section>
+    <section class="section">
+      <h2>Post effects</h2>
+      <div class="row"><label for="p-bloom">Bloom</label><input id="p-bloom" type="range" min="0" max="2" step="0.01" value="0"><output for="p-bloom">0.00</output></div>
+      <div class="row"><label for="p-bloom_threshold">Bloom threshold</label><input id="p-bloom_threshold" type="range" min="0" max="0.99" step="0.01" value="0.8"><output for="p-bloom_threshold">0.80</output></div>
+      <div class="row"><label for="p-glare">Glare</label><input id="p-glare" type="range" min="0" max="2" step="0.01" value="0"><output for="p-glare">0.00</output></div>
+      <div class="row"><label for="p-lens_flare">Lens flare</label><input id="p-lens_flare" type="range" min="0" max="2" step="0.01" value="0"><output for="p-lens_flare">0.00</output></div>
+      <div class="row"><label for="p-dof_aperture">Depth of field</label><input id="p-dof_aperture" type="range" min="0" max="24" step="0.5" value="0" title="Largest blur radius in pixels; 0 is off"><output for="p-dof_aperture">0.00</output></div>
+      <div class="row"><label for="p-dof_focus">Focus</label><input id="p-dof_focus" type="range" min="-1" max="1" step="0.01" value="0" title="Focus distance: -1 the front of the model, 0 its centre, 1 its back"><output for="p-dof_focus">0.00</output></div>
+      <div class="row"><label for="p-aberration">Aberration</label><input id="p-aberration" type="range" min="0" max="1" step="0.01" value="0"><output for="p-aberration">0.00</output></div>
+      <div class="row"><label for="p-sharpen">Sharpen</label><input id="p-sharpen" type="range" min="0" max="2" step="0.01" value="0"><output for="p-sharpen">0.00</output></div>
+      <div class="row"><label for="p-vignette">Vignette</label><input id="p-vignette" type="range" min="0" max="1" step="0.01" value="0"><output for="p-vignette">0.00</output></div>
+      <div class="row"><label for="p-vignette_softness">Vignette softness</label><input id="p-vignette_softness" type="range" min="0" max="1" step="0.01" value="0.5"><output for="p-vignette_softness">0.50</output></div>
+      <div class="row"><label for="p-grain">Film grain</label><input id="p-grain" type="range" min="0" max="1" step="0.01" value="0"><output for="p-grain">0.00</output></div>
+      <div class="row"><label for="p-gain">Brightness</label><input id="p-gain" type="range" min="0" max="2" step="0.01" value="1"><output for="p-gain">1.00</output></div>
+      <div class="row"><label for="p-contrast">Contrast</label><input id="p-contrast" type="range" min="-1" max="1" step="0.01" value="0"><output for="p-contrast">0.00</output></div>
+      <div class="row"><label for="p-saturation">Saturation</label><input id="p-saturation" type="range" min="0" max="2" step="0.01" value="1"><output for="p-saturation">1.00</output></div>
+      <div class="row"><label for="p-temperature">Temperature</label><input id="p-temperature" type="range" min="-1" max="1" step="0.01" value="0"><output for="p-temperature">0.00</output></div>
+      <div class="row"><label for="p-tint">Tint</label><input id="p-tint" type="range" min="-1" max="1" step="0.01" value="0"><output for="p-tint">0.00</output></div>
+      <button class="btn" id="p-reset" style="width:100%;justify-content:center;margin-top:6px">Reset post effects</button>
+    </section>
+    <section class="section">
+      <h2>Resources</h2>
+      <p class="check" id="res-empty" style="margin:0">Imported images and environments appear here with the color space they are read in: sRGB, Linear or Raw data.</p>
+      <div id="res-list"></div>
+    </section>
+    <section class="section">
+      <h2>Export</h2>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-template">Template</label><select id="x-template"></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-format">Format</label><select id="x-format"><option value="png" selected>PNG</option><option value="tif">TIFF</option><option value="exr">OpenEXR</option><option value="hdr">Radiance HDR</option><option value="jpg">JPEG</option><option value="psd">Photoshop PSD</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-depth">Bit depth</label><select id="x-depth"><option value="8">8-bit</option><option value="16">16-bit (half float in EXR)</option><option value="32">32-bit float</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-size">Size</label><select id="x-size" title="Export every texture set at its own size, or recompute the whole stack at another size: fills, generators and mask effects render natively at that size, paint and image masks are resampled"><option value="0">Texture set size</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option><option value="4096">4096</option><option value="8192">8192</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-pad">Padding</label><select id="x-pad"><option value="infinite" selected>Dilation infinite</option><option value="transparent">Dilation + transparent</option><option value="color">Dilation + color</option><option value="diffusion">Dilation + diffusion</option></select></div>
+      <div class="row"><label for="x-pad-width">Dilation width</label><input id="x-pad-width" type="range" min="0" max="64" step="1" value="8"><output for="x-pad-width">8</output></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-pad-color">Pad color</label><input id="x-pad-color" type="color" value="#000000"></div>
+      <label class="check" title="Write one map per channel for all texture sets that share a UV tile, each set filling its own UV islands; needs every set at the same size"><input type="checkbox" id="x-merge">Merge texture sets into one map set</label>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-uv">UV channel</label><select id="x-uv" title="Write the maps in the layout you painted (UV0) or move them onto the mesh's second UV channel (UV1), for lightmap or trim layouts; tangent-space normals keep UV0's frame"><option value="0" selected>UV0 (painted layout)</option><option value="1" id="x-uv1">UV1 (second channel)</option></select></div>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-names">File names</label><input id="x-names" type="text" spellcheck="false" placeholder="$textureSet_$map.$udim" style="min-width:0;height:28px;padding:0 8px;background:var(--surface-field);border:1px solid var(--line-2);border-radius:var(--radius-md)" title="Leave empty for GritTexture's names, or build them from tags: $mesh, $textureSet, $map, $udim (1001), $u and $v (tile column and row from 1), $size. Tiled sets get .1001 appended when no tile tag is used"></div>
+      <p class="check" id="x-maps" style="min-height:42px;margin:6px 0 0"></p>
+      <details class="te">
+        <summary>Edit templates</summary>
+        <div class="row" style="grid-template-columns:84px 1fr"><label for="te-name">Name</label><input id="te-name" type="text" maxlength="80" placeholder="my_engine" style="min-width:0"></div>
+        <div class="row te-head" style="grid-template-columns:minmax(0,1.3fr) repeat(4, minmax(0,1fr)) 24px;gap:4px"><span>Suffix</span><span>R/RGB</span><span>G</span><span>B</span><span>A</span><span></span></div>
+        <div id="te-maps"></div>
+        <div class="row" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" id="te-load" style="justify-content:center" title="Copy the selected template's maps here">From selected</button><button class="btn" id="te-add" style="justify-content:center">Add map</button><button class="btn" id="te-save" style="justify-content:center" title="Save to the workspace library; it then appears in the Template list">Save</button></div>
+      </details>
+      <label class="check" title="Write the original quads and n-gons when the mesh came from an OBJ or ASCII PLY; otherwise triangles"><input type="checkbox" id="x-ngons" checked>Keep quads and n-gons</label>
+      <div class="row" style="grid-template-columns:84px 1fr"><label for="x-subdiv">Tessellate</label><select id="x-subdiv"><option value="0" selected>Off</option><option value="1">1 level (4x)</option><option value="2">2 levels (16x)</option><option value="3">3 levels (64x)</option></select></div>
+      <div class="row"><label for="x-disp">Displacement</label><input id="x-disp" type="range" min="0" max="0.2" step="0.005" value="0" title="Push the tessellated surface along its normal by the height channel, as a fraction of the mesh radius"><output for="x-disp">0.00</output></div>
+      <button class="btn" id="x-mesh" style="width:100%;justify-content:center" title="Write the mesh as OBJ with its UDIM UVs, normals and one group per texture set"><svg><use href="#i-export"/></svg>Export mesh (OBJ)</button>
+    </section>
+  </aside>
+
+  <footer class="status"><span class="msg" id="status">Ready</span><span id="mesh-info"></span><span id="gpu-info"></span><span id="fps"></span></footer>
+</div>
+<div id="overlay-root"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

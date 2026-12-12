@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+port="${GRITFX_PORT:-8250}"
+if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+  echo "[gritfx] error: port $port is already in use (a gritfx engine that is still running or busy, or another app); not starting a second engine. Find it with: lsof -nP -iTCP:$port -sTCP:LISTEN. Or pick another port: GRITFX_PORT=8251" >&2
+  exit 1
+fi
+[ -f venv/bin/activate ] || { echo "[gritfx] engine venv missing, run ./gritfx install" >&2; exit 1; }
+# shellcheck disable=SC1091
+source venv/bin/activate
+exec uvicorn app.main:app --reload --reload-dir app --host "${GRITFX_HOST:-127.0.0.1}" --port "${GRITFX_PORT:-8250}"

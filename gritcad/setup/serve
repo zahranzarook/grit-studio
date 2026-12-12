@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITCAD_ROOT/frontend/dist/index.html" ] || "$GRITCAD_ROOT/setup/build_frontend"
+fc_venv
+cd "$GRITCAD_ROOT/backend"
+export GRITCAD_DIST="$GRITCAD_ROOT/frontend/dist"
+fc_say "serving http://127.0.0.1:${GRITCAD_PORT:-8290}"
+exec python -m uvicorn app.main:app --host "${GRITCAD_HOST:-127.0.0.1}" --port "${GRITCAD_PORT:-8290}"

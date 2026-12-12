@@ -1,0 +1,21 @@
+{
+  "format": "gritstudio-schedule",
+  "format_version": 1,
+  "releases": [
+    { "label": "Launch", "at": "2026-11-03T17:00:00Z", "apps": ["gritstudio", "gritdock", "formmd", "gritphoto", "gritaudio", "gritcut", "gritconnect", "gritfx", "gritslides", "gritencode", "gritraw", "formskill", "gritpdf"] },
+    { "label": "Group 1", "at": "2026-11-10T17:00:00Z", "apps": ["gritlibrary", "gritvector", "gritlayout"] },
+    { "label": "Group 2", "at": "2026-11-13T17:00:00Z", "apps": ["gritsheets", "gritwriter", "gritconvert"] },
+    { "label": "Group 3", "at": "2026-11-16T17:00:00Z", "apps": ["format", "gritboard", "gritsite"] },
+    { "label": "Group 4", "at": "2026-11-19T17:00:00Z", "apps": ["grittexture", "gritsculpt", "grittailor"] },
+    { "label": "Group 5", "at": "2026-11-22T17:00:00Z", "apps": ["gritanimate", "gritcad", "gritpublish"] },
+    { "label": "Group 6", "at": "2026-11-25T17:00:00Z", "apps": ["gritnetwork", "gritmemory", "gritcode"] },
+    { "label": "Group 7", "at": "2026-11-28T17:00:00Z", "apps": ["gritpromo", "gritrig", "gritgen"] },
+    { "label": "Group 8", "at": "2026-12-01T17:00:00Z", "apps": ["gritrecord", "gritaccounts", "gritcite"] },
+    { "label": "Group 9", "at": "2026-12-05T17:00:00Z", "apps": ["gritbricks", "gritchem", "gritrender"] },
+    { "label": "Group 10", "at": "2026-12-10T04:59:00Z", "apps": ["gritavatar", "gritdepth", "gritsocial"] },
+    { "label": "Finale, named", "at": "2026-12-14T04:59:00Z", "apps": [], "names": ["FormSplat", "FormLingo"] },
+    { "label": "Finale", "at": "2026-12-14T04:59:00Z", "apps": [], "sealed": true },
+    { "label": "Group 11", "at": "2026-12-18T04:59:00Z", "apps": ["formbench"], "names": ["FormField.io"] }
+  ],
+  "supporters": ["Form3D", "FormAD", "FormAPI", "FormCanvas", "FormDev", "FormHub", "FormLink", "FormPitch", "FormSIM", "FormUI", "NodeForm"]
+}

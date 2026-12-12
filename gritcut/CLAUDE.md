@@ -111,6 +111,5 @@ The transcript marks and the timeline cuts. Keep it that way, in the interface, 
 
 ## Commits
 
-Commits are made under GRIT Technologies' own git identity. GritCut is a rebranded build of formcut by
-NodeAgentc, Inc.: keep `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`, `USE_POLICY.md` and every copyright line
+Commits are made under GRIT Technologies' own git identity. Keep `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`, `USE_POLICY.md` and every copyright line
 as they are, and add GRIT's own changes beside them.

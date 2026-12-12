@@ -1,4 +1,4 @@
-"""Settings, About: THIRD-PARTY-NOTICES.txt, the licence text of every third-party component formcut ships.
+"""Settings, About: THIRD-PARTY-NOTICES.txt, the licence text of every third-party component gritcut ships.
 
 setup/notices.py writes the file at the root of a clone; backend/freeze.py puts it beside the frozen engine.
 """

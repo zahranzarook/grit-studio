@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritCode",
+  "version": "0.27.1",
+  "identifier": "io.grittech.gritcode",
+  "build": {
+    "frontendDist": "../frontend/dist",
+    "devUrl": "http://localhost:5650",
+    "beforeDevCommand": { "script": "npm run dev", "cwd": "../frontend", "wait": false }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritCode",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "Grit Studio code and text editor, with agents built in",
+    "longDescription": "GritCode (GritCode) is a code and text editor in Grit Studio shell that runs Claude Code sessions in their own git worktrees, reviews and commits their work, and shows gritmemory.",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE.md": "NOTICE.md",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": "^(https?://[^\\s]+|mailto:[^\\s]+)$"
+    }
+  }
+}

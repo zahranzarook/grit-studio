@@ -1,0 +1,189 @@
+<p align="center">
+  <img src="assets/app-icon/gritvector-256.png" width="128" height="128" alt="GritVector icon">
+</p>
+
+<h1 align="center">GritVector</h1>
+
+<p align="center">
+  <b>Vector illustration; artboards, pen tools and live effects in one window.</b><br>
+  Pen and Curvature tools, Pathfinder, gradients, live effects and 3D type,<br>
+  with SVG, PDF, EPS and DXF. Local-first, no account, and agents can draw in it.
+</p>
+
+<p align="center">
+  <img alt="version 0.71.1" src="https://img.shields.io/badge/version-0.71.1-eef0f4?style=flat-square">
+  <img alt="TypeScript and Vite" src="https://img.shields.io/badge/TypeScript%20%2B%20Vite-vanilla-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Python and FastAPI" src="https://img.shields.io/badge/Python%20%2B%20FastAPI-engine-009688?style=flat-square">
+  <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
+  <img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+  <img alt="Status: Live - v0.71.1" src="https://img.shields.io/badge/status-Live%20--%20v0.71.1-2ea043?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://gritvector.grittech.io/"><b>Download GritVector on grittech.io</b></a> ·
+  <a href="#run-it-from-source">Run it from source</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/gritvector-hero.jpg" alt="GritVector with the word GRITVECTOR set as gold 3D extruded type over a purple artboard with orbit rings, the Properties panel and the 3D and Materials panel showing Extrude settings" width="100%">
+  <br>
+  <sub>Live 3D extrude on editable type, with the Properties, Color and 3D and Materials panels open.</sub>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#everything-in-the-box">In the box</a> ·
+  <a href="#built-for-agents">Agents</a> ·
+  <a href="#under-the-hood">Under the hood</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#run-it-from-source">Run from source</a>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><h3>Live everything</h3>Shapes, corners, effects, Trace Image and 3D stay editable after you draw them.</td>
+    <td width="25%" valign="top"><h3>Real file formats</h3>Opens and writes SVG, PDF, EPS and DXF, and opens any PDF or PDF-compatible <code>.ai</code> as editable art.</td>
+    <td width="25%" valign="top"><h3>Local-first</h3>Projects save as <code>.fpth</code> on your computer, with a library, conflict copies and crash recovery. No account.</td>
+    <td width="25%" valign="top"><h3>Agent-ready</h3>The same commands from the window, the terminal and an MCP server for Claude Code, Codex, Cursor, Antigravity and Grok.</td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritvector-properties.webp" alt="GritVector with the sun circle selected over a sunset landscape, showing its transform, fill and quick actions in the Properties panel" width="100%">
+      <br><sub>A selected shape with its Properties, Color, Appearance and Layers panels.</sub>
+      <h3>Panels that follow the selection</h3>
+      Transform, fill, stroke and opacity sit next to quick actions such as Offset Path and Outline Stroke. Every object keeps its own appearance stack.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritvector-effects.webp" alt="GritVector with the Effect menu open over a sunset landscape, listing Warp, Distort and Transform, Pathfinder, 3D and Materials, Effect Gallery and raster effect groups" width="100%">
+      <br><sub>The Effect menu over a full artboard.</sub>
+      <h3>Live effects</h3>
+      Warps, Pathfinder, 3D and Materials and the Effect Gallery apply as live effects. Change or remove them later without redrawing.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/gritvector-outline.webp" alt="GritVector in Outline view with every path of a sunset landscape selected and the Pathfinder quick actions in the Properties panel" width="100%">
+      <br><sub>Outline view with all eleven objects selected.</sub>
+      <h3>Paths you can reach</h3>
+      Outline view shows every anchor and curve. With several objects selected, Unite, Minus Front, Intersect, Exclude and Make Compound Path are one click away.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Type that stays type</h3>
+      Point, area, vertical and on-path type with OpenType features, variable fonts, Glyphs and Create Outlines through real glyph outlines.
+    </td>
+  </tr>
+</table>
+
+## Everything in the box
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>Drawing and layout</h4>
+      Artboards · Layers and sublayers · Pen · Curvature · Pencil · Paintbrush · Blob Brush · Live shapes · Knife · Smart guides · Rulers and grids</td>
+    <td width="33%" valign="top"><h4>Paint, effects and type</h4>Gradients · Gradient mesh · Patterns · Recolor Art · Pathfinder · Blends · Symbols · Envelopes · Trace Image · 3D Extrude, Revolve, Inflate, Plane · Effect Gallery · Variable fonts</td>
+    <td width="33%" valign="top"><h4>Formats</h4>Opens: <code>.fpth</code>, SVG, PDF, <code>.ai</code>, EPS, DXF, PNG, JPEG, WebP · Saves: <code>.fpth</code>, SVG, PDF, EPS, DXF, PNG, JPEG, WebP · Native: <code>.fpth</code></td>
+  </tr>
+</table>
+
+Interface in 26 languages, chosen in Preferences, Interface. What is covered and what is still partial, row by row: [`docs/PARITY.md`](docs/PARITY.md).
+
+## Built for agents
+
+The window, the terminal and the MCP server run the same command catalogue; the MCP server lists 93 tools.
+
+```sh
+./gritvector cli list                  # list the command catalogue from a terminal
+./gritvector cli describe <command>    # show one command and its arguments
+./gritvector claude                    # Claude Code with GritVector's tools attached
+./gritvector mcp                       # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+```
+
+In the window, Window > Terminal (or the Terminal button in the title bar) opens a terminal dock with shell tabs, Claude Code tabs already connected to gritvector's tools, Codex, Cursor, Antigravity and Grok tabs, and a Chat tab; a program that is not installed yet gets an Install button that runs its maker's installer in a tab. The engine owns every process, so tabs survive a reload.
+
+Twenty-six themes, light and dark, and an interface size from 50 to 200% are in Preferences, Interface.
+
+`.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. `./gritvector agents install` sets them up for your user account. See [`AGENTS.md`](AGENTS.md).
+
+## Under the hood
+
+- **Engine:** a document engine in TypeScript with no DOM, rendered by the stage and driven by tools registered in one registry.
+- **Service:** a FastAPI engine for projects, fonts, file import and export, and the MCP endpoint at `/mcp`.
+- **Desktop:** a Tauri 2 shell that starts the engine as a sidecar.
+- **UI:** keyed DOM patching and a pre-paint theme boot, so changes do not flash or re-render.
+- **Size:** about 65,200 lines of TypeScript, 2,500 of CSS, 10,200 of Python and 1,200 of Rust (product code, tests excluded; `./gritvector counts --check` verifies it).
+- **Tested:** Vitest suites for `.fpth`, SVG, PDF, Pathfinder and type outlines, plus pytest suites for the engine guard, consent, MCP, versions and project files.
+
+## Download
+
+| Platform | Download | Release |
+|---|---|---|
+| macOS | [Download GritVector for macOS](https://grittech.io/get/gritvector/macos) | [GritVector releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpath-v&expanded=true) |
+| Windows | [Download GritVector for Windows](https://grittech.io/get/gritvector/windows) | [GritVector releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpath-v&expanded=true) |
+| Linux | [Download GritVector for Linux](https://grittech.io/get/gritvector/linux) | [GritVector releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpath-v&expanded=true) |
+
+All GritVector builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+## Demo
+
+[`demo/index.html`](demo/index.html) is an offline demo that opens from `file://` or any static server and runs the real GritVector window: Poster and type, a two-artboard poster with gradients, a gradient mesh, a blend, an art brush, type on a path and graphic styles. See [`demo/README.md`](demo/README.md).
+
+- [`demos/icons/index.html`](demos/icons/index.html): Icons and a logo, twelve icons built with Pathfinder, compound paths and Outline Stroke, and a radial Repeat logo. See [`demos/icons/README.md`](demos/icons/README.md).
+- [`demos/pattern/index.html`](demos/pattern/index.html): Patterns and colour, with Make Pattern, an envelope, a 3D badge and Recolor Art colourways. See [`demos/pattern/README.md`](demos/pattern/README.md).
+
+The same three demos open inside the app from Home, from Help > Demos, or with the `demo-poster`, `demo-icons` and `demo-pattern` commands, each as a new unsaved document.
+
+## Run it from source
+
+Prefer it in your browser, or want to contribute? Run the web UI straight from this repo.
+
+**Requires:** Node 20.19 or newer (22 recommended), Python 3.12 or newer, git. The desktop window also needs Rust stable and the Tauri 2 system packages.
+
+```sh
+git clone git@github.com:zahranzarook/grit-studio.git
+cd gritvector
+./gritvector install    # installs the engine service and the frontend
+./gritvector boot       # engine and web UI, UI at http://localhost:5230
+```
+
+`./gritvector desktop dev` opens the desktop window instead, and `./build_app` builds and installs it.
+On Windows use `gritvector.bat install` and `gritvector.bat boot`. The engine listens on `127.0.0.1:8230` (API under `/api`, MCP at `/mcp`) and reads `backend/.env`, never committed (`backend/.env.example` is the template). Settings are `GRITVECTOR_HOST`, `GRITVECTOR_PORT`, `GRITVECTOR_DATA_DIR`, `GRITVECTOR_CORS_ORIGINS`, `GRITVECTOR_DIST` and `GRITVECTOR_TARGET`.
+
+> [!IMPORTANT]
+> **Status:** live. GritVector is built and released for macOS, Windows and Linux. Some parity rows are partial, listed in [`docs/PARITY.md`](docs/PARITY.md). PDF import skips encrypted files, `.ai` files saved without PDF compatibility and some scanned images, and reports what it left out.
+
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+
+## Repository
+
+`frontend/` (Vite, vanilla TypeScript) · `backend/` (FastAPI engine) · `src-tauri/` (desktop shell) · `setup/` (one script per task) · `docs/` (manual and parity)
+
+Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) · Contributing: [`.docs/BRANCHING.md`](.docs/BRANCHING.md)
+
+---
+
+## Maintainers
+
+| Maintainer | Role |
+|---|---|
+| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
+| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+
+Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+## License
+
+GritVector is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+
+<sub>Adobe and Illustrator are either registered trademarks or trademarks of Adobe in the United States and/or other countries. GritVector is not affiliated with or endorsed by Adobe. The names are used only to describe file compatibility (`.ai`, `.eps`).</sub>

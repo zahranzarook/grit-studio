@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "Το GritAnimate χρησιμοποιεί το μικρόφωνο μόνο όταν ηχογραφείτε αφήγηση ή ήχο σε μια ταινία.";
+"NSPhotoLibraryAddUsageDescription" = "Το GritAnimate αποθηκεύει στη βιβλιοθήκη φωτογραφιών σας τις ταινίες και τις εικόνες που εξάγετε, όταν το επιλέξετε.";
+"NSSpeechRecognitionUsageDescription" = "Το GritAnimate χρησιμοποιεί την αναγνώριση ομιλίας σε αυτό το iPad μόνο όταν του ζητάτε να γράψει υπότιτλους από έναν ήχο. Ο ήχος παραμένει σε αυτό το iPad.";
+"NSLocalNetworkUsageDescription" = "Το GritAnimate χρησιμοποιεί το τοπικό σας δίκτυο μόνο για να φτάσει στον διακομιστή ομιλίας που ορίζετε για τη Φωνή AI.";

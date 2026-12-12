@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritSite",
+  "version": "0.44.0",
+  "identifier": "io.grittech.gritsite",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritSite",
+        "url": "splash.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "Visual website builder",
+    "longDescription": "GritSite is Grit Studio's visual website builder: a Rust document engine, a local FastAPI service with MCP for agents, and an editor that exports plain HTML, CSS and JavaScript.",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": { "../LICENSE": "LICENSE", "../LICENSES.md": "LICENSES.md", "../NOTICE.md": "NOTICE.md", "../legal/third-party": "legal/third-party", "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt" },
+    "fileAssociations": [
+      { "ext": ["fweb"], "name": "GritSite Project", "description": "GritSite editable website project", "role": "Editor", "mimeType": "application/x-gritsite" },
+      { "ext": ["fpub"], "name": "GritPublish Package", "description": "Package made from a GritSite site, opened as a project", "role": "Editor", "mimeType": "application/x-gritpublish-package" }
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    }
+  }
+}

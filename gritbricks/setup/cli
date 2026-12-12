@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+app_venv
+export GRITBRICKS_CALLER_DIR="${GRITBRICKS_CALLER_DIR:-$PWD}"
+cd "$GRITBRICKS_ROOT/backend"
+[ $# -gt 0 ] || set -- help
+exec python gritbricks_engine.py "$@"

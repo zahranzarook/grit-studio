@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+case "$(uname -s 2>/dev/null)" in MINGW*|MSYS*|CYGWIN*) EXT=".exe" ;; *) EXT="" ;; esac
+if [ -n "${GRITPROMO_TARGET:-}" ]; then TRIPLE="$GRITPROMO_TARGET"; else TRIPLE="$(rustc -vV 2>/dev/null | awk '/^host:/ {print $2}')"; fi
+[ -f "$ROOT/frontend/dist/index.html" ] || "$ROOT/setup/build_frontend"
+if [ "$(uname -s 2>/dev/null)" = Darwin ]; then
+  [ -x "$ROOT/src-tauri/engine/gritpromo-engine" ] || "$ROOT/setup/freeze_backend"
+else
+  [ -f "$ROOT/src-tauri/binaries/gritpromo-engine-${TRIPLE}${EXT}" ] || "$ROOT/setup/freeze_backend"
+fi
+cd "$ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

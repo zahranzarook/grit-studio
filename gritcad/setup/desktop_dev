@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+fc_rust_env
+command -v cargo >/dev/null 2>&1 || fc_die "Rust not found; run ./GritCAD install-desktop"
+[ -x "$GRITCAD_ROOT/src-tauri/engine/gritcad-engine$(fc_exe)" ] || "$GRITCAD_ROOT/setup/freeze_backend"
+cd "$GRITCAD_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

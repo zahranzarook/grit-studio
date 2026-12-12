@@ -1,0 +1,134 @@
+import json
+import logging
+import os
+import socket
+import sys
+from pathlib import Path
+
+if sys.stdin is None:
+    sys.stdin = open(os.devnull, encoding="utf-8")
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    except (AttributeError, ValueError):
+        pass
+
+
+def resource_dir() -> str:
+    return getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+
+
+def selfcheck() -> int:
+    info = {"python": sys.version.split()[0]}
+    for name in ("fastapi", "uvicorn", "keyring", "multipart"):
+        try:
+            module = __import__(name)
+            info[name.lower()] = getattr(module, "__version__", "ok")
+        except Exception as exc:
+            info[name.lower()] = f"missing: {exc}"
+    from app import __version__
+    from app.routers.mcp import TOOLS
+
+    info["gritvector"] = __version__
+    info["mcp_tools"] = len(TOOLS)
+    info["dist_bundled"] = os.path.isdir(os.path.join(resource_dir(), "frontend_dist"))
+    info["notices_bundled"] = os.path.isfile(os.path.join(resource_dir(), "THIRD-PARTY-NOTICES.txt"))
+    print(json.dumps(info))
+    return 0
+
+
+def watch_shell(data) -> None:
+    from app.core import runtime, startup
+
+    shell = startup.shell_pid()
+    if shell <= 1:
+        return
+
+    def leave() -> None:
+        logging.getLogger("gritvector").info("the app that started this engine is gone (process %s), stopping", shell)
+        runtime.release(data)
+        os._exit(0)
+
+    startup.watch(shell, leave)
+
+
+def serve() -> int:
+    bundled = os.path.join(resource_dir(), "frontend_dist")
+    if os.path.isdir(bundled):
+        os.environ.setdefault("GRITVECTOR_DIST", bundled)
+    os.environ.setdefault("GRITVECTOR_DESKTOP", "1")
+    from app.core import config, runtime, startup
+
+    try:
+        data = config.data_dir()
+        logs = runtime.start_logging(data).parent
+    except (OSError, RuntimeError) as err:
+        print(f"gritvector cannot use its data folder: {err}", file=sys.stderr)
+        return 5
+    startup.keep_errors(logs)
+    log = logging.getLogger("gritvector")
+    if startup.alone():
+        beside = startup.app_beside(Path(sys.executable))
+        if beside is not None and startup.open_app(beside):
+            log.info("started without its app, so it opened %s and stopped", beside)
+            return 0
+        log.error("started without its app, and no app program was found near %s", sys.executable)
+        print("gritvector-engine is a part of GritVector and serves nothing on its own. Open GritVector instead.", file=sys.stderr)
+        return 4
+    try:
+        runtime.claim(data)
+    except runtime.AlreadyRunning as err:
+        log.error("%s", err)
+        print(err, file=sys.stderr)
+        return 2
+    watch_shell(data)
+    import signal
+
+    import uvicorn
+
+    from app.main import app as fastapi_app
+
+    port = int(os.environ.get("GRITVECTOR_PORT", "0") or 0)
+    if not port:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+        os.environ["GRITVECTOR_PORT"] = str(port)
+    from app.core import window_key
+
+    if window_key.stdout_mode():
+        print(window_key.LINE + window_key.KEY, flush=True)
+
+    def leave(_signum, _frame) -> None:
+        runtime.release(data)
+        os._exit(0)
+
+    signal.signal(signal.SIGTERM, leave)
+    server = uvicorn.Server(uvicorn.Config(fastapi_app, host="127.0.0.1", port=port, log_level="info"))
+    runtime.start_logging(data)
+    try:
+        server.run()
+    finally:
+        runtime.release(data)
+    return 0 if server.started else 3
+
+
+def main() -> int:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if "--selfcheck" in sys.argv:
+        return selfcheck()
+    try:
+        return serve()
+    except Exception:
+        logging.getLogger("gritvector").exception("the engine stopped on an error")
+        raise
+
+
+if __name__ == "__main__":
+    import multiprocessing
+    multiprocessing.freeze_support()
+    sys.exit(main())

@@ -1,0 +1,25 @@
+FormSocial
+Copyright 2026 NodeAgentc, Inc.
+https://github.com/nodemode-dev/formsocial
+
+This product is licensed under the GNU General Public License v3.0 (SPDX GPL-3.0-only, see LICENSE).
+Third-party work it comes to carry keeps its own licence and is listed here before it is added.
+
+Third-party material:
+
+- modernc.org/sqlite and what it brings, BSD-3-Clause and MIT, linked into the server.
+- github.com/creack/pty (MIT) and github.com/coder/websocket (ISC), linked into the server.
+- The desktop app is built with Tauri 2 and its plugins (Apache-2.0 or MIT) and objc2 (MIT); the full list is in
+  LICENSES.md and src-tauri/Cargo.lock.
+- @xterm/xterm and @xterm/addon-fit, MIT, in the web client.
+- Inter and JetBrains Mono, SIL Open Font License 1.1, in web/src/fonts with their licence texts.
+- Parts of formvis, FormDeck and Form.md, Copyright NodeAgentc, Inc., Apache License 2.0: the design tokens, the
+  dock module, the command registry and the files LICENSES.md lists as copied or changed. The Apache text is at
+  web/src/ui/kit/LICENSE-formvis.txt.
+
+Every dependency and what it obliges is listed in LICENSES.md.
+
+
+Modified in 2026 by GRIT Technologies FZE LLC as GritSocial.
+- Manrope typeface, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope),
+  SIL Open Font License 1.1. Shipped as web/public/fonts/manrope/*.woff2 with OFL.txt beside it.

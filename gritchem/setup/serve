@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+[ -f "$GRITCHEM_ROOT/frontend/dist/index.html" ] || "$GRITCHEM_ROOT/setup/build_frontend"
+fc_venv
+cd "$GRITCHEM_ROOT/backend"
+export GRITCHEM_DIST="$GRITCHEM_ROOT/frontend/dist"
+fc_say "serving http://${GRITCHEM_HOST:-127.0.0.1}:${GRITCHEM_PORT:-8220}"
+exec uvicorn app.main:app --host "${GRITCHEM_HOST:-127.0.0.1}" --port "${GRITCHEM_PORT:-8220}"

@@ -1,0 +1,21 @@
+{
+  "format": "gritstudio-package",
+  "format_version": 1,
+  "id": "hello-formext",
+  "name": "Hello",
+  "product": "gritphoto",
+  "kind": "script-plugin",
+  "version": "0.1.0",
+  "author": "nodemode",
+  "licence": "Apache-2.0",
+  "native": false,
+  "permissions": ["document", "fcite.addon"],
+  "services": ["gritcite"],
+  "api": "1",
+  "description": "The smallest working extension: a panel that shows what the host says about itself and the open document, and asks GritCite for a search.",
+  "entry": { "ui": "ui/index.html" },
+  "contributes": {
+    "panels": [{ "id": "main", "title": "Hello", "location": "dock" }],
+    "commands": [{ "id": "say-hello", "title": "Say Hello" }]
+  }
+}

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.grittech.gritphoto</id>
+  <name>GritPhoto</name>
+  <summary>Layered image editor</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="ai.nodemode">
+    <name>NodeAgentc, Inc.</name>
+  </developer>
+  <description>
+    <p>GritPhoto is a layered image editor: layers, folders, masks, clipping, blend modes, selections, painting, filters, colour management and PSD, TIFF, EXR and OpenRaster files.</p>
+    <p>It runs its own local engine, and edits stay on this computer.</p>
+  </description>
+  <launchable type="desktop-id">io.grittech.gritphoto.desktop</launchable>
+  <url type="homepage">https://grittech.io/gritphoto/</url>
+  <url type="bugtracker">https://github.com/zahranzarook/grit-studio/issues</url>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>RasterGraphics</category>
+  </categories>
+  <provides>
+    <binary>gritphoto</binary>
+    <mediatype>application/x-gritphoto</mediatype>
+    <mediatype>image/vnd.adobe.photoshop</mediatype>
+    <mediatype>image/openraster</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="2.11.1" date="2026-12-11"/>
+    <release version="2.11.0" date="2026-12-11"/>
+    <release version="2.10.2" date="2026-12-10"/>
+    <release version="2.10.1" date="2026-12-10"/>
+    <release version="2.10.0" date="2026-12-06"/>
+    <release version="2.9.0" date="2026-11-29"/>
+    <release version="2.8.5" date="2026-11-29"/>
+    <release version="2.8.4" date="2026-11-29"/>
+    <release version="2.8.3" date="2026-11-29"/>
+    <release version="2.8.2" date="2026-11-26"/>
+    <release version="2.8.1" date="2026-11-20"/>
+    <release version="2.8.0" date="2026-11-20"/>
+    <release version="2.7.0" date="2026-11-20"/>
+    <release version="2.6.0" date="2026-11-20"/>
+    <release version="2.5.0" date="2026-11-19"/>
+    <release version="2.4.0" date="2026-11-19"/>
+    <release version="2.3.6" date="2026-11-19"/>
+    <release version="2.3.5" date="2026-11-17"/>
+    <release version="2.3.4" date="2026-11-11"/>
+    <release version="2.3.3" date="2026-11-10"/>
+    <release version="2.3.2" date="2026-11-10"/>
+    <release version="2.3.1" date="2026-11-10"/>
+    <release version="2.3.0" date="2026-11-10"/>
+    <release version="2.2.0" date="2026-11-09"/>
+    <release version="2.1.1" date="2026-11-09"/>
+    <release version="2.1.0" date="2026-11-07"/>
+    <release version="2.0.3" date="2026-11-07"/>
+    <release version="2.0.2" date="2026-11-07"/>
+    <release version="2.0.1" date="2026-11-07"/>
+    <release version="2.0.0" date="2026-11-07"/>
+    <release version="1.99.7" date="2026-11-05"/>
+    <release version="1.99.6" date="2026-11-05"/>
+    <release version="1.99.5" date="2026-11-05"/>
+    <release version="1.99.4" date="2026-11-05"/>
+    <release version="1.99.3" date="2026-11-04"/>
+    <release version="1.99.2" date="2026-11-04"/>
+    <release version="1.99.1" date="2026-11-03"/>
+    <release version="1.99.0" date="2026-11-03"/>
+    <release version="1.98.9" date="2026-11-03"/>
+    <release version="1.98.8" date="2026-11-03"/>
+    <release version="1.98.7" date="2026-11-02"/>
+    <release version="1.98.6" date="2026-10-31"/>
+    <release version="1.98.5" date="2026-10-30"/>
+    <release version="1.98.4" date="2026-10-29"/>
+    <release version="1.98.3" date="2026-10-29"/>
+    <release version="1.98.2" date="2026-10-29"/>
+    <release version="1.98.1" date="2026-10-29"/>
+    <release version="1.98.0" date="2026-10-29"/>
+    <release version="1.97.9" date="2026-10-29"/>
+    <release version="1.97.8" date="2026-10-26"/>
+    <release version="1.97.7" date="2026-10-26"/>
+    <release version="1.97.6" date="2026-10-26"/>
+    <release version="1.97.5" date="2026-10-25"/>
+    <release version="1.97.4" date="2026-10-25"/>
+    <release version="1.97.3" date="2026-10-25"/>
+    <release version="1.97.2" date="2026-10-24"/>
+    <release version="1.97.1" date="2026-10-23"/>
+    <release version="1.97.0" date="2026-10-23"/>
+    <release version="1.96.7" date="2026-10-23"/>
+    <release version="1.96.6" date="2026-10-23"/>
+    <release version="1.96.5" date="2026-10-22"/>
+    <release version="1.96.4" date="2026-10-22"/>
+    <release version="1.96.3" date="2026-10-22"/>
+    <release version="1.96.2" date="2026-10-22"/>
+    <release version="1.96.1" date="2026-10-21"/>
+    <release version="1.96.0" date="2026-10-21"/>
+    <release version="1.95.9" date="2026-10-21"/>
+    <release version="1.95.8" date="2026-10-21"/>
+    <release version="1.95.7" date="2026-10-21"/>
+    <release version="1.95.6" date="2026-10-21"/>
+    <release version="1.95.5" date="2026-10-21"/>
+    <release version="1.95.4" date="2026-10-21"/>
+    <release version="1.95.3" date="2026-10-21"/>
+    <release version="1.95.2" date="2026-10-21"/>
+    <release version="1.95.1" date="2026-10-21"/>
+    <release version="1.95.0" date="2026-10-21"/>
+    <release version="1.94.9" date="2026-10-21"/>
+    <release version="1.94.8" date="2026-10-21"/>
+    <release version="1.94.7" date="2026-10-21"/>
+    <release version="1.94.6" date="2026-10-21"/>
+    <release version="1.94.5" date="2026-10-21"/>
+    <release version="1.94.4" date="2026-10-21"/>
+    <release version="1.94.3" date="2026-10-21"/>
+    <release version="1.94.2" date="2026-10-21"/>
+    <release version="1.94.1" date="2026-10-21"/>
+    <release version="1.94.0" date="2026-10-21"/>
+    <release version="1.93.9" date="2026-10-20"/>
+    <release version="1.93.8" date="2026-10-20"/>
+    <release version="1.93.7" date="2026-10-20"/>
+    <release version="1.93.6" date="2026-10-20"/>
+    <release version="1.93.5" date="2026-10-20"/>
+    <release version="1.89.0" date="2026-10-19"/>
+  </releases>
+</component>

@@ -1,0 +1,126 @@
+{
+  "format": "form-agent-manifest",
+  "version": 1,
+  "app": "gritaudio",
+  "mcp": {
+    "tools": [
+      "gritaudio_status",
+      "gritaudio_list_media",
+      "gritaudio_analyze_media",
+      "gritaudio_list_effects",
+      "gritaudio_apply_effect",
+      "gritaudio_debleed",
+      "gritaudio_heal_selection",
+      "gritaudio_import_audio",
+      "gritaudio_export_media",
+      "gritaudio_list_sessions",
+      "gritaudio_get_session",
+      "gritaudio_render_session",
+      "gritaudio_transcribe_media",
+      "gritaudio_local_models_status",
+      "gritaudio_list_voices",
+      "gritaudio_generate_speech",
+      "gritaudio_generate_music",
+      "gritaudio_generate_sound_effect",
+      "gritaudio_speech_regions",
+      "gritaudio_transcribe_with_speakers",
+      "gritaudio_regenerate_words",
+      "gritaudio_dub_media",
+      "gritaudio_separate_speech_music_ambience",
+      "gritaudio_list_inputs",
+      "gritaudio_record",
+      "gritaudio_cloud_status",
+      "gritaudio_cloud_list_files",
+      "gritaudio_cloud_import",
+      "gritaudio_cloud_save",
+      "gritaudio_open_session_tools",
+      "gritaudio_open_session_call",
+      "gritaudio_list_commands",
+      "gritaudio_describe_command",
+      "gritaudio_run_command",
+      "gritaudio_run_commands",
+      "gritaudio_extensions_list",
+      "gritaudio_extension_command"
+    ],
+    "read_only": [
+      "gritaudio_status",
+      "gritaudio_list_media",
+      "gritaudio_analyze_media",
+      "gritaudio_list_effects",
+      "gritaudio_list_sessions",
+      "gritaudio_get_session",
+      "gritaudio_local_models_status",
+      "gritaudio_list_voices",
+      "gritaudio_speech_regions",
+      "gritaudio_list_inputs",
+      "gritaudio_cloud_status",
+      "gritaudio_cloud_list_files",
+      "gritaudio_open_session_tools",
+      "gritaudio_list_commands",
+      "gritaudio_describe_command",
+      "gritaudio_extensions_list"
+    ],
+    "approval_gated": [
+      "gritaudio_apply_effect",
+      "gritaudio_debleed",
+      "gritaudio_heal_selection",
+      "gritaudio_import_audio",
+      "gritaudio_render_session",
+      "gritaudio_transcribe_media",
+      "gritaudio_generate_speech",
+      "gritaudio_generate_music",
+      "gritaudio_generate_sound_effect",
+      "gritaudio_transcribe_with_speakers",
+      "gritaudio_regenerate_words",
+      "gritaudio_dub_media",
+      "gritaudio_separate_speech_music_ambience",
+      "gritaudio_record",
+      "gritaudio_cloud_import",
+      "gritaudio_cloud_save",
+      "gritaudio_open_session_call",
+      "gritaudio_list_commands",
+      "gritaudio_describe_command",
+      "gritaudio_run_command",
+      "gritaudio_run_commands",
+      "gritaudio_extensions_list",
+      "gritaudio_extension_command"
+    ],
+    "transports": [
+      "stdio",
+      "http"
+    ]
+  },
+  "skills": [
+    {
+      "name": "gritaudio-harness",
+      "sub_skills": [
+        "clean-noises",
+        "development",
+        "harness-director",
+        "session",
+        "setup",
+        "tools",
+        "workflows"
+      ]
+    }
+  ],
+  "dock": {
+    "present": true,
+    "positions": [
+      "bottom",
+      "right"
+    ],
+    "tabs": [
+      "chat",
+      "terminal",
+      "claude",
+      "codex",
+      "cursor",
+      "antigravity",
+      "grok"
+    ]
+  },
+  "extensions": {
+    "host_api": "1"
+  }
+}

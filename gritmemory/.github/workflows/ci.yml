@@ -1,0 +1,143 @@
+name: ci
+
+on:
+  push:
+    branches: [main, 'compile_v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A pull request's newer push cancels its older run. Runs on main and compile_v* are never cancelled: formcompiler
+# releases a commit only when this workflow passed on that exact commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@v2
+      - name: Formatting matches rustfmt.toml
+        run: cargo fmt --check
+      - name: Clippy with warnings as errors
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Engine and command line
+        run: cargo test --locked
+      - name: The notices generator
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s setup -p 'test_*.py'
+      - name: THIRD-PARTY-NOTICES.txt covers every crate in the released program
+        run: python3 setup/notices.py --check
+
+  release-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - name: The release script formcompiler runs on Linux
+        run: setup/build_release
+      - name: The archive holds the program, and its checksums hold
+        run: |
+          stage="$(ls -d dist/gritmemory-v*-linux-x86_64)"
+          tar -tzf "$stage.tar.gz" | grep -qx "$(basename "$stage")/gritmemory"
+          tar -tzf "$stage.tar.gz" | grep -qx "$(basename "$stage")/THIRD-PARTY-NOTICES.txt"
+          ( cd "$stage" && sha256sum --check --quiet SHA256SUMS )
+          ( cd dist && sha256sum --check --quiet "$(basename "$stage").tar.gz.sha256" )
+          unzip -Z1 "$stage.zip" | grep -qx "$(basename "$stage")/gritmemory"
+          unzip -Z1 "$stage.zip" | grep -qx "$(basename "$stage")/Install gritmemory.command"
+          ( cd dist && sha256sum --check --quiet "$(basename "$stage").zip.sha256" )
+          "$stage/gritmemory" version
+      - name: The launcher runs the program the release script built
+        run: ./gritmemory version
+      - name: The written tool list matches the tool definitions
+        run: ./gritmemory agents sync --check
+      - name: The launcher builds and runs in CARGO_TARGET_DIR, and runs that build with cargo off PATH
+        run: |
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/gritmemory-target"
+          ./gritmemory version
+          test -x "$CARGO_TARGET_DIR/release/gritmemory-cli"
+          env PATH=/usr/bin:/bin ./gritmemory version
+
+  release-windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - name: The stand-alone release script
+        shell: cmd
+        run: call setup\build_release.bat
+      - name: The stand-alone zip carries its checksums
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = Get-ChildItem dist -Filter 'gritmemory-v*-windows-*.zip' | Select-Object -First 1
+          $names = [IO.Compression.ZipFile]::OpenRead($zip.FullName).Entries.FullName
+          if (-not ($names -match '[\\/]gritmemory\.exe$')) { throw 'gritmemory.exe is not in the zip' }
+          if (-not ($names -match '[\\/]SHA256SUMS$')) { throw 'SHA256SUMS is not in the zip' }
+          if (-not ($names -match '[\\/]THIRD-PARTY-NOTICES\.txt$')) { throw 'THIRD-PARTY-NOTICES.txt is not in the zip' }
+          if (-not (Test-Path "$($zip.FullName).sha256")) { throw 'the .zip.sha256 is missing' }
+      - name: The release script formcompiler runs on Windows
+        shell: cmd
+        run: call setup\build_release.bat --no-sums
+      - name: The family zip carries no checksum file to go stale when the program is signed
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = Get-ChildItem dist -Filter 'gritmemory-v*-windows-*.zip' | Select-Object -First 1
+          $names = [IO.Compression.ZipFile]::OpenRead($zip.FullName).Entries.FullName
+          if (-not ($names -match '[\\/]gritmemory\.exe$')) { throw 'gritmemory.exe is not in the zip' }
+          if ($names -match 'SHA256SUMS$') { throw 'SHA256SUMS is still in the zip' }
+          if (Test-Path "$($zip.FullName).sha256") { throw 'a .zip.sha256 was left beside the zip' }
+          & (Get-ChildItem dist -Recurse -Filter gritmemory.exe | Select-Object -First 1).FullName version
+          if ($LASTEXITCODE -ne 0) { throw 'gritmemory.exe version failed' }
+      - name: The launcher runs the program the release script built
+        shell: cmd
+        run: call gritmemory.bat version
+      - name: The launcher runs a built program with cargo off PATH
+        shell: cmd
+        run: |
+          set "PATH=%SystemRoot%\System32;%SystemRoot%"
+          call gritmemory.bat version
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          for f in gritmemory gritmemory_oc_install "Install gritmemory.command" setup/build_release setup/package_skill; do
+            bash -n "$f"
+          done
+      - name: No em dash in tracked markdown, no emoji in tracked text
+        run: |
+          git ls-files -z | python3 -c '
+          import sys
+          bad = []
+          for path in sys.stdin.read().split("\0"):
+              if not path:
+                  continue
+              try:
+                  text = open(path, encoding="utf-8").read()
+              except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+                  continue
+              markdown = path.endswith(".md")
+              for ch in text:
+                  cp = ord(ch)
+                  if (markdown and cp == 0x2014) or 0x1F000 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF:
+                      bad.append(f"{path}: U+{cp:04X}")
+                      break
+          print("\n".join(bad) or "clean")
+          sys.exit(1 if bad else 0)
+          '

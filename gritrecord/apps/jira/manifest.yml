@@ -1,0 +1,29 @@
+# GritRecord for Jira: an issue panel (Custom UI) that plays the GritRecord links in the issue inline.
+# Replace gritrecord.example.com with your public GritRecord host (see INSTALL.md), then: forge register, forge deploy.
+modules:
+  jira:issuePanel:
+    - key: gritrecord-issue-panel
+      title: GritRecord
+      icon: resource:panel;icon.svg
+      resource: panel
+      resolver:
+        function: gritrecord-resolver
+  function:
+    - key: gritrecord-resolver
+      handler: index.handler
+resources:
+  - key: panel
+    path: static/panel/build
+permissions:
+  scopes:
+    - read:jira-work
+  external:
+    frames:
+      - "https://gritrecord.example.com"
+    fetch:
+      backend:
+        - "https://gritrecord.example.com"
+app:
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  runtime:
+    name: nodejs22.x

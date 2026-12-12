@@ -1,0 +1,150 @@
+import json
+import logging
+import os
+import sys
+from pathlib import Path
+
+if sys.stdin is None:
+    sys.stdin = open(os.devnull, encoding="utf-8")
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
+
+def resource_dir() -> str:
+    return getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+
+
+def selfcheck() -> int:
+    info = {"python": sys.version.split()[0]}
+    for name in ("PIL", "fastapi", "uvicorn", "numpy", "cv2", "rawpy", "exifread", "reportlab", "paramiko", "pikepdf"):
+        try:
+            module = __import__(name)
+            info[name.lower()] = getattr(module, "__version__", "ok")
+        except Exception as exc:
+            info[name.lower()] = f"missing: {exc}"
+    from app import __version__
+
+    info["gritraw"] = __version__
+    info["dist_bundled"] = os.path.isdir(os.path.join(resource_dir(), "frontend_dist"))
+    info["shared_bundled"] = os.path.isdir(os.path.join(resource_dir(), "shared"))
+    import importlib
+
+    from app.engine.boot import COMMAND_MODULES
+    missing = []
+    for name in [*COMMAND_MODULES, "app.output.services.s3", "app.output.services.webdav", "app.develop.makernotes", "app.develop.dcp_kernel"]:
+        try:
+            importlib.import_module(name)
+        except Exception as exc:
+            missing.append(f"{name}: {exc}")
+    info["modules_missing"] = missing
+    print(json.dumps(info))
+    return 1 if missing else 0
+
+
+def usable_port(port: int) -> int:
+    if not port:
+        return 0
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.settimeout(0.5)
+        return 0 if probe.connect_ex(("127.0.0.1", port)) == 0 else port
+
+
+def free_port() -> int:
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+def watch_shell(data) -> None:
+    from app.core import runtime, startup
+
+    shell = startup.shell_pid()
+    if shell <= 1:
+        return
+
+    def leave() -> None:
+        logging.getLogger("gritraw").info("the app that started this engine is gone (process %s), stopping", shell)
+        runtime.release(data)
+        os._exit(0)
+
+    startup.watch(shell, leave)
+
+
+def serve() -> int:
+    bundled = os.path.join(resource_dir(), "frontend_dist")
+    if os.path.isdir(bundled):
+        os.environ.setdefault("GRITRAW_DIST", bundled)
+    os.environ.setdefault("GRITRAW_DESKTOP", "1")
+    from app.core import runtime, startup, window_key
+
+    try:
+        from app.core import config
+
+        data = config.data_dir()
+        logs = runtime.start_logging(data).parent
+    except OSError as err:
+        print(f"gritraw cannot use its data folder: {err}", file=sys.stderr)
+        return 5
+    startup.keep_errors(logs)
+    log = logging.getLogger("gritraw")
+    if startup.alone():
+        beside = startup.app_beside(Path(sys.executable))
+        if beside is not None and startup.open_app(beside):
+            log.info("started without its app, so it opened %s and stopped", beside)
+            return 0
+        log.error("started without its app, and no app program was found near %s", sys.executable)
+        print("gritraw-engine is a part of GritRaw and serves nothing on its own. Open GritRaw instead.", file=sys.stderr)
+        return 4
+    try:
+        runtime.claim(data)
+    except runtime.AlreadyRunning as err:
+        log.error("%s", err)
+        print(err, file=sys.stderr)
+        return 2
+    watch_shell(data)
+    if window_key.stdout_mode():
+        print(window_key.LINE + window_key.KEY, flush=True)
+    import signal
+
+    import uvicorn
+
+    from app.main import app as fastapi_app
+
+    def leave(_signum, _frame) -> None:
+        runtime.release(data)
+        os._exit(0)
+
+    signal.signal(signal.SIGTERM, leave)
+
+    port = usable_port(int(os.environ.get("GRITRAW_PORT", "0") or 0)) or free_port()
+    os.environ["GRITRAW_PORT"] = str(port)
+    runtime.note_port(data, port)
+    server = uvicorn.Server(uvicorn.Config(fastapi_app, host="127.0.0.1", port=port, log_level="info"))
+    runtime.start_logging(data)
+    try:
+        server.run()
+    finally:
+        runtime.release(data)
+    return 0 if server.started else 3
+
+
+def main() -> int:
+    if "--selfcheck" in sys.argv:
+        return selfcheck()
+    try:
+        return serve()
+    except Exception:
+        logging.getLogger("gritraw").exception("the engine stopped on an error")
+        raise
+
+
+if __name__ == "__main__":
+    import multiprocessing
+    multiprocessing.freeze_support()
+    sys.exit(main())

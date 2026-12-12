@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GritNetwork",
+  "mainBinaryName": "gritnetwork-desktop",
+  "version": "0.12.1",
+  "identifier": "io.grittech.gritnetwork",
+  "build": {
+    "frontendDist": "splash"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "splash",
+        "title": "GritNetwork",
+        "url": "index.html",
+        "width": 360,
+        "height": 200,
+        "resizable": false,
+        "decorations": false,
+        "center": true,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "visible": false
+      }
+    ],
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "What websites, apps and the machine actually send on the network",
+    "longDescription": "GritNetwork is the network tab for the whole computer: an intercepting HTTP(S) proxy with a local root certificate, a view of every connection the machine holds and the process behind it, and a client that shows who a program calls, how often, how much it sends and what is inside. The desktop app runs a private gritnetwork server on this computer; nothing leaves it.",
+    "copyright": "Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc.",
+    "externalBin": [
+      "binaries/gritnetwork-server"
+    ],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICES.md": "NOTICES.md",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt",
+      "../licenses": "licenses"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installerHooks": "./windows/hooks.nsh" }
+    },
+    "linux": {
+      "deb": {
+        "section": "devel"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+triple="$(fd_target_triple)" || fd_die "rustc not found; run ./gritslides install-desktop"
+[ -x "$GRITSLIDES_ROOT/src-tauri/binaries/gritslides-engine-${triple}$(fd_exe)" ] || "$GRITSLIDES_ROOT/setup/freeze_backend"
+cd "$GRITSLIDES_ROOT"
+exec frontend/node_modules/.bin/tauri dev "$@"

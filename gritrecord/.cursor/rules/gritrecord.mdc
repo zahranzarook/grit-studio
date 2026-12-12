@@ -1,0 +1,11 @@
+---
+description: Record walkthroughs of any website or web app, list and read recordings, and change GritRecord's own code, with the gritrecord MCP server and the GritRecord skills.
+alwaysApply: false
+---
+
+GritRecord records any app, website or desktop, like Loom; an agent records walkthroughs of any http(s) site over MCP.
+
+- To record, list, read, rename, delete or hand off recordings: follow `.agents/skills/gritrecord-harness/SKILL.md`. Call `gritrecord_guide` first, `gritrecord_validate` until `problems` is empty, then `gritrecord_record`; check `failedSteps` and read the result with `gritrecord_get`. Code anchors are optional: a website with no code is a normal walkthrough.
+- Tools that remove or reach outside GritRecord (`gritrecord_delete`, `gritrecord_open_in_gritcut`, feature tools marked so in `references/feature-tools.md`) need the person's go-ahead first.
+- To change GritRecord's code: follow `.agents/skills/gritrecord-skillset/SKILL.md` and `CLAUDE.md`; after changing a tool or a skill run `npm run agents:sync`.
+- The server is set in `.cursor/mcp.json` and needs `npm run build`; `gritrecord agents install cursor` sets it up for the user account.

@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The splash window, which calls nothing. The main window's page is served by the gritnetwork server on a port known only at run time, so its capability is added by main.rs (allow_page, PAGE_PERMISSIONS) for exactly http://127.0.0.1:<that port> once the server's ready line names it.",
+  "windows": [
+    "splash"
+  ],
+  "permissions": []
+}

@@ -1,0 +1,41 @@
+FormPortal
+Copyright 2026 NodeAgentc, Inc.
+https://github.com/nodemode-dev/formportal
+
+This product is licensed under the GNU General Public License v3.0 (SPDX GPL-3.0-only, see LICENSE).
+The third-party work it carries keeps its own licence; all of it is compatible with GPL-3.0.
+
+FormPortal was developed inside nodemode-ai/formai_dev (as hub/) up to formai_dev 0.26.0 and moved to
+this repository with its history. The catalogue contract (catalog/, as of formai_dev 0.27.0) and the
+design tokens, icons and marker renderer (design/, as of formai_dev 0.26.0) are copies, GPL-3.0-only;
+formai_dev stays their publisher.
+
+Third-party material (the full licence texts of every bundled crate, package and font are in
+THIRD-PARTY-NOTICES.txt):
+
+- Inter typeface, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter),
+  SIL Open Font License 1.1. Shipped as inter-4-var-latin.woff2 in frontend/public/fonts, with its
+  licence beside it as LICENSE-Inter.txt.
+- Form family names, marks and product facts, from the nodemode-ai repositories of the same names,
+  GPL-3.0-only.
+- Icons in design/icons.json carried from nodemode-ai/formcut_studio, GPL-3.0-only.
+- Form Extension Contract kit, Apache-2.0, nodemode: catalog/schema/package.schema.json,
+  extensions.schema.json, enabled.schema.json and dev.schema.json are unedited copies of its schema/.
+- The form.ext icon (frontend/public/apps/formext*.webp), from nodemode-dev/form.ext, GPL-3.0-only.
+- The FormRec icon (frontend/public/apps/formrec*.webp), from nodemode-dev/formREC, Apache-2.0.
+- Sample photographs, a video clip, a piano recording and screenshots in the browser demo
+  (demo/assets/media), with their authors, sources and licences in demo/CREDITS.md.
+- Release notes, app icons and an interface font in the updates demo (demos/updates), listed
+  in demos/updates/CREDITS.md.
+- Eight CC0 photographs, Form family looks and presets, and twelve open fonts in the library
+  demo (demos/library), with their authors, sources and licences in demos/library/CREDITS.md.
+- Since 0.64.0 the desktop app carries the three demos above unchanged, each beside its own
+  CREDITS.md (demo/, demos/updates/, demos/library/ in the built interface), to open them inside
+  FormPortal. No other media is added.
+
+Every dependency and what it obliges is listed in LICENSES.md.
+
+Trademarks: Adobe and Creative Cloud are either registered trademarks or trademarks of Adobe in the United States and/or other countries. Product names shown beside Form apps belong to their owners. FormPortal is not affiliated with or endorsed by Adobe or any of them.
+
+
+Modified in 2026 by GRIT Technologies FZE LLC as Grit Studio.

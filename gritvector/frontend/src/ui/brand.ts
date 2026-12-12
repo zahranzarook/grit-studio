@@ -1,0 +1,6 @@
+let copies = 0;
+
+export function brandMark(size = 18): string {
+  const id = `gm-gritvector-${++copies}-`;
+  return `<svg class="cv-mark" width="${size}" height="${size}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="${id}tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252A26"/><stop offset="1" stop-color="#101211"/></linearGradient><linearGradient id="${id}rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9ECE7" stop-opacity=".22"/><stop offset=".45" stop-color="#E9ECE7" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><radialGradient id="${id}glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#83A94B" stop-opacity=".28"/><stop offset="1" stop-color="#83A94B" stop-opacity="0"/></radialGradient></defs><rect x="64" y="64" width="896" height="896" rx="200" fill="url(#${id}tile)"/><rect x="66" y="66" width="892" height="892" rx="198" fill="none" stroke="url(#${id}rim)" stroke-width="4"/><circle cx="512" cy="512" r="330" fill="url(#${id}glow)"/><g id="${id}GLYPH"><path fill="#E9ECE7" transform="translate(322.2 687.2)" d="M117.0 0.0 2.6 -374.40000000000003H75.4L169.0 -66.56L264.16 -374.40000000000003H336.96000000000004L222.56 0.0Z"/><path fill="#83A94B" d="M660 742 L742 660 L742 742 Z"/></g></svg>`;
+}

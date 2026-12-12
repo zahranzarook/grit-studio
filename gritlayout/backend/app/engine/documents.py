@@ -1,0 +1,327 @@
+import asyncio
+import base64
+import io
+import json
+import logging
+import time
+import zipfile
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from app import __version__
+from app.core import config
+from app.core.files import write_atomic
+from app.engine.core import CoreError, core
+
+log = logging.getLogger("gritlayout.documents")
+
+LAYOUT_EXTS = {".fdes", ".fdoc", ".idml"}
+INNER = "document.fdoc"
+META = "gritlayout.json"
+META_MEMBERS = (META, "formdes.json")
+EXPORTS = {
+    "pdf": ("file.exportPdf", ".pdf", "application/pdf"),
+    "idml": ("file.exportIdml", ".idml", "application/vnd.adobe.indesign-idml-package"),
+    "epub": ("file.exportEpub", ".epub", "application/epub+zip"),
+    "epub-fixed": ("file.exportFixedEpub", ".epub", "application/epub+zip"),
+    "html": ("file.exportHtml", ".html", "text/html"),
+    "txt": ("file.exportText", ".txt", "text/plain"),
+    "rtf": ("file.exportText", ".rtf", "application/rtf"),
+    "xml": ("file.exportXml", ".xml", "application/xml"),
+    "svg": ("file.exportSvg", ".svg", "image/svg+xml"),
+    "booklet": ("file.printBooklet", ".pdf", "application/pdf"),
+}
+
+
+@dataclass
+class DocMeta:
+    uid: int
+    path: str | None = None
+    template: dict | None = None
+    brand: dict | None = None
+    brief: str = ""
+    pack_id: str | None = None
+    slots: dict = field(default_factory=dict)
+    motion: dict = field(default_factory=dict)
+    workflow: dict = field(default_factory=dict)
+    created: float = field(default_factory=time.time)
+    modified: float = field(default_factory=time.time)
+
+
+class Documents:
+    def __init__(self) -> None:
+        self.meta: dict[int, DocMeta] = {}
+        self.recent_file = config.DATA_DIR / "recent.json"
+        self._autosave: asyncio.Task | None = None
+
+    async def active_uid(self) -> int | None:
+        st = await core.state()
+        i = st.get("active")
+        if i is None:
+            return None
+        return st["docs"][i]["uid"]
+
+    async def meta_for_active(self) -> DocMeta | None:
+        uid = await self.active_uid()
+        if uid is None:
+            return None
+        return self.meta.setdefault(uid, DocMeta(uid))
+
+    async def overview(self) -> dict:
+        st = await core.state()
+        docs = []
+        for d in st.get("docs", []):
+            m = self.meta.get(d["uid"])
+            title = Path(m.path).name if m and m.path else d.get("title")
+            docs.append({**d, "title": title, "path": (m.path if m and m.path else d.get("path")),
+                         "template": m.template.get("id") if m and m.template else None,
+                         "brand": m.brand.get("name") if m and m.brand else None})
+        return {"active": st.get("active"), "docs": docs, "rev": st.get("rev")}
+
+    async def new(self, params: dict, *, source: str = "engine") -> dict:
+        await core.call("exec", {"command": "file.new", "params": params}, source=source)
+        uid = await self.active_uid()
+        if uid is not None:
+            self.meta[uid] = DocMeta(uid)
+        return await self.overview()
+
+    async def new_meta(self) -> None:
+        uid = await self.active_uid()
+        if uid is not None:
+            self.meta[uid] = DocMeta(uid)
+
+    async def adopt(self, *, template: dict | None = None, brand: dict | None = None, brief: str = "", pack_id: str | None = None,
+                    slots: dict | None = None) -> DocMeta | None:
+        uid = await self.active_uid()
+        if uid is None:
+            return None
+        m = DocMeta(uid, template=template, brand=brand, brief=brief, pack_id=pack_id, slots=slots or {})
+        self.meta[uid] = m
+        return m
+
+    async def open_path(self, path: str, *, source: str = "engine") -> dict:
+        p = Path(path).expanduser()
+        if not p.is_file():
+            raise CoreError(f"no file at {p}")
+        from app.services import agent_paths
+        return await self.open_bytes(p.name, agent_paths.read_bytes(p), path=str(p), source=source)
+
+    async def open_bytes(self, name: str, data: bytes, *, path: str | None = None, source: str = "engine") -> dict:
+        ext = Path(name).suffix.lower()
+        meta_json: dict = {}
+        if ext == ".fdes" or (data[:2] == b"PK" and _is_fdes(data)):
+            try:
+                with zipfile.ZipFile(io.BytesIO(data)) as z:
+                    if INNER not in z.namelist():
+                        raise CoreError(f"{name} was saved by a GritLayout older than 0.17.0, whose layout engine is gone; open its IDML export instead")
+                    inner = z.read(INNER)
+                    member = _meta_member(z.namelist())
+                    if member:
+                        meta_json = json.loads(z.read(member))
+            except (zipfile.BadZipFile, ValueError) as exc:
+                raise CoreError(f"{name} is not a readable GritLayout file") from exc
+            if not isinstance(meta_json, dict):
+                raise CoreError(f"{name} is not a readable GritLayout file")
+            await core.call("exec", {"command": "file.openBytes", "params": {"name": Path(name).stem + ".fdoc", "base64": base64.b64encode(inner).decode()}}, source=source)
+        elif ext == ".idml":
+            await core.call("exec", {"command": "file.openIdml", "params": {"base64": base64.b64encode(data).decode(), "name": name}}, source=source)
+        elif ext == ".fdoc" or data[:2] == b"PK":
+            await core.call("exec", {"command": "file.openBytes", "params": {"name": name, "base64": base64.b64encode(data).decode()}}, source=source)
+        elif ext in (".pdf", ".pub", ".qxd", ".qxp", ".pmd", ".p65", ".pm6", ".pm5", ".pm4", ".pm3", ".pt5", ".pt6", ".dxf", ".dwg", ".indd", ".indt", ".indb", ".inx"):
+            from app.services import layoutimport
+            src = path
+            if not src:
+                folder = layoutimport.new_work("open")
+                src = str(folder / Path(name).name)
+                Path(src).write_bytes(data)
+            return (await layoutimport.open_layout(src))["overview"]
+        else:
+            raise CoreError(f"{name} is not a layout document (.fdes, .fdoc, .idml, .pdf, .pub, .qxd, .qxp, .pmd or .p65); place it or make a layout from it instead")
+        uid = await self.active_uid()
+        if uid is not None:
+            m = DocMeta(uid, path=path if ext == ".fdes" else None)
+            for k in ("template", "brand", "brief", "slots", "created", "motion", "workflow"):
+                if k in meta_json:
+                    setattr(m, k, meta_json[k])
+            m.pack_id = meta_json.get("pack")
+            self.meta[uid] = m
+            if path:
+                self.remember(path)
+        return await self.overview()
+
+    async def serialize_fdes(self, pack: dict | None = None) -> bytes:
+        r = await core.call("serialize")
+        m = await self.meta_for_active()
+        if m is None:
+            raise CoreError("no document open")
+        m.modified = time.time()
+        meta = {"format": "gritlayout", "version": 1, "app": __version__, "title": r.result.get("title"),
+                "template": m.template, "brand": m.brand, "brief": m.brief, "pack": m.pack_id, "slots": m.slots,
+                "created": m.created, "modified": m.modified, "motion": m.motion, "workflow": m.workflow}
+        thumb = None
+        try:
+            thumb = (await core.call("page.png", {"page": 0, "maxSide": 512})).bin
+        except CoreError:
+            pass
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(zipfile.ZipInfo("mimetype"), config.FDES_MIME, compress_type=zipfile.ZIP_STORED)
+            z.writestr(META, json.dumps(meta, indent=2), compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr(INNER, r.bin or b"", compress_type=zipfile.ZIP_STORED)
+            if pack is not None:
+                z.writestr("content/pack.json", json.dumps(pack), compress_type=zipfile.ZIP_DEFLATED)
+            if thumb:
+                z.writestr("thumbs/page-1.png", thumb, compress_type=zipfile.ZIP_STORED)
+        return buf.getvalue()
+
+    async def save_target(self, path: str | None = None) -> Path | None:
+        m = await self.meta_for_active()
+        if m is None:
+            return None
+        target = path or m.path
+        if not target:
+            st = await core.state()
+            title = st["docs"][st["active"]]["title"] if st.get("active") is not None else "Untitled"
+            target = str(config.PROJECTS_DIR / f"{Path(title).stem}{config.FDES_EXT}")
+        p = Path(target).expanduser()
+        return p if p.suffix.lower() in (".fdoc", ".idml", config.FDES_EXT) else p.with_suffix(config.FDES_EXT)
+
+    async def save(self, path: str | None = None, *, source: str = "engine", comment: str = "") -> dict:
+        m = await self.meta_for_active()
+        p = await self.save_target(path)
+        if m is None or p is None:
+            raise CoreError("no document open")
+        ext = p.suffix.lower()
+        try:
+            p.parent.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            raise CoreError(f"cannot save to {p}: the folder {p.parent} cannot be made ({exc.strerror or exc})") from exc
+        if ext == ".fdoc":
+            await core.call("exec", {"command": "file.saveAs", "params": {"path": str(p)}}, source=source)
+        elif ext == ".idml":
+            await core.call("exec", {"command": "file.exportIdml", "params": {"path": str(p)}}, source=source)
+        else:
+            from app.intake.store import packs
+            pack = packs.get(m.pack_id) if m.pack_id else None
+            data = await self.serialize_fdes(pack)
+            try:
+                write_atomic(p, data)
+            except OSError as exc:
+                raise CoreError(f"cannot save to {p}: {exc.strerror or exc}") from exc
+            m.path = str(p)
+            await core.call("docs.saved", {"path": str(p)}, source=source)
+            try:
+                from app.services import versions
+                versions.keep(str(p), data, comment, "save")
+            except OSError as exc:
+                log.warning("version not kept: %s", exc)
+        self.remember(str(p))
+        return {"path": str(p), "bytes": p.stat().st_size}
+
+    async def export(self, fmt: str, path: str | None = None, options: dict | None = None, *, source: str = "engine") -> tuple[dict, bytes | None, str]:
+        options = dict(options or {})
+        if fmt in ("png", "jpg", "jpeg"):
+            page = _page_index(options.get("page", 1))
+            params = {"page": page, "scale": float(options.get("scale", 2.0)), "bleed": bool(options.get("bleed", False)), "format": "jpeg" if fmt != "png" else "png"}
+            r = await core.call("page.png", params, source=source)
+            mime = r.result.get("mime", "image/png")
+            if path:
+                Path(path).expanduser().write_bytes(r.bin or b"")
+                return {"path": path, "bytes": len(r.bin or b"")}, None, mime
+            return r.result, r.bin, mime
+        if fmt == "fdes":
+            data = await self.serialize_fdes()
+            if path:
+                Path(path).expanduser().write_bytes(data)
+                return {"path": path, "bytes": len(data)}, None, config.FDES_MIME
+            return {"bytes": len(data)}, data, config.FDES_MIME
+        if fmt in ("web", "website", "site"):
+            from app.services import website
+            return await website.export(path, options)
+        if fmt not in EXPORTS:
+            raise CoreError(f"unknown export format {fmt}: one of {', '.join(sorted([*EXPORTS, 'png', 'jpg', 'fdes', 'web']))}")
+        command, ext, mime = EXPORTS[fmt]
+        if fmt in ("html", "epub", "epub-fixed"):
+            # The core's HTML and EPUB leave media and animation out; services/mediaexport.py adds them when the document has any.
+            from app.services import mediaexport
+            native = await core.exec(command, {k: v for k, v in options.items() if k != "path"}, source=source)
+            woven = await mediaexport.post(fmt, native if isinstance(native, dict) else {}, str(Path(path).expanduser()) if path else None, options)
+            if woven is not None:
+                return woven
+        if fmt in ("txt", "rtf"):
+            options.setdefault("format", fmt)
+        if path:
+            options["path"] = str(Path(path).expanduser())
+        result = await core.exec(command, options, source=source)
+        if fmt == "pdf" and isinstance(result, dict):
+            # Transitions, form fields, media and the PDF/X identity are pypdf work on the finished file (services/pdfpost.py).
+            from app.services import pdfpost
+            result = await pdfpost.apply(result, options, options.get("path"), source)
+        if path:
+            return result, None, mime
+        data = base64.b64decode(result.get("base64", "")) if isinstance(result, dict) and result.get("base64") else None
+        if data is None and isinstance(result, dict) and isinstance(result.get("text"), str):
+            data = result["text"].encode()
+        return {k: v for k, v in (result or {}).items() if k != "base64"}, data, mime
+
+    def remember(self, path: str) -> None:
+        items = self.recent()
+        items = [i for i in items if i.get("path") != path]
+        p = Path(path)
+        items.insert(0, {"name": p.name, "path": path, "modified": int(time.time() * 1000)})
+        try:
+            self.recent_file.parent.mkdir(parents=True, exist_ok=True)
+            self.recent_file.write_text(json.dumps(items[:20], indent=1))
+        except OSError as exc:
+            log.warning("recent list not written: %s", exc)
+
+    def recent(self) -> list[dict]:
+        try:
+            return [i for i in json.loads(self.recent_file.read_text()) if isinstance(i, dict)]
+        except (OSError, ValueError):
+            return []
+
+    def start_autosave(self) -> None:
+        if self._autosave is None:
+            self._autosave = asyncio.create_task(self._autosave_loop())
+
+    async def _autosave_loop(self) -> None:
+        recovery = config.CACHE_DIR / "recovery"
+        while True:
+            await asyncio.sleep(60)
+            try:
+                st = await core.state()
+                if any(d.get("dirty") for d in st.get("docs", [])):
+                    recovery.mkdir(parents=True, exist_ok=True)
+                    await core.call("exec", {"command": "file.recovery.save", "params": {"dir": str(recovery)}}, source="autosave")
+            except CoreError as exc:
+                log.warning("recovery save failed: %s", exc)
+
+
+def _page_index(value: object) -> int:
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        raise CoreError(f"`page` is a page number counting from 1, not {value!r}") from None
+    if n < 1:
+        raise CoreError("`page` is 1-based: the first page is 1")
+    return n - 1
+
+
+def _meta_member(names: list[str]) -> str | None:
+    return next((n for n in META_MEMBERS if n in names), None)
+
+
+def _is_fdes(data: bytes) -> bool:
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            return _meta_member(z.namelist()) is not None
+    except zipfile.BadZipFile:
+        return False
+
+
+documents = Documents()
+
+
+def meta_dict(m: DocMeta) -> dict:
+    return asdict(m)

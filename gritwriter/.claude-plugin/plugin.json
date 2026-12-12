@@ -1,0 +1,14 @@
+{
+  "name": "gritwriter",
+  "description": "Edit documents in GritWriter, the local-first document editor: the gritwriter MCP server and the skill that drives it.",
+  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "license": "Apache-2.0",
+  "keywords": ["documents", "writing", "editor", "mcp"],
+  "skills": ["./.claude/skills/gritwriter-driving"],
+  "mcpServers": {
+    "gritwriter": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/gritwriter",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>GritLibrary</vendor>
+  <vendor_url>https://nodemode.ai</vendor_url>
+  <action id="ai.io.grittech.gritlibrary.unlock">
+    <description>Unlock GritLibrary private items</description>
+    <message>GritLibrary needs to confirm it is you to unlock your private items</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

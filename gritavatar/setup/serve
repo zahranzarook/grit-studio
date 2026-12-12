@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+app_port_free "$GRITAVATAR_PORT"
+[ -f "$GRITAVATAR_ROOT/frontend/dist/index.html" ] || "$GRITAVATAR_ROOT/setup/build_frontend"
+app_venv
+cd "$GRITAVATAR_ROOT/backend"
+export GRITAVATAR_DIST="$GRITAVATAR_ROOT/frontend/dist"
+export GRITAVATAR_WINDOW_CLAIM="$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')"
+app_say "open the window at http://127.0.0.1:$GRITAVATAR_PORT/#claim=$GRITAVATAR_WINDOW_CLAIM (once; it keeps its key on reload)"
+exec python -m uvicorn app.main:app --host 127.0.0.1 --port "$GRITAVATAR_PORT"

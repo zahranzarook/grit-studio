@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+[ -f venv/bin/activate ] || { echo "[gritlayout] engine venv missing, run ./gritlayout install" >&2; exit 1; }
+# shellcheck disable=SC1091
+source venv/bin/activate
+exec uvicorn app.main:app --reload --reload-dir app --host "${GRITLAYOUT_HOST:-127.0.0.1}" --port "${GRITLAYOUT_PORT:-8196}"

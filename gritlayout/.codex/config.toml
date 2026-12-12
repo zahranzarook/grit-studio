@@ -1,0 +1,6 @@
+# GritLayout for Codex in this repository (trusted projects only). From any folder: ./gritlayout agents install codex.
+[mcp_servers.gritlayout]
+command = "sh"
+args = ["-c", "exec \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/gritlayout\" mcp"]
+startup_timeout_sec = 90
+tool_timeout_sec = 600

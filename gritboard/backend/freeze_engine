@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+backend="$PWD"
+root="$(cd .. && pwd)"
+die() { printf '[gritboard] %s\n' "$*" >&2; exit 1; }
+python_bin="${GRITBOARD_PYTHON:-$backend/venv/bin/python}"
+[ -x "$python_bin" ] || die "the backend environment is missing: run ./gritboard install"
+command -v rustc >/dev/null 2>&1 || die "rustc is required to name the sidecar for this computer"
+triple="${GRITBOARD_TARGET:-$(rustc -vV | sed -n 's/^host: //p')}"
+[ -n "$triple" ] || die "rustc did not report a host target; set GRITBOARD_TARGET"
+[ -f "$root/frontend/dist/index.html" ] || die "the window is not built: run (cd frontend && npm run build) first"
+core="$root/native/gritboard-core/target/release/gritboard-core"
+[ -x "$core" ] || die "the Rust core is not built: run ./gritboard core first"
+
+"$python_bin" -m pip install --quiet -r requirements_desktop.txt
+rm -rf build/pyinstaller dist-engine
+"$python_bin" -m PyInstaller --noconfirm --clean --onefile --log-level WARN --name gritboard-engine \
+  --distpath dist-engine --workpath build/pyinstaller --specpath build/pyinstaller \
+  --paths "$backend" \
+  --add-data "$root/frontend/dist:frontend/dist" \
+  --add-data "$backend/app/bundled_models:app/bundled_models" \
+  --add-data "$root/THIRD-PARTY-NOTICES.txt:." \
+  --collect-submodules app --collect-submodules uvicorn --collect-submodules mcp.server --collect-submodules mcp.shared --collect-submodules mcp.client --hidden-import mcp.types --exclude-module mcp.cli --collect-submodules websockets \
+  --collect-submodules fontTools.ttLib.tables --hidden-import fontTools.subset --hidden-import pypdfium2 --hidden-import resvg_py \
+  --hidden-import ptyprocess --collect-submodules keyring --copy-metadata keyring \
+  "$backend/gritboard_engine.py"
+
+mkdir -p "$root/src-tauri/binaries"
+out="$root/src-tauri/binaries/gritboard-engine-$triple"
+cp dist-engine/gritboard-engine "$out"
+cp "$core" "$root/src-tauri/binaries/gritboard-core-$triple"
+chmod +x "$out" "$root/src-tauri/binaries/gritboard-core-$triple"
+"$out" --selfcheck
+printf '[gritboard] sidecars ready: %s and gritboard-core-%s\n' "$out" "$triple"

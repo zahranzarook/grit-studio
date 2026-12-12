@@ -1,0 +1,26 @@
+[package]
+name = "gritstudio"
+version = "0.80.1"
+description = "Grit Studio, Grit Studio's app portal: a Tauri shell over gritstudio-core"
+authors = ["NodeAgentc, Inc."]
+license = "GPL-3.0-only"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+gritstudio-core = { path = "../core" }
+gritstudio-cli = { path = "../cli" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-deep-link = "2"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tauri-plugin-updater = "2"
+tauri-plugin-dialog = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSWindow", "NSButton", "NSControl", "NSView", "NSResponder", "NSColor", "NSApplication", "NSImage", "objc2-core-foundation"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSData"] }

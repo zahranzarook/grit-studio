@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "GritAnimate använder bara mikrofonen när du spelar in berättarröst eller ljud i en film.";
+"NSPhotoLibraryAddUsageDescription" = "GritAnimate sparar de filmer och bilder du exporterar i ditt fotobibliotek när du väljer det.";
+"NSSpeechRecognitionUsageDescription" = "GritAnimate använder bara taligenkänning på den här iPaden när du ber den skriva undertexter från ett ljud. Ljudet stannar på den här iPaden.";
+"NSLocalNetworkUsageDescription" = "GritAnimate använder bara ditt lokala nätverk för att nå den talserver du anger för AI-röst.";

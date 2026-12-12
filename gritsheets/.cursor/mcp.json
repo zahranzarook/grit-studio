@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gritsheets": {
+      "command": "${workspaceFolder}/gritsheets",
+      "args": ["mcp"]
+    }
+  }
+}

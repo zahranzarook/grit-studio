@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gritsocial": {
+      "type": "stdio",
+      "command": "gritsocial",
+      "args": ["mcp"],
+      "env": {
+        "GRITSOCIAL_MCP_URL": "${GRITSOCIAL_MCP_URL:-http://127.0.0.1:8790}",
+        "GRITSOCIAL_MCP_TOKEN": "${GRITSOCIAL_MCP_TOKEN}"
+      }
+    }
+  }
+}

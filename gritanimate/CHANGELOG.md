@@ -1,0 +1,787 @@
+# Changelog
+
+Versions are `v*.*.*` with dots. Dates are US Eastern. Each section is written for the person using GritAnimate; the reasons behind a change are in the `HASHOUT_LOG.md` beside the code.
+
+## 0.58.0 · 2026-12-12
+
+Point animation: paths move point by point inside a drawing, with their keys on a Points row in the Timeline. The new words of 0.52.0 to 0.58.0 in every language.
+
+### New
+- Animate Points (Shift+K) in the Vector drawing's bar: changing a path at a frame past the drawing's first makes point keys, and the path's points and handles travel from key to key.
+- Points rows in the Timeline, one per animated path: drag a key in time, Delete it, or right-click for Linear, Smooth or Hold easing.
+- Onion skin shows an animated path's shape at the keys before and after the Playhead.
+- Remove the point keys at the Playhead from the vector bar or with Remove Keyframe (Shift+F6) on a picked point key.
+- Every string added from 0.52.0 to 0.58.0 is translated into all 27 languages.
+- Drag a layer in the Layers panel into a group, or out of one; its blocks keep their timing.
+- What's New lists the layers, channels, Studio, vector path and point animation work.
+
+### Fixed
+- Closing the Build panel in Frames no longer hides it in Dream.
+
+### Changed
+- The tour shows the Layers panel and describes blocks on layers, Channels and the Sequencer; Create offers a new Layer, and a drag in the Sequencer that would make a new row says New layer.
+
+### Improved
+- Add Point and Delete Point on an animated path change every key, so the animation keeps working.
+- Drawing as SVG saves animated paths as they are at the Playhead.
+
+## 0.57.0 · 2026-12-12
+
+The rest of the path tools: draw paths freehand, smooth, join, cut and rub them out, turn brush work into paths, and combine paths.
+
+### New
+- Pencil (N), Smooth (M), Join (J), Scissors (C), Knife (Y) and Path Eraser (R) in the Vector drawing's bar.
+- To Path turns the picked brush strokes and fills into editable paths.
+- Add, Subtract, Intersect and Exclude work on closed paths; with a path among the picked items, the result stays a path.
+- Fill stops at path lines as well as brush strokes.
+
+### Fixed
+- J and L no longer start the Timeline shuttle while the Vector drawing is open.
+
+## 0.56.0 · 2026-12-12
+
+Editable vector paths: points with handles, drawn and edited with the Pen, Curvature, Direct Selection and point tools.
+
+### New
+- Vector drawings hold paths as well as brush strokes: points with Bezier handles, open or closed, with a line and a fill, editable point by point.
+- Pen (P), Curvature (U), Direct Selection (D), Add Point (=), Delete Point (-) and Convert Point (X) in the Vector drawing's bar.
+- The Pen in the Frames tools column now opens a Vector drawing with the Pen, for paths you can edit later.
+- Select Strokes picks and moves paths, the color sets a path's line, and Fill inside a closed path fills it. Paths go in Drawing as SVG and in onion skins.
+
+### Improved
+- The Vector drawing's bar wraps onto a second row on a small Stage instead of hiding Done.
+- While drawing frame by frame, the frame grid's bar gives the easing buttons' room to the frame controls.
+
+## 0.55.0 · 2026-12-12
+
+Dream becomes the Studio: the same Layers panel and Timeline as Frames, laid out for building and staging the movie.
+
+### New
+- Dream: the Layers panel, Properties, Objects and the Library sit in a column at the right of the Stage, beside the Build panel at the left.
+- Dream: the Timeline has the Channels, Sequencer and Graph tabs and opens on the Sequencer, where the blocks are edited as before; Channels shows the key channels of the active layer.
+- The layers button in the title bar shows or hides Dream's right column. On a window narrower than 1100 pixels, and on the iPad, the column opens over the Stage from that button.
+
+### Changed
+- Dream and Frames each remember their own Timeline tab.
+- The Dream Timeline of blocks is no longer a view of its own: it is the Sequencer tab of the Timeline, in Dream and in Frames.
+
+## 0.54.0 · 2026-12-12
+
+The Timeline gets its Sequencer and Graph back in Frames, drawings are worked one interval at a time, and the Build panel opens in Frames.
+
+### New
+- Frames: Channels, Sequencer and Graph tabs at the start of the Timeline's bar (Alt+1, Alt+2, Alt+3). The Sequencer shows every layer's blocks with sound, markers, scenes, transitions, the Camera lane and Perform; Graph opens the curves of the picked block.
+- Frame by frame: while a drawing is open, the bar shows which drawing is under the Playhead, New Frame (Alt+F7), Duplicate Frame (Alt+F6), Delete Frame and the frame interval (ones, twos, threes or fours).
+- The Build panel opens in Frames from the person button at the foot of the tools column.
+
+### Fixed
+- After working in Frames, the Dream Timeline could come back scrolled past every track, showing an empty ruler until it was scrolled. It now holds its scroll to what fits whenever it is shown.
+
+## 0.53.0 · 2026-12-12
+
+A clean Timeline: the frame grid shows the channels of the layer you are working on, and of the layers you pin, instead of every layer at once.
+
+### New
+- Frames: the frame grid follows the active layer. Pick a layer in the Layers panel or on the Stage and its blocks and key channels show, already open; pin other layers (the pin in the Layers panel, or Pin to Timeline on a layer's menu) to keep their channels beside it.
+- All Layers in the Timeline (the layers button in the bar) shows every layer, as before.
+- Hide Channel and Show All Channels on a channel's right-click menu take a kind of channel out of the Timeline, for every layer, while it keeps animating.
+
+### Improved
+- A layer's color shows as a stripe on its row in the Timeline, and a pinned layer has a dot after its name.
+- The names column is headed Channels; showing, hiding and locking a layer happen in the Layers panel.
+
+## 0.52.0 · 2026-12-12
+
+A Layers panel of its own in Frames, and dragging from the Library that lands where you aim.
+
+### New
+- Frames: the Layers panel heads the right column. Each layer shows what it holds, its name and color, and buttons to pin it to the Timeline, show or hide it and lock it. Click a layer to make it active, drag it to change the order, open a group or character into its own layers, and drop Library rows on it.
+- Layer Color, Pin to Timeline and New Frame-by-Frame Layer on a layer's right-click menu. A frame-by-frame layer starts with one Vector drawing from the Playhead to the end of the movie, open for drawing.
+- Every Library row can be dragged: saved items, symbols, the movie's drawings, groups and characters (as a copy), and its pictures, video and sound (as a new block).
+
+### Improved
+- While a Library row is dragged over the frame grid, the layer and the frames it would take light up, with the length it will have.
+- A block dragged from the frame grid toward the Library goes back where it was as soon as it leaves the grid, and the Library tab lights up to show it will be saved there.
+- Narrow windows keep every frame grid button in reach: the readout, then the mode names and the easing buttons step aside first.
+- New layers are called Layer 1, Layer 2 and so on.
+
+### Fixed
+- A new movie in Frames had no layer, so Insert Keyframe, Insert Frame, the Brush and every drop did nothing until a layer was added. It now starts with Layer 1.
+- New Layer and Delete Layer were cut off at the end of the frame grid's bar in a window 1600 pixels wide. They are now in the Layers panel.
+- A Library row dropped under the last layer showed the copy pointer and then did nothing. It now goes on a new layer.
+- The layer names in the frame grid did not take drops. A drop there goes on that layer at the Playhead.
+- Inside a group opened in place, drops were refused without a word. They now go on the group's own layers.
+- A symbol could be dropped only on the Stage, not on a layer.
+- A drop could land on a locked layer.
+- Ctrl+Alt+1 (Cmd+Option+1) was the key of both View > Interface > Dream and Stage at 100%. Stage at 100% is now Shift+Ctrl+Alt+0 (Shift+Cmd+Option+0).
+
+## 0.51.0 · 2026-12-11
+
+Stronger boundaries between GritAnimate and other programs on your computer, Compose that moves animated content as one, and a frame grid you can zoom.
+
+### New
+- Frames: Ctrl with the wheel (Cmd on a Mac) widens or narrows the frame cells about the frame under the pointer, and Shift with the wheel scrolls along the frames.
+
+### Improved
+- Compose: moving, scaling or turning a block with Move and Scale keys now treats it as if it sat in a group of its own. The path and its curves scale and turn with it about the anchor and every key follows, so there is no need to group it first.
+- Frames: each layer's header is a band of its own, apart from the tree under it, as on the Dream Timeline. The header holds the layer's blocks and takes drops; keys sit on each block's own row, and a block's row opens into its key channels.
+
+### Fixed
+- Timeline: Shift with the wheel did not scroll along the Timeline, and Ctrl with the wheel did not zoom it, on Windows, Linux and with a Mac mouse (#59).
+- Compose: scaling a keyed block that had a stretch jumped, a value with no key of its own (a place on a block keyed only on its scale, say) did not change, and turning or scaling left the path as it was.
+- Frames: a Library item dropped on a key channel or a group's row could land on another block of the same layer.
+- An agent's import read by the window is refused when the file was swapped for another after you were asked, on Linux too.
+
+### Changed
+- From source, `./gritanimate` prints an address with a one-time code. Open that address: only a page opened with the code can take the window's key. A page opened without it says how to get in.
+- Outside agents need GritAnimate's agent key to reach `/mcp`. `./gritanimate mcp` and the Claude Code entry that `./gritanimate agents install` writes send it for you; run `install` again to update an older entry.
+- The question in the window shows every value the agent sent, in full, and waits 90 seconds. Always allow now covers that one kind of change, for any outside agent, until GritAnimate restarts, and no longer turns on Allowed. Commands and Comfy generation never offer it.
+- An agent's import takes an exact absolute path to a regular file in the library folder, not a link out of it and not a hard link. An export never replaces a file or writes through a link.
+- A tool call with an argument the tool does not take is refused with a list of what it takes.
+
+## 0.50.0 · 2026-12-11
+
+The Grit Studio suite release: Grok as a fifth agent, one-click installs, safer starts on Windows, the family's 26 themes, an interface size, and the AppImage in your applications menu.
+
+### New
+- Grok (xAI's Grok Build) is the fifth agent program in the terminal panel, beside Claude Code, Codex, Cursor and Antigravity. Its tab connects to GritAnimate on its own and asks you to sign in the first time; signing in needs a SuperGrok or X Premium+ plan.
+- Install buttons: when Claude Code, Codex, Cursor, Antigravity or Grok is missing, the panel offers Install. One click runs the maker's own installer in a new tab, where you see the command, and opens the program when it is done. View, Install Agent Program has the same five commands.
+- The terminal panel opens on Claude Code when it is installed.
+- 26 themes: Grit Black, and new Paper, Mist, Sage and Blossom light themes. Grit Black and the GritAnimate violet are the look for new people; if you have used GritAnimate before, your theme and accent stay exactly as they were, and you can switch at any time in Preferences, Interface.
+- Interface size in Preferences, Interface: 75% to 150%, or your own size from 50% to 200%, and View, Interface Size with Zoom In, Zoom Out and Actual Size. Ctrl or Cmd with + - 0 still zoom the Timeline and the Stage; you can give the new commands keys of your own in Keyboard Shortcuts.
+- The Linux AppImage adds itself to your applications menu, with its icon, the first time it starts, and says so once with a Remove button. Preferences, General, Add to the applications menu turns it off or on at any time.
+- The Home side panel opens with the GritAnimate mark, its name and "by GRIT".
+- Every new sentence is translated in all 30 languages.
+
+### Changed
+- Text on the accent color turns black or white, whichever reads better, so it stays readable on any accent.
+- AMOLED Black is black on every surface, menus, fields and group heads included.
+- Ember, Violet Haze, Slate, Mono Ink, Deep Ocean, Rose Noir, Terminal Green and High Contrast are no longer offered in the theme picker; if one of them is your theme, it stays.
+- Interface size replaces Interface scale in Preferences; a scale you had chosen there is carried over once.
+
+### Fixed
+- Linux AppImage no longer crashes at start on Wayland desktops; it uses the system's Wayland libraries when present; GRITANIMATE_BUNDLED_WAYLAND=1 keeps the AppImage's own copies; deb, rpm and Flatpak are not affected.
+- On Windows, Claude Code starts when its instructions, a folder with spaces or your first message would have been refused by the command interpreter: the instructions go in a file, paths are shortened, and the message is typed into the tab once it is ready.
+- On Windows, the terminal tab starts your shell even when COMSPEC is quoted or gone, falling back to PowerShell, in a folder whose path has spaces.
+- The Windows installer stops a running GritAnimate engine before it replaces or removes files, so it no longer stops on a file in use.
+- The Interface scale setting in Preferences did nothing; the new Interface size applies at once.
+
+## 0.49.0 · 2026-12-09
+
+The last of three releases for the Frames timeline: blocks as clips with finite spans, span handles, and clips in the Library.
+
+### New
+- In Frames, a new drawing starts as a short clip on the picked layer: 10 frames, or 5 or 1 when the layer has less room. Insert Keyframe or Insert Frame on an empty cell starts one there too (Insert Frame just after a block holds that block instead).
+- Drag a block's right edge in the frame grid to lengthen or shorten it. Hold Alt to retime it instead: its keys and drawings stretch or squeeze in proportion, stopping before two of them would meet and at the next block on the layer.
+- Save Clip keeps the picked block in the Library with its span, drawings and keys. Dragging a block from the frame grid onto the Library (its tab or its pane) does the same, and the block stays where it was.
+- Library rows drag onto the frame grid: a clip or a drawing dropped on a layer goes in at that frame (or right after the block there) and pushes the later blocks on the layer along; an action dropped on a block puts its keys there from that frame.
+- Translations of every new Frames string from 0.47.0 to 0.49.0 in all 27 languages.
+
+### Changed
+- In Frames, a new drawing no longer runs to the end of the movie.
+
+
+The second of three releases for the Frames timeline: keys as continuous channel tracks, picked and eased together.
+
+### New
+- Lasso keys: drag on an empty part of a key channel, or with Ctrl (Cmd) anywhere in the grid, to pick every key inside, across channels and layers. Shift-click adds or removes one key; a channel's name picks all its keys.
+- Drag any picked key and all of them move together, never past their block's ends or onto a key that is not picked.
+- Easing buttons in the frame grid's bar set the easing of all picked keys, and light up when they share one. The key menu's easings and Delete Key also act on all picked keys.
+- Save Action keeps only the picked keys when some are picked, so one property or a few keys become a named action.
+
+### Changed
+- A key channel draws as one continuous track: a band over the keyed stretch and the easing's shape between each two keys (dashed and flat for Hold). Each key's mark shows its easing: diamond for Linear, circle for a smooth ease, square for Hold.
+
+## 0.47.0 · 2026-12-09
+
+The first of three releases that bring the Frames timeline closer to a channel and layer-tree timeline, from the same tester's suggestions.
+
+### New
+- The frame grid's layers are a tree. A layer opens into its key channels and a row for each group or character on it, and a group opens into its own layers, indented, at the frames they play at. Names and order are the Dream Timeline's.
+- A layer inside a group is picked through its group, as on the Stage, and a part picked on the Stage opens the tree down to it. Properties, the key channels and the frame commands work on that part.
+- Remove Keyframe (Shift+F6): takes out the picked key, or the keys and the drawing that start at the Playhead, and leaves the block's span alone.
+- Right-click on a Flipbook offers Edit Flipbook, on a Vector drawing Edit Drawing, on a group Show Its Layers.
+
+### Changed
+- Vector drawings and Flipbooks show their drawings as cels with a small white square where each starts (outlined when empty) and a line while it holds, in place of the numbered dots.
+
+## 0.46.0 · 2026-12-09
+
+Frames becomes a channel timeline for frame-by-frame and keyed animation, from a tester's report on 0.45.3.
+
+### New
+- The frame grid's bar has the Compose, Perform and Keyframe modes, so you no longer go back to Dream to change mode. Switching to Frames from Compose starts you in Keyframe.
+- A layer with keys opens into one row per animated lane (the arrow before its eye, or right-click > Show Key Channels). Drag a key diamond to move it in time, right-click it for its easing or Delete Key, or press Delete.
+- Vector drawings and Flipbooks show each drawing as its own numbered exposure, frame by frame.
+- Blank Keyframe (F7) starts an empty drawing at the Playhead in a Vector drawing or a Flipbook.
+- Delete Layer: the bin button in the bar, and a right-click menu on each layer with Rename, Duplicate, Show Key Channels, New Layer and Delete Layer.
+- An Objects tab beside Properties lists what is on the current layer: its blocks, the drawings of a Vector drawing or Flipbook, and the parts of a group. Click one to pick it or go to it.
+- The Library keeps what you save: Save Action keeps a block's keys to put on any block again, from the Playhead; Save Drawing keeps a Vector drawing, Drawing or Flipbook with all its drawings to place again.
+- A shape bar over the Stage in Frames: Add, Subtract, Clip, Merge and Blend for picked shapes in a Vector drawing, Weld and Split for strokes, and Raise and Lower for shapes or a block's layer.
+
+### Changed
+- Clicking a layer's name now also picks its block at the Playhead, so the layer, the block and Properties agree.
+- Insert Keyframe sets the key, switches out of Compose, opens the layer's key channel so the key shows, and says what to do next.
+- In Compose, a block with keys keeps its box on the picture it draws, and dragging, scaling or turning it moves its whole motion. Typing a value in Properties in Compose does the same.
+
+### Fixed
+- Insert Frame and Remove Frame now work at the Playhead: the drawing there holds one frame longer or shorter, and the keys and blocks after it move with it. Before, they only lengthened or shortened the block at its end, which showed no change when the block ran to the end of the movie.
+- In Compose, the box of an animated block no longer comes away from the picture, and moving or resizing it now changes the block.
+
+## 0.45.3 · 2026-12-09
+
+### Changed
+- Dragging the Playhead past the left edge of the Timeline now scrolls the Timeline back, faster the further you go, until it reaches the first frame; past the right edge it scrolls on to the last frame. The Playhead stays in view the whole time and never goes under the track headers. This works on the Ruler, the Camera lane and the Frames grid, and your zoom is kept.
+
+### Fixed
+- On Windows, the app could keep showing an older interface after an update (the About box shows the interface version beside the engine version). The interface is now checked for changes each time the app opens. If yours still shows an older version after updating, press Ctrl+Shift+R in the window once.
+
+## 0.45.2 · 2026-12-09
+
+### Fixed
+- Dragging the Playhead in the Camera lane, the strip just under the Ruler, now also stops at the first and last frame you can see. In 0.45.1 only the Ruler and the Frames grid did, so a drag that began on the Playhead line under the Ruler could still run past the left edge.
+
+## 0.45.1 · 2026-12-08
+
+### Fixed
+- Dragging the Playhead on the Ruler or the Frames grid now stops at the first and last frame you can see, at both ends, instead of running past the left edge into frames scrolled out of view.
+
+## 0.45.0 · 2026-12-08
+
+An HTML page with buttons, and the release of everything from issue #44: the Dream, Frames and Board interfaces, vector drawings, symbols and the Board. The notes for 0.41.0 to 0.44.0 below are part of this release.
+
+### New
+- File > HTML Page saves the movie as one web page that plays by itself in any browser. Nothing else needs uploading with it, and it has its own play and pause button.
+- Button symbols come alive in that page: Over while the pointer is on them, Down while pressed, and a click that plays or pauses, goes to a marker, or opens a link.
+- For a Button instance, Properties adds Shows, to see and draw its Up, Over, Down or Hit frame in place, and On click.
+
+### Fixed
+- Properties no longer shows a Graphic's Play row on a Button.
+
+## 0.44.0 · 2026-12-08
+
+Board: plan the movie as story panels, then turn them into scenes. Part 4 of the work for issue #44.
+
+### New
+- Board, a third interface (title bar, View > Interface, Ctrl+Alt+3), on the desktop and the iPad.
+- Panels with a sketch pad (pen pressure, color, pen size, Undo Stroke, Clear Sketch), a note, dialogue and a length in seconds. Add Panel puts a new one after the picked one; the arrows move a panel earlier or later.
+- Make Scenes turns the board into scenes named after each note, with every sketch on a Board track for the panel's length. Play it or export it as your animatic; making scenes again replaces the last Board track.
+- Contact Sheet saves every panel as one picture with its number, length, starting frame, note and dialogue.
+
+## 0.43.0 · 2026-12-08
+
+Symbols: make a piece of animation once, place it as often as you like, and change every copy at once. Part 3 of the work for issue #44.
+
+### New
+- Convert to Symbol (F8) makes the picked blocks a symbol, and they become its first instance. A Graphic follows the movie's time (Loop, Play Once or Single Frame, from a first frame you choose); a Movie Clip runs its own frames over and over.
+- Button symbols, with Up, Over, Down and Hit frames, are an option: Preferences > General > Symbols. They show their Up frame until the HTML export arrives.
+- Edit Symbol in Place opens an instance: in Frames the frame grid shows the symbol's layers, in Dream the Timeline opens it. A change you make inside one instance shows in all of them, in one undo step.
+- Break Apart (Shift+Ctrl+B) turns an instance back into a plain group. Add Frame Label names a frame of a symbol's timeline.
+- The Frames Library lists symbols first, with a picture of each. Drag one onto the Stage to place it there, double-click to place it at the Playhead, right-click to rename, duplicate, change its type, save it or delete it. Content > Delete Unused Symbols clears the ones nothing uses.
+- File > Symbol as File saves a symbol as a .fmsym file, with the symbols it places and the pictures they use; File > Symbols from File brings them into another movie.
+
+### Fixed
+- Drawing on a Vector drawing inside a group now draws where the group shows it, at the group's own time.
+
+## 0.42.0 · 2026-12-08
+
+Vector drawings: lines and shapes that stay sharp and stay editable after you draw them. Part 2 of the work for issue #44.
+
+### New
+- Vector Drawing, a new kind of block (Content > Vector Drawing, or the Brush in the Frames tools column). Your painted Drawings are unchanged; the two sit side by side.
+- Its editor opens on the Stage with Vector Brush (B) whose width follows pen pressure, Stroke Eraser (E), Select Strokes (V) to pick, move, recolor and delete, and Edit Points (A) to bend a stroke by its points.
+- Fill (K) fills the closed area under the click. Fill gaps lets lines that nearly meet still close an area, and a notice says when nothing closed is under the click.
+- Add, Subtract, Intersect and Exclude join the picked strokes and fills into one fill.
+- A vector block holds drawings in time: New Drawing (F7) and Copy Drawing (F6) start one at the Playhead, the arrows step between them, and Onion skin shows the ones before and after. In Frames, F5 makes a drawing last a frame longer and the frame grid marks where each starts.
+- File > SVG as Vector Drawing brings an SVG in as editable strokes and fills, holes kept; File > Drawing as SVG saves the drawing at the Playhead.
+
+## 0.41.0 · 2026-12-08
+
+A second way to lay out the window, for frame-by-frame work: Frames. The window you know is now called Dream, and stays as it was. Part 1 of the work for issue #44.
+
+### New
+- Dream and Frames, switched at the right of the title bar or from View > Interface (Ctrl+Alt+1 and Ctrl+Alt+2). Both show the same movie; each movie remembers the one it was last open in, and Preferences > General > New movies sets the one new movies start in. The iPad stays in Dream.
+- Frames puts a tools column beside the Stage (Selection, Rectangle, Ellipse, Polygon, Star, Line, Pen, Brush and Text), Properties and the Library in a column on the right, and a frame grid under the Stage.
+- The frame grid has a row per layer with its eye and lock and a column per frame. Dots mark where a block's picture changes: its first frame, each key, each new drawing of a Flipbook, and a hollow dot for an empty drawing. Click a cell to go there and pick the block; drag a block to move it in time; double-click to open it.
+- Insert Keyframe (F6), Insert Frame (F5) and Remove Frame (Shift+F5) work on the block at the Playhead.
+- Properties shows and sets the picked block's name, place, scale, turn and opacity at the Playhead, and sets a key when the block has keys. The Library lists the movie's drawings, groups and characters, and media, with how often each is used.
+
+## 0.40.0 · 2026-12-08
+
+AI Voice no longer leaves you guessing, and you decide where its 500 MB go.
+
+### Fixed
+- Speak in the AI Voice card could stay dark with nothing said why, on both tabs. A line under it now says what is missing: a movie to open, the key to save on the Online tab, the setup to finish, a voice app's address, or text to type. The card no longer waits up to a minute for a hunt for Python before showing anything.
+- The built-in voice's download carries on after a dropped connection: it tries again by itself, picks up where it stopped, and keeps what it has if it still cannot finish, so the next try does not start over.
+- The setup note gave about 400 MB; it is about 500 MB (a 340 MB voice model and its runtime), and now says so.
+
+### New
+- The card shows where the built-in voice is kept, how much room it takes and how much is free on that drive, before you set it up and after. Show folder opens it; Change folder... moves it to a folder of your own, on another drive if you like (the listening model for subtitles moves with it); Use the default folder brings it back.
+- Remove the built-in voice is there whenever it has files, so a setup that broke half way can be cleared for a fresh install.
+
+## 0.39.0 · 2026-11-29
+
+A Comfy server can now make video for your movie. Create · Generate with Comfy... sends pictures from the Timeline to it and brings the result back on new tracks. It is for the desktop; the iPad app does not have it.
+
+### New
+- Generate with Comfy... in the Create menu has seven modes: a fluid shot from the keyframes of a Flipbook, Animate a drawing, Erase on a video, Add to a video, Relight a video, Matte and Upscale. Erase, Add and Relight use a drawing painted over the video's first frame to say where to work. The card says in a sentence what to select until it fits.
+- The card shows the place in the queue, then a progress bar with a preview picture, with Cancel and Retry with another seed. The result lands on new tracks at the start of the source block, with a mask track when the mode makes one, in one undo step. A video made this way keeps a note of its workflow and seed in the movie file.
+- Preferences has a Comfy page: the server's address (a Comfy server on this computer by default, or `GRITANIMATE_COMFY_URL`), Test, and an optional sign-in key kept in this computer's keychain and sent only to that server.
+- When the server is not ready, the card lists what it lacks in plain words: the pack to install, the nodes, or each model with its size and the folder to put it in. Comfy-GritBridge-Suite must be installed in the server's `custom_nodes` folder.
+- Outside agents can check the server and follow its jobs, and `comfy_generate` makes video with your approval in the window, using the blocks you have selected. See Agents in the manual.
+- A long menu shows a soft fade and a small arrow at its bottom while more items are below, and they go once you reach the last item.
+
+### Improved
+- A movie file whose note of where a video came from is damaged still opens; the note is dropped and the video stays.
+
+### Fixed
+- Windows and Linux: menus from the menu bar, their submenus and right-click menus such as the Stage menu no longer cover the menu bar. They stay at most three quarters of the window tall and scroll; right-click menus still open at the pointer.
+
+## 0.38.1 · 2026-11-29
+
+A fix release: saving, importing, settings and outside agents are more careful, and outside agents keep asking on a computer with no system keyring.
+
+### Changed
+- On a computer with no system keyring, such as some Linux setups without a secret service, Allowed for outside agents cannot be sealed, so it is not offered. Outside agents ask each time, the question in the window has no Always allow, a stored Allowed reads as Ask, and Preferences says why. With a keyring nothing changes.
+- Windows: an agent program that starts through a `.cmd` or `.bat` file and is not an npm install refuses a word with a character the command interpreter treats as special, and the message says to pass long text through standard input or a file.
+
+### Fixed
+- A save never replaces another movie whose name differs only by case, by the way an accented letter is written, or by characters the library cleans from names. A new, adopted or duplicated movie takes a name no other movie has.
+- An import reads only the file you give it, and a file that is a list of other files, such as a playlist, is refused.
+- A setting changed while a library folder is copied, or at the same moment as another setting, is kept.
+- Windows: an agent program installed with npm starts directly and gets its words exactly as given, also when its path has a space.
+
+## 0.38.0 · 2026-11-28
+
+The iPad app gets AI Voice, listening for subtitles and My scenes, and its touch targets and Timeline top row are fixed. The iPad additions are new and wait for their check on the device; the list is in `docs/ios/BUILD.md`.
+
+### New
+- iPad: AI Voice is on. The Online tab speaks with your own key, kept in the iPad's Keychain. The Offline tab says the built-in voice needs a computer, and Voice app speaks through a speech server on a computer on the same network, by address or by a `.local` name. Only an address on your own network is accepted, and the iPad asks once for local network access.
+- iPad: Subtitles from this sound uses the iPad's own speech recognition, on the iPad only, with no model to download. A language the iPad cannot recognize on the device is refused. The iPad asks for permission the first time.
+- iPad: My scenes are kept in the Scenes folder of the GritAnimate folder in Files, with Save as Scene, rename and delete. A deleted scene is listed by name in Recently Deleted and Restore puts it back.
+- iPad: Walk To Here is a touch and hold on the spot on the Stage; the character that was selected when your finger went down walks.
+
+### Improved
+- iPad: the Build panel, the scene strip, the AI Voice and Subtitles cards, Save as Scene and the Character Builder's view switch have 44 px touch targets.
+- iPad: held upright, the Timeline's top row no longer overlaps, and the AI Voice card scrolls inside the window, stands above the on-screen keyboard and does not open it by itself.
+- A track with no name shows the name of its first content in the Camera tab's Depth list.
+
+### Known issues
+- iPad: still not there are the built-in voice, Save to a chosen folder in Export, outside agents and the terminal panel, and Pen Link.
+
+## 0.37.0 · 2026-11-27
+
+The Build panel grows to seven tabs, with Props and Effects added, and a character can turn, walk, stand in more scenes, and sit in a scene of your own.
+
+### New
+- Props is a new tab in the Build panel, with 49 objects in three styles (Flat, Outline and Stick) and eight categories, and a search box. A click adds one at the Playhead on a new top track, standing on the floor guide when the movie has one. Content, Add Prop... opens it.
+- A character made in the Character Builder can face front, three-quarters, side or back, and be flipped. Use the View row in the builder, Content, Character View, the content's right-click menu or the Characters tab. Its keyframes, actions and lip-sync stay, and it is one undo step. The side view is a near profile, and the starter actions are drawn for the front view.
+- Right-click the Stage and choose Walk To Here to walk the selected character to that spot, or use Content, Walk for Walk In from Left, Walk In from Right, Walk Off Left and Walk Off Right. It faces the way it goes and plays once. A walk that would run past the end of the character's block is refused with a sentence.
+- Effects is a new tab in the Build panel: Rain, Snow, Fog, Blowing Leaves, Dust, Confetti, Fireflies, Bubbles, Sun Rays, Sunset Glow, Night, Spotlight and Lightning. A click lays one over the whole movie, and In this movie sets its strength, where it starts and where it ends. They are drawn under the subtitles, also in every export.
+- The Camera tab has Camera moves: Push In, Pull Out, Pan Left, Pan Right, Tilt Up, Tilt Down, Push In on Selection, Whip Pan, Slow Drift, Shake and Reset Camera Here, each for 0.5, 1, 2 or 4 seconds. A click writes camera keys from the Playhead and plays once, in one undo step. The transitions there are tiles with moving diagrams.
+- A scene strip above the Timeline cuts the movie into named scenes. Click a card to go to it and double-click to rename it. Its menu has Focus on Scene, Duplicate Scene, Move Scene Earlier and Later, Add Empty Scene After, Delete Cut, Keep Content, and Delete Scene and Content. Content, keys, markers, subtitles and effects go with their scene.
+- Movie, Save as Scene... keeps the tracks you tick as a scene of your own. My scenes in the Scenes tab lays one behind everything in a movie with a click, and the three dots rename or delete it. A deleted scene waits in Recently Deleted. They are kept in the Scenes folder of the data folder.
+- Depth is easier: the Track menu has Depth with six steps from Far background to Close foreground, and the Camera tab lists the picture tracks with Spread Tracks by Depth and Flatten Depth. The camera moves far things less.
+
+### Improved
+- Five more starter scenes join the five: Office, Castle Hall, Space Station, Beach and Living Room. A starter character added to a movie of another size than 1920 by 1080 now stands at the scene's size.
+- Walk in place is now a walk with planted feet.
+- A character you made in the builder and saved has Edit in Character Builder in the Characters card.
+
+### Fixed
+- A double-click now picks a character's part where it is drawn, so lower legs, forearms and brows can be picked.
+- Update from Source brings in a part hidden in the vector app as hidden, and shows it again when the file shows it. A part you hid in GritAnimate stays as you set it unless the file changed.
+- Scene effects and subtitles stay visible while you drag content on the Stage.
+
+## 0.36.0 · 2026-11-27
+
+A Build panel beside the Stage puts characters, actions, scenes, Create and Camera in reach, the three modes move into the Timeline's top row, and you choose where exports go.
+
+### New
+- View, Build Panel opens a panel beside the Stage with five tabs: Characters, Actions, Scenes, Create and Camera. It remembers whether it is open and which tab you were on, starts closed on a window narrower than 1100 px, and shows only while a movie is open in the editor.
+- Characters lists New Character..., your saved characters under Mine and the Starters. A click adds that character to the movie at the Playhead.
+- Actions lists the actions for the selected character, and a click applies one, which plays once. Scenes lists the starter scenes, and a click adds one behind everything in the movie, with Background Color... under them.
+- Create has the rows of the Create card, and Camera has Camera mode and the transitions.
+- A Preview button in the Timeline's top row plays the movie from the first frame, full screen. Escape leaves.
+- In Export, a Save to row under the tabs shows where exports go. Choose... picks a folder, Ask every time shows a save dialog for each export, and Forget folder goes back to this browser's download folder. A file in a chosen folder is never overwritten: a taken name becomes "name 2". Every export is still also kept in the Exports folder of the data folder.
+
+### Changed
+- Compose, Perform and Keyframe are a compact switch in the Timeline's top row, after the Theater and Camera mode buttons, instead of a large pill over the tracks. On a narrow window only the icons show.
+- The Advanced checkbox Choose a folder to save to is now the Save to row.
+
+## 0.35.0 · 2026-11-27
+
+The new cards speak your language, and the manual answers the questions of a first session.
+
+### Improved
+- AI Voice, Subtitles and the menus and notices added since 0.31.0 are now in all 27 languages the app has, not in English only.
+- The manual says where the data folder is on Windows, macOS and Linux, and that it is not the folder the app is installed in.
+- The manual has a short walkthrough, Make a character talk: a voice from a recording, a sound file or AI Voice, then Lip-sync, then subtitles, and which of those steps happen by themselves.
+- The manual explains Frame A and Frame B in the Character Builder, how to start a new character from an existing one through an SVG, what Theater is, and how track order decides what is in front.
+
+## 0.34.0 · 2026-11-27
+
+Fixes from a tester's first session with Movie projects: the selection box, the right-click menu, actions, the Character Builder, the SVG round trip and starter scenes.
+
+### New
+- Right-click on content on the Stage opens that content's menu. Before, only the Stage's own menu opened.
+- The content menu has Apply Action... for a character, which opens the action list where you clicked, and an Arrange group: Bring to Front, Bring Forward, Send Backward and Send to Back. Each moves the content's track and is one undo step.
+- After an action is applied or swapped it plays once from its start and the Playhead goes back. A notice and the status line say "{action} applied to {character}".
+- An action's strip on the Timeline can be made longer or shorter by dragging either edge, on a selected character block. A loop plays for the new length, a one-shot is cut when shortened and holds its last pose when made longer, and a strip stops at a neighbouring action. One undo step, Action Length.
+- Content, Add, Add Starter Scene to This Movie... puts a starter scene's backdrop and props behind everything in the movie that is open, fitted to its size, in one undo step. The floor guide is taken only when the movie has none.
+
+### Improved
+- The Character Builder's roster starts with a group, Mine, that lists the characters you saved. Save to Characters shows the new one there at once, marked, and picking one opens it again. Add to Movie now closes the builder.
+- In the starter scene chooser a click picks a card and the button (Create, or Add to Movie) takes it. A double click takes it at once.
+- The Theater button has a back chevron and says "Theater: back to your movies" with its shortcut.
+- A menu is never taller than the window and scrolls inside itself, and long menus use compact rows.
+
+### Fixed
+- The selection box of a character, a drawing and other content was nearly as big as the movie frame. It now hugs what is drawn: the character, or the drawing's ink.
+- A click on empty Stage inside an old big box selected that content, and a drag on the selected content could select something else instead. A click now picks what is under the pointer, and a drag that starts on the selected content moves it.
+- Side nodes on a character or group squeezed it. They now scale it whole and keep its proportions (Alt still stretches one way).
+- A character's block on the Timeline showed grey lines instead of the character. It now shows the character's picture along the block, like a drawing or a picture does.
+- Block names on the Timeline were hard to read in the light themes. They now sit on a plate in the panel's own colour.
+- Choosing a command in the command search with Enter also pressed whatever the command gave focus to, so a card such as Characters opened and closed at once. The Enter now ends at the search.
+- Movie settings was cut off at the right edge. Nothing is cut off now, and long labels wrap.
+- Character as SVG for Vector App wrote parts in the wrong order, so back hair could land in front of the face, and importing the file back dropped parts and shapes hidden in the vector app. The file now lists the parts back to front as the Stage draws them, and the import keeps that order and keeps hidden parts and shapes hidden.
+
+## 0.33.0 · 2026-11-27
+
+Subtitles: tick one box and the words of your movie are drawn on the Stage and in every export.
+
+### New
+- A new Subtitles card (Content, Add, Subtitles..., and under More in the Create card). Tick Show subtitles in the video and the lines are drawn on the Stage and in every export.
+- One look for all lines: font, size, position (top, middle or bottom), text color, and a dark band behind the words. Each change is one undo step.
+- AI voices add their subtitles by themselves when they speak, from the words and sentence timing each spoken sound already keeps. From AI voices makes them again for sounds spoken earlier.
+- Subtitles from a recording or a sound file: select its block on the Timeline and press Subtitles from this sound. Listening runs on this computer in the built-in voice's runtime with a model of its own, a one-time download from the card, and your sound is sent nowhere.
+- Lines can be edited in the card (text, start and end), added at the Playhead and deleted, each one an undo step.
+- Import a .srt or .vtt file, and export the lines as .srt or .vtt.
+- Agents can read a movie's subtitles (`list_subtitles`) and ask you to change them (`set_subtitles`, which asks first in the window).
+
+### Known issues
+- The Subtitles card's labels are in English only for now.
+
+## 0.32.0 · 2026-11-27
+
+AI Voice: type what to say, choose a voice and press Speak, and the spoken sound lands on the Timeline.
+
+### New
+- A new AI Voice card (Content, Add, AI Voice..., and under More in the Create card, next to Record sound...). Type the words, choose a voice and press Speak: the sound lands on the Timeline at the Playhead on a sound track, like any sound, so fades, pan, Lip-sync onto a character's mouth and export all work on it.
+- A built-in voice that works offline. Kokoro runs on this computer with no account and no internet after a one-time setup from the card, which needs Python 3.10 to 3.13 on the computer and downloads the voice model, about 340 MB, checking the download. It has 54 voices with American and British English first, a speed from 0.5 to 2, and the card can remove it again.
+- Any voice app on this computer that answers the common speech API can speak, which is how a cloned voice is used: clone the voice in that app, start it, press Check in the card and pick its model and voice. The default address is http://127.0.0.1:8080, and only an address on this computer is accepted.
+- An online voice (ElevenLabs) on the card's Online tab, with your own key kept in the system keychain and text of up to 2000 characters. Your text is sent to that service only when you press Speak on this tab.
+- Each spoken sound remembers its words and the timing of each sentence inside the movie file, for the subtitles coming in the next version.
+- Agents can list the voices that are ready (`list_voices`) and ask you to speak a line onto a movie's Timeline (`add_voice`, which asks first in the window).
+
+### Known issues
+- Subtitles in the video are not in this version (they come in 0.33.0), and the new card's labels are in English only for now.
+
+## 0.31.0 · 2026-11-25
+
+The Character Builder in every language, and the finishing touches on characters and actions.
+
+### New
+- The Character Builder, the 26 starter characters, the new outfits, hair styles and kinds, and the starter actions Run, Dance, Talk and Cheer are translated into all 27 full languages, with Mexican Spanish and Canadian French words where they differ.
+- The manual covers the Character Builder, a built character's parts and what each follows, Edit in Character Builder, the 26 starters and the twelve starter actions, with a section New in 0.31.0. The README lists them, and the iPad build guide has a check for this version.
+
+### Improved
+- The Character Builder lays out right to left in Arabic, keeps long slider labels clear of the slider, and shows a character's full tag on its tile.
+- Clothing trim, body frame, height and head size each have their own word in every language, apart from trimming a clip, a movie frame, a shape's height and an arrow's head.
+- Starter character names stay as written in every language.
+
+### Fixed
+- Windows: the app no longer opens to a black window on PCs where another program has changed the file type the system gives to `.js` files. The window's scripts, styles, pictures and fonts are now always served with their own types.
+- Characters added to a plain movie at full size stand far enough apart, so two never touch.
+- A starter action placed on a built character before 0.30.0 clears and swaps without leaving its old keys.
+- A starter action never writes over your lip-sync: it fills only frames that show Rest, and clearing it gives back only the frames it set.
+- Laying one action into the middle of a looping one eases the loop out and back in instead of snapping the arms.
+- A looping action shortened below its ease plays its moves instead of standing still.
+- An action file keeps one mouth shape per frame.
+
+## 0.30.0 · 2026-11-25
+
+Characters made in the Character Builder move the way they were designed to, and four new starter actions.
+
+### New
+- Starter actions Run, Dance, Talk and Cheer. Talk moves the head, brows and a hand and steps the mouth through its shapes; Run, Dance, Cheer, Wave Hello and Jump open the mouth too.
+- On a character made in the Character Builder, the starter actions use its forearms, shins, feet, eyes, brows, hair and shadow: Idle breathes and blinks, Walk in place lifts each leg, Wave Hello waves from the elbow and wrist, Jump crouches and reaches. A fox's or dino's tail swings with the hips. Sit lowers the character with its feet on the floor, and Nod, Shake head and Point move the head and arms once.
+- Looping actions (Idle, Run, Dance, Cheer) ease in from the rest pose at the start of their span and back out at the end.
+- An action's ease and its mouth shapes travel with it through Export Action, Import Action and Save as Action.
+
+### Improved
+- The starter actions on Kofi, Ines, Marisol, Bram and Noor and on your own SVG characters are unchanged, and a starter no longer notes a part such as a forearm or hair that a character does not have.
+
+## 0.29.0 · 2026-11-25
+
+Eight new starter characters and the pieces they wear, for 26 starters in all.
+
+### New
+- Starter characters Dev (the gamer), Walt (the grandpa), Sami (the medic), Amara (the librarian), Jade (the drummer), Pip (a woodland fox), Rex (a little dino) and Sprig (a garden sprite), in View, Characters and in the Character Builder.
+- In the Character Builder: three outfits (Varsity Jacket, Cardigan, Scrubs), three hair styles (Short Curls, Long Braid, Mohawk) and three kinds (Fox, Dino, Sprout). The fox and the dino have a tail, a part of its own that follows the hip. For a dino or a sprout the hair colour paints its crest or its leaves; a fox shows a tuft between its ears when you choose a style.
+- Each kind dims the face options it does not draw.
+
+## 0.28.0 · 2026-11-25
+
+Thirteen more starter characters, ready to add or to change in the Character Builder.
+
+### New
+- Starter characters Maya, Ingrid, Zuri, Mei, Rosa, Leo, Karl, Arjun, Finn, Otto, Bolt (a robot), Zib (a visitor from space) and Moss (a friendly monster) join Kofi, Ines, Marisol, Bram and Noor in View, Characters. Each row shows the character's figure and what they are (The optimist, The executive, ...). Add to Movie, a drag onto the Stage or the Timeline, and a starter scene's floor and spots work for them as for the drawn starters.
+- Open in Character Builder on their row starts the builder from that character. A placed one opens in the builder from its menu too.
+
+### Fixed
+- Update from Source on a character made in the Character Builder drops its recipe, so the builder no longer offers to paint the recipe over the parts from your file.
+- In the Character Builder, Ctrl+Z no longer mixes two looks, a colour change redraws only its own picture, the dialog fits a window 560 tall, and the note after Add to Movie names the character added.
+
+## 0.27.0 · 2026-11-25
+
+The Character Builder: make a character by choosing, not drawing.
+
+### New
+- Character Builder... (Characters panel, Build a character; the command palette; the Content menu). Pick a preset, then shape it on a live preview: name, kind (person, robot, alien, monster), skin, height, build, shoulders, head size, frame A or B, eye colour, jaw, lashes, blush, freckles, earrings, glasses, facial hair and lip colour on Look; 13 hair styles and their colour on Hair; 13 outfits with a colour for each of their three parts on Outfit. Randomize makes a new look, and Reset goes back to the preset.
+- Add to Movie puts the character in the movie standing on the floor, in one undo step. Save to Characters keeps it in Mine with its recipe.
+- Edit in Character Builder... on a built character's menu opens it with its recipe. Apply changes it in one undo step and keeps its keys, actions and lip-sync; pieces the new look no longer has are hidden with their keys and come back when they return.
+
+## 0.26.0 · 2026-11-25
+
+GritAnimate can make characters from a recipe, the groundwork for the Character Builder.
+
+### New
+- Characters built from a recipe of body, face, hair and outfit, drawn in one consistent style: 13 outfits, 13 hair styles, four kinds (person, robot, alien, monster), and sliders for height, build, shoulders and head size. A built character is a real character: a part for each piece (hip, body, head, eyes, brows, mouth, upper arm, forearm and hand, thigh, shin and foot on each side, hair, and the outfit's extra pieces), each following the part it hangs from, with a pivot at every joint.
+- A built character's mouth is a mouth chart of the eight shapes, drawn to match its face, so Lip-sync from Sound works on it at once.
+- A built character keeps its recipe. Building it again with a change keeps its keys, actions and lip-sync. A piece the new outfit or hair no longer has is hidden with its keys kept, and comes back when it returns.
+
+## 0.25.0 · 2026-11-25
+
+GritAnimate gets characters: draw the parts in a vector app, animate them with ready actions, and keep the art and the animation in step.
+
+### New
+- Characters from SVG. An SVG with one group per body part opens as a character: a Group with a named part for each group, a part inside a part parented to it (turn an arm and its hand follows), and a pivot where you drew a mark with the id `pivot` or at the middle of the part. A part that holds text, pictures, filters or masks opens as a picture, and the notice names it. A character shows a person glyph on its Timeline chip.
+- Content, Make Character... turns a Group you built by hand into a character, with its inner blocks as the parts and a mouth chart Flipbook as its mouth.
+- View, Characters: a panel with Starter characters and Mine. Save to Characters keeps a character in your Characters folder, Add to Movie (or a drag onto the Stage or the Timeline) puts an independent copy in any movie, and Rename and Delete work on your own. Deleted characters go to Recently Deleted, where they show as characters and restore into Characters.
+- Starter characters: Kofi, Ines, Marisol, Bram and Noor, original and drawn for this release, each with its part names, a pivot at every joint and a mouth chart of eight shapes.
+- Lip-sync from Sound... lists your characters first, as "Kofi (character)", and writes into the mouth inside the character.
+- Actions: apply, swap, clear and save named motions on a character (Content, Actions). An applied action shows as a labelled strip on the character's block; press a strip to swap it or clear it. Keys outside it are never touched, and each change is one undo step.
+- Eight starter actions work on any character with the usual part names: Idle, Nod, Shake head, Wave Hello, Point, Walk in place, Jump and Sit. They fit each character's size and facing, and an action starts from each part's rest pose. A part the character lacks is skipped and named in the status line.
+- Picking one part: double-click a character on the Stage, or open its block on the Timeline in Compose and press a part, to pick the part. Click another part to pick it, press on the character away from the parts to go back, and Escape to leave. Move, rotate, scale, pivot and keys then apply to that part only, with its lanes under the character in Keyframe mode.
+- Content, Use as Mouth Chart... gives any character a mouth from an SVG of the eight mouth shapes. An SVG character with a mouth chart group inside gets its mouth when it opens. A mouth rests on its Rest drawing until Lip-sync from Sound writes shapes.
+- `.fmact` files: Export Action... saves an action, and Import Action..., Import or a drop adds it to the selected character.
+- Starter scenes: File, New from Starter Scene... opens Corner Street, Park, Kitchen, Classroom or Stage as a new movie, with a track for each layer, the scene's camera and a floor guide. The props are drawn to the starter characters' scale. A starter character added to it stands on the floor at half size, each one at its own spot so two never land on each other. In any other movie, starter characters and your own also each take their own spot across the frame, keeping their size and height.
+- The vector link: File, Round Trips, Character as SVG for Vector App... saves the character as an SVG with one group per part and a pivot mark for each, and in the desktop app links it. When the file is saved in your vector app, the character updates by itself, parts matched by name, keeping its keys, parent, bones and actions. New parts are added on top; parts gone from the file stay, marked red, with "Not in the source file" in the status bar, and lose the red when they come back. A highlight you gave a part is kept. A link is followed by itself only when this computer made it, in the desktop app; a link that came in a movie from elsewhere waits for Relink Source... once.
+- On a character's menu: Update from Source... (pick the file again), Unlink Source and Relink Source....
+- Outside agents: `list_characters` reads your Characters library, and `add_character` puts a copy of a saved character in a movie, after you say yes in the window.
+- iPad: a Characters folder in the Files app holds your saved characters, with Recently Deleted. SVG drawings and `.fmact` files open from Files. The iPad has no automatic update from a vector app: Update from Source... picks the file again.
+
+### Improved
+- The iPad build guide opens from Help in the app as well as on GitHub, and has a step by step check for this version.
+
+### Changed
+- SVG files open. They did not open before; now each one becomes a character. An SVG with no groups opens as one part for each run of loose shapes, not a track for every shape. A drawing with groups named for the mouth shapes opens as a Flipbook that Lip-sync recognises.
+- The iPad documents tell what is true: the iPad app is a beta that you build yourself, built and run on an iPad Pro 13-inch (M5) with Apple Pencil Pro on iPadOS 26.3, where drawing, squeeze, barrel roll and hover were checked. The README, the manual and the build guide said it was not built or was coming.
+- "Coming from another animation app" in the manual covers scene-based apps: bring the movie over as MP4, WebM, GIF or numbered PNG frames, and your own art as SVG, PNG or PSD. Another app's characters and scenery cannot be brought over.
+
+### Fixed
+- The manual had no section on Transitions. It now explains the four kinds, the direction of Wipe and Push, Dip to Color's color, the length and where a transition sits.
+- Actions: a swapped action, or one applied over In and Out, stays inside its span. Touching actions keep their own keys, and Walk in place swings each arm against the leg on its own side.
+- Save to Characters asks before replacing a name that cleans to a saved one, and closing the question saves nothing. A saved character holds no link to anything outside it, and posters of saved characters show.
+- SVG: a group hidden in the file (hidden or not displayed, as many vector apps hide a layer) arrives hidden with its art, and `preserveAspectRatio` places the drawing as the file says.
+- Lip-sync lists two copies of one character apart, and a character's mouth rests on Rest instead of cycling through the shapes.
+- Recently Deleted keeps a movie and a character of the same name, deleted together, each in its own place.
+
+### Under the hood
+- The desktop engine answers `/api/characters` and, for a linked SVG, `/api/files/stat` and `/api/files/source`. The last two take only an absolute path to a regular `.svg` file of at most 20 MB, and need the window's key.
+
+## 0.24.0 · 2026-11-23
+
+GritAnimate has a test suite. Nothing in the app changes.
+
+### Tests
+- Interface: unit tests in `frontend/tests/unit`, run by vitest with happy-dom. They cover the animation engine, its effects and GPU bookkeeping, the paint engine, file input and output, export, media, the platform layer, the agent dock, the app shell, the interface's own logic and the translation tables.
+- Engine: tests in `backend/tests`, run by pytest against the FastAPI app in process. They cover the loopback and origin guard, the window key, the page policy, start-up, the library, export jobs, the MCP surface, agents, brushes, fonts, ideas, Pen Link, ffmpeg handling, the remaining routes and the repository's own scripts.
+- One test holds every version site to the same version.
+
+### Running them
+- `./gritanimate test` runs both layers; `./gritanimate test interface` and `./gritanimate test engine` run one.
+- CI runs both on every push and pull request, in a new `tests` job.
+- `docs/TESTING.md` says how to run the tests and what a test must do.
+
+### Not covered
+- The desktop shell (Rust) and the iPad app (Swift) have no tests yet. Code that needs a real GPU, real codecs or a real browser is left to the window check.
+
+## 0.23.3 · 2026-11-22
+
+The repository has the family's community files. Nothing in the app changes.
+
+### Documents
+- `CODE_OF_CONDUCT.md`: how people in the project treat each other, and where to report.
+- `CONTRIBUTING.md`: how to set up, the checks to run before a pull request, how changes land, and the rules on licences and other people's IP.
+- `SECURITY.md` names the latest release as the supported one, as the other Grit apps do, so it does not go stale with each version.
+- The README points to all three.
+
+## 0.23.2 · 2026-11-22
+
+A fix release for the builds: the Mac and Linux apps finish building, so this is the version that gets published.
+
+### Fixed
+- macOS: Apple accepts the app for notarization. The engine now carries its Python library once, as a plain file signed for where it sits. Before, a second copy inside a framework folder had a signature that did not hold there, and Apple refused the app.
+- macOS: a build stops early, with the reason, if a file in the engine would not pass Apple's check where it sits.
+- Linux: the build goes on when one of the GStreamer plug-in sets is not installed on the computer that builds it; that set is left out of the AppImage and the build log names it. Before, the build stopped right after freezing the engine, without a message.
+- Linux: the AppImage no longer carries GStreamer's two text-art video outputs, nor the S-Lang, GPM and ncurses libraries they brought with them.
+
+## 0.23.1 · 2026-11-22
+
+GritAnimate is called by its name, in every language, and says plainly what it ships.
+
+### Changed
+- Messages, Help, About, the menus and the Pen Link page write the app's name as GritAnimate. The title bar, Home and the About wordmark keep the lower-case "gritanimate", as the family writes its wordmarks.
+- About says who made it: by GRIT.
+- All 30 languages have every string, including the terminal and agents, Video Tools, the new frame rate and brush names and What's New. Nothing falls back to English. What's New says so.
+- The installers name the publisher, NodeAgentc, Inc., and the file type "GritAnimate Movie".
+- Two Classic brush sets have names that read right in every language, where the old ones were also the words for other things (a theme, a font weight, the brush size markers): Markers is Pens and markers, Light is Glow. A set you renamed keeps your name.
+
+### Fixed
+- The Linux AppImage carries only GStreamer's core, base, good and gl plug-ins (LGPL), whatever else is installed on the computer that builds it.
+- The Linux engine no longer carries GNU Readline, which it never used.
+- The manual and the wiki said 17 blend modes; there are 26.
+
+### Documents
+- `SECURITY.md`: how to report a security problem privately, and what the app guards.
+- `NOTICE.md` lists every third-party part the app carries, with its version and licence, including the Rust crates, the Python runtime and the Linux bundle's libraries.
+- `docs/api-contract.json` is written from the engine itself, and CI fails when it is stale.
+- CI opens the built app in a headless browser and fails if the window does not draw or the page reports an error.
+
+## 0.23.0 · 2026-11-22
+
+The iPad catches up, ffmpeg is one click away, and GritAnimate uses its own names.
+
+### New
+- iPad: ProRes and transparent video come in. The iPad converts them with its own video tools: ProRes 4444 with transparency becomes HEVC with transparency, other video it cannot play becomes H.264. If a converted clip shows no transparency on this iPad, a notice says so.
+- iPad: the movie library can live in iCloud Drive. Home's two places are On This iPad and iCloud Drive; a movie saved there opens on your other iPads once it has downloaded.
+- iPad: runs from iPadOS 16.4 (it asked for iPadOS 26 before). Pencil squeeze, roll and the hover preview need iPadOS 17.5; before that the Pencil's double tap still works.
+- Preferences, Video Tools: where ffmpeg was found and what it can make, and a button that downloads the family's ffmpeg build (LGPL, about 12 MB, from the gritstudio-binaries releases on GitHub) into your data folder, checks every file and can remove it again. An ffmpeg already on your computer is used first.
+- Export and Sound only say when ProRes, HEVC or MP3 need ffmpeg, and open Video Tools.
+- New Movie: 25 fps (European video) joins the frame rates.
+- The README and the manual say what comes over from another animation app: layered `.procreate` artwork with its layers, and a movie as the video, numbered PNG frames or GIF it exports.
+
+### Changed
+- Frame rates have GritAnimate's own labels: 12 Frame by frame is now On twos, 15 Anime is Web and GIF, 24 Cinema is Film, 30 Television is Video, 50 PAL is Smooth (Europe), 60 NTSC is Smooth, 120 Mobile is Extra smooth. The Home size cards follow them. Movies keep their rate.
+- Brush sets have GritAnimate's own names and order. Brushes you chose, sets you renamed and your own order are kept; on disk, a set's folder takes the new name at the next save.
+  - Animation: Sketch is Pencil, Chalk is Pastel, Outline is Line art, Monoline is Even line, Wiggle is Boiling line, Ink is Pens, Script is Lettering, Wash is Watercolor, Paint is Thick paint, Bristle is Rough brush, Airbrush is Spray, Sponge is Dabbing, Noise is Grain, Texture is Surfaces, Graphic is Stamps, Pattern is Motifs, Metro is Geometric, Environment is Scenery.
+  - Classic: Sketching is Graphite, Charcoals is Charcoal, Drawing is Markers, Inking is Comic ink, Calligraphy is Nibs, Painting is Studio paint, Water is Wet media, Airbrushing is Mist, Spraypaints is Graffiti, Artistic is Mark making, Textures is Grit, Materials is Finishes, Vintage is Printmaking, Industrial is Metalwork, Abstract is Shapes, Luminance is Light, Elements is Atmosphere, Organic is Nature.
+- The layered artwork reader's file is now `io/tiled-artwork-import.ts` (it was named after the other app), and the text lint catches other vendors' names in any case.
+- New Movie's Screen size follows the way the screen is held.
+
+### Fixed
+- The export progress and the Close button no longer move while an export runs.
+- The status bar no longer shifts when Draw and Paint opens.
+
+## 0.22.0 · 2026-11-22
+
+AI programs on your computer can work with GritAnimate, and only as far as you allow.
+
+### New
+- A terminal panel beside the Stage and the Timeline: View, Terminal, or Ctrl+` (Cmd+` on a Mac). It runs a shell, and Claude Code, Codex, Cursor and Antigravity when they are installed on your computer. GritAnimate does not install them or sign you in. Type a request in the line at the bottom and Claude Code opens with it. The panel can sit at the bottom or on the right and keeps its size.
+- An MCP server, so an agent can read your library, create, rename, duplicate, delete and restore movies, and export or import. Desktop only.
+- Agents ask first. Preferences, Agents has Outside agents: Ask (the default), Allowed or Blocked. Under Ask, a change waits for your yes in a box in the window. An export or an import always asks, whatever you chose.
+- Preferences, Agents shows the MCP address and the `./gritanimate mcp` command for clients that start their own server. `./gritanimate agents install` sets up Claude Code, Codex, Cursor and Antigravity for you.
+- A `gritanimate` skill for agents, so they know how a movie is made and how to export it.
+
+### Fixed
+- The text in the status bar no longer shifts when a movie opens.
+- The first-run tour moves its highlight without shifting the page.
+
+## 0.21.0 · 2026-11-22
+
+GritAnimate looks like the rest of Grit Studio, in its own violet.
+
+### New
+- A violet accent, GritAnimate's own. An accent you picked yourself is kept; only the old default changes.
+- AMOLED Black joins the themes, 29 in all.
+- Home opens with a side column: the app's name, Movies, Recent, Start, Exports and Recently Deleted with their counts, the ways to start something new, and Preferences and Help at the foot. The poster wall is still there: Preferences, General, Theater layout, Gallery.
+
+### Improved
+- Colours, corner sizes and text sizes are the family's across the whole interface, so every theme recolours every part of it. Before, about 240 colours were fixed and ignored the theme.
+- Lists in menus and dropdowns update in place when their contents change, with nothing redrawn around them.
+
+### Changed
+- Text is one pixel smaller where it was one pixel larger than the family's, and muted text is a little darker.
+- The Italic button shows its "I" in the interface font.
+
+### Fixed
+- Chips in dialogs draw their border in the border colour. Before, three colour names they used did not exist.
+
+## 0.20.0 · 2026-11-22
+
+Only the GritAnimate window can talk to its engine, and a release build carries nothing it does not need.
+
+### Improved
+- Your library is the window's alone: the engine answers only requests that carry a key it made for this launch and gave to its own window. Before, another program on the same computer could ask the engine for your movies.
+- The engine listens on this computer only, always. The setting that could open it to the network is gone.
+- The page the window shows can load code, pictures and sound only from the app itself.
+- macOS: the installer asks for macOS 13 or later, which the app has needed since 0.17. Before, it installed on macOS 11 and 12 and then could not start.
+
+### Changed
+- From source, the page opens in one browser tab at a time. A second tab says that GritAnimate is already open.
+- `GRITANIMATE_HOST` is no longer read.
+
+### Fixed
+- Linux: a message about the engine shows web addresses as they are. Before, parts of them came out as digits.
+
+### Under the hood
+- Release builds have no web inspector and no source maps.
+- The desktop window's permissions are granted to the engine's own address only.
+- Two background clean-up jobs write their errors to the engine's log.
+- `CLAUDE.md` and the wiki list every configuration variable.
+
+## 0.19.0 · 2026-11-22
+
+GritAnimate starts and closes dependably on every system: when something goes wrong at the start it says what, and nothing is left running after you close it.
+
+### New
+- When the app cannot start, a message says why: the engine program is missing, it could not be started, it stopped, or another copy already has your movies open. The message shows the engine's last lines and where its log is. Before, the app closed without a word.
+- When the engine stops while you work, the app tells you and closes, in place of a window that no longer answers.
+- The engine keeps a log in the app's data folder, in `Logs/gritanimate-engine.log`.
+
+### Improved
+- Your theme, language and preferences are kept from one launch to the next on every system.
+- A window in a light theme opens in that theme's colour from its first frame.
+- Linux: the window appears whole when the splash closes, as it does on macOS.
+
+### Fixed
+- Windows: closing the app, or ending it in Task Manager, also ends its engine. Before, the engine could stay behind.
+- Windows: no console window opens beside the app.
+- If the app crashed and left its engine running, the next start replaces it. Before, two engines could run.
+- Opening the engine program by itself opens GritAnimate.
+
+### Changed
+- Windows: a portable copy keeps everything in `GritAnimateData` beside the app.
+
+### Under the hood
+- For the people who build it: the Windows launcher `gritanimate.bat` has the same commands as `./gritanimate`, both have `install-desktop`, and `build_app` and `build_app.bat` take `--config`. The Windows engine is built as a folder; set `GRITANIMATE_ENGINE_WINDOWED=0` to build it with a console. `setup/desktop_build` is removed; `./build_app` is the one build.
+
+## 0.18.4 · 2026-11-22
+
+A small release that makes the first public build dependable: Help has no dead links, a Mac finds ffmpeg, and every build uses the same packages.
+
+### Fixed
+- Help: every button in the Help Center opens something. Manual and Send an idea open inside the app, and "GritAnimate on the web" opens `https://grittech.io/gritanimate/` in your browser. Before, five buttons and three Help menu items pointed at web pages that did not load.
+- macOS: GritAnimate opened from Finder or the Dock finds an ffmpeg installed with Homebrew or MacPorts, so ProRes, HEVC and MP3 export are offered. Before, they were offered only when the app was started from a terminal.
+- macOS: the last lines of a build name the app that was built.
+
+### Changed
+- Help menu: "Handbook on the Web", "Community" and "Video Tutorials" are replaced by one item, "GritAnimate on the Web". The handbook is the Manual, which is inside the app and works offline.
+
+### Under the hood
+- Every build installs exactly the packages recorded in the repository: the interface from its lock file, the engine from a list that pins every package, and Rust 1.97.0.
+- A Windows build signs its files one way only.
+
+## 0.18.3 · 2026-11-22
+
+A small release that prepares the first builds for macOS, Windows and Linux.
+
+### Fixed
+- Windows: Pen Link's page for the tablet is part of the app. Before, a Windows build left it out and the tablet got an empty page.
+
+### Under the hood
+- The interface's Tauri packages are the same version line as the desktop shell, which the build requires.
+- The installer prefers Python 3.12, the version the engine is built and checked with.

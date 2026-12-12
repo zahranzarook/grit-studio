@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.3",
+  "name": "gritgen",
+  "display_name": "GritGen",
+  "version": "0.13.1",
+  "description": "Drive the GritGen studio from an agent: generate images, video, audio, 3D and worlds, search the library, manage projects and cut edits.",
+  "long_description": "Starts the GritGen engine in MCP mode over stdio. It attaches to a running GritGen app when there is one and otherwise runs headless. Generation uses your own provider keys stored in GritGen; agents must be allowed in GritGen Preferences.",
+  "author": {
+    "name": "NodeAgentc, Inc."
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/zahranzarook/grit-studio/tree/main/gritgen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zahranzarook/grit-studio/tree/main/gritgen"
+  },
+  "icon": "icon.png",
+  "keywords": ["generation", "image", "video", "audio", "3d", "studio", "video-editor"],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/gritgen-engine",
+    "mcp_config": {
+      "command": "${__dirname}/server/gritgen-engine",
+      "args": ["mcp"],
+      "platform_overrides": {
+        "win32": {
+          "command": "${__dirname}/server/gritgen-engine.exe"
+        }
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}
