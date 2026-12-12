@@ -23,7 +23,20 @@ def tile_box(im):
     # hangs from the top edge across the full width
     s = x1 - x0 + 1
     top = int(np.median([ys[xs == x].min() for x in range(x0 + s // 3, x1 - s // 3) if (xs == x).any()]))
-    return (int(x0), top, int(x0 + s), top + s)
+    # the bottom rim is usually a thin light line over the drop shadow: take the sharpest fall in brightness
+    # near where the square would end, and fall back to the square when there is no clear edge
+    mid = g[:, x0 + s // 4: x1 - s // 4]
+    prof = np.median(mid, axis=1)
+    lo, hi = top + int(s * 0.88), min(h - 2, top + int(s * 1.08))
+    drop = prof[lo:hi] - prof[lo + 2:hi + 2]
+    bottom = top + s
+    strong = np.where(drop >= 8)[0]
+    if len(strong):  # the first clear fall, so the name label further down is never taken for the edge
+        i = strong[0]
+        while i + 1 < len(drop) and drop[i + 1] > drop[i]:
+            i += 1
+        bottom = lo + int(i) + 1
+    return (int(x0), top, int(x0 + s), int(bottom))
 
 
 def cut(src, out, size=1024):
