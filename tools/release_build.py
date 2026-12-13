@@ -90,14 +90,43 @@ def install(app: Path, platform: str, env: dict) -> None:
         say("warning: the app's install step failed; the build tries its own")
 
 
+def python_for(app: Path) -> str:
+    """3.13 for apps whose scripts ask for it, else 3.12 (the newest Python on the machine lacks wheels many apps pin)."""
+    need = re.compile(r"3\.13 or newer|>= ?\(3, ?13\)|>=\s*3\.13")
+    for f in [*app.glob("*.bat"), *app.glob("build_app*"), app / app.name, *app.glob("setup/*"), *app.glob("*/pyproject.toml")]:
+        if f.is_file() and f.stat().st_size < 2_000_000 and need.search(f.read_text(encoding="utf-8", errors="replace")):
+            return "3.13"
+    return "3.12"
+
+
+def use_python(app: Path, platform: str, env: dict) -> None:
+    ver = python_for(app)
+    say("python", ver)
+    env["PY_PYTHON"] = env["PY_PYTHON3"] = ver   # Windows py launcher
+    if platform == "windows":
+        found = shutil.which(f"python{ver}") or next((str(p) for p in Path(os.environ.get("RUNNER_TOOL_CACHE", "C:/hostedtoolcache/windows")).glob(f"Python/{ver}.*/x64/python.exe")), None)
+        if found:
+            env["PATH"] = str(Path(found).parent) + os.pathsep + str(Path(found).parent / "Scripts") + os.pathsep + env["PATH"]
+        return
+    exe = shutil.which(f"python{ver}")
+    if exe:
+        shim = ROOT / "out" / ".python"
+        shim.mkdir(parents=True, exist_ok=True)
+        for n in ("python3", "python"):
+            (shim / n).unlink(missing_ok=True)
+            (shim / n).symlink_to(exe)
+        env["PATH"] = str(shim) + os.pathsep + env["PATH"]
+
+
 def build(gid: str, platform: str) -> None:
     app = ROOT / gid
     env = dict(os.environ)
     # Linux: ask for both a .deb and an AppImage (apps read <GID>_BUNDLES; some also take --bundles).
     env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
     env.setdefault("CI", "true")
-    env.setdefault("PY_PYTHON", "3.12")          # Windows py launcher: the Python setup-python installed, not the newest on the machine
-    env.setdefault("PY_PYTHON3", "3.12")
+    use_python(app, platform, env)
+    for k in [k for k, v in env.items() if k.startswith("APPLE_") and not v.strip()]:
+        del env[k]                               # an empty signing secret still makes the bundler try to sign
     install(app, platform, env)
     if platform == "windows":
         lf = launcher(app, True)
