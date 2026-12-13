@@ -64,7 +64,9 @@ jobs:
           apps = every if want in ("", "all") else [a.strip() for a in want.split(",") if a.strip() in every]
           plats = [p.strip() for p in sys.argv[2].split(",") if p.strip() in RUNNER]
           shell = lambda a: subprocess.run(["git", "cat-file", "-e", f"HEAD:{a}/src-tauri/tauri.conf.json"]).returncode == 0
-          inc = [{"app": a, "platform": p, "runner": RUNNER[p]} for a in apps for p in plats if shell(a)]
+          portable = ("gritmemory", "gritbridge")   # no desktop window; built by tools/release_build.py's portable()
+          inc = [{"app": a, "platform": p, "runner": "ubuntu-22.04" if a == "gritbridge" else RUNNER[p]}
+                 for a in apps for p in plats if shell(a) or a in portable]
           print("matrix=" + json.dumps({"include": inc}))
           print("apps=" + json.dumps(apps))
           print("has=" + ("true" if inc else "false"))
@@ -110,7 +112,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: ${{ matrix.app }}/src-tauri
+          workspaces: ${{ matrix.app == 'gritmemory' && 'gritmemory' || format('{0}/src-tauri', matrix.app) }}
       - name: Linux system libraries for Tauri
         if: matrix.platform == 'linux'
         run: |

@@ -225,6 +225,48 @@ def collect(gid: str, platform: str, since: float) -> list[Path]:
     return copied
 
 
+# Apps without a desktop window, built their own way (the release matrix lists them beside the Tauri apps).
+PORTABLE = ("gritmemory", "gritbridge")
+
+
+def portable(gid: str, platform: str) -> list[Path]:
+    """GritMemory: its own setup/build_release (the binary, its installer and plugin, nothing to compile).
+    GritBridge: the ComfyUI add-on folder, the same on every system, packed once per system."""
+    app = ROOT / gid
+    out = ROOT / "out" / gid
+    out.mkdir(parents=True, exist_ok=True)
+    name = product_name(app).replace(" ", "")
+    if gid == "gritbridge":
+        dest = out / f"GritBridge-{LABEL[platform]}.zip"
+        files = subprocess.run(["git", "ls-files", "-z", gid], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")
+        with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for f in filter(None, files):
+                if (ROOT / f).is_file():
+                    z.write(ROOT / f, "Comfy-GritBridge-Suite/" + f[len(gid) + 1:])
+        return [dest]
+    env = dict(os.environ)
+    use_python(app, platform, env)
+    dist = app / "dist"
+    shutil.rmtree(dist, ignore_errors=True)
+    if platform == "windows":
+        run(["cmd", "/c", "setup\\build_release.bat"], app, env, check=False)
+        pick = {".zip": "-Windows.zip"}
+    elif platform == "mac":
+        run(["bash", "setup/build_release", "--dmg"], app, env, check=False)
+        pick = {".dmg": "-macOS.dmg"}
+    else:
+        run(["bash", "setup/build_release"], app, env, check=False)
+        pick = {".tar.gz": "-Linux.tar.gz"}
+    copied = []
+    for f in sorted(dist.glob("*")) if dist.exists() else []:
+        for ext, tail in pick.items():
+            if f.is_file() and f.name.endswith(ext):
+                dest = out / f"{name}{tail}"
+                shutil.copy2(f, dest)
+                copied.append(dest)
+    return copied
+
+
 SHARED = {"gritfx": ["gritrender/native"]}   # folders an app builds against, unpacked beside it
 
 
@@ -254,15 +296,19 @@ def main() -> None:
             (ROOT / "out" / gid / "version.txt").write_text("1.0.0", encoding="utf-8")
         return
     start = time.time() - 5
-    build(gid, platform)
-    files = collect(gid, platform, start)
+    if gid in PORTABLE:
+        files = portable(gid, platform)
+    else:
+        build(gid, platform)
+        files = collect(gid, platform, start)
     if not files:
         say("no installer was made; the end of the app's own build log follows")
         for log in sorted((ROOT / gid).rglob("build*.log"))[:3]:
             say(f"--- {log.relative_to(ROOT)}")
             print("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-80:]), flush=True)
         sys.exit(1)
-    (ROOT / "out" / gid / "version.txt").write_text(version_of(ROOT / gid), encoding="utf-8")
+    if gid not in PORTABLE:
+        (ROOT / "out" / gid / "version.txt").write_text(version_of(ROOT / gid), encoding="utf-8")
     for f in files:
         say("installer:", f.name, f"{f.stat().st_size / 1048576:.1f} MB")
 
