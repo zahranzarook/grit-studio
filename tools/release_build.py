@@ -128,6 +128,14 @@ def use_python(app: Path, platform: str, env: dict) -> None:
         env["PATH"] = str(shim) + os.pathsep + env["PATH"]
 
 
+# Settings one app needs on one platform. GritRaw on macOS: the OpenCV wheel from PyPI carries a GPL FFmpeg
+# (libx264), which GritRaw's freeze refuses to ship; its own advice is to build OpenCV from source without FFmpeg.
+EXTRA_ENV = {
+    ("gritraw", "mac"): {"PIP_NO_BINARY": "opencv-python,opencv-python-headless,opencv-contrib-python,opencv-contrib-python-headless",
+                         "CMAKE_ARGS": "-DWITH_FFMPEG=OFF"},
+}
+
+
 def build(gid: str, platform: str) -> None:
     app = ROOT / gid
     env = dict(os.environ)
@@ -135,6 +143,7 @@ def build(gid: str, platform: str) -> None:
     if platform == "linux":
         env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
     env.setdefault("CI", "true")
+    env.update(EXTRA_ENV.get((gid, platform), {}))
     use_python(app, platform, env)
     for k in [k for k, v in env.items() if k.startswith("APPLE_") and not v.strip()]:
         del env[k]                               # an empty signing secret still makes the bundler try to sign
