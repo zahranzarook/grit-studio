@@ -119,7 +119,7 @@ cd gritpromo
 
 `./gritpromo dev` runs the engine (port 8350, `GRITPROMO_PORT`) and Vite (port 5350) together, and `./gritpromo desktop dev` opens the desktop shell. On Windows use `gritpromo_oc_install.bat` and `gritpromo.bat`. Footage, music, kits and renders live in the workspace (`GRITPROMO_WORKSPACE`, default `workspace/`, ignored by git).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. Branches go to `main`. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). Branches go to `main`. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -163,7 +163,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritPromo is licensed under the GNU General Public License v3.0 only ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts, written and checked by `./gritpromo notices`). Footage, music and stock photos belong to their owners and are not in this repo.
+GritPromo is licensed under the GNU General Public License v3.0 only ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts, written and checked by `./gritpromo notices`). Footage, music and stock photos belong to their owners and are not in this repo.
 
 <sub>Claude Code, Codex, Cursor, Antigravity, Grok, Chromium and FFmpeg are trademarks of their respective owners. GritPromo is an independent project and is not affiliated with or endorsed by them.</sub>
 

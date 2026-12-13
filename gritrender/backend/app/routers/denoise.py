@@ -20,7 +20,7 @@ from app.routers.cad import FetchError, cache_dir, download, host_triple, sha256
 
 RELEASE = "2.5.1"
 TAG = f"oidn-{RELEASE}"
-BASE = "https://github.com/nodemode-dev/formai-binaries/releases/download"
+BASE = "https://github.com/zahranzarook/grit-binaries/releases/download"
 UPSTREAM = f"https://github.com/RenderKit/oidn/releases/download/v{RELEASE}"
 CHUNK = 1 << 20
 LIBRARIES = ("libOpenImageDenoise.so.2", "libOpenImageDenoise.2.dylib", "OpenImageDenoise.dll")

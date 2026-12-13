@@ -5,8 +5,8 @@
   "description": "Find, read and run the commands of the GritSheets spreadsheet window on this computer: every menu and ribbon action is a command with an id.",
   "long_description": "GritSheets is Grit Studio's spreadsheet app. This extension is a stdio bridge to the GritSheets engine's MCP endpoint on 127.0.0.1. Start GritSheets with ./gritsheets or open the app first; the bridge also tries to start the engine when it can. The first command an outside agent runs asks the person once, in the GritSheets window, to allow outside agents.",
   "author": {
-    "name": "nodemode-ai",
-    "email": "mackin@nodemode.ai"
+    "name": "GRIT Technologies",
+    "email": "hello@grittech.io"
   },
   "license": "Apache-2.0",
   "keywords": ["spreadsheet", "workbook", "formulas", "commands"],

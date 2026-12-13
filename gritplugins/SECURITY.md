@@ -20,7 +20,7 @@ You can expect an acknowledgement within a week. We will keep you informed while
 release notes, unless you would rather not be named.
 
 A problem with a published extension, or with the registry's signing, index or block list, belongs to
-[form.ext-registry](https://github.com/nodemode-dev/form.ext-registry/security): report it there, where a harmful
+[form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry/security): report it there, where a harmful
 extension can be blocked in every app.
 
 ## What counts

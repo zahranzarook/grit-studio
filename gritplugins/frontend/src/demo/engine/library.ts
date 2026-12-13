@@ -16,9 +16,9 @@ const TEXT_TYPES = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.t
 const DIFF_LINES = 4000;
 const IMPORT_RECORD = 'import.json';
 export const WORKING = 'current';
-const REGISTRY_RELEASES = 'https://github.com/nodemode-dev/form.ext-registry/releases/download/';
+const REGISTRY_RELEASES = 'https://github.com/zahranzarook/grit-plugins-registry/releases/download/';
 const REGISTRY_INDEX = `${REGISTRY_RELEASES}index/extensions.json`;
-const REGISTRY_SOURCE = 'https://github.com/nodemode-dev/form.ext-registry/tree/main/extensions/{id}';
+const REGISTRY_SOURCE = 'https://github.com/zahranzarook/grit-plugins-registry/tree/main/extensions/{id}';
 const SHA_RE = /^[0-9a-f]{64}$/;
 const PACKAGE_RE = /^[a-z0-9][a-z0-9-]{1,63}-[0-9]+\.[0-9]+\.[0-9]+$/;
 const WORDS = kit.PERMISSION_WORDS;
@@ -354,7 +354,7 @@ async function registryPackage(id: string): Promise<{ data: Uint8Array; entry: J
   const data = index.files.get(entry.url);
   if (!data) throw new HttpError(502, `The registry is unreachable: the package of ${id} is not bundled with this page.`, { problem: 'unreachable' });
   if ((await shaHex(data)) !== entry.sha256) throw refused(`Not imported: the package downloaded for ${id} does not match the SHA-256 the signed index gives, so it was changed on the way or on the server.`, { problem: 'sha256' });
-  const source = { kind: 'registry', id, version: entry.version, sha256: entry.sha256, url: entry.url, index: REGISTRY_INDEX, repo: entry.source, repo_name: `nodemode-dev/form.ext-registry/extensions/${id}`, signed_by: null, index_verified: false };
+  const source = { kind: 'registry', id, version: entry.version, sha256: entry.sha256, url: entry.url, index: REGISTRY_INDEX, repo: entry.source, repo_name: `zahranzarook/grit-plugins-registry/extensions/${id}`, signed_by: null, index_verified: false };
   return { data, entry, source };
 }
 

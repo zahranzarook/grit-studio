@@ -29,7 +29,7 @@ description: Work on gritcode's agent sessions, worktrees, review pane, hunks, s
 
 ## Git safety for agents working on this repo
 
-- Do not commit, checkout, reset, stash, rebase, branch or force anything unless the brief says so; the main session commits as `nodemode-ai <mackin@nodemode.ai>` with no trailers.
+- Do not commit, checkout, reset, stash, rebase, branch or force anything unless the brief says so; the main session commits as `GRIT Technologies <hello@grittech.io>` with no trailers.
 - Never `git add -A` over other agents' files; stage named paths only when told to commit.
 - Never run `git clean` or `git checkout -- .` in the live tree: other agents have uncommitted work there.
 - Never write to `frontend/dist` or `src-tauri/target`.

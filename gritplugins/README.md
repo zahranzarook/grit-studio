@@ -217,7 +217,7 @@ Ports: interface 5640 (Vite, localhost only), engine 8640 (`FORMEXT_PORT`). `./f
 > [!IMPORTANT]
 > **Status:** live. GritPlugins is built and released for macOS, Windows and Linux. Run in App and Send to Grit Studio need Grit Studio and the Grit apps installed on the same computer.
 
-**Contributing:** changes to the studio, its starters and its SDK come here as pull requests into `main`; extensions you made go to [form.ext-registry](https://github.com/nodemode-dev/form.ext-registry) instead, and changes to the contract go to the Grit Extension Contract kit first. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** changes to the studio, its starters and its SDK come here as pull requests into `main`; extensions you made go to [form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry) instead, and changes to the contract go to the Grit Extension Contract kit first. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -244,6 +244,6 @@ Docs: [`docs/MANUAL.md`](docs/MANUAL.md), [`.docs/wiki`](.docs/wiki) · Agents: 
 
 ## License
 
-GritPlugins is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. The Grit Extension Contract kit (`contract/`), the `@gritstudio/ext` SDK (`sdk/`) and the starters (`templates/`) stay under the Apache License 2.0 (each folder's own `LICENSE`, or the kit's), so the extensions you make with GritPlugins are yours to license as you choose. Third-party notices: [`NOTICE.md`](NOTICE.md).
+GritPlugins is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. The Grit Extension Contract kit (`contract/`), the `@gritstudio/ext` SDK (`sdk/`) and the starters (`templates/`) stay under the Apache License 2.0 (each folder's own `LICENSE`, or the kit's), so the extensions you make with GritPlugins are yours to license as you choose. Third-party notices: [`NOTICE.md`](NOTICE.md).
 
 <sub>Screenshots show GritPlugins 0.2.0 from source (interface and engine) at 1440 by 900; the extensions in them are Grit Studio's first-party examples, imported from their `.formpkg` files.</sub>

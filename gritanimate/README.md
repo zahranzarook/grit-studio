@@ -157,7 +157,7 @@ The interface runs on port 5194 and proxies `/api` and `/mcp` to the local engin
 > [!IMPORTANT]
 > **Status:** live. GritAnimate is built and released for macOS, Windows and Linux; see [Download](#download).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md); security problems go through [`SECURITY.md`](SECURITY.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md); security problems go through [`SECURITY.md`](SECURITY.md).
 
 ## Repository
 

@@ -133,7 +133,7 @@ On Windows use `grittailor_oc_install.bat` and `grittailor.bat`. The backend lis
 > [!IMPORTANT]
 > **Status:** live. GritTailor is built & released for macOS, Windows & Linux. The Live Link to Unreal has not been tried against Unreal itself ([`docs/integration/unreal-live-link.md`](docs/integration/unreal-live-link.md)); see the [CHANGELOG](CHANGELOG.md) for what each version brings.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 Layout: `native/` (engine), `frontend/`, `backend/`, `python/`, `src-tauri/`, `setup/`, `assets/`. Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) · Contributing: [`.docs/BRANCHING.md`](.docs/BRANCHING.md)
 
@@ -151,6 +151,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritTailor is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md) (each component & why it is there) & [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts, also in About GritTailor).
+GritTailor is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md) (each component & why it is there) & [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts, also in About GritTailor).
 
 <sub>Screenshot content: the owner's dress project on a CC0 MPFB2 body.</sub>

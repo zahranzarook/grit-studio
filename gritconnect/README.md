@@ -144,7 +144,7 @@ On Windows run `gritconnect_oc_install.bat`, then `gritconnect.bat`. Grit app ch
 > [!IMPORTANT]
 > **Status:** live. GritConnect is built and released for macOS, Windows and Linux. In a plain browser the window shows the family list only; its live panels need the desktop shell. See [`.docs/wiki/Architecture.md`](.docs/wiki/Architecture.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -170,6 +170,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritConnect is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+GritConnect is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md).
 
 <sub>Claude Code is a product of Anthropic, Codex of OpenAI, Cursor of Anysphere, Antigravity of Google and Grok of xAI; they are named only as the agent clients GritConnect connects to. GritConnect is not affiliated with or endorsed by them.</sub>

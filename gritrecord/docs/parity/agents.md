@@ -21,7 +21,7 @@ Owner: the `agents` build agent, branch `feat040/agents`. Rows from `P1-family-p
 
 ## FormCompiler: `apps/gritrecord.json` change (P-14)
 
-Applied by another step in nodemode-dev/formcompiler. Replace the `agents` object:
+Applied by another step in zahranzarook/grit-studio. Replace the `agents` object:
 
 ```json
 "agents": {

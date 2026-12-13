@@ -2,7 +2,7 @@
   "id": "formbench",
   "name": "FormBench",
   "version": "0.10.2",
-  "repo": "https://github.com/nodemode-dev/formbench",
+  "repo": "https://github.com/zahranzarook/grit-studio",
   "kind": "Parity, testing and rankings tracker",
   "title": "parity, testing, feedback and rankings for the Grit Studio app family",
   "summary": "FormBench keeps parity grades, testing and feedback for the Grit Studio app family in a single-user desktop app, with everything on your own computer.",

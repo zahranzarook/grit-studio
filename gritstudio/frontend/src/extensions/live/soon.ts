@@ -5,7 +5,7 @@ import { language, t } from "../../i18n/index.ts";
 
 const KEY = "gritstudio.soon";
 const HOUR = 3600 * 1000;
-export const REQUEST = "https://github.com/orgs/nodemode-dev/discussions/new?category=replicate-app-request";
+export const REQUEST = "https://github.com/zahranzarook/grit-studio/issues";
 
 export function requestAddress(name: string, use: string, link: string): string {
   const said = use.trim().replace(/\r?\n/g, "\r\n");

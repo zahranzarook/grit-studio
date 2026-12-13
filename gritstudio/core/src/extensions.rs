@@ -12,8 +12,8 @@ use crate::{Arch, Artifact, ArtifactKind, Os, Portal};
 pub const INDEX_FORMAT: &str = "gritstudio-extensions";
 pub const PACKAGE_FORMAT: &str = "gritstudio-package";
 pub const BLOCKLIST_FORMAT: &str = "formext-blocklist";
-pub const REGISTRY_DOWNLOADS: &str = "https://github.com/nodemode-dev/form.ext-registry/releases/download/";
-pub const REGISTRY_INDEX: &str = "https://github.com/nodemode-dev/form.ext-registry/releases/download/index/extensions.json";
+pub const REGISTRY_DOWNLOADS: &str = "https://github.com/zahranzarook/grit-plugins-registry/releases/download/";
+pub const REGISTRY_INDEX: &str = "https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json";
 pub const INDEX_ENV: &str = "GRITSTUDIO_EXTENSIONS";
 
 pub fn default_index() -> String {

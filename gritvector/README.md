@@ -177,6 +177,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritVector is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+GritVector is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md).
 
 <sub>Adobe and Illustrator are either registered trademarks or trademarks of Adobe in the United States and/or other countries. GritVector is not affiliated with or endorsed by Adobe. The names are used only to describe file compatibility (`.ai`, `.eps`).</sub>

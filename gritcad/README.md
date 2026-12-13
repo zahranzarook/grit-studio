@@ -115,7 +115,7 @@ Agent rules are in [`AGENTS.md`](AGENTS.md); two skill packs live in [`skills/`]
 
 GritCAD collects nothing about you and has no account, no telemetry and no update check. It makes a request outside your computer in three cases only, each one started by you:
 
-- **Install kernel** and **Install mesher** download one archive each from the [gritstudio-binaries](https://github.com/nodemode-dev/formai-binaries) releases on GitHub and check every file against the record the app ships.
+- **Install kernel** and **Install mesher** download one archive each from the [gritstudio-binaries](https://github.com/zahranzarook/grit-binaries) releases on GitHub and check every file against the record the app ships.
 - **Download** on a render environment fetches that one HDR file from Poly Haven (`dl.polyhaven.org`) and checks it against the catalogue the app ships. Three environments ship with the app and need no download.
 - **The agent dock** shows the line that installs Claude Code, Codex, Cursor, Antigravity or Grok when one is missing. GritCAD runs that line only when you press Install, in a tab that shows it; that program's own installer then contacts its maker. A program you start in a tab then talks to its own service as it always does.
 
@@ -155,7 +155,7 @@ Set `GRITCAD_DATA_DIR`, `GRITCAD_PORT` or `GRITCAD_KERNEL` in the shell to move 
 
 **Status:** built and released for macOS, Windows and Linux. All 43 planned phases have landed, many as first versions.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -177,6 +177,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritCAD is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md) (the ledger) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the full licence texts, shipped with the app).
+GritCAD is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md) (the ledger) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the full licence texts, shipped with the app).
 
 <sub>Screenshot content: a bracket and a node graph made for this README, plus a sample NURBS surface from `fixtures/`.</sub>

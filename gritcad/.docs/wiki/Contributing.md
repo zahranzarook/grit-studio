@@ -25,4 +25,4 @@ Read `CLAUDE.md` and `AGENTS.md` at the repository root first. The laws bind eve
 
 ## Commits
 
-Author and committer are `nodemode-ai <mackin@nodemode.ai>`. Style: `type(scope): lowercase sentence describing the effect (x.y.z)`. No co-author trailers and no generated-with lines. See `BRANCHING.md`.
+Author and committer are `GRIT Technologies <hello@grittech.io>`. Style: `type(scope): lowercase sentence describing the effect (x.y.z)`. No co-author trailers and no generated-with lines. See `BRANCHING.md`.

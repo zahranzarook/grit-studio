@@ -11,7 +11,7 @@ A `.formpkg` package (a zip with `manifest.json`) for one app: its id, kind (eff
 
 ## Where they come from
 
-Extensions come only from form.ext-registry (`nodemode-dev/form.ext-registry`): its signed index (`https://github.com/nodemode-dev/form.ext-registry/releases/download/index/extensions.json`) and signed block list beside it, verified with registry keys only (`core/registry_keys.txt` compiled in, plus `FORMEXT_REGISTRY_PUBKEY`, comma-separated, for testing). The app catalogue's keys never verify extensions. `extensions_source` or `GRITSTUDIO_EXTENSIONS` points at another index (a test index, a mirror; package addresses on the registry's release downloads then come from the same mirror). Each entry carries `verified` (reviewed and published by the registry) and `source` (its folder in the registry); say "verified by form.ext-registry" and give the source link when the person asks who made it or what it does.
+Extensions come only from form.ext-registry (`zahranzarook/grit-plugins-registry`): its signed index (`https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json`) and signed block list beside it, verified with registry keys only (`core/registry_keys.txt` compiled in, plus `FORMEXT_REGISTRY_PUBKEY`, comma-separated, for testing). The app catalogue's keys never verify extensions. `extensions_source` or `GRITSTUDIO_EXTENSIONS` points at another index (a test index, a mirror; package addresses on the registry's release downloads then come from the same mirror). Each entry carries `verified` (reviewed and published by the registry) and `source` (its folder in the registry); say "verified by form.ext-registry" and give the source link when the person asks who made it or what it does.
 
 ## The loop
 

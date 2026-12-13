@@ -13,7 +13,7 @@ Read `.claude/skills/gritboard-harness/SKILL.md` and its relevant specialist bef
 - Tests live in `tests/` folders and run in CI; write only tests this plan or its successor names (`FAMILY_TEST_PLAN.md` in the gritstudio_dev sidecar): `backend/tests` (pytest) and `native/gritboard-core/tests` (cargo test). Run builds and manual runtime checks for everything else, and record future behavioral checks in the planning sidecar's `TEST_PLAN.md`.
 - Keep rationale in the nearest `HASHOUT_LOG.md`, and update the manual, wiki and parity evidence in the same change. Keep comments sparse.
 - No emoji or em dash in Markdown. No secret values, dependency trees or runtime data in the release.
-- Retain real commits with author and committer `nodemode-ai` and `mackin@nodemode.ai`. Releases use `v[major].[minor].[patch]`, repository ZIP including `.git`, and matching planning sidecar ZIP.
+- Retain real commits with author and committer `GRIT Technologies` and `hello@grittech.io`. Releases use `v[major].[minor].[patch]`, repository ZIP including `.git`, and matching planning sidecar ZIP.
 
 Use `./gritboard help` for the current commands. Typical sequence: `./gritboard install`, `./gritboard doctor`, `./gritboard dev`; `./gritboard build` builds the production frontend and native core, and `./gritboard mcp` launches the stdio MCP server. Verify command outputs and report actual platform limits.
 

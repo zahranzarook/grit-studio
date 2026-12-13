@@ -1,7 +1,7 @@
 {
   "name": "gritconvert",
   "description": "Inspect and manage files in gritconvert, the media and file utility belt: the gritconvert MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-dev", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["file utilities", "image info", "viewer", "mcp"],
   "skills": ["./.claude/skills/gritconvert-driving"],

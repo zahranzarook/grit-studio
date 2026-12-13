@@ -15,7 +15,7 @@ members = [
 version = "1.38.0"
 edition = "2021"
 license = "Apache-2.0"
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 rust-version = "1.88"
 publish = false
 

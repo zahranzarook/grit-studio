@@ -32,7 +32,7 @@ export const outside: Partial<Bridge> = {
   },
   templatesKept: async () => null,
   templatesFetch: async () => {
-    throw offline("GitHub (nodemode-dev/gritstudio-templates)");
+    throw offline("GitHub (zahranzarook/grit-studio-templates)");
   },
   webFetch: async () => {
     throw offline("the web");

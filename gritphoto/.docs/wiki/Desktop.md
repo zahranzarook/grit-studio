@@ -11,7 +11,7 @@ The desktop app is a thin Tauri 2 shell around the same engine, frozen with PyIn
 | `src-tauri/capabilities/default.json` | Window permissions; the app uses no Tauri IPC |
 | `setup/freeze_backend` | PyInstaller one-file build, named `gritphoto-engine-<target triple>` |
 | `setup/desktop_build`, `setup/desktop_dev` | Bundle and dev flows |
-| `setup/package_desktop.py` | The packaging steps formcompiler (nodemode-dev/formcompiler) runs after `tauri build`; it builds and drafts `gritphoto-vX.Y.Z` from a `compile_vX.Y.Z` branch, gritphoto builds nothing itself |
+| `setup/package_desktop.py` | The packaging steps formcompiler (zahranzarook/grit-studio) runs after `tauri build`; it builds and drafts `gritphoto-vX.Y.Z` from a `compile_vX.Y.Z` branch, gritphoto builds nothing itself |
 
 ## Contract
 

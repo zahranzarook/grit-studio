@@ -1,5 +1,5 @@
 """Submit to Registry, the last step: the pull request, opened by GritPlugins for the person so nobody has to type git. It forks
-nodemode-dev/form.ext-registry into the person's GitHub account, puts the checked folder on a branch in a working clone kept in the
+zahranzarook/grit-plugins-registry into the person's GitHub account, puts the checked folder on a branch in a working clone kept in the
 data folder, pushes the branch to the fork and opens (or updates) the pull request. GitHub's own command line, gh, holds the
 sign-in: nothing here reads or stores a token. It runs only when the person asks, and only after the checks passed."""
 
@@ -310,7 +310,7 @@ def open_pull_request(pid: str, checkout: str | None = None) -> dict:
         "commit": commit,
         "title": title,
         "steps": steps,
-        "next": "The registry's check runs on the pull request, then @nodemode-ai or @gbarnai reviews it; a first pull request from a new fork can wait for an owner to start the check. Nothing is published until they merge.",
+        "next": "The registry's check runs on the pull request, then GRIT Technologies reviews it; a first pull request from a new fork can wait for an owner to start the check. Nothing is published until they merge.",
     }
     bus.emit("publish.pull_request", {"id": pid, "url": url, "state": state})
     return result

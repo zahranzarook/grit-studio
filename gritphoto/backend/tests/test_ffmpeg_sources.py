@@ -22,7 +22,7 @@ def _archive(name: str, payload: bytes) -> bytes:
 def test_the_new_address_comes_first_and_the_old_one_second(monkeypatch):
     monkeypatch.delenv("GRITCUT_FFMPEG_RELEASE", raising=False)
     urls = ff.sources()
-    assert [u.split("/releases/")[0] for u in urls] == ["https://github.com/nodemode-dev/formai-binaries", "https://github.com/nodemode-dev/formcut-binaries"]
+    assert [u.split("/releases/")[0] for u in urls] == ["https://github.com/zahranzarook/grit-binaries", "https://dl.grittech.io/binaries"]
     assert all(u.endswith(f"/ffmpeg-{ff.RELEASE}/ffmpeg-lgpl-{ff.RELEASE}-{ff.host_triple()}.tar.gz") for u in urls)
 
 

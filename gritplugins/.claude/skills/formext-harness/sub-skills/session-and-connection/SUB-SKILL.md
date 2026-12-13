@@ -28,7 +28,7 @@ The server (`./formext mcp`) and the command line (`./formext cli`) call the eng
 | `FORMEXT_HOME` | GritPlugins's data folder (projects, builds, keys, submissions, settings) |
 | `FORMEXT_URL` | the engine to talk to |
 | `FORMEXT_PORT` | the port probed for a running engine (default 8640) |
-| `FORMEXT_SOURCES_BASE` | another address to pull the host apps' sources from (default `https://github.com/nodemode-dev`) |
+| `FORMEXT_SOURCES_BASE` | another address to pull the host apps' sources from (default `https://github.com/zahranzarook`) |
 | `GRITSTUDIO_ROOT` | Grit Studio's folder, where Run in App writes `extensions/[product]/dev.json` |
 
 Inside the data folder, pulled sources live in `sources/` and the registry working clone for pull requests in `registry-work/`.

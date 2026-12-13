@@ -20,7 +20,7 @@ GritMemory is built in the open by people who want coding agents to reuse what a
 
 ## Reporting
 
-Report anything that breaks this code by opening an [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the maintainers of the [nodemode-dev](https://github.com/nodemode-dev) organisation on GitHub. The maintainers are listed in the [README](README.md#maintainers) and in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+Report anything that breaks this code by opening an [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the maintainers of the [zahranzarook](https://github.com/zahranzarook) organisation on GitHub. The maintainers are listed in the [README](README.md#maintainers) and in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## What happens next
 

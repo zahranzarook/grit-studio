@@ -358,7 +358,7 @@
       "note": "Parity, testing, feedback and rankings for the family",
       "summary": "Where each Grit Studio app's parity grades, test sessions, feedback and rankings are kept, on your own machine.",
       "identifier": "ai.io.grittech.gritbench",
-      "repository": "https://github.com/nodemode-dev/formbench",
+      "repository": "https://github.com/zahranzarook/grit-studio",
       "licence": "Apache-2.0",
       "minimum_os": {
         "macos": "macOS 12"

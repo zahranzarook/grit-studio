@@ -58,7 +58,7 @@ no automated tests yet.
 
 GritAccounts is maintained by:
 
-- the [nodemode-dev](https://github.com/nodemode-dev) organization on GitHub
+- the [zahranzarook](https://github.com/zahranzarook) organization on GitHub
 - [GRIT Technologies](https://grittech.io), hello@grittech.io
 
 Reach them through issues and pull requests.
@@ -70,7 +70,7 @@ Nobody pushes to `main` directly. Everyone forks the repository, or branches fro
 ## Releases
 
 A release is a version, and only a maintainer makes one: after the version is bumped on
-`main`, a maintainer hands it to formcompiler (`nodemode-dev/formcompiler`), which builds
+`main`, a maintainer hands it to formcompiler (`zahranzarook/grit-studio`), which builds
 every platform and publishes them together. Packaging is not done in this repository. No
 push from a contributor starts a release. See [BRANCHING.md](BRANCHING.md).
 

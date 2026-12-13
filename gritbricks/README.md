@@ -190,6 +190,6 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md), [`docs/MANUAL.md`](docs/MANUAL.md), [`docs
 
 ## License
 
-GritBricks is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Every dependency and every family source is listed in [`NOTICE.md`](NOTICE.md). The LDraw Parts Library is not part of GritBricks: it is the work of its many authors under CC BY 2.0 and CC BY 4.0, fetched by you, and credited in [`NOTICE.md`](NOTICE.md) and in the app.
+GritBricks is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Every dependency and every family source is listed in [`NOTICE.md`](NOTICE.md). The LDraw Parts Library is not part of GritBricks: it is the work of its many authors under CC BY 2.0 and CC BY 4.0, fetched by you, and credited in [`NOTICE.md`](NOTICE.md) and in the app.
 
 <sub>LEGO, BrickLink and BrickLink Studio are either registered trademarks or trademarks of the LEGO Group in the United States and/or other countries. LDraw is a trademark owned and licensed by the Estate of James Jessiman. GritBricks is not affiliated with or endorsed by the LEGO Group or by LDraw.org; the names describe file formats and compatibility only.</sub>

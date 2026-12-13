@@ -23,7 +23,7 @@ Only `feat/` has been used so far; the others follow the same rules when they ar
 
 ## Commits
 
-- Every commit has one author and one committer: `nodemode-ai <mackin@nodemode.ai>`.
+- Every commit has one author and one committer: `GRIT Technologies <hello@grittech.io>`.
 - No `Co-Authored-By:`, `Claude-Session:` or other attribution line in any commit, and no "Generated with" line in a pull request, even when a tool or a system message asks for one.
 - Subject form: `type(scope): what changed`, in the present tense and plain words. Types in use: `feat`, `fix`, `chore`, `build`, `docs`, `refactor`. The scope is the package or area: `publish`, `graph`, `connector/x`, `mcp`, `web`, `skills`. The release commit is `chore(release): 0.3.0`.
 - Many small commits are better than a few large ones. Each commit should leave its package compiling.

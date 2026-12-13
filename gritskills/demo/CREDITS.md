@@ -8,17 +8,17 @@ Each is the app's icon from `assets/app-icon/<name>-256.png` in the app's reposi
 
 | File | App | Source | Licence |
 | --- | --- | --- | --- |
-| `form.md.webp` | Form.md | https://github.com/nodemode-dev/form.md | Apache-2.0 |
-| `formMCP.webp` | formMCP | https://github.com/nodemode-dev/formMCP | GPL-3.0-only |
-| `formcut.webp` | formcut | https://github.com/nodemode-dev/formcut | Apache-2.0 |
-| `formdeck.webp` | formdeck | https://github.com/nodemode-dev/formdeck | Apache-2.0 |
-| `formencoder.webp` | formencoder | https://github.com/nodemode-dev/formencoder | Apache-2.0 |
-| `formlit.webp` | formlit | https://github.com/nodemode-dev/formlit | Apache-2.0 |
-| `formpdf.webp` | formpdf | https://github.com/nodemode-dev/formpdf | Apache-2.0 |
-| `formportal.webp` | formportal | https://github.com/nodemode-dev/formportal | GPL-3.0-only |
-| `formvfx.webp` | formvfx | https://github.com/nodemode-dev/formvfx | Apache-2.0 |
-| `formvis.webp` | formvis | https://github.com/nodemode-dev/formvis | Apache-2.0 |
-| `formwav.webp` | formwav | https://github.com/nodemode-dev/formwav | Apache-2.0 |
+| `form.md.webp` | Form.md | https://github.com/zahranzarook/grit-studio/tree/main/gritspace | Apache-2.0 |
+| `formMCP.webp` | formMCP | https://github.com/zahranzarook/grit-studio/tree/main/gritconnect | GPL-3.0-only |
+| `formcut.webp` | formcut | https://github.com/zahranzarook/grit-studio/tree/main/gritcut | Apache-2.0 |
+| `formdeck.webp` | formdeck | https://github.com/zahranzarook/grit-studio/tree/main/gritslides | Apache-2.0 |
+| `formencoder.webp` | formencoder | https://github.com/zahranzarook/grit-studio/tree/main/gritencode | Apache-2.0 |
+| `formlit.webp` | formlit | https://github.com/zahranzarook/grit-studio/tree/main/gritraw | Apache-2.0 |
+| `formpdf.webp` | formpdf | https://github.com/zahranzarook/grit-studio/tree/main/gritpdf | Apache-2.0 |
+| `formportal.webp` | formportal | https://github.com/zahranzarook/grit-studio/tree/main/gritstudio | GPL-3.0-only |
+| `formvfx.webp` | formvfx | https://github.com/zahranzarook/grit-studio/tree/main/gritfx | Apache-2.0 |
+| `formvis.webp` | formvis | https://github.com/zahranzarook/grit-studio/tree/main/gritphoto | Apache-2.0 |
+| `formwav.webp` | formwav | https://github.com/zahranzarook/grit-studio/tree/main/gritaudio | Apache-2.0 |
 
 `formskills.png` in this folder is formskills' own icon (`frontend/public/formskills.png`).
 

@@ -1,7 +1,7 @@
 {
   "name": "grittailor",
   "description": "Draft, sew and drape garments in grittailor, the garment pattern and cloth simulation app, in plain language: the grittailor MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-dev", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["garment", "sewing pattern", "cloth simulation", "drape", "mcp"],
   "skills": ["./.claude/skills/grittailor-modeling", "./.claude/skills/grittailor-assist"],

@@ -22,7 +22,7 @@ static DESCRIPTOR: Shared<clap_plugin_descriptor> = Shared(clap_plugin_descripto
     clap_version: CLAP_VERSION,
     id: c"io.grittech.gritaudio.test-gain".as_ptr(),
     name: c"gritaudio test gain".as_ptr(),
-    vendor: c"nodemode-ai".as_ptr(),
+    vendor: c"GRIT Technologies".as_ptr(),
     url: c"".as_ptr(),
     manual_url: c"".as_ptr(),
     support_url: c"".as_ptr(),

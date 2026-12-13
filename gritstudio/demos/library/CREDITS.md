@@ -19,13 +19,13 @@ Each file page was checked through the Commons API (`prop=imageinfo&iiprop=extme
 
 ## Templates (the Form family's own work, Apache-2.0)
 
-Copied byte for byte from the commit named in the URL; the SHA-256 of each is in `media-src/templates.json` and checked on every Save. The repository's own `formcut-gentle-warm.cube` (https://github.com/nodemode-dev/formcut/blob/1e9b4f3bb664b7b0fae0ab9d209d9e2d8a3852e9/examples/gentle-warm.cube, Apache-2.0, in `frontend/public/store/media/`) is also listed.
+Copied byte for byte from the commit named in the URL; the SHA-256 of each is in `media-src/templates.json` and checked on every Save. The repository's own `formcut-gentle-warm.cube` (https://github.com/zahranzarook/grit-studio/blob/main/gritcut/examples/gentle-warm.cube, Apache-2.0, in `frontend/public/store/media/`) is also listed.
 
 | File in the demo | Title | Author | Source | Licence | Changes |
 | --- | --- | --- | --- | --- | --- |
-| formencoder-warm.cube, -cool, -faded, -mono, -neutral, -bleach-bypass, -high-contrast, -teal-and-orange | FormEncoder looks | NodeAgentc, Inc. | https://github.com/nodemode-dev/formencoder/tree/7e605f98de363477d14f64239133e18731e4685d/backend/app/resources/luts | Apache-2.0 | File names lower-cased with dashes |
-| formvfx-text-animators.json | FormVFX text animator presets | NodeAgentc, Inc. | https://github.com/nodemode-dev/formvfx/blob/da19774abb9668ad9f369416561185f705094975/presets/text-animators.json | Apache-2.0 | none |
-| formcut-pulse.wgsl | FormCut pulse shader | NodeAgentc, Inc. | https://github.com/nodemode-dev/formcut/blob/5d9aa626d4a7120506660957a7d1e37b7f25a70b/examples/pulse.wgsl | Apache-2.0 | none |
+| formencoder-warm.cube, -cool, -faded, -mono, -neutral, -bleach-bypass, -high-contrast, -teal-and-orange | FormEncoder looks | NodeAgentc, Inc. | https://github.com/zahranzarook/grit-studio/tree/main/gritencode/backend/app/resources/luts | Apache-2.0 | File names lower-cased with dashes |
+| formvfx-text-animators.json | FormVFX text animator presets | NodeAgentc, Inc. | https://github.com/zahranzarook/grit-studio/blob/main/gritfx/presets/text-animators.json | Apache-2.0 | none |
+| formcut-pulse.wgsl | FormCut pulse shader | NodeAgentc, Inc. | https://github.com/zahranzarook/grit-studio/blob/main/gritcut/examples/pulse.wgsl | Apache-2.0 | none |
 
 ## Thumbnails made for the demo
 

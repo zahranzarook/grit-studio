@@ -182,7 +182,7 @@ export function send(pid: string): Promise<Json> {
   return portalSend(path, fs.read(path)!);
 }
 
-const REGISTRY_REPO = 'nodemode-dev/form.ext-registry';
+const REGISTRY_REPO = 'zahranzarook/grit-plugins-registry';
 const SKIP_ROOT = new Set(['import.json', 'dist', 'build']);
 const SCREENSHOT_NAMES = ['docs/screenshot.png', 'docs/screenshot.jpg', 'docs/screenshot.webp', 'screenshot.png', 'screenshot.jpg', 'screenshot.webp'];
 const registryRoot = () => `${submissionsDir()}/registry`;
@@ -236,7 +236,7 @@ function commands(m: Json, folder: string, update: boolean): Json[] {
     { say: "Run the registry's checks, as CI will.", run: `python3 tools/check.py extensions/${m.id}` },
     { say: 'Commit it.', run: `git add extensions/${m.id} && git commit -m ${quote(`feat(${m.id}): ${update ? `version ${m.version}` : `add ${name} ${m.version}`}`)}` },
     { say: 'Push the branch to your fork.', run: `git push -u origin ${quote(branch)}` },
-    { say: 'Open the pull request; @nodemode-ai and @gbarnai review it.', run: `gh pr create --repo ${REGISTRY_REPO} --base main --title ${quote(title)} --body ${quote(body)}` },
+    { say: 'Open the pull request; GRIT Technologies reviews it.', run: `gh pr create --repo ${REGISTRY_REPO} --base main --title ${quote(title)} --body ${quote(body)}` },
   ];
 }
 
@@ -251,7 +251,7 @@ async function ownChecks(folder: string, m: Json): Promise<Json> {
   if (!SCREENSHOT_NAMES.some((n) => fs.isFile(`${folder}/${n}`))) problems.push({ level: 'error', where: 'docs/screenshot.png', message: 'a screenshot is missing: add docs/screenshot.png (the extension in its app)' });
   const n = problems.length;
   const lines = [`GritPlugins Check on extensions/${m.id}: ${n ? `${n} problem${n === 1 ? '' : 's'}` : 'passed'}`, ...problems.map((p) => `  ${p.level}: ${p.where}: ${p.message}`)];
-  return { by: 'formext', tool: 'GritPlugins Check', ok: !n, problems, report: lines.join('\n'), note: "The registry's tools/check.py was not run: set registry.checkout to a local clone of nodemode-dev/form.ext-registry to run the same checks CI runs. GritPlugins ran its own Check, the kit's package rules and the metadata files instead." };
+  return { by: 'formext', tool: 'GritPlugins Check', ok: !n, problems, report: lines.join('\n'), note: "The registry's tools/check.py was not run: set registry.checkout to a local clone of zahranzarook/grit-plugins-registry to run the same checks CI runs. GritPlugins ran its own Check, the kit's package rules and the metadata files instead." };
 }
 
 export function registrySubmission(pid: string): Json {

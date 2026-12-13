@@ -40,7 +40,7 @@ Examples: `feature/offline-start`, `fix/web-dev-proxy-origin`, `docs/wiki-operat
 
 ## Releases and tagging
 
-A release is one version bump commit on `main` plus a `compile_vX.Y.Z` branch cut from main's head. This repository builds nothing: formcompiler (`nodemode-dev/formcompiler`) builds and drafts every form* release.
+A release is one version bump commit on `main` plus a `compile_vX.Y.Z` branch cut from main's head. This repository builds nothing: formcompiler (`zahranzarook/grit-studio`) builds and drafts every form* release.
 
 1. On a `chore/release-vX.Y.Z` branch, bump the version everywhere it is written:
    - `VERSION := vX.Y.Z` in `Makefile`

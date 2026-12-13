@@ -25,7 +25,7 @@ On Windows: `gritconnect_oc_install.bat`, then `gritconnect.bat`, `gritconnect.b
 
 ## Refreshing the family list
 
-The list is generated from the family spec, the `family.json` that nodemode-dev/formadaptor publishes on its `spec` branch (public apps only; nothing is fetched by the generator):
+The list is generated from the family spec, the `family.json` that zahranzarook/grit-studio publishes on its `spec` branch (public apps only; nothing is fetched by the generator):
 
 ```bash
 ./gritconnect family --family PATH          # writes core/data/family.json; keeps the spec when the list changed

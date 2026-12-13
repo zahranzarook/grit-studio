@@ -135,7 +135,7 @@ def hosts_md(doc: dict) -> str:
         "",
         "## Copied skills",
         "",
-        "Skills copied byte for byte from the Grit apps' own repositories (`https://github.com/nodemode-dev/[repo]`, branch main), so an agent working in GritPlugins understands each host app it makes extensions for and can drive the app. They are not edited here: change a skill in its own repository, then fetch it again and update its commit in `setup/hosts.side.json`. Each folder keeps its name. `./formext agents sync` mirrors them to `.agents/skills`, and `./formext agents install` puts them in the user account with the formext skills.",
+        "Skills copied byte for byte from the Grit apps' own repositories (`https://github.com/zahranzarook/[repo]`, branch main), so an agent working in GritPlugins understands each host app it makes extensions for and can drive the app. They are not edited here: change a skill in its own repository, then fetch it again and update its commit in `setup/hosts.side.json`. Each folder keeps its name. `./formext agents sync` mirrors them to `.agents/skills`, and `./formext agents install` puts them in the user account with the formext skills.",
         "",
         "| Skill | Host app | Source repository | Commit | Licence of the source |",
         "| --- | --- | --- | --- | --- |",

@@ -1,6 +1,6 @@
 # Releasing
 
-gritphoto builds nothing in its own repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from main's head. formcompiler (nodemode-dev/formcompiler) picks it up on its 8-hourly watch or a manual run, builds every target with `setup/package_desktop.py` (macOS, Linux with AppImage, deb and rpm, Windows with MSI and NSIS), and opens a draft release `gritphoto-vX.Y.Z` on its release page at https://github.com/nodemode-dev/formcompiler/releases for review. formcompiler holds the Apple and Windows signing identities and the updater key. The app reads updates from formcompiler's `gritphoto-updates` feed.
+gritphoto builds nothing in its own repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from main's head. formcompiler (zahranzarook/grit-studio) picks it up on its 8-hourly watch or a manual run, builds every target with `setup/package_desktop.py` (macOS, Linux with AppImage, deb and rpm, Windows with MSI and NSIS), and opens a draft release `gritphoto-vX.Y.Z` on its release page at https://grittech.io/products/grit-studio/ for review. formcompiler holds the Apple and Windows signing identities and the updater key. The app reads updates from formcompiler's `gritphoto-updates` feed.
 
 ## One-time setup: formcompiler secrets
 

@@ -2,7 +2,7 @@
 
 bl_info = {
     "name": "GritRender Link",
-    "author": "nodemode-ai",
+    "author": "GRIT Technologies",
     "version": (0, 13, 0),
     "blender": (4, 2, 0),
     "location": "3D Viewport > Sidebar > GritRender",

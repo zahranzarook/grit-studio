@@ -21,7 +21,7 @@ Load the skill `.claude/skills/gritchem-harness` for using the app. For work on 
 - No emoji, no em dashes in markdown, icons are inline currentColor SVG in ui/icons.ts, z-index only from tokens.css.
 - Zero DOM flash: patch nodes, never rebuild a live container; verify under 4x CPU and network throttling.
 - Skills: every skill or sub-skill under `.claude/skills` or `.agents/skills` is authored and repaired through the god-tier-skill-creator pipeline, and its validator (`scripts/validate_skill.py`) must report zero FAIL before a hand-back. After any edit to a skill or to `TOOLS` in `backend/app/routers/mcp.py`, run `./gritchem agents sync` and commit the mirror.
-- Commits: Conventional Commits `type(scope): summary (x.y.z)` with a body, version bump commit last. Identity `nodemode-ai <mackin@nodemode.ai>`, with no attribution lines of any kind.
+- Commits: Conventional Commits `type(scope): summary (x.y.z)` with a body, version bump commit last. Identity `GRIT Technologies <hello@grittech.io>`, with no attribution lines of any kind.
 
 ## Clean-room rule
 

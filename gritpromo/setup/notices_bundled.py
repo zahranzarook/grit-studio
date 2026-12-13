@@ -6,7 +6,7 @@ from typing import List, Tuple
 
 SKILLS = ".claude/skills"
 SKILL_LICENCE = re.compile(r"^(licen[cs]es?|copying|notice|credits|authors|ofl)([-_.].*)?$", re.IGNORECASE)
-FFMPEG_RELEASES = "https://github.com/nodemode-dev/formcut-binaries/releases/tag/ffmpeg-{release}"
+FFMPEG_RELEASES = "https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}"
 LGPL_URL = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
 PLAYWRIGHT_PIN = re.compile(r"^\s*playwright\s*==\s*([^\s;#]+)", re.MULTILINE)
 RELEASE_LINE = re.compile(r'^RELEASE\s*=\s*"([^"]+)"', re.MULTILINE)

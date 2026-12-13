@@ -17,7 +17,7 @@
 
 ## What formcompiler calls
 
-formcompiler lives outside this repo (`nodemode-ai/formcompiler`, GPL, never copied here). It calls only these verbs on the app repository:
+formcompiler lives outside this repo (`zahranzarook/grit-studio`, GPL, never copied here). It calls only these verbs on the app repository:
 
 | Call | Meaning |
 | --- | --- |

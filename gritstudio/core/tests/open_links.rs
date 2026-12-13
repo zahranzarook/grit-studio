@@ -39,7 +39,7 @@ fn every_link_the_interface_opens_is_allowed() {
     let products: serde_json::Value = serde_json::from_str(&repo_file("catalog/products.json")).unwrap();
     let mut app_pages = Vec::new();
     for product in products["products"].as_array().unwrap() {
-        if let Some(repo) = product["repository"].as_str().filter(|r| r.starts_with("https://github.com/nodemode-dev/")) {
+        if let Some(repo) = product["repository"].as_str().filter(|r| r.starts_with("https://github.com/zahranzarook/")) {
             for tail in ["#readme", "/issues/new", "/discussions"] {
                 app_pages.push(format!("{repo}{tail}"));
             }
@@ -51,7 +51,7 @@ fn every_link_the_interface_opens_is_allowed() {
         "https://github.com/octo-cat/gritstudio-library-holiday-photos".to_string(),
         "https://github.com/octo-cat/gritstudio-public".to_string(),
         "https://github.com/octo-cat/gritstudio-public/blob/main/0a1b2c3d4e5f/cut.mp4".to_string(),
-        "https://github.com/sponsors/nodemode-dev".to_string(),
+        "https://github.com/sponsors/zahranzarook".to_string(),
     ];
     for url in anchors.iter().chain(&pages).chain(&app_pages).chain(std::iter::once(&sign_in)).chain(&shared) {
         assert!(may_open(url), "{url} is refused");
@@ -63,7 +63,6 @@ fn anything_else_is_refused() {
     for url in [
         "http://grittech.io/download/",
         "http://grittech.io/download/",
-        "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio",
         "https://grittech.io/anything",
         "https://grittech.io/anything",
         "https://grittech.io.example.com/download/",

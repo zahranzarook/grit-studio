@@ -19,7 +19,7 @@ Source: `docs/apps/[app].md` and `contract/CONTRACT.md`. The page of each app is
 
 ## Identity, licence, skill and GritConnect reach
 
-Second table, same order, plus Grit Studio (which installs the apps and is not itself a host). Repositories are `nodemode-dev/[repo]`. The licence is the source repository's. "Reach" says whether GritConnect can drive the app through the app's own MCP server.
+Second table, same order, plus Grit Studio (which installs the apps and is not itself a host). Repositories are `zahranzarook/grit-studio`. The licence is the source repository's. "Reach" says whether GritConnect can drive the app through the app's own MCP server.
 
 | Product id | App | For | Repository | Licence | Skill that teaches driving it | GritConnect reach |
 | --- | --- | --- | --- | --- | --- | --- |

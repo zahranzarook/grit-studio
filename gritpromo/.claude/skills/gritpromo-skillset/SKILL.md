@@ -35,4 +35,4 @@ Specialists: `sub-skills/engine-and-contracts/SUB-SKILL.md`, `sub-skills/agent-s
 
 ## Rules
 
-Surgical, hand-made edits; no scripted rewrites; no comments in code (context goes to the HASHOUT_LOG beside it); no emoji; no em dash in Markdown; `v*.*.*` versions with no two-digit patch. Commits are `nodemode-ai <mackin@nodemode.ai>` with no attribution trailers (see `CLAUDE.md`).
+Surgical, hand-made edits; no scripted rewrites; no comments in code (context goes to the HASHOUT_LOG beside it); no emoji; no em dash in Markdown; `v*.*.*` versions with no two-digit patch. Commits are `GRIT Technologies <hello@grittech.io>` with no attribution trailers (see `CLAUDE.md`).

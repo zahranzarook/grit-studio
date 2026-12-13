@@ -27,4 +27,4 @@ export function contractId(id: string): string {
 }
 
 export const MAKER = "formext";
-export const MAKER_PAGE = "https://grittech.io/apps/formext/";
+export const MAKER_PAGE = "https://grittech.io/products/grit-studio/gritplugins/";

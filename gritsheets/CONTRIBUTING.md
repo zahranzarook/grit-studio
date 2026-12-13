@@ -101,7 +101,7 @@ Only the maintainers push to `main`. Everyone else forks the repository and open
 ## Releases
 
 A release is a version, and only the maintainers make one. GritSheets builds are compiled
-and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this
+and released from [FormCompiler](https://github.com/zahranzarook/grit-studio); this
 repository holds the source. FormCompiler releases a commit only when this repository's
 CI passed on that exact commit. No pull request here starts a release.
 

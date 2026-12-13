@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packaging steps for the gritphoto desktop release, called by formcompiler (nodemode-dev/formcompiler).
+"""Packaging steps for the gritphoto desktop release, called by formcompiler (zahranzarook/grit-studio).
 
 gritphoto builds nothing in its own repository. formcompiler checks out a compile_vX.Y.Z branch, runs the steps below
 in this order and drafts the release vX.Y.Z on this repository's release page. Steps run from the repository root.
@@ -40,7 +40,7 @@ artifact into bundles/ and run, in this order:
   draft release tag gritphoto-vX.Y.Z, body release-notes.md, files bundles/**/*
 
 AppImage update information. formcompiler sets LDAI_UPDATE_INFORMATION to the output of zsync-info --appimage ARCH:
-gh-releases-zsync|nodemode-dev|gritphoto|latest|GritPhoto_*_ARCH.AppImage.zsync
+gh-releases-zsync|zahranzarook|grit-studio|latest|GritPhoto_*_ARCH.AppImage.zsync
 that is, the newest published release on this repository, where the AppImage and its .zsync sit side by side under
 the names the build gives them (formcompiler's registry keeps them: file_names "app"). A zsync|<url> value cannot be
 used: it names one fixed file, and every .zsync carries the version in its name and points at its AppImage beside it,
@@ -86,8 +86,8 @@ FEED_TARGETS = {
     "windows-i686": "*x86-setup.exe",
 }
 
-ZSYNC_OWNER = "nodemode-dev"
-ZSYNC_REPO = "gritphoto"
+ZSYNC_OWNER = "zahranzarook"
+ZSYNC_REPO = "grit-studio"
 ZSYNC_TAG = "latest"
 LEGACY_PRODUCT = "gritphoto"
 

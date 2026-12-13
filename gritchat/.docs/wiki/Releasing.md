@@ -22,15 +22,15 @@
 
 ## Commits and tags
 
-Conventional Commits, authored as nodemode-ai:
+Conventional Commits, authored as GRIT Technologies:
 
 ```bash
-git -c user.name=nodemode-ai -c user.email=mackin@nodemode.ai commit -m "feat(engine): ..." -m "body"
+git -c user.name=nodemode-ai -c user.email=hello@grittech.io commit -m "feat(engine): ..." -m "body"
 ```
 
-Usually three per release: `feat(engine)`, `feat(window)` and `chore(release): vX.Y.Z`. See [`BRANCHING.md`](../../BRANCHING.md). Every commit has one author and committer, `nodemode-ai <mackin@nodemode.ai>`, and no `Co-Authored-By` or `Claude-Session` trailers.
+Usually three per release: `feat(engine)`, `feat(window)` and `chore(release): vX.Y.Z`. See [`BRANCHING.md`](../../BRANCHING.md). Every commit has one author and committer, `GRIT Technologies <hello@grittech.io>`, and no `Co-Authored-By` or `Claude-Session` trailers.
 
-**Releases.** GritChat builds nothing in this repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from that commit. CI runs on it, and formcompiler (`nodemode-dev/formcompiler`) picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It builds macOS, Linux and Windows bundles and opens a draft release `format-vX.Y.Z` on formcompiler's release page. Review the draft, then publish it there.
+**Releases.** GritChat builds nothing in this repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from that commit. CI runs on it, and formcompiler (`zahranzarook/grit-studio`) picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It builds macOS, Linux and Windows bundles and opens a draft release `format-vX.Y.Z` on formcompiler's release page. Review the draft, then publish it there.
 
 ## Hand-back
 

@@ -55,7 +55,7 @@ def build(spec):
 
 def main():
     parser = argparse.ArgumentParser(description="core/data/family.json from the family spec (family.json built by formadaptor)")
-    parser.add_argument("--family", required=True, help="the family spec, a family.json from nodemode-dev/formadaptor; when it changes core/data/family.json it is also kept as setup/family.spec.json")
+    parser.add_argument("--family", required=True, help="the family spec, a family.json from zahranzarook/grit-studio; when it changes core/data/family.json it is also kept as setup/family.spec.json")
     parser.add_argument("--check", action="store_true", help="write nothing; exit 1 naming the file when core/data/family.json differs")
     args = parser.parse_args()
     try:

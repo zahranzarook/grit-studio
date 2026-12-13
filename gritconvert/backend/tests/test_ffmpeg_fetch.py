@@ -9,8 +9,8 @@ import pytest
 
 from app.tools.media import fetch
 
-OLD = "https://github.com/nodemode-dev/formcut-binaries/releases/download"
-NEW = "https://github.com/nodemode-dev/formai-binaries/releases/download"
+OLD = "https://dl.grittech.io/binaries/releases/download"
+NEW = "https://github.com/zahranzarook/grit-binaries/releases/download"
 
 
 def archive(path: Path, files: dict[str, bytes]) -> None:

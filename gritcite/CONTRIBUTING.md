@@ -74,7 +74,7 @@ to `main`. It has no job for the desktop shell, so build that yourself if you ch
 
 GritCite is maintained by:
 
-- the [nodemode-dev](https://github.com/nodemode-dev) organization on GitHub
+- the [zahranzarook](https://github.com/zahranzarook) organization on GitHub
 - [GRIT Technologies](https://grittech.io), hello@grittech.io
 
 Reach them through issues and pull requests.
@@ -87,7 +87,7 @@ Work reaches `main` only through a pull request, and nobody pushes to `main` dir
 
 A release is a version, and only a maintainer makes one: after the version is bumped on
 `main`, a maintainer cuts a `compile_vX.Y.Z` branch, and formcompiler
-(`nodemode-dev/formcompiler`) builds every platform and publishes them together. No
+(`zahranzarook/grit-studio`) builds every platform and publishes them together. No
 push from a contributor starts a release.
 
 ## Licensing

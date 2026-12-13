@@ -25,7 +25,7 @@ Send to Grit Studio installs the package with `gritstudio cli extension-install 
 
 ## Submit to Registry
 
-Official Form extensions live in `nodemode-dev/form.ext-registry`, one folder per extension. Submit to Registry (the Publish pane, `./formext cli submit <id>`, the MCP tool `submit`):
+Official Form extensions live in `zahranzarook/grit-plugins-registry`, one folder per extension. Submit to Registry (the Publish pane, `./formext cli submit <id>`, the MCP tool `submit`):
 
 | Step | What happens |
 | --- | --- |

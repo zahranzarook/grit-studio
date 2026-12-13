@@ -11,7 +11,7 @@ Foundation, either version 3 of the License, or (at your option) any later
 version. The full licence text is in COPYING.txt beside this file.
 
 The complete corresponding source is published in the same place as this
-archive: the release of nodemode-dev/formai-binaries that carries it holds
+archive: the release of zahranzarook/grit-binaries that carries it holds
 libredwg-@VERSION@.tar.xz and its signature. The build script that made these
 programs is setup/build_dwg in the GritCAD repository, and it is part of the
 offer. For at least three years from the date of this release, and for as long

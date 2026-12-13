@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://format.grittech.io/"><b>Download GritChat on grittech.io</b></a> · <a href="https://github.com/nodemode-dev/formcompiler/releases?q=format-v&expanded=true">Latest release</a> · <a href="#run-it-from-source">Run it from source</a>
+  <a href="https://format.grittech.io/"><b>Download GritChat on grittech.io</b></a> · <a href="https://grittech.io/products/grit-studio/">Latest release</a> · <a href="#run-it-from-source">Run it from source</a>
 </p>
 
 <p align="center">
@@ -160,6 +160,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritChat is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts).
+GritChat is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts).
 
 <sub>GritChat is an independent project and is not affiliated with or endorsed by Anthropic, OpenAI, Cursor, Google or xAI.</sub>

@@ -83,7 +83,7 @@ def build(family):
     return {
         "format": FORMAT,
         "format_version": 2,
-        "source": {"repository": family["source"].get("repository") or "nodemode-dev/formcompiler"},
+        "source": {"repository": family["source"].get("repository") or "zahranzarook/grit-studio"},
         "topics": list(TOPICS),
         "apps": apps,
     }

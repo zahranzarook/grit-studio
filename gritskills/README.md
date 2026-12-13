@@ -75,7 +75,7 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>Every public Grit app</h4>Each one that ships skills, listed from the family spec that formadaptor builds from formcompiler's registry</td>
+    <td width="33%" valign="top"><h4>Every public Grit app</h4>Each one that ships skills, listed from the Grit Studio family spec</td>
     <td width="33%" valign="top"><h4>Actions</h4>Read · Search · Check · Download one or a whole set · Pin a release · Edit a copy · Write your own · Install · Update · Remove</td>
     <td width="33%" valign="top"><h4>Agents</h4>Claude Code (<code>~/.claude/skills</code>) · Codex (<code>~/.agents/skills</code>) · Cursor (<code>~/.cursor/skills</code>) · Grok Build (<code>~/.grok/skills</code>), for you or for one project. Antigravity reads no skills; it gets an app's MCP server only</td>
   </tr>
@@ -103,7 +103,7 @@ gritskills loads extensions under the Grit Extension Contract, API 1: Grit Studi
 - **Engine:** `gritskills-core` fetches the signed family catalogue, checks each skills asset's SHA-256, unpacks it safely and keeps it until a newer release.
 - **Trust:** the catalogue is verified with the same key model as Grit Studio and GritConnect, and reads never leave the skills folder.
 - **Shell and window:** a Tauri 2 shell around a vanilla TypeScript and Vite window with zero runtime dependencies, with the family's 26 themes (Grit Black by default), an accent colour and an interface size from 50 to 200% in Settings.
-- **Generated list:** the public apps that ship skills come from the family spec that formadaptor builds from formcompiler's registry (`./gritskills apps --family PATH`).
+- **Generated list:** the public apps that ship skills come from the Grit Studio family spec (`./gritskills apps --family PATH`).
 - **Tested:** 36 Rust tests (catalogue trust, digests, safe unpacking, the format checks, link resolution).
 
 ## Demo
@@ -137,7 +137,7 @@ On Windows run `gritskills_oc_install.bat`, then `gritskills.bat`. Ports: 5630 (
 > [!IMPORTANT]
 > **Status:** live, built and released. GritSkills is built and bundled for macOS, Windows and Linux and has been tested on all three. Agents loading installed skills is taken from each agent's docs, not tried here.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -165,7 +165,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritSkills is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md), with the full licence texts in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
+GritSkills is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md), with the full licence texts in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
 
 <sub>Screenshot content: the released skills of the Grit apps, read from local checkouts of their repositories.</sub>
 

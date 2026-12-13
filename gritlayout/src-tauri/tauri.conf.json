@@ -54,7 +54,7 @@
   "plugins": {
     "updater": {
       "pubkey": "",
-      "endpoints": ["https://github.com/nodemode-ai/formcompiler/releases/download/gritlayout-updates/latest.json"]
+      "endpoints": ["https://dl.grittech.io/gritlayout/updates/latest.json"]
     }
   }
 }

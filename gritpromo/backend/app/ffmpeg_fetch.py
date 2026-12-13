@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .ffmpeg_record import FILES, RELEASE
 
-SOURCE = "https://github.com/nodemode-dev/formcut-binaries/releases/download"
+SOURCE = "https://github.com/zahranzarook/grit-binaries/releases/download"
 DOCUMENTS = ("LGPL-2.1.txt", "THIRD-PARTY-NOTICES.txt", "ffmpeg-licence.json")
 
 log = logging.getLogger(__name__)

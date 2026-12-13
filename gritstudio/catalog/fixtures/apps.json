@@ -11,7 +11,7 @@
    "kind": "portal",
    "summary": "Installs, opens and updates gritcut, gritphoto and gritaudio.",
    "identifier": "io.grittech.gritstudio",
-   "repository": "https://github.com/nodemode-ai/gritstudio_dev",
+   "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio",
    "licence": "GPL-3.0-only",
    "state": "prelaunch",
    "channels": {}

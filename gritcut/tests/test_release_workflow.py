@@ -1,6 +1,6 @@
 """The release build scripts: what they build, and what they write for the release.
 
-The name is kept from when a workflow here did this. Now nodemode-dev/formcompiler
+The name is kept from when a workflow here did this. Now zahranzarook/grit-studio
 builds and publishes gritcut, and calls setup/build_release, setup/build_phone and
 setup/release_assets; when it runs, who starts it and the publishing live there.
 These scripts cannot run here, so their rules are checked from the files: the

@@ -134,7 +134,7 @@ def overview() -> dict:
         apps.append({
             "id": key,
             "name": name,
-            "repository": f"nodemode-dev/{repo}",
+            "repository": f"zahranzarook/{repo}",
             "kind": kind,
             "api_page": key if (docs / f"{key}.md").is_file() else None,
             "starters": (templates / key).is_dir(),
@@ -163,7 +163,7 @@ def overview() -> dict:
         },
         "gritstudio": {"root": portal_root, "use": "installs the apps and their extensions; run_in_app writes its dev.json"},
         "registry": {
-            "repository": "nodemode-dev/form.ext-registry",
+            "repository": "zahranzarook/grit-plugins-registry",
             "index": settings.value("registry.url"),
             "source": _source_brief("registry"),
             "use": "submit prepares the registry folder and runs the registry's own checks; with pull_request it opens the pull request",

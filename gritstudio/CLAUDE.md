@@ -1,6 +1,6 @@
 # gritstudio
 
-Grit Studio, Grit Studio's app portal: it installs, opens, updates, rolls back and removes the Grit apps from the signed catalogue formcompiler (`nodemode-dev/formcompiler`) publishes. Rust engine (`gritstudio-core`), Tauri 2 shell, vanilla TypeScript and Vite interface, and a command line with an MCP server.
+Grit Studio, Grit Studio's app portal: it installs, opens, updates, rolls back and removes the Grit apps from the signed catalogue formcompiler (`zahranzarook/grit-studio`) publishes. Rust engine (`gritstudio-core`), Tauri 2 shell, vanilla TypeScript and Vite interface, and a command line with an MCP server.
 
 ## Two kinds of work
 

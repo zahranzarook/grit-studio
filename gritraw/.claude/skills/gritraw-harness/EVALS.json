@@ -12,7 +12,7 @@
         "Adds a curated tool in backend/app/routers/mcp.py calling the command, leaves it behind the outside-agent consent gate with no exemption, then runs ./gritraw agents sync and ./gritraw agents sync --check",
         "Proves it with ./gritraw cli and reverses it with edit.undo",
         "Edits existing files with single-region hand edits only, adds no code comments, and records the decision in backend/HASHOUT_LOG.md",
-        "Commits as nodemode-ai with a Conventional Commit carrying the version"
+        "Commits as GRIT Technologies with a Conventional Commit carrying the version"
       ]
     },
     {

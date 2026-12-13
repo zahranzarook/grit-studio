@@ -13,7 +13,7 @@
 
 ## Commits and pull requests
 
-Every commit has one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By`, `Claude-Session` or other attribution trailer, and pull requests carry no "Generated with" line. Subjects start with the version for release commits (for example `0.17.0 agents and family integration`). A change to a command, setting or screen updates its wiki page and the changelog in the same pull request.
+Every commit has one author and committer, `GRIT Technologies <hello@grittech.io>`, with no `Co-Authored-By`, `Claude-Session` or other attribution trailer, and pull requests carry no "Generated with" line. Subjects start with the version for release commits (for example `0.17.0 agents and family integration`). A change to a command, setting or screen updates its wiki page and the changelog in the same pull request.
 
 ## Release and tagging
 

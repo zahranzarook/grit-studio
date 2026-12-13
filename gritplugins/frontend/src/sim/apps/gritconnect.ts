@@ -23,7 +23,7 @@ function pub(s: State, a: App) {
 }
 
 function all(s: State) {
-  return { app: 'gritconnect', version: '0.9.0', live: true, selection: s.selection, apps: s.apps.map((a) => pub(s, a)), agents: s.agents, profiles: s.profiles.map((p) => ({ name: p.name, apps_off: p.apps_off.length, tools_off: 0, starts: 0, used_by: p.used_by })), http: s.http, source: 'bundled list from nodemode-dev/formcompiler 0.6.1 (f0e3201)' };
+  return { app: 'gritconnect', version: '0.9.0', live: true, selection: s.selection, apps: s.apps.map((a) => pub(s, a)), agents: s.agents, profiles: s.profiles.map((p) => ({ name: p.name, apps_off: p.apps_off.length, tools_off: 0, starts: 0, used_by: p.used_by })), http: s.http, source: 'bundled list from zahranzarook/grit-studio 0.6.1 (f0e3201)' };
 }
 
 function part(key: keyof ReturnType<typeof all>) {

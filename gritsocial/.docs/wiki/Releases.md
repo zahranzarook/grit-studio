@@ -6,7 +6,7 @@ Versions follow semver. A tag reads `v` then three dot-separated numbers, such a
 
 Branch `feat/public-0.5.0`. The first public release, built by formcompiler for macOS and Linux x64.
 
-- No brand's accounts, handles, subreddit, Discord invite, links or pronunciation rules are built in; Grit Studio's own setup lives in the private `nodemode-dev/gritsocial-internal`.
+- No brand's accounts, handles, subreddit, Discord invite, links or pronunciation rules are built in; Grit Studio's own setup lives in the private `zahranzarook/grit-studio`.
 - Reddit needs the account's subreddit; a post kit's link comes from the kit.
 - The owners' icon, the paper plane.
 - `build_app --config` for formcompiler, and a `ci` workflow.

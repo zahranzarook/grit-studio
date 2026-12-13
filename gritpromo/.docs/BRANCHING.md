@@ -8,7 +8,7 @@
 
 ## Rules
 
-- One author and committer on every commit, `nodemode-ai <mackin@nodemode.ai>`, signed when pushed. No trailers.
+- One author and committer on every commit, `GRIT Technologies <hello@grittech.io>`, signed when pushed. No trailers.
 - Subjects are plain sentences: "Release v2.6.0", "Add the updater with the gritpromo-updates feed".
 - A version's work lands on main as several commits and ends with "Release vX.Y.Z", which bumps the version everywhere it is written and adds the CHANGELOG section.
 - A patch number never reaches two digits: after vX.Y.9 comes vX.(Y+1).0.
@@ -17,4 +17,4 @@
 
 ## Updates
 
-The desktop app's updater reads `latest.json` from the `gritpromo-updates` release in nodemode-dev/formcompiler. formcompiler writes it after a release is published; this repository never uploads to it.
+The desktop app's updater reads `latest.json` from the `gritpromo-updates` release in zahranzarook/grit-studio. formcompiler writes it after a release is published; this repository never uploads to it.

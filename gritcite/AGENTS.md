@@ -15,4 +15,4 @@ Run it with `./gritcite_oc_install`, then `./gritcite` (or `./gritcite serve` fo
 
 Edits are made by hand, one region per change (no sed, scripts or patches). No tests until the owner asks, no emoji, no em dash in Markdown, near-zero comments with context in `HASHOUT_LOG.md`, and a `NOTICE.md` row before any new dependency.
 
-Commits have one author and committer, `nodemode-ai` with email `mackin@nodemode.ai`, unsigned, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no generated-with line. Work on a branch, never `main`.
+Commits have one author and committer, `GRIT Technologies` with email `hello@grittech.io`, unsigned, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no generated-with line. Work on a branch, never `main`.

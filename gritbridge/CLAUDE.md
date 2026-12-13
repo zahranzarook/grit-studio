@@ -10,6 +10,6 @@ Rules for any agent working in this repo. AGENTS.md carries the same rules.
 - The pack downloads nothing: no models, no files, no network fetches.
 - Never copy third-party source or text. Write fresh.
 - No test files in the repo. Checks are tools/check_workflows.py and CI.
-- Commit identity: nodemode-ai <mackin@nodemode.ai>. No attribution lines, no Co-Authored-By, no "Generated with".
+- Commit identity: GRIT Technologies <hello@grittech.io>. No attribution lines, no Co-Authored-By, no "Generated with".
 - Merge commits only. No squash, no rebase.
 - Log each decision and its reason in HASHOUT_LOG.md.

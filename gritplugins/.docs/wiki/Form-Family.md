@@ -29,7 +29,7 @@ GritSkills views and installs the apps' released skills. It has no MCP server; i
 
 ## Source repositories
 
-GritPlugins pulls an app's source (read-only, into its data folder) from `https://github.com/nodemode-dev/[repository]`. The twelve hosts, Grit Studio and the registry:
+GritPlugins pulls an app's source (read-only, into its data folder) from `https://github.com/zahranzarook/[repository]`. The twelve hosts, Grit Studio and the registry:
 
 | Id | App | Repository | Licence |
 | --- | --- | --- | --- |

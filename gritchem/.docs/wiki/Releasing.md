@@ -1,6 +1,6 @@
 # Releasing
 
-GritChem builds nothing in its own repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from main's head. formcompiler (`nodemode-dev/formcompiler`) picks it up on its 8-hourly watch or a manual run, builds every target and opens a draft release `gritchem-vX.Y.Z` on its release page for review. formcompiler releases a commit only when `ci.yml` passed on that exact commit, and it holds the Apple and Windows signing identities and the updater key.
+GritChem builds nothing in its own repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from main's head. formcompiler (`zahranzarook/grit-studio`) picks it up on its 8-hourly watch or a manual run, builds every target and opens a draft release `gritchem-vX.Y.Z` on its release page for review. formcompiler releases a commit only when `ci.yml` passed on that exact commit, and it holds the Apple and Windows signing identities and the updater key.
 
 ## Cutting a release
 

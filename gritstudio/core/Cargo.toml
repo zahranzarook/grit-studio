@@ -2,7 +2,7 @@
 name = "gritstudio-core"
 version = "0.80.1"
 description = "Grit Studio's core: the catalogue, what it offers a computer, and installing, opening, rolling back and removing apps. No window, no interface."
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 license = "GPL-3.0-only"
 edition = "2021"
 

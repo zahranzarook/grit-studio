@@ -4,7 +4,7 @@ FormPublisher builds `formweb-core` from these crates to open `.fweb` projects. 
 
 | Field | Value |
 | --- | --- |
-| Source | `nodemode-dev/formweb`, the `native/` workspace |
+| Source | `zahranzarook/grit-studio`, the `native/` workspace |
 | Version | 0.27.0 |
 | Branch | tag `v0.27.0` (the 0.27.0 release commit) |
 | Tree of `native/` | `7f03a72dfa12c23fc4fd05f1fa6d1e2721c51a38` |

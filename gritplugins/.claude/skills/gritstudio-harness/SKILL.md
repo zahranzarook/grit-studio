@@ -5,7 +5,7 @@ description: Drive Grit Studio, Grit Studio's app portal (a Creative Cloud deskt
 
 # gritstudio harness
 
-Grit Studio installs and looks after Grit Studio's desktop apps on this computer. It reads a signed catalogue that formcompiler (`nodemode-dev/formcompiler`) publishes, offers this computer the release that fits its system and processor, verifies every download's SHA-256 against the catalogue before unpacking it, installs per user with no administrator, keeps the version it replaced so one step back is always possible, and keeps a beta beside the stable build. No account, no background process.
+Grit Studio installs and looks after Grit Studio's desktop apps on this computer. It reads a signed catalogue that formcompiler (`zahranzarook/grit-studio`) publishes, offers this computer the release that fits its system and processor, verifies every download's SHA-256 against the catalogue before unpacking it, installs per user with no administrator, keeps the version it replaced so one step back is always possible, and keeps a beta beside the stable build. No account, no background process.
 
 Its MCP server, named `gritstudio`, is the same engine as the window (`gritstudio-core`), so what an agent installs is what the person sees in Grit Studio, and the reverse.
 

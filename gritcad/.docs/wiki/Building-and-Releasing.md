@@ -16,7 +16,7 @@ A new dependency that must be bundled is added to the requirements file and to t
 
 ## The release folder
 
-`release/` holds what the owner needs to publish: `GritCAD-binaries/` (a mirror of the `gritcad/` folder of `nodemode-dev/formai-binaries`: notices, licences, source offer, records and tools), `dry_run`, `sbom/` (a CycloneDX generator) and `sign/` (signing scripts that read secrets from the environment only). `docs/RELEASE.md` is the step list.
+`release/` holds what the owner needs to publish: `GritCAD-binaries/` (a mirror of the `gritcad/` folder of `zahranzarook/grit-binaries`: notices, licences, source offer, records and tools), `dry_run`, `sbom/` (a CycloneDX generator) and `sign/` (signing scripts that read secrets from the environment only). `docs/RELEASE.md` is the step list.
 
 ## Releasing the app
 

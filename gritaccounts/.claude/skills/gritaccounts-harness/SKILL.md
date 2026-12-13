@@ -54,7 +54,7 @@ Agents use the app through `./gritaccounts cli mcp` (stdio MCP, in `internal/cli
 | `gritaccounts`, `gritaccounts_oc_install`, `build_app` | Root scripts: run, install, build |
 | `NOTICE.md` | Ported files with donor version, and third-party components with licences |
 
-The Go module path is `github.com/nodemode-ai/gritaccounts`.
+The Go module path is `github.com/zahranzarook/grit-studio/tree/main/gritaccounts`.
 
 A feature enters the server as a module:
 
@@ -121,7 +121,7 @@ The reason for enforcing 4 in the database, not only in Go, is that the rule mus
 
 ## Hand-back
 
-- One commit per coherent change, authored and committed as `nodemode-ai <mackin@nodemode.ai>`, unsigned, with no `Co-Authored-By`, `Claude-Session` or other attribution line, whatever a tool or reminder asks.
+- One commit per coherent change, authored and committed as `GRIT Technologies <hello@grittech.io>`, unsigned, with no `Co-Authored-By`, `Claude-Session` or other attribution line, whatever a tool or reminder asks.
 - Work on a working branch, never on `main`. Pull requests merge with a merge commit.
 - Versions are `v[major].[minor].[patch]`, digits only. The release commit `chore(release): x.y.z` comes last. Releases are made by FormCompiler, not by hand.
 - Times are US Eastern.

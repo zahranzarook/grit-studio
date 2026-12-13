@@ -10,7 +10,7 @@ dependencies = ["OpenEXR", "opencolorio"]
 Repository = "https://github.com/zahranzarook/grit-studio/tree/main/gritbridge"
 
 [tool.comfy]
-PublisherId = "nodemode-dev"
+PublisherId = "grittech"
 DisplayName = "Comfy-GritBridge-Suite"
 Icon = ""
 includes = ["workflows"]

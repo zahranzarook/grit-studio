@@ -12,10 +12,10 @@ use crate::error::{CoreError, Result};
 use crate::Portal;
 
 pub const TEMPLATES_FORMAT: &str = "gritstudio-templates";
-pub const TEMPLATES_REPO: &str = "nodemode-dev/gritstudio-templates";
+pub const TEMPLATES_REPO: &str = "zahranzarook/grit-studio-templates";
 pub const TEMPLATES_HOST: &str = "https://raw.githubusercontent.com";
-pub const TEMPLATES_PREFIX: &str = "/nodemode-dev/gritstudio-templates/";
-pub const TEMPLATES_BASE: &str = "https://raw.githubusercontent.com/nodemode-dev/gritstudio-templates/main/";
+pub const TEMPLATES_PREFIX: &str = "/zahranzarook/grit-studio-templates/";
+pub const TEMPLATES_BASE: &str = "https://raw.githubusercontent.com/zahranzarook/grit-studio-templates/main/";
 pub const TEMPLATES_FOLDER: &str = "Templates";
 const KEPT: &str = "templates.json";
 const HELD_BACK: [&str; 1] = ["gritsculpt"];

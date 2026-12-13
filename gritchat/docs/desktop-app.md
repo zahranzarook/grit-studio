@@ -10,7 +10,7 @@ GritChat runs as a desktop app on macOS, Windows and Linux. The app is the same 
 | Windows | `GritChat_<version>_x64-setup.exe` or the `.msi` |
 | Linux | `GritChat_<version>_amd64.deb`, `GritChat-<version>-1.x86_64.rpm` or `GritChat_<version>_amd64.AppImage` |
 
-The files come from the release page of formcompiler (`nodemode-dev/formcompiler`), which builds macOS, Linux and Windows bundles from a `compile_vX.Y.Z` branch of this repository and publishes them as `format-vX.Y.Z`, or from building it yourself (below).
+The files come from the release page of formcompiler (`zahranzarook/grit-studio`), which builds macOS, Linux and Windows bundles from a `compile_vX.Y.Z` branch of this repository and publishes them as `format-vX.Y.Z`, or from building it yourself (below).
 
 ### macOS: the first launch
 

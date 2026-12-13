@@ -165,9 +165,9 @@ cd gritcode
 `frontend/node_modules/.bin/tauri dev` opens the desktop window instead; `GRITCODE_PORT` moves the engine port. On Windows use `gritcode_oc_install.bat` and `gritcode.bat`. New users can double-click `Install gritcode.command` or `Install gritcode.bat`. The guide is [`docs/GUIDE.md`](docs/GUIDE.md).
 
 > [!IMPORTANT]
-> **Status:** release. Signing and notarization of the desktop app, and the FormCompiler catalogue rows, are still the owner's steps. See [`docs/RELEASE.md`](docs/RELEASE.md).
+> **Status:** release. Signing and notarization of the desktop app, and the catalogue rows, are still the owner's steps. See [`docs/RELEASE.md`](docs/RELEASE.md).
 
-**Contributing:** fork, branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Security problems go through [`SECURITY.md`](SECURITY.md), never a public issue.
+**Contributing:** fork, branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Security problems go through [`SECURITY.md`](SECURITY.md), never a public issue.
 
 ## Repository
 
@@ -188,4 +188,4 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritCode is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright (C) 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md). Code ported from GritPhoto (Apache-2.0) and substrata (MIT) keeps its notices there.
+GritCode is licensed under the GNU General Public License v3.0 ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright (C) 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md). Code ported from GritPhoto (Apache-2.0) and substrata (MIT) keeps its notices there.

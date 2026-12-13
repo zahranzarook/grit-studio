@@ -128,7 +128,7 @@ def test_status_before_prepare_has_no_submission_and_names_the_registry(client, 
     out = client.get(f"/api/publish/{p['id']}").json()
     assert out["submission"] is None
     assert out["registry"]["submission"] is None
-    assert out["registry"]["repo"] == "nodemode-dev/form.ext-registry"
+    assert out["registry"]["repo"] == "zahranzarook/grit-plugins-registry"
     assert Path(out["registry"]["folder"]).parts[-4:] == ("submissions", "registry", "extensions", p["id"])
 
 

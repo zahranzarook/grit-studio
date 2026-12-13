@@ -106,7 +106,7 @@ def check_workflows() -> None:
     checks = ROOT / ".github/workflows/checks.yml"
     if "\t" in read(checks):
         problems.append(".github/workflows/checks.yml contains a tab, which YAML forbids for indentation")
-    # The build lives in setup/build_release, run by nodemode-ai/formcompiler.
+    # The build lives in setup/build_release, run by zahranzarook/grit-studio.
     relative = "setup/build_release"
     script = ROOT / relative
     if script.is_file():

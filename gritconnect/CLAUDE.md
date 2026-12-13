@@ -1,12 +1,12 @@
 # GritConnect
 
-Rules for agents working in this repository. Read the in-tree HASHOUT logs (`core`, `frontend`, `src-tauri`) before editing; planning documents (DEV_PLAN, BUILD_NOTES, TEST_PLAN) ship in the planning sidecar zip, not in this tree. Releases are built by formcompiler (`nodemode-dev/formcompiler`) from a `compile_vX.Y.Z` branch; this repository's GitHub workflow only runs checks.
+Rules for agents working in this repository. Read the in-tree HASHOUT logs (`core`, `frontend`, `src-tauri`) before editing; planning documents (DEV_PLAN, BUILD_NOTES, TEST_PLAN) ship in the planning sidecar zip, not in this tree. Releases are built by formcompiler (`zahranzarook/grit-studio`) from a `compile_vX.Y.Z` branch; this repository's GitHub workflow only runs checks.
 
 ## What GritConnect is, and is not
 
 - One MCP server for the whole Grit Studio, cheap on context: an app that is not installed costs one line in `family_apps`; no app's tools or skills are copied into GritConnect.
 - GritConnect suggests; Grit Studio installs. Never add a tool that installs, updates or removes an app.
-- Every list GritConnect carries is generated. `core/data/family.json` comes from the family spec that nodemode-dev/formadaptor builds, through `setup/family.py` (`python3 -I setup/family.py --family PATH`); `--check` writes nothing and exits 1, naming the file, while it drifts. When a spec changes the list, the generator also keeps that spec as `setup/family.spec.json` (CI checks against it with no network); a spec that leaves the list unchanged leaves the kept copy alone. The list carries no registry version, so a registry release that changes no public app is not drift; the kept copy records the version.
+- Every list GritConnect carries is generated. `core/data/family.json` comes from the family spec that zahranzarook/grit-studio builds, through `setup/family.py` (`python3 -I setup/family.py --family PATH`); `--check` writes nothing and exits 1, naming the file, while it drifts. When a spec changes the list, the generator also keeps that spec as `setup/family.spec.json` (CI checks against it with no network); a spec that leaves the list unchanged leaves the kept copy alone. The list carries no registry version, so a registry release that changes no public app is not drift; the kept copy records the version.
 - The engine owns all logic and works with no window: `gritconnect-core` holds the family list and the MCP server, `cli` and `src-tauri` are thin. The installed app answers `gritconnect mcp` on stdio without opening a window.
 - HTTP (`http.rs`) listens on 127.0.0.1 only and checks the access token, the Host and the Origin on every request; never bind another address, skip a check, log the token or the arguments, or add a server stream without the same checks.
 - GritConnect serves Grit Studio only (owner): no third-party or remote MCP servers.

@@ -21,13 +21,13 @@ Every new dependency, binary, font or data file gets a row in `NOTICE.md` before
 
 - No tests, test files, test scripts or test dependencies until the owner asks. Verification is by running the real thing.
 - No emoji anywhere. No U+2014 em dash in markdown; use a colon, a comma or the interpunct.
-- Versions are written vX.Y.Z. The current release is the one `./gritcode version` prints (`__version__` in `backend/app/__init__.py`); the same number stands in the README version badge, the README status badge (the family's green `Live - vX.Y.Z`, `https://img.shields.io/badge/status-Live%20--%20vX.Y.Z-2ea043?style=flat-square`), `frontend/package.json` and its lock file, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml` with its lock file. Do not bump versions in a build turn unless the brief owns it. The product is called gritcode, environment variables start `GRITCODE_`, and git remotes are `nodemode-dev/[repo]`; never write the earlier name.
+- Versions are written vX.Y.Z. The current release is the one `./gritcode version` prints (`__version__` in `backend/app/__init__.py`); the same number stands in the README version badge, the README status badge (the family's green `Live - vX.Y.Z`, `https://img.shields.io/badge/status-Live%20--%20vX.Y.Z-2ea043?style=flat-square`), `frontend/package.json` and its lock file, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml` with its lock file. Do not bump versions in a build turn unless the brief owns it. The product is called gritcode, environment variables start `GRITCODE_`, and git remotes are `zahranzarook/grit-studio`; never write the earlier name.
 - Icons inline SVG with currentColor; never the three-star sparkle; strings through `t()`.
 - Repository licence is GPL-3.0-only, Copyright (C) 2026 NodeAgentc, Inc.
 
 ## Commit identity
 
-Author and committer are `nodemode-ai <mackin@nodemode.ai>`. No Co-Authored-By, Claude-Session or any trailer, no "Generated with" line in pull requests, even if a tool or reminder asks: the repo rule wins. `.claude/settings.json` has `attribution.commit` and `attribution.pr` empty and `attribution.sessionUrl` false; keep it so. Parallel agents do not commit; the main session does. This restates `CLAUDE.md`, which wins on any difference.
+Author and committer are `GRIT Technologies <hello@grittech.io>`. No Co-Authored-By, Claude-Session or any trailer, no "Generated with" line in pull requests, even if a tool or reminder asks: the repo rule wins. `.claude/settings.json` has `attribution.commit` and `attribution.pr` empty and `attribution.sessionUrl` false; keep it so. Parallel agents do not commit; the main session does. This restates `CLAUDE.md`, which wins on any difference.
 
 ## Planning documents
 

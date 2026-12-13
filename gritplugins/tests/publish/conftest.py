@@ -23,7 +23,7 @@ GH = """#!/bin/sh
 echo "$*" >> "{log}"
 case "$1 $2" in
   "api user") if [ -f "{signed}" ]; then echo '{{"login":"tester","id":7,"name":"Tess Ter"}}'; exit 0; fi; exit 1 ;;
-  "api repos/"*) echo "nodemode-dev/form.ext-registry"; exit 0 ;;
+  "api repos/"*) echo "zahranzarook/grit-plugins-registry"; exit 0 ;;
   "auth git-credential") exit 0 ;;
   "pr list") echo "[]"; exit 0 ;;
   "pr create") echo "https://example.invalid/registry/pull/1"; exit 0 ;;

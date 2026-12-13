@@ -17,6 +17,6 @@ Release version: 0.44.0. Author: nodemode-ai. The repository README and changelo
 
 New to the app? The [[Guide]] page links the user guide in `docs/guide/`: step by step, pictured, with a worked example on a demo site for each task. Start with [[Getting-Started]], then [[Architecture]]. Subsystem contracts are in [[Engine]], [[Advanced-Studio]], [[Library]], [[Agents-and-MCP]], [[Project-Format]], [[Publishing]] and [[Languages]]. Contributor operations are in [[Development-Workflow]], [[Verification]] and [[Releasing]]. The [agent quick start](../../docs/AGENT_QUICKSTART.md) connects the operating skill with real MCP; the [Studio guide](../../docs/ADVANCED_GUIDE.md) describes the consuming editor workflows.
 
-The source of truth for the wiki is `.docs/wiki/` in this code repository. Edit these files in a reviewed change. A GitHub wiki is a separate publishing target and may not exist yet. Once the owner initializes it, the manual `wiki` workflow copies the reviewed Markdown, commits as nodemode-ai and pushes the wiki repository. The local build has not published this wiki.
+The source of truth for the wiki is `.docs/wiki/` in this code repository. Edit these files in a reviewed change. A GitHub wiki is a separate publishing target and may not exist yet. Once the owner initializes it, the manual `wiki` workflow copies the reviewed Markdown, commits as GRIT Technologies and pushes the wiki repository. The local build has not published this wiki.
 
 Use full words, no emoji and no em dash in Markdown.

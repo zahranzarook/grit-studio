@@ -21,4 +21,4 @@ Read first, in this order: `CLAUDE.md` (the laws and the layout), then the two l
 - No visible scrollbars anywhere; everything still scrolls.
 - No emoji, no em dash in Markdown, no icon libraries (inline `currentColor` SVG), z-index only through `--z-*` tokens.
 - Near-zero comments in code; the rationale goes in the HASHOUT logs.
-- `v*.*.*` versions, Conventional Commits as `nodemode-ai <mackin@nodemode.ai>`.
+- `v*.*.*` versions, Conventional Commits as `GRIT Technologies <hello@grittech.io>`.

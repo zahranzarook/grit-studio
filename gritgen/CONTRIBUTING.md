@@ -105,7 +105,7 @@ up-to-date branch and a maintainer has approved it after its last push.
 
 A release is a version, and only a maintainer makes one: after the version is bumped on
 `main`, a maintainer cuts a `compile_vX.Y.Z` branch, and FormCompiler
-(`nodemode-dev/formcompiler`) builds every platform and publishes them together. No
+(`zahranzarook/grit-studio`) builds every platform and publishes them together. No
 push from a contributor starts a release. This repository holds the source; packaging
 and releases stay in FormCompiler. See [.docs/BRANCHING.md](.docs/BRANCHING.md).
 

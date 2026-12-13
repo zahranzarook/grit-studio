@@ -37,7 +37,7 @@ frontend in a browser: bridge/fixture.ts reads catalog/fixtures (./gritstudio is
 - **Keep the agents in step.** After changing an MCP tool, run `./gritstudio agents sync` and commit `references/tools.md` and the `.agents/skills` mirror; `./gritstudio agents sync --check` fails while they drift.
 - **Text hygiene.** No pictographs anywhere, no em dashes in Markdown, comment-free source with the reasoning in the in-tree `HASHOUT_LOG.md` files (`core`, `cli`, `frontend`, `src-tauri`, `design`).
 - **Versions together.** `core/Cargo.toml`, `cli/Cargo.toml`, `src-tauri/Cargo.toml`, `Cargo.lock`, `src-tauri/tauri.conf.json`, `frontend/package.json` and both fields of its lockfile, and the README's two badges (version, and the family's green "Status: Live - vX.Y.Z") carry the same `v*.*.*`.
-- **Commits** as `nodemode-ai <mackin@nodemode.ai>`, `type(scope): summary (x.y.z)`, the bump commit last.
+- **Commits** as `GRIT Technologies <hello@grittech.io>`, `type(scope): summary (x.y.z)`, the bump commit last.
 
 ## Run it
 

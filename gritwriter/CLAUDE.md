@@ -13,7 +13,7 @@ Documents in Grit Studio: an open, local-first Word and Google Docs alternative.
 - `docs/FORMAT.md` is the `.ftxt` contract and wins over the code.
 - Comments live in `frontend/HASHOUT_LOG.md` and `backend/HASHOUT_LOG.md`, not in source.
 - Tests live in `tests/` folders (`backend/tests`, `frontend/tests/window`) and run in CI; write only tests the family test plan (gritstudio_dev sidecar) or its successor names, hand-written, no comments, no network; testing intent goes to `TEST_PLAN.md` in the planning sidecar.
-- Commits as `nodemode-ai <mackin@nodemode.ai>`, `type(scope): subject (x.y.z)`, release commit last.
+- Commits as `GRIT Technologies <hello@grittech.io>`, `type(scope): subject (x.y.z)`, release commit last.
 
 ## Trademarks, copyright and licences
 

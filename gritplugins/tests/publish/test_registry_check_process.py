@@ -38,7 +38,7 @@ def check_extension(folder, args, published, base, changed, blocked):
 
 def registry_with(remotes, body: str) -> None:
     lines = "\n".join("    " + line for line in body.strip("\n").splitlines())
-    make_remote(remotes, "form.ext-registry", {"tools/check.py": SCRIPT.format(body=lines)})
+    make_remote(remotes, "grit-plugins-registry", {"tools/check.py": SCRIPT.format(body=lines)})
 
 
 def submit(client, pid):
@@ -183,7 +183,7 @@ def test_on_windows_a_registry_check_over_its_time_limit_is_still_stopped_where_
 
 
 def test_a_registry_check_missing_a_function_it_needs_is_refused_with_a_sentence(client, make_project, remotes):
-    make_remote(remotes, "form.ext-registry", {"tools/check.py": "def published_index(url, probe):\n    return {}\n"})
+    make_remote(remotes, "grit-plugins-registry", {"tools/check.py": "def published_index(url, probe):\n    return {}\n"})
     p = make_project(files=SHOT)
     res = submit(client, p["id"])
     assert res.status_code == 400

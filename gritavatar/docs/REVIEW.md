@@ -20,7 +20,7 @@
 | 7.4 | Versions are bumped by hand at every site in one commit | Held | each release commit, `chore(release): version x.y.z` |
 | 8.6 | The family's licence law holds for the engine and the shell | Held | `NOTICE.md`; every crate and package permissive; FFmpeg run, never bundled; the local voice's kokoro-onnx (MIT) and the model (Apache-2.0) are downloaded on request into the data folder, and eSpeak NG (GPL-3.0, through phonemizer) stays in that separate voice runtime, excluded from the frozen engine by `setup/freeze_backend`, as GritCut does |
 | 8.7 | An Apache-2.0 app copies only from permissive sources, credited | Held | `spec/PROVENANCE.md` B1 to B16 and `NOTICE.md` |
-| 9.11 | The laws are kept in the history and the code | Held | `CLAUDE.md` laws; commits as `nodemode-ai <mackin@nodemode.ai>`, no trailers; HASHOUT logs beside the code |
+| 9.11 | The laws are kept in the history and the code | Held | `CLAUDE.md` laws; commits as `GRIT Technologies <hello@grittech.io>`, no trailers; HASHOUT logs beside the code |
 | 10.1 | Functional specs from public sources only, listed in PROVENANCE.md | Held | `spec/PROVENANCE.md` S1 to S8; catchlight under the owners' ruling |
 | 10.2 | No other vendor's name in names, code, commands, tools or interface | Owner | catchlight is named only where the owners allowed (notices, provenance, the web export's player folder); Kokoro, FFmpeg and ElevenLabs are named as programs the person runs |
 | 10.3 | The app's names are its own and not taken | Owner | GritAvatar, `.fav`, `io.grittech.gritavatar` |

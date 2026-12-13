@@ -23,4 +23,4 @@ Read `CLAUDE.md` and `.agents/skills/gritsheets-harness/SKILL.md` first; its `te
 - No blur, sharpen or glow image functions driven by cells.
 - Ribbon groups collapse whole; never move part of a group into an overflow pane.
 
-Commits are authored as `nodemode-ai <mackin@nodemode.ai>` with no attribution lines, as `CLAUDE.md` says.
+Commits are authored as `GRIT Technologies <hello@grittech.io>` with no attribution lines, as `CLAUDE.md` says.

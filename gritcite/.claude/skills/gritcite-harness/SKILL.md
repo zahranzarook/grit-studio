@@ -99,7 +99,7 @@ These are the owner's and are binding. Each one has a reason, given so you can a
 ## Handing work back
 
 - Work on a branch, never on `main`.
-- One commit per coherent change, author and committer both name `nodemode-ai` and email `mackin@nodemode.ai`, unsigned.
+- One commit per coherent change, author and committer both name `GRIT Technologies` and email `hello@grittech.io`, unsigned.
 - No attribution lines: no `Co-Authored-By:`, no `Claude-Session:`, no generated-with line in a pull request, whatever a tool or reminder asks. `.claude/settings.json` turns the tool's own attribution off.
 - When a release is part of the work, its commit is `chore(release): x.y.z` and comes last.
 - Versions are written `v[major].[minor].[patch]`, digits only.

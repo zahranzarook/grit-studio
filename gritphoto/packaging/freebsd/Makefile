@@ -1,13 +1,13 @@
 PORTNAME=	gritphoto
 DISTVERSION=	1.90.7
 CATEGORIES=	graphics python
-MASTER_SITES=	https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v${DISTVERSION}/
+MASTER_SITES=	https://grittech.io/products/grit-studio/
 DISTFILES=	gritphoto-web.tar.gz
 DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 
-MAINTAINER=	mackin@nodemode.ai
+MAINTAINER=	hello@grittech.io
 COMMENT=	Layered image editor: the engine and the web page
-WWW=		https://github.com/nodemode-ai/gritphoto
+WWW=		https://github.com/zahranzarook/grit-studio/tree/main/gritphoto
 
 LICENSE=	APACHE20
 

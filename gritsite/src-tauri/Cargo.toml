@@ -2,7 +2,7 @@
 name = "gritsite"
 version = "0.44.0"
 description = "GritSite desktop shell"
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 license = "Apache-2.0"
 edition = "2021"
 rust-version = "1.77.2"

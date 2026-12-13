@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://gritsite.grittech.io/"><b>Download GritSite on grittech.io</b></a> ·
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=formweb-v&expanded=true">Latest release</a> ·
+  <a href="https://grittech.io/products/grit-studio/">Latest release</a> ·
   <a href="docs/guide/README.md">User guide</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
@@ -172,7 +172,7 @@ Settings live in `backend/.env` (see `backend/.env.example`): `GRITSITE_DATA_DIR
 > [!IMPORTANT]
 > **Status:** live. GritSite is built and released for macOS, Windows and Linux. Provider adapters need server credentials. See the [Studio guide](docs/ADVANCED_GUIDE.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -201,7 +201,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritSite is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why it is there) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the full licence texts of everything the app ships, also in Settings > About).
+GritSite is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why it is there) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the full licence texts of everything the app ships, also in Settings > About).
 
 <sub>Screenshot content: CC0 photos from Poly Haven, cropped.</sub>
 

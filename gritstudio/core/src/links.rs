@@ -1,13 +1,13 @@
 use crate::share::{PREFIX, PUBLIC_REPO};
 
 pub const PREFIXES: &[&str] = &[
-    "https://github.com/nodemode-dev/",
+    "https://github.com/zahranzarook/",
     "https://github.com/sponsors/",
     "https://grittech.io/download/",
     "https://grittech.io/support/",
     "https://grittech.io/download/",
     "https://grittech.io/support/",
-    "https://github.com/orgs/nodemode-dev/discussions/new?category=replicate-app-request&",
+    "https://github.com/zahranzarook/grit-studio/issues",
     "https://www.pexels.com/",
     "https://pixabay.com/",
     "https://openverse.org/",
@@ -21,17 +21,13 @@ pub const EXACT: &[&str] = &[
     "https://github.com/settings/applications",
     "https://grittech.io/",
     "https://grittech.io/reviews/?utm_source=gritstudio",
-    "https://grittech.io/apps/formext/",
+    "https://grittech.io/products/grit-studio/gritplugins/",
     "https://grittech.io/",
     "https://grittech.io/reviews/?utm_source=gritstudio",
-    "https://www.youtube.com/@GetFormAI",
-    "https://www.reddit.com/r/Grit Studio/",
-    "https://www.reddit.com/user/nodemode_ai/",
-    "https://www.instagram.com/nodemode.ai/",
-    "https://www.threads.com/@nodemode.ai",
-    "https://www.tiktok.com/@nodemode_ai",
-    "https://x.com/nodemode_ai",
-    "https://discord.gg/uXqSJevSd",
+    "https://www.youtube.com/@grittechio",
+    "https://www.facebook.com/grittechio",
+    "https://www.instagram.com/grittechio/",
+    "https://www.tiktok.com/@grittechio",
     "https://console.cloud.google.com/apis/credentials",
 ];
 const GITHUB: &str = "https://github.com/";

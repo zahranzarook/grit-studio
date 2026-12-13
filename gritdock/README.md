@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://gritdock.grittech.io/"><b>Download GritDock on grittech.io</b></a> ·
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=formtray-v&expanded=true">Latest release</a> ·
+  <a href="https://grittech.io/products/grit-studio/">Latest release</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
 
@@ -137,7 +137,7 @@ Default hotkeys: the Switcher is Option + Tab on macOS and Alt + ` on Windows an
 > [!IMPORTANT]
 > **Status:** Live, built and released for macOS, Windows and Linux. Add a Grit app by adding one entry to `core/data/apps.json`; it shows once its release wave opens. Grit Studio installs and updates apps; GritDock only opens and switches them.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CLAUDE.md`](CLAUDE.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CLAUDE.md`](CLAUDE.md).
 
 ## Demo
 
@@ -172,6 +172,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritDock is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+GritDock is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md).
 
 <sub>Apple, macOS and Liquid Glass are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies. GritDock is an independent project and is not affiliated with or endorsed by them.</sub>

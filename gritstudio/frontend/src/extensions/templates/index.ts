@@ -47,7 +47,7 @@ export const templates: Extension = {
     mount.className = "tpl";
     mount.innerHTML = `<header class="tpl-head"><h2 class="block-title"></h2><span class="block-note mono" data-tpl-when></span></header><p class="fine tpl-intro"></p><div class="tpl-bar"><button class="btn btn-primary" type="button" data-tpl-get></button><label class="search search-local tpl-filter">${SEARCH}<input type="search" data-tpl-filter autocomplete="off" spellcheck="false" /></label><span class="fine tpl-status" data-tpl-status></span></div><p class="empty tpl-error" data-tpl-error hidden></p><div class="tpl-apps" data-tpl-apps></div><p class="empty" data-tpl-none hidden></p>`;
     write(mount.querySelector(".block-title"), t("Templates and demos"));
-    write(mount.querySelector(".tpl-intro"), t("Templates and demos for every public Grit app, organised by app. The list comes from the public repository nodemode-dev/gritstudio-templates on GitHub. Nothing is downloaded until you press a button, and a download is a plain request to GitHub, with no account."));
+    write(mount.querySelector(".tpl-intro"), t("Templates and demos for every public Grit app, organised by app. The list comes from the public repository zahranzarook/grit-studio-templates on GitHub. Nothing is downloaded until you press a button, and a download is a plain request to GitHub, with no account."));
     const get = mount.querySelector<HTMLButtonElement>("[data-tpl-get]")!;
     const filter = mount.querySelector<HTMLInputElement>("[data-tpl-filter]")!;
     const filterBox = mount.querySelector<HTMLElement>(".tpl-filter")!;

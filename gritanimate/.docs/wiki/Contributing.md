@@ -34,7 +34,7 @@ Decisions and removed code go in the log next to the code: `frontend/HASHOUT_LOG
 
 ## Commits
 
-Conventional Commits. Author and committer are `nodemode-ai <mackin@nodemode.ai>`. No `Co-Authored-By` or other attribution trailers, and no "Generated with" line in pull request text.
+Conventional Commits. Author and committer are `GRIT Technologies <hello@grittech.io>`. No `Co-Authored-By` or other attribution trailers, and no "Generated with" line in pull request text.
 
 ## Docs
 

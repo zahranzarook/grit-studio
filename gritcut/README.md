@@ -141,7 +141,7 @@ On Windows run `gritcut.bat`. The engine listens on http://127.0.0.1:8040; `GRIT
 > [!IMPORTANT]
 > **Status:** released. GritCut is built and released for macOS, Windows and Linux. The Android and iOS apps are companions that pair with GritCut running on a computer, built and released with it.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` at the repository root). See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -168,7 +168,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritCut is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE`](NOTICE). How GritCut may be used is set out in [`USE_POLICY.md`](USE_POLICY.md).
+GritCut is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE`](NOTICE). How GritCut may be used is set out in [`USE_POLICY.md`](USE_POLICY.md).
 
 <sub>Screenshot content: CC0 panoramic video clips made from Poly Haven photos, and music made for Grit Studio.</sub>
 

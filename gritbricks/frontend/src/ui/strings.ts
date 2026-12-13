@@ -264,7 +264,7 @@ export const S = {
     cmd: { title: 'About GritBricks', summary: 'Show the version, the parts library in use and whose work it is.' },
     title: 'About GritBricks',
     version: 'Version {version}',
-    lead: 'An open brick building app on the LDraw parts library, from Grit Studio by nodemode-ai.',
+    lead: 'An open brick building app on the LDraw parts library, from Grit Studio by GRIT Technologies.',
     library: 'Parts library update {update}, read from {folder}.',
     noLibrary: 'No parts library yet. The library card in the viewport finds or fetches one.',
     licence: 'GritBricks is licensed under Apache-2.0.',

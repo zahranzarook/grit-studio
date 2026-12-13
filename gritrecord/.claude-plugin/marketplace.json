@@ -1,6 +1,6 @@
 {
   "name": "gritrecord",
-  "owner": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "owner": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "metadata": { "description": "GritRecord, Grit Studio recorder, for Claude Code." },
   "plugins": [
     {

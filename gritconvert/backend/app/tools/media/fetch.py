@@ -14,8 +14,8 @@ from pathlib import Path
 from app.tools.media.record import FILES, RELEASE
 
 SOURCES = (
-    "https://github.com/nodemode-dev/formai-binaries/releases/download",
-    "https://github.com/nodemode-dev/formcut-binaries/releases/download",
+    "https://github.com/zahranzarook/grit-binaries/releases/download",
+    "https://dl.grittech.io/binaries/releases/download",
 )
 DOCUMENTS = ("LGPL-2.1.txt", "THIRD-PARTY-NOTICES.txt", "ffmpeg-licence.json")
 

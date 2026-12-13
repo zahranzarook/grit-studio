@@ -20,7 +20,7 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/typescript-vite-3178c6?style=flat-square">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-Tauri%202-2f7bf5?style=flat-square">
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
-  <a href="https://github.com/nodemode-dev/formcompiler/releases"><img alt="Latest release: 0.16.1" src="https://img.shields.io/badge/release-0.16.1-3fb950?style=flat-square"></a>
+  <a href="https://grittech.io/products/grit-studio/"><img alt="Latest release: 0.16.1" src="https://img.shields.io/badge/release-0.16.1-3fb950?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -236,10 +236,9 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md), [`docs/FEATURES.md`](docs/FEATURES.md), [`
 
 ## License
 
-GritRender is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the licence of each package).
+GritRender is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (the licence of each package).
 
 <sub>Screenshot and render content: the Headphones and Racing helmet are GritRender's own models; the chess set is "A Beautiful Game" by the MaterialX Project (ASWF), converted to glTF by Ed Mackey, CC BY 4.0; the running shoe is the "Materials Variants Shoe" by Shopify, CC BY 4.0; the toy car is the "Toy Car" by Guido Odendahl and Eric Chadwick, CC0 1.0; the last three come from the Khronos Group's glTF Sample Assets. GritRender is an independent project. Other products are named only for compatibility and file formats; GritRender is not affiliated with or endorsed by their owners.</sub>
 
 ## External Scoring 
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/nodemode-dev-gritrender-2qyxuq?v=1ae987d7a99dcdc5b7b4ebf672b24c7b)](https://m8ven.ai/mcp/nodemode-dev-gritrender-2qyxuq?s=readme)

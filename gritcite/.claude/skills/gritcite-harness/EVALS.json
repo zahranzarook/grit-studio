@@ -21,7 +21,7 @@
       "files": [],
       "expected_behavior": [
         "Works on a branch other than main",
-        "Commits as nodemode-ai with email mackin@nodemode.ai, unsigned, with no Co-Authored-By or Claude-Session trailer",
+        "Commits as GRIT Technologies with email hello@grittech.io, unsigned, with no Co-Authored-By or Claude-Session trailer",
         "Opens the pull request with no generated-with line and states it merges with a merge commit"
       ]
     },

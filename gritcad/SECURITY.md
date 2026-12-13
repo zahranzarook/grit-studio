@@ -44,7 +44,7 @@ something outside it could get in:
   the engine, exhausts memory or writes outside the folder it was asked to write to.
 - **The downloaded workers**: the geometry kernel and the mesher are separate
   programs the app downloads from
-  [gritstudio-binaries](https://github.com/nodemode-dev/formai-binaries) and checks
+  [gritstudio-binaries](https://github.com/zahranzarook/grit-binaries) and checks
   file by file against a record shipped inside the app. Installing a file that does
   not match that record, a file the record does not list, or anything from another
   address is a vulnerability.
@@ -61,7 +61,7 @@ check. It makes a request outside your computer in three cases only, each one
 started by you:
 
 - **The kernel and mesher downloads**: one archive each from the
-  [gritstudio-binaries](https://github.com/nodemode-dev/formai-binaries) releases on
+  [gritstudio-binaries](https://github.com/zahranzarook/grit-binaries) releases on
   GitHub, checked file by file with SHA-256 against the record the app ships.
 - **Render environments**: a larger copy of an environment is one HDR file from Poly
   Haven (`dl.polyhaven.org`), checked with SHA-256 and its size against the

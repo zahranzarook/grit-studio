@@ -5,7 +5,7 @@
   "version": "0.0.0",
   "description": "Draw in gritvector, the vector illustration editor, in plain language: paths, shapes, type, paint, effects, layers, artboards and export.",
   "long_description": "Connects Claude Desktop to gritvector running on this computer. Start gritvector first (the desktop app, or ./gritvector boot); this extension never starts it. Until gritvector answers, only a ping tool is offered, and the full tool list appears once it does. Every change is one undoable step, and the first one asks you, in the gritvector window, to allow outside agents.",
-  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "icon": "icon.png",
   "server": {

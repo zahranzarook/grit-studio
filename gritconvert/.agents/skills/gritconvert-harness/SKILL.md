@@ -52,7 +52,7 @@ gritconvert is the form* family's media and file utility belt: viewers, batch im
 
 ## Commits
 
-One author and committer, `nodemode-ai <mackin@nodemode.ai>`. No `Co-Authored-By` or `Claude-Session` trailer and no "Generated with" line. Message style: `type(scope): plain sentence (X.Y.Z)`, with the version bump commit last.
+One author and committer, `GRIT Technologies <hello@grittech.io>`. No `Co-Authored-By` or `Claude-Session` trailer and no "Generated with" line. Message style: `type(scope): plain sentence (X.Y.Z)`, with the version bump commit last.
 
 ## Before finishing
 

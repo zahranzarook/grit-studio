@@ -50,9 +50,9 @@ interface PrView { kind: 'info' | 'success' | 'warning' | 'error'; text: string;
 interface Sent { method: string; opened?: string; note?: string | null; cli_error?: string | null; installed?: { name?: string; version?: string } | null }
 
 const NO_SIGN = '';
-const HAS_CHECKOUT = 'A local clone of nodemode-dev/form.ext-registry. With one, Submit runs its tools/check.py, the checks CI runs; without one, GritPlugins\'s own Check.';
-const MANAGED_CHECKOUT = 'GritPlugins keeps its own copy of nodemode-dev/form.ext-registry and fetches it at each submit, so this can stay empty. Fill it in only to use your own clone; Submit then runs that clone\'s tools/check.py.';
-const NO_ENGINE: Readiness = { ready: false, git: false, gh: false, signed_in: false, login: null, needs: [{ what: 'engine', say: 'Opening a pull request needs the GritPlugins engine on this computer.', how: '' }], repo: 'nodemode-dev/form.ext-registry' };
+const HAS_CHECKOUT = 'A local clone of zahranzarook/grit-plugins-registry. With one, Submit runs its tools/check.py, the checks CI runs; without one, GritPlugins\'s own Check.';
+const MANAGED_CHECKOUT = 'GritPlugins keeps its own copy of zahranzarook/grit-plugins-registry and fetches it at each submit, so this can stay empty. Fill it in only to use your own clone; Submit then runs that clone\'s tools/check.py.';
+const NO_ENGINE: Readiness = { ready: false, git: false, gh: false, signed_in: false, login: null, needs: [{ what: 'engine', say: 'Opening a pull request needs the GritPlugins engine on this computer.', how: '' }], repo: 'zahranzarook/grit-plugins-registry' };
 const PLAIN: Record<string, string> = {
   document: 'read and change the open document',
   'files-read': 'open files you choose',
@@ -141,7 +141,7 @@ function mount(el: HTMLElement, ctx: ShellContext): () => void {
             <div class="section-title">Open the pull request</div>
             <div class="publish-reg-pr-row">
               <button class="btn primary publish-reg-pr" type="button" disabled>${icon('upload')}<span>Open pull request</span></button>
-              <a class="publish-reg-pr-link" href="https://github.com/nodemode-dev/form.ext-registry/pulls" target="_blank" rel="noreferrer" hidden>&nbsp;</a>
+              <a class="publish-reg-pr-link" href="https://github.com/zahranzarook/grit-plugins-registry/pulls" target="_blank" rel="noreferrer" hidden>&nbsp;</a>
             </div>
             <div class="notice publish-reg-pr-status info" role="status"><span class="publish-reg-pr-icon">${icon('info')}</span><span class="publish-reg-pr-text">&nbsp;</span></div>
             <ul class="publish-reg-pr-needs"></ul>
@@ -319,7 +319,7 @@ function mount(el: HTMLElement, ctx: ShellContext): () => void {
       setNeeds([]);
       setPrLink('');
     } else if (prReady.ready) {
-      setPrStatus('info', `Ready: GritPlugins will fork ${prReady.repo || 'nodemode-dev/form.ext-registry'} as ${prReady.login ?? 'you'}, push the branch and open the pull request.`);
+      setPrStatus('info', `Ready: GritPlugins will fork ${prReady.repo || 'zahranzarook/grit-plugins-registry'} as ${prReady.login ?? 'you'}, push the branch and open the pull request.`);
       setNeeds([]);
       setPrLink('');
     } else {
@@ -347,7 +347,7 @@ function mount(el: HTMLElement, ctx: ShellContext): () => void {
       renderPr();
       return;
     }
-    const repo = state?.registry.repo || 'nodemode-dev/form.ext-registry';
+    const repo = state?.registry.repo || 'zahranzarook/grit-plugins-registry';
     const yes = await ctx.dialog.confirm('Open a public pull request?', `This posts publicly under your GitHub account. GritPlugins forks ${repo} into your account, pushes ${sb.id} ${sb.version} to your fork and opens a pull request on ${repo}, where anyone can see it.`, 'Open Pull Request');
     if (!yes) return;
     prBusy = true;

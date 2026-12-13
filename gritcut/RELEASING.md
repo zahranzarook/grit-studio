@@ -1,7 +1,7 @@
 # Releasing gritcut
 
 A release is a version, and only the maintainer makes one. gritcut builds
-nothing in its own repository: nodemode-dev/formcompiler builds every form* app
+nothing in its own repository: zahranzarook/grit-studio builds every form* app
 and opens a draft release on this repository's Releases page
 (https://github.com/zahranzarook/grit-studio/releases), which the maintainer
 reviews and publishes. This repository supplies the build scripts
@@ -28,7 +28,7 @@ main's head:
 git push origin main:refs/heads/compile_vX.Y.Z
 ```
 
-1. **Pick-up.** nodemode-dev/formcompiler watches for `compile_v*` branches every
+1. **Pick-up.** zahranzarook/grit-studio watches for `compile_v*` branches every
    hour, or on a manual run, and builds the version on the branch.
 2. **Five builds, side by side:** macOS on Apple silicon, Windows x86_64, and
    Linux x86_64 (on Ubuntu 22.04, so the AppImage runs on glibc 2.35 and newer),
@@ -36,7 +36,7 @@ git push origin main:refs/heads/compile_vX.Y.Z
    companion apps by `setup/build_phone`.
    Each desktop build makes the interface, then the engine with gritcut's Rust
    kernels (an engine without them is refused), OpenCV rebuilt without its own
-   FFmpeg, gritcut's verified LGPL ffmpeg from nodemode-dev/formai-binaries
+   FFmpeg, gritcut's verified LGPL ffmpeg from zahranzarook/grit-binaries
    (tried first, then its older name, gritcut-binaries, which builds made
    before the rename use and which keeps working), the
    app, and one zip (`setup/package_release.py`); on Windows the app is built

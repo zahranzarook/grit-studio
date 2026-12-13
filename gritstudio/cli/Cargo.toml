@@ -2,7 +2,7 @@
 name = "gritstudio-cli"
 version = "0.80.1"
 description = "Grit Studio's command line and MCP server: the same core as the window, for terminals and agents"
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 license = "GPL-3.0-only"
 edition = "2021"
 

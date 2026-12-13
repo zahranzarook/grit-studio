@@ -14,7 +14,7 @@ Tags are `v*.*.*` and live on the release line only. A fix to a released version
 
 ## Commits
 
-Every commit has one author and committer, `nodemode-ai <mackin@nodemode.ai>`, set per commit with `-c user.name=nodemode-ai -c user.email=mackin@nodemode.ai`. No `Co-Authored-By` or session trailer, and no "Generated with" line in a pull request. Message form: `type(scope): summary (x.y.z)`, then a body saying what changed, why, and what was run to check it.
+Every commit has one author and committer, `GRIT Technologies <hello@grittech.io>`, set per commit with `-c user.name=GRIT Technologies -c user.email=hello@grittech.io`. No `Co-Authored-By` or session trailer, and no "Generated with" line in a pull request. Message form: `type(scope): summary (x.y.z)`, then a body saying what changed, why, and what was run to check it.
 
 ## Pull request flow
 

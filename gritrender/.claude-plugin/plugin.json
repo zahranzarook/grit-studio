@@ -1,7 +1,7 @@
 {
   "name": "gritrender",
   "description": "Set up and render product scenes in gritrender, the 3D product renderer, in plain language: the gritrender MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-dev", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["3d rendering", "product rendering", "path tracing", "materials", "mcp"],
   "skills": ["./.claude/skills/gritrender-rendering"],

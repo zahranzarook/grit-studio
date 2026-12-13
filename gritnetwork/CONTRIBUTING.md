@@ -85,7 +85,7 @@ is declined:
 
 GritNetwork is maintained by:
 
-- [@nodemode-ai](https://github.com/nodemode-ai), Owner
+- [@zahranzarook](https://github.com/zahranzarook), Owner
 - [@gbarnai](https://github.com/gbarnai), Co-Owner
 
 Reach them through issues and pull requests.
@@ -100,7 +100,7 @@ checks pass and a maintainer has approved it.
 
 A release is a version, and only a maintainer makes one: after the version is bumped
 on `main`, a maintainer cuts a `compile_vX.Y.Z` branch, and formcompiler
-(`nodemode-dev/formcompiler`) builds every platform and publishes them together. No
+(`zahranzarook/grit-studio`) builds every platform and publishes them together. No
 push from a contributor starts a release.
 
 The version is written in the `Makefile` (`VERSION`, which the release build stamps

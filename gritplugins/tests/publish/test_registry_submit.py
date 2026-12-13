@@ -127,8 +127,8 @@ def test_commands_use_the_add_branch_name_the_manual_gives(client, make_project)
     assert any(branch in r and "git switch -c" in r for r in runs)
     assert any(r == f"git push -u origin {branch}" for r in runs)
     assert f"python3 tools/check.py extensions/{p['id']}" in runs
-    assert any(r.startswith("gh pr create --repo nodemode-dev/form.ext-registry --base main") for r in runs)
-    assert any(r.startswith("gh repo fork nodemode-dev/form.ext-registry") for r in runs)
+    assert any(r.startswith("gh pr create --repo zahranzarook/grit-plugins-registry --base main") for r in runs)
+    assert any(r.startswith("gh repo fork zahranzarook/grit-plugins-registry") for r in runs)
 
 
 def test_submit_alone_starts_no_outside_program(client, make_project, gh):

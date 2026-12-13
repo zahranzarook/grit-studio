@@ -1,7 +1,7 @@
 {
   "name": "gritvector",
   "description": "Draw in gritvector, the vector illustration editor, in plain language: the gritvector MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["vector", "illustration", "svg", "drawing", "mcp"],
   "skills": ["./.claude/skills/gritvector-harness"],

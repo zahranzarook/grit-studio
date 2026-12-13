@@ -4,10 +4,10 @@ use std::collections::HashSet;
 #[test]
 fn the_bundled_list_names_its_repository_and_no_commit() {
     let apps = Apps::bundled().expect("the bundled list loads");
-    assert_eq!(apps.source.repository, "nodemode-dev/formcompiler");
+    assert_eq!(apps.source.repository, "zahranzarook/grit-studio");
     let raw: serde_json::Value = serde_json::from_str(include_str!("../data/apps.json")).expect("valid json");
-    assert_eq!(raw["source"], serde_json::json!({ "repository": "nodemode-dev/formcompiler" }), "the source names the repository and nothing that moves with a registry release");
-    assert_eq!(apps.describe_source(), "bundled list from nodemode-dev/formcompiler");
+    assert_eq!(raw["source"], serde_json::json!({ "repository": "zahranzarook/grit-studio" }), "the source names the repository and nothing that moves with a registry release");
+    assert_eq!(apps.describe_source(), "bundled list from zahranzarook/grit-studio");
 }
 
 #[test]
@@ -18,7 +18,7 @@ fn every_listed_app_has_a_skills_folder_a_topic_from_the_list_and_a_public_repos
         assert!(seen.insert(app.id.clone()), "{} is listed twice", app.id);
         assert!(!app.skills.is_empty(), "{} has no skills folder", app.id);
         assert!(apps.topics.contains(&app.topic), "{} has topic {:?} that is not in the topic list", app.id, app.topic);
-        assert!(app.repository.starts_with("https://github.com/nodemode-dev/"), "{}", app.repository);
+        assert!(app.repository.starts_with("https://github.com/zahranzarook/"), "{}", app.repository);
     }
 }
 

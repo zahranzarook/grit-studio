@@ -6,7 +6,7 @@ Edit existing source one region at a time against current reads. Preserve stable
 
 Tests live in `tests/` folders (`backend/tests`, `native/crates/*/tests`) and run in CI. Write only the tests FAMILY_TEST_PLAN (gritstudio_dev sidecar) or its successor names. Run real product paths and record exact observations; TEST_PLAN.md describes independent validation. No emojis or em dash in Markdown.
 
-New commits use nodemode-ai [mackin@nodemode.ai], with separate coherent changes and the version commit last. Ship .git in gritsite_vX.Y.Z.zip plus a matching planning sidecar. Never rewrite sibling history, store secrets, or claim cloud publication from a local URL.
+New commits use GRIT Technologies [hello@grittech.io], with separate coherent changes and the version commit last. Ship .git in gritsite_vX.Y.Z.zip plus a matching planning sidecar. Never rewrite sibling history, store secrets, or claim cloud publication from a local URL.
 
 ## Breakpoints and the canvas (declined for patent risk, 2026-10-23)
 

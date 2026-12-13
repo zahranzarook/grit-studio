@@ -1,6 +1,6 @@
 # Releasing
 
-formcompiler (nodemode-dev/formcompiler, `apps/gritpromo.json`) builds and publishes GritPromo; this repository never uploads a release itself.
+formcompiler (zahranzarook/grit-studio, `apps/gritpromo.json`) builds and publishes GritPromo; this repository never uploads a release itself.
 
 1. Bump the version everywhere it is written: `VERSION`, `backend/app/__init__.py`, `frontend/package.json` and its lock, `frontend/src/version.ts`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and its lock, and the README's version badge and its Live status badge (`status-Live%20--%20vX.Y.Z`). The status strip's version in `frontend/index.html` is filled from `frontend/package.json` at build time; leave its placeholder alone. Add the version's section to `CHANGELOG.md`. The F4 test fails when they disagree.
 2. Commit "Release vX.Y.Z" on main and let `checks.yml` pass on it.

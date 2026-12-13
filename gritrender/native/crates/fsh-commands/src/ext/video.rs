@@ -228,7 +228,7 @@ fn ffmpeg_status() -> Result<Value> {
         "triple": find::triple(),
         "folder": find::family_folder().map(|f| f.to_string_lossy().into_owned()),
         "licence": "LGPL-2.1-or-later (built with --disable-gpl --disable-nonfree; libvpx and libopus BSD-3-Clause); no libx264, so MP4 uses a hardware H.264 encoder or MPEG-4 Part 2",
-        "source": format!("published with the release ffmpeg-{} of nodemode-dev/formai-binaries", find::RELEASE),
+        "source": format!("published with the release ffmpeg-{} of zahranzarook/grit-binaries", find::RELEASE),
     });
     let Some(f) = found else {
         return Ok(json!({"found": false, "reason": encode::MISSING, "notes": notes, "family": family, "env": find::ENV}));

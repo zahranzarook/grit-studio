@@ -29,7 +29,7 @@ Triples: `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-gn
 ## Publish
 
 1. Run `setup/build_dwg` on each of the four systems.
-2. Make one release `dwg-0.14` in `nodemode-dev/formai-binaries` with the four archives, the source archive and its signature.
+2. Make one release `dwg-0.14` in `zahranzarook/grit-binaries` with the four archives, the source archive and its signature.
 3. Put the rows of the four `.files.json` files into `files` in `backend/app/data/dwg-licence.json`, in one commit of this repository.
 
 Until step 3, the record has no files, the app shows no DWG tools row, and DWG keeps working through a converter the user installs (the earlier route), with no error. `GRITCAD_DWG_RECORD` points the engine at another record file, to try a release before the record is committed.

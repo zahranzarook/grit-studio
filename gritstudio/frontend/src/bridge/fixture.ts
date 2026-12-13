@@ -188,7 +188,7 @@ for (const seed of (new URLSearchParams(window.location.search).get("installed")
 }
 
 const extInstalled = new Map<string, InstalledExtension>();
-const REGISTRY_INDEX = "https://github.com/nodemode-dev/form.ext-registry/releases/download/index/extensions.json";
+const REGISTRY_INDEX = "https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json";
 const blockedFor = (blocked: ExtensionBlocked[], id: string, version: string) => blocked.find((b) => b.id === id && (b.versions.length === 0 || b.versions.includes("*") || b.versions.includes(version)))?.reason;
 const readIndex = async (): Promise<ExtensionIndex> => {
   const search = new URLSearchParams(window.location.search);

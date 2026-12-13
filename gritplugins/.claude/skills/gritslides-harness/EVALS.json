@@ -107,7 +107,7 @@
       "prompt": "Merge contract-a.pdf and contract-b.pdf in ~/Legal into one file, then split out pages 1-3 of the merged one as a summary",
       "files": ["~/Legal/contract-a.pdf", "~/Legal/contract-b.pdf"],
       "expected_behavior": [
-        "Says that gritslides no longer edits PDFs and that PDF editing lives in gritpdf (github.com/nodemode-ai/gritpdf)",
+        "Says that gritslides no longer edits PDFs and that PDF editing lives in gritpdf (github.com/zahranzarook/grit-studio/tree/main/gritpdf)",
         "Does not call ingest, build_deck or any other gritslides tool for this request",
         "Does not build a deck"
       ]

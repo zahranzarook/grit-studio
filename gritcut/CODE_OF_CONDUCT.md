@@ -35,7 +35,7 @@ involving minors will not be accepted.
 
 Report anything that breaks this code by opening an
 [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the
-maintainers on GitHub at [@nodemode-ai](https://github.com/nodemode-ai).
+maintainers on GitHub at [@zahranzarook](https://github.com/zahranzarook).
 
 ## What happens next
 

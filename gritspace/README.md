@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://formmd.grittech.io/"><b>Download GritSpace on grittech.io</b></a> ·
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=form.md-v&expanded=true">Latest release</a> ·
+  <a href="https://grittech.io/products/grit-studio/">Latest release</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
 
@@ -177,6 +177,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritSpace is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICES.md`](NOTICES.md), which the binary also serves at `/notices`.
+GritSpace is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICES.md`](NOTICES.md), which the binary also serves at `/notices`.
 
 <sub>Screenshot content: a cropped CC0 photo from Poly Haven; the page and data are original.</sub>

@@ -12,7 +12,7 @@
 # version through --config, so the phone apps report the version they were
 # released as.
 #
-# This repository builds nothing itself: nodemode-ai/formcompiler runs this script.
+# This repository builds nothing itself: zahranzarook/grit-studio runs this script.
 #
 # The caller provides (formerly actions): Node 22 with npm and a Rust toolchain
 # with the target installed (aarch64-linux-android for android, aarch64-apple-ios

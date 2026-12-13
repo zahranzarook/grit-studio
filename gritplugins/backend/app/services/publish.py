@@ -388,7 +388,7 @@ def _commands(manifest: dict, folder: Path, update: bool) -> list[dict]:
         {"say": "Run the registry's checks, as CI will.", "run": f"python3 tools/check.py extensions/{eid}"},
         {"say": "Commit it.", "run": f"git add extensions/{eid} && git commit -m {shlex.quote(('feat(' + eid + '): ' + ('version ' + version if update else 'add ' + name + ' ' + version)))}"},
         {"say": "Push the branch to your fork.", "run": f"git push -u origin {shlex.quote(branch)}"},
-        {"say": "Open the pull request; @nodemode-ai and @gbarnai review it.", "run": f"gh pr create --repo {registry.REPO} --base main --title {shlex.quote(title)} --body {shlex.quote(body)}"},
+        {"say": "Open the pull request; GRIT Technologies reviews it.", "run": f"gh pr create --repo {registry.REPO} --base main --title {shlex.quote(title)} --body {shlex.quote(body)}"},
     ]
 
 
@@ -413,7 +413,7 @@ def _own_checks(folder: Path, manifest: dict) -> dict:
     errors = [p for p in problems if p["level"] == "error"]
     lines = [f"GritPlugins Check on extensions/{manifest['id']}: {'passed' if not errors else f'{len(errors)} problem' + ('s' if len(errors) != 1 else '')}"]
     lines += [f"  {p['level']}: {p['where']}: {p['message']}" for p in problems]
-    return {"by": "formext", "tool": "GritPlugins Check", "ok": not errors, "problems": problems, "report": "\n".join(lines), "note": "The registry's tools/check.py was not run: set registry.checkout to a local clone of nodemode-dev/form.ext-registry to run the same checks CI runs. GritPlugins ran its own Check, the kit's package rules and the metadata files instead."}
+    return {"by": "formext", "tool": "GritPlugins Check", "ok": not errors, "problems": problems, "report": "\n".join(lines), "note": "The registry's tools/check.py was not run: set registry.checkout to a local clone of zahranzarook/grit-plugins-registry to run the same checks CI runs. GritPlugins ran its own Check, the kit's package rules and the metadata files instead."}
 
 
 def _registry_checks(root: Path, folder: Path, manifest: dict, chosen: str | None = None) -> dict:

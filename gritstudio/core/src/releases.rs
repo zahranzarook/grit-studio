@@ -20,7 +20,6 @@ pub const RELEASES_FILE: &str = "releases.json";
 pub const RELEASES_FORMAT: &str = "gritstudio-releases";
 pub const STORE_CATALOG: &str = "https://dl.grittech.io/catalog/apps.json";
 pub const STORE_MIRROR_CATALOG: &str = "https://dl.grittech.io/catalog/apps.json";
-pub const COMPILER_CATALOG: &str = "https://github.com/nodemode-dev/formcompiler/releases/download/catalog/apps.json";
 pub const ORIGIN_GITHUB: &str = "github";
 pub const RAW_ENV: &str = "GRITSTUDIO_GITHUB_RAW";
 const RAW: &str = "https://raw.githubusercontent.com";

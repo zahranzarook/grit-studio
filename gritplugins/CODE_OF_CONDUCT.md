@@ -3,7 +3,7 @@
 GritPlugins is Grit Studio's extension studio, built in the open so that anyone can make extensions for the Form
 apps. This page says how we treat each other while building it. It applies to this repository, its issues, pull
 requests, discussions and wiki, and to anyone speaking for the project elsewhere. Extensions are reviewed and
-discussed in [form.ext-registry](https://github.com/nodemode-dev/form.ext-registry), which follows the same code.
+discussed in [form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry), which follows the same code.
 
 ## What we expect
 
@@ -27,7 +27,7 @@ discussed in [form.ext-registry](https://github.com/nodemode-dev/form.ext-regist
 
 Report anything that breaks this code by opening an
 [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the maintainers on GitHub: the
-[nodemode-dev](https://github.com/nodemode-dev) organisation, [@nodemode-ai](https://github.com/nodemode-ai) and
+[zahranzarook](https://github.com/zahranzarook) organisation, [@zahranzarook](https://github.com/zahranzarook) and
 [@gbarnai](https://github.com/gbarnai). A harmful extension is a security matter: report it as
 [SECURITY.md](SECURITY.md) says.
 

@@ -7,7 +7,7 @@ Everything here is prepared in the repository. Nothing is pushed or published by
 | Piece | Where | Who runs it |
 | --- | --- | --- |
 | Application release (dmg, app tar, msi, setup exe, AppImage, deb, rpm, `SHA256SUMS.txt`) | formcompiler, from `apps/GritCAD.json` | formcompiler, after `ci.yml` is green on a `compile_vX.Y.Z` branch |
-| Kernel and mesher archives | formcompiler's `binaries` workflow, which checks this repository out and runs its scripts; published to `nodemode-dev/formai-binaries` | the owner, by hand (`workflow_dispatch` in formcompiler) |
+| Kernel and mesher archives | formcompiler's `binaries` workflow, which checks this repository out and runs its scripts; published to `zahranzarook/grit-binaries` | the owner, by hand (`workflow_dispatch` in formcompiler) |
 | SBOMs | `.github/workflows/sbom.yml` or `release/sbom/gritcad_sbom.py` | a maintainer, attached to the application release |
 | Registry entries | `apps/GritCAD.json` (formcompiler), `apps/products-row.json` and `apps/form-app.json` (gritstudio) | copied by hand into those repositories |
 | Signing scripts | `release/sign/` | the workflows, with secrets from the environment only |
@@ -23,7 +23,7 @@ Everything here is prepared in the repository. Nothing is pushed or published by
 ## Kernel and mesher
 
 1. Run `release/dry_run` first (below).
-2. Run the `binaries` workflow in formcompiler (`gh workflow run binaries.yml --repo nodemode-dev/formcompiler -f kind=kernel -f release=8.0.1 -f publish=true`) with the kind and release number (`8.0.1`, `8.0.1-2`, `6.2.2608`). Four native runners install the worker from its committed lock (`kernel/requirements_kernel.lock`, `mesher/requirements_mesher.lock`) on Python 3.12, build and sign, the assemble job merges the records, pins the upstream sources, writes `SHA256SUMS`, `RELEASE_NOTES.md` and the source asset, and with `publish` checked creates a draft release `occt-<release>` or `mesher-<release>`. An existing tag stops the run; a published tag is never replaced.
+2. Run the `binaries` workflow in formcompiler (`gh workflow run binaries.yml --repo zahranzarook/grit-studio -f kind=kernel -f release=8.0.1 -f publish=true`) with the kind and release number (`8.0.1`, `8.0.1-2`, `6.2.2608`). Four native runners install the worker from its committed lock (`kernel/requirements_kernel.lock`, `mesher/requirements_mesher.lock`) on Python 3.12, build and sign, the assemble job merges the records, pins the upstream sources, writes `SHA256SUMS`, `RELEASE_NOTES.md` and the source asset, and with `publish` checked creates a draft release `occt-<release>` or `mesher-<release>`. An existing tag stops the run; a published tag is never replaced.
 3. Copy `dist/app-<record>.json` over `backend/app/data/kernel-licence.json` (or `mesher-licence.json`) in GritCAD, and the merged record over `release/GritCAD-binaries/records/` (and over `gritcad/records/` in gritstudio-binaries). `tools/preflight.py --app-data backend/app/data --published` must pass in both repositories; while only one of the two workers has been released, add `--kind kernel` or `--kind mesher`.
 4. Read the `needs_review` list in the record's `licence_gates` and settle every entry before publishing (see Open decisions).
 5. Keep the source asset on the release for at least three years after the last distribution.

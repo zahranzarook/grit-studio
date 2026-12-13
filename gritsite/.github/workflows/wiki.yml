@@ -19,8 +19,8 @@ jobs:
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" "$RUNNER_TEMP/gritsite-wiki"
           cp .docs/wiki/*.md "$RUNNER_TEMP/gritsite-wiki/"
           cd "$RUNNER_TEMP/gritsite-wiki"
-          git config user.name nodemode-ai
-          git config user.email mackin@nodemode.ai
+          git config user.name "GRIT Technologies"
+          git config user.email hello@grittech.io
           git add '*.md'
           if ! git diff --cached --quiet; then
             git commit -m 'docs: sync reviewed GritSite wiki source'

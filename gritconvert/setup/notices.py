@@ -20,7 +20,7 @@ RULE = "=" * 78
 HEADER_LINE = re.compile(r"^(python|npm|crate|runtime|binary): (\S+) (\S+)$")
 FFMPEG_RECORD = "backend/app/tools/media/record.py"
 EXIF_FETCH = "backend/app/tools/exif/fetch.py"
-FFMPEG_RELEASES = "https://github.com/nodemode-dev/formai-binaries/releases/tag/ffmpeg-{release}"
+FFMPEG_RELEASES = "https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}"
 LGPL_URL = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
 EXIFTOOL_URL = "https://exiftool.org/"
 INTRO = """gritconvert third-party notices

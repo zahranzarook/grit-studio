@@ -1,7 +1,7 @@
 {
   "name": "gritsculpt",
   "description": "Sculpt and model in gritsculpt, the 3D sculpting app, in plain language: the gritsculpt MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-dev", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["3d sculpting", "modeling", "remesh", "mesh", "mcp"],
   "skills": ["./.claude/skills/gritsculpt-modeling"],

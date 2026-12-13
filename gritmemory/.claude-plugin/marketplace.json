@@ -2,7 +2,7 @@
   "name": "gritmemory",
   "description": "GritMemory's Claude Code plugin: the lookup skill, the scout agent, the hooks and the MCP server entry.",
   "owner": {
-    "name": "nodemode-ai"
+    "name": "GRIT Technologies"
   },
   "plugins": [
     {

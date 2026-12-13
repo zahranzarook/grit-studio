@@ -2,7 +2,7 @@
 name = "gritsculpt"
 version = "1.38.0"
 description = "3D sculpting and modeling"
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 license = "Apache-2.0"
 edition = "2021"
 rust-version = "1.80"

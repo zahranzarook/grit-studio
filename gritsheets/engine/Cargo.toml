@@ -6,8 +6,8 @@ members = ["crates/gritsheets-core", "crates/gritsheets-wasm", "crates/gritsheet
 version = "0.50.0"
 edition = "2021"
 license = "Apache-2.0"
-authors = ["nodemode-ai <mackin@nodemode.ai>"]
-repository = "https://github.com/nodemode-ai/gritsheets"
+authors = ["GRIT Technologies <hello@grittech.io>"]
+repository = "https://github.com/zahranzarook/grit-studio/tree/main/gritsheets"
 
 [profile.release]
 opt-level = "s"

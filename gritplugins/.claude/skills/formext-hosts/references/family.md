@@ -7,7 +7,7 @@ Read this when a task crosses tools: which one tells you what an app allows, whi
 - **The apps.** Twelve host apps load extensions written to the Grit Extension Contract: gritphoto, gritcut, gritaudio, gritpdf, gritslides, gritraw, GritSpace, gritencode, gritfx, GritConnect, gritdock and gritskills. Most have their own MCP server and a skill that teaches an agent to drive them.
 - **Grit Studio** installs and updates the apps and the extensions, rolls them back, and owns each app's `enabled.json` (which extensions are on). It is not a host.
 - **GritPlugins** (this tool) makes extensions: new, write, validate, preview, package, sign, publish. For Run in App it writes `extensions/[product]/dev.json` in Grit Studio's folder, and the app loads that folder as a development extension.
-- **The Form Extension Registry** (`nodemode-dev/form.ext-registry`) holds the official extensions and publishes the signed index that Grit Studio and GritPlugins read. `submit` prepares, and with `pull_request` opens, the pull request that adds an extension.
+- **The Form Extension Registry** (`zahranzarook/grit-plugins-registry`) holds the official extensions and publishes the signed index that Grit Studio and GritPlugins read. `submit` prepares, and with `pull_request` opens, the pull request that adds an extension.
 - **GritConnect** is the hub. One MCP server (`gritconnect mcp`) reaches the own MCP tools of each installed app, so an agent sees one short list and loads one app's tools when a task needs them.
 - **GritSkills** shows and installs the apps' released skills into Claude Code, Codex or Cursor. It has no MCP server; its command line is `gritskills-cli`.
 

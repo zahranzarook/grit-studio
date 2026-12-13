@@ -47,7 +47,7 @@ GritWriter is Grit Studio's document editor. This skill is for changing its code
 
 ## Commits
 
-One author and committer, `nodemode-ai <mackin@nodemode.ai>`, subject `type(scope): plain sentence (x.y.z)`, no attribution trailers.
+One author and committer, `GRIT Technologies <hello@grittech.io>`, subject `type(scope): plain sentence (x.y.z)`, no attribution trailers.
 
 ## Sub-skills
 

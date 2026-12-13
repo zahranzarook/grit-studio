@@ -18,4 +18,4 @@ Run before telling the person a gritraw task is done. Every line needs evidence,
 - [ ] A change to the MCP tools or the consent gate was called through `/mcp` or `setup/mcp_stdio.py` with `outsideAgents` allowed, ask and blocked, and the refusals were read
 - [ ] HASHOUT logs carry the decisions; no comments were added to code
 - [ ] No emoji and no U+2014 em dash in any changed file
-- [ ] Commits are Conventional Commits as nodemode-ai with the version in the summary, and release-keeper's hand-back ran
+- [ ] Commits are Conventional Commits as GRIT Technologies with the version in the summary, and release-keeper's hand-back ran

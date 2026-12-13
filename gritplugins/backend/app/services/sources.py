@@ -22,7 +22,7 @@ from app.services import paths, settings
 from app.services.bus import bus
 from app.services.workspace import NotFound, WorkspaceError, workspace
 
-BASE = "https://github.com/nodemode-dev"
+BASE = "https://github.com/zahranzarook"
 FAMILY: list[tuple[str, str, str, str]] = [
     ("gritphoto", "GritPhoto", "gritphoto", "host"),
     ("gritcut", "GritCut", "gritcut", "host"),
@@ -30,17 +30,17 @@ FAMILY: list[tuple[str, str, str, str]] = [
     ("gritpdf", "GritPDF", "gritpdf", "host"),
     ("gritslides", "GritSlides", "gritslides", "host"),
     ("gritraw", "GritRaw", "gritraw", "host"),
-    ("formmd", "GritSpace", "GritSpace", "host"),
+    ("formmd", "GritSpace", "gritspace", "host"),
     ("gritencode", "GritEncode", "gritencode", "host"),
     ("gritfx", "GritFX", "gritfx", "host"),
-    ("gritconnect", "GritConnect", "GritConnect", "host"),
+    ("gritconnect", "GritConnect", "gritconnect", "host"),
     ("gritdock", "GritDock", "gritdock", "host"),
     ("gritskills", "GritSkills", "gritskills", "host"),
     ("gritstudio", "Grit Studio", "gritstudio", "family"),
-    ("registry", "Form Extension Registry", "form.ext-registry", "family"),
+    ("registry", "Grit Plugins Registry", "grit-plugins-registry", "family"),
 ]
 BY_KEY = {row[0]: row for row in FAMILY}
-ALIASES = {row[2].lower(): row[0] for row in FAMILY} | {"form-md": "formmd", "form.ext-registry": "registry", "formext-registry": "registry"}
+ALIASES = {row[2].lower(): row[0] for row in FAMILY} | {"form-md": "formmd", "form.md": "formmd", "form.ext-registry": "registry", "formext-registry": "registry"}
 SKIP_DIRS = {".git", "node_modules", "target", "dist", "build", "__pycache__", "venv", ".venv", ".next", ".turbo"}
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".icns", ".woff", ".woff2", ".ttf", ".otf", ".mp3", ".mp4", ".wav", ".ogg", ".webm", ".mov", ".zip", ".gz", ".formpkg", ".wasm", ".pdf", ".bin", ".exe", ".dll", ".dylib", ".so", ".lock"}
 DOCS = ("CLAUDE.md", "AGENTS.md", "README.md", "docs/EXTENSIONS.md", ".docs/wiki/Extensions.md", ".docs/wiki/Architecture.md", "docs/MANUAL.md", "SUBMITTING.md", "POLICY.md")
@@ -244,7 +244,7 @@ def status(key: str) -> dict:
     out: dict = {
         "key": key,
         "name": name,
-        "repository": f"nodemode-dev/{repo}",
+        "repository": f"zahranzarook/{repo}",
         "url": url(key),
         "kind": kind,
         "state": state,

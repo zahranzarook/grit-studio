@@ -50,8 +50,8 @@ def tampered(world):
 def test_the_new_address_is_tried_first_and_the_old_one_second():
     urls = ffmpeg_fetch.sources()
     assert len(urls) == 2
-    assert "/nodemode-dev/formai-binaries/releases/download/ffmpeg-" in urls[0]
-    assert "/nodemode-dev/formcut-binaries/releases/download/ffmpeg-" in urls[1]
+    assert "/zahranzarook/grit-binaries/releases/download/ffmpeg-" in urls[0]
+    assert "dl.grittech.io/binaries/releases/download/ffmpeg-" in urls[1]
     assert urls[0].split("/download/")[1] == urls[1].split("/download/")[1]
     assert urls[0].endswith(f"ffmpeg-lgpl-{ffmpeg_fetch.RELEASE}-{ffmpeg_fetch.host_triple()}.tar.gz")
 

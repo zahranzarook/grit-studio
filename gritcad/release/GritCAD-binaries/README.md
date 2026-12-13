@@ -1,6 +1,6 @@
 # GritCAD binaries
 
-Binary releases of the two LGPL worker programs that GritCAD downloads on first use. Git holds text only; every binary lives on a GitHub Release. These files live in the `gritcad/` folder of `nodemode-dev/formai-binaries`, a repository shared by the form apps, and `release/GritCAD-binaries/` in the GritCAD repository mirrors that folder. It is prepared inside the GritCAD repository and pushed by the owner.
+Binary releases of the two LGPL worker programs that GritCAD downloads on first use. Git holds text only; every binary lives on a GitHub Release. These files live in the `gritcad/` folder of `zahranzarook/grit-binaries`, a repository shared by the form apps, and `release/GritCAD-binaries/` in the GritCAD repository mirrors that folder. It is prepared inside the GritCAD repository and pushed by the owner.
 
 | Program | Contains | Tag | Asset per platform |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Triples: `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-gn
 | `tools/` | `stage_notices.py`, `update_record.py`, `pack_release.py`, `merge_records.py`, `preflight.py` (standard library only, Python 3.12) |
 | `.github/workflows/preflight.yml` | record checks, including equality with the copies inside the app; in gritstudio-binaries it sits at `.github/workflows/gritcad-preflight.yml` in the repository root |
 
-The build workflow lives in formcompiler (`.github/workflows/binaries.yml` there), where the family's signing values are; it checks the GritCAD repository out and freezes the programs from GritCAD's own source with GritCAD's own scripts. It builds one archive per triple on native runners (ubuntu-22.04 for a glibc 2.35 floor), signs, records, merges the records, writes `SHA256SUMS`, the source asset and `RELEASE_NOTES.md`, and creates a draft release in `nodemode-dev/formai-binaries`.
+The build workflow lives in formcompiler (`.github/workflows/binaries.yml` there), where the family's signing values are; it checks the GritCAD repository out and freezes the programs from GritCAD's own source with GritCAD's own scripts. It builds one archive per triple on native runners (ubuntu-22.04 for a glibc 2.35 floor), signs, records, merges the records, writes `SHA256SUMS`, the source asset and `RELEASE_NOTES.md`, and creates a draft release in `zahranzarook/grit-binaries`.
 
 ## An archive
 

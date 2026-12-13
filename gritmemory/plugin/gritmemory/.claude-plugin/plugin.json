@@ -4,7 +4,7 @@
   "version": "0.19.1",
   "description": "Finds existing slots, units and owner rules before an agent writes new code, and blocks features the owner has declined.",
   "author": {
-    "name": "nodemode-ai"
+    "name": "GRIT Technologies"
   },
   "license": "GPL-3.0-only",
   "keywords": ["reuse", "slots", "memory", "hooks"]

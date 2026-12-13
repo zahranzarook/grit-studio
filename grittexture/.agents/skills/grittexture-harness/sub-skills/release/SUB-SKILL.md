@@ -7,7 +7,7 @@ description: GritTexture versions, commits, deliverable zips, the planning sidec
 
 ## Every turn
 
-1. Commit each coherent change as it lands, authored `nodemode-ai <mackin@nodemode.ai>` through `git -c user.name=... -c user.email=...`, message `type(scope): summary (x.y.z)` with a body saying what changed, why and what ran.
+1. Commit each coherent change as it lands, authored `GRIT Technologies <hello@grittech.io>` through `git -c user.name=... -c user.email=...`, message `type(scope): summary (x.y.z)` with a body saying what changed, why and what ran.
 2. Last commit bumps the version in `VERSION`, `frontend/package.json`, `frontend/package-lock.json` (two fields), `frontend/src/version.ts`, `native/Cargo.toml`, `backend/app/main.py`, the launcher usage line, the README version badge and its status badge (`status-Live%20--%20vX.Y.Z`), and the harness metadata.
 3. Zip the repo as `grittexture_vX.Y.Z.zip` with `.git`, without `node_modules`, `native/target`, `frontend/src/engine/pkg`, `venv`, `workspace`.
 4. Rebuild the sidecar folder `grittexture_planning_docs_sidecar` with DEV_PLAN, BUILD_NOTES (version log with real hashes), HASHOUT_LOG, TEST_PLAN, research, parity and evidence, zipped as `grittexture_planning_docs_sidecar_vX.Y.Z.zip`.

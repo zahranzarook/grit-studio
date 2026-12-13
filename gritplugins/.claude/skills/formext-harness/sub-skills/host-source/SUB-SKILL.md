@@ -7,7 +7,7 @@ description: "Reading a Grit app's real source code before writing its extension
 
 ## What source does
 
-`source {app: "[product]"}` brings the app's source code onto this computer, in GritPlugins's data folder at `sources/[repository name]/` (for example `sources/form.md/`): a shallow git clone of `https://github.com/nodemode-dev/[repo]`. It is read-only reference. `family` lists every app with its source state.
+`source {app: "[product]"}` brings the app's source code onto this computer, in GritPlugins's data folder at `sources/[repository name]/` (for example `sources/form.md/`): a shallow git clone of `https://github.com/zahranzarook/[repo]`. It is read-only reference. `family` lists every app with its source state.
 
 The answer has `state` (absent, pulling, ready, failed), `dir`, `commit`, `licence`, `docs` (pages to read first), `extension_host` (the files that implement the Grit Extension Contract in that app), `skills` and `note`.
 

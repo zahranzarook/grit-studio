@@ -81,4 +81,4 @@ Apps are written against [docs/CONTRACT.md](docs/CONTRACT.md) alone. It covers t
 
 ## Licence
 
-Apache-2.0. Copyright 2026 NodeAgentc, Inc. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+Apache-2.0. Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

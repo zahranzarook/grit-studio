@@ -64,21 +64,21 @@
       "id": "registry",
       "kicker": "The GritPlugins registry",
       "title": "Where official extensions live",
-      "text": "The GritPlugins registry is the public repository nodemode-dev/form.ext-registry, the single source of officially registered extensions for the Grit apps. Each extension in it is a whole source project in its own folder. On every merge the registry builds each one into a reproducible .formpkg, signs it with the nodemode publisher key and publishes a signed index that marks it verified. Grit Studio's Extensions page reads that index and installs from it. https://github.com/nodemode-dev/form.ext-registry",
+      "text": "The GritPlugins registry is the public repository zahranzarook/grit-plugins-registry, the single source of officially registered extensions for the Grit apps. Each extension in it is a whole source project in its own folder. On every merge the registry builds each one into a reproducible .formpkg, signs it with the nodemode publisher key and publishes a signed index that marks it verified. Grit Studio's Extensions page reads that index and installs from it. https://github.com/zahranzarook/grit-plugins-registry",
       "shot": ""
     },
     {
       "id": "submit",
       "kicker": "Submit your own",
       "title": "From GritPlugins, or by hand",
-      "text": "In GritPlugins, Publish has Submit to Registry: it writes the extension's folder, runs the registry's own checks and opens the pull request through gh, or shows the commands to run. By hand, fork the registry, add the extension as extensions/<id>/ with its built package, its source, a README with a screenshot and a Permissions section, a CHANGELOG and a LICENSE, run python3 tools/check.py on the folder and open a pull request against main. https://github.com/nodemode-dev/form.ext-registry/blob/main/SUBMITTING.md",
+      "text": "In GritPlugins, Publish has Submit to Registry: it writes the extension's folder, runs the registry's own checks and opens the pull request through gh, or shows the commands to run. By hand, fork the registry, add the extension as extensions/<id>/ with its built package, its source, a README with a screenshot and a Permissions section, a CHANGELOG and a LICENSE, run python3 tools/check.py on the folder and open a pull request against main. https://github.com/zahranzarook/grit-plugins-registry/blob/main/SUBMITTING.md",
       "shot": ""
     },
     {
       "id": "checks",
       "kicker": "Before it is listed",
       "title": "Seven checks, then a review",
-      "text": "Every pull request must pass seven checks: the Grit Extension Contract, a raised version for any change, a build that gives the same bytes twice, no eval, no network use except the SDK's under the network permission and the person's consent, no remote code, no obfuscation and no secrets, permissions that match exactly what the code uses, a README, a licence and a changelog, and an id and version not on the block list. An owner then reads the code, tries the extension in its app and approves it or asks for changes. An extension found breaking the rules later is blocked and turned off in every app. https://github.com/nodemode-dev/form.ext-registry/blob/main/POLICY.md",
+      "text": "Every pull request must pass seven checks: the Grit Extension Contract, a raised version for any change, a build that gives the same bytes twice, no eval, no network use except the SDK's under the network permission and the person's consent, no remote code, no obfuscation and no secrets, permissions that match exactly what the code uses, a README, a licence and a changelog, and an id and version not on the block list. An owner then reads the code, tries the extension in its app and approves it or asks for changes. An extension found breaking the rules later is blocked and turned off in every app. https://github.com/zahranzarook/grit-plugins-registry/blob/main/POLICY.md",
       "shot": ""
     }
   ],

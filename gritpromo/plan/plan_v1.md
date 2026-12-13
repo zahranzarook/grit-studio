@@ -207,5 +207,5 @@ Six answers unlock the shoot; until then I would capture only the shots marked V
 - [ ] Music: which licensed track? Its tempo sets the grid; without one I keep the 120 BPM placeholders.
 - [ ] Generative Fill (C6) and Layer effects (C7): how were the FORM CITY and cyborg images made? If in gritphoto, send the layered .fmv or .psd files and the original street photo. A live Generative Fill on camera also needs a fal key, or that shot runs on your own Krea 2 machine.
 - [ ] Agent act: will you ship the two fixes in section 2 (the list cache fields and remove_background applying without its dialog), or should I patch only my capture copy and say so? Keep the astronaut poster as the brief?
-- [ ] End card and claims: which logo (the app's paint-roller mark or the orange pencil in assets/), which URL (github.com/nodemode-ai/gritphoto?), can we say macOS, Windows and Linux, is there any paid tier, and keep or cut C13?
+- [ ] End card and claims: which logo (the app's paint-roller mark or the orange pencil in assets/), which URL (github.com/zahranzarook/grit-studio/tree/main/gritphoto?), can we say macOS, Windows and Linux, is there any paid tier, and keep or cut C13?
 - [ ] Opener: keep naming Photon Studio, given the comparative-claim note in section 6?

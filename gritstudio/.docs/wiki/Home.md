@@ -7,4 +7,4 @@ Grit Studio is Grit Studio's app portal: one window that installs, opens, update
 - [Agents](Agents)
 - [Releasing](Releasing)
 
-Grit Studio reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publishes beside every Grit app's releases. The apps themselves live in their own repositories and stay downloadable on their own; Grit Studio is never required to run one.
+Grit Studio reads the catalogue formcompiler (`zahranzarook/grit-studio`) publishes beside every Grit app's releases. The apps themselves live in their own repositories and stay downloadable on their own; Grit Studio is never required to run one.

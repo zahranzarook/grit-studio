@@ -1,10 +1,10 @@
 RELEASE = "7.1.5-2"
 FFMPEG_VERSION = "7.1.5"
 LICENCE = "LGPL-2.1-or-later"
-RELEASES = "https://github.com/nodemode-dev/formai-binaries/releases"
+RELEASES = "https://github.com/zahranzarook/grit-binaries/releases"
 SOURCES = (
-    "https://github.com/nodemode-dev/formai-binaries/releases/download",
-    "https://github.com/nodemode-dev/formcut-binaries/releases/download",
+    "https://github.com/zahranzarook/grit-binaries/releases/download",
+    "https://dl.grittech.io/binaries/releases/download",
 )
 
 ARCHIVES = {

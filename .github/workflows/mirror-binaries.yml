@@ -1,0 +1,61 @@
+# Copies the helper downloads the apps fetch on first use (the LGPL ffmpeg builds, the GritCAD kernel and mesher)
+# into GRIT's own public repository zahranzarook/grit-binaries, release by release, with their licence files and
+# source archives. The apps download from there (and from dl.grittech.io/binaries as a fallback).
+#
+# Run it once from Actions -> "Mirror helper downloads" -> Run workflow, and again whenever you want newer builds.
+# It needs one secret: GRIT_BINARIES_TOKEN, a GitHub token of the zahranzarook account that can create repositories
+# and releases (a classic token with the "repo" scope, or a fine-grained token with Administration and Contents
+# write on zahranzarook/grit-binaries). The repository is created public if it does not exist yet, because the apps
+# download from it without signing in.
+name: Mirror helper downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Release tags to copy (comma separated), or 'all'"
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.GRIT_BINARIES_TOKEN }}
+      TARGET: zahranzarook/grit-binaries
+      # where the builds were first published; read-only, used only as the copy source
+      SOURCES: nodemode-dev/formai-binaries nodemode-dev/formcut-binaries
+    steps:
+      - name: Check the token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Add the GRIT_BINARIES_TOKEN secret first (see the top of this file)."; exit 1; fi
+      - name: Create the public repository if needed
+        run: |
+          gh repo view "$TARGET" >/dev/null 2>&1 || gh repo create "$TARGET" --public \
+            --description "Helper programs (LGPL ffmpeg, CAD kernel and mesher) the Grit Studio apps download on first use, with their licences and sources."
+          if ! gh api "repos/$TARGET/commits?per_page=1" >/dev/null 2>&1; then
+            mkdir seed && cd seed && git init -q -b main
+            printf '# Grit Studio helper downloads\n\nPrograms the Grit Studio apps download on first use. Each release carries the licence texts, the notices and the source code of what it contains.\n\nhttps://grittech.io/products/grit-studio/\n' > README.md
+            git add README.md && git -c user.name="GRIT Technologies" -c user.email="hello@grittech.io" commit -qm "Add README"
+            git push -q "https://x-access-token:${GH_TOKEN}@github.com/${TARGET}.git" main
+          fi
+      - name: Copy the releases
+        env:
+          WANT: ${{ inputs.tags }}
+        run: |
+          set -euo pipefail
+          for src in $SOURCES; do
+            for tag in $(gh release list -R "$src" --limit 200 --json tagName -q '.[].tagName'); do
+              if [ "$WANT" != "all" ] && ! printf ',%s,' "$WANT" | grep -q ",$tag,"; then continue; fi
+              if gh release view "$tag" -R "$TARGET" >/dev/null 2>&1; then echo "have $tag"; continue; fi
+              echo "copying $tag from $src"
+              rm -rf dl && mkdir dl
+              gh release download "$tag" -R "$src" -D dl
+              title=$(gh release view "$tag" -R "$src" --json name -q .name)
+              gh release create "$tag" -R "$TARGET" --title "${title:-$tag}" \
+                --notes "Copied with its licence files and source. Used by the Grit Studio apps." dl/*
+            done
+          done

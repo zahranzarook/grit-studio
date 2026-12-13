@@ -83,7 +83,7 @@ def test_the_macos_app_is_the_product_bundle(tmp_path):
 def test_zsync_info_matches_the_appimage_tauri_writes(arch, capsys):
     assert pd.main(["zsync-info", "--appimage", arch]) == 0
     kind, owner, repo, tag, pattern = capsys.readouterr().out.strip().split("|")
-    assert (kind, owner, repo, tag) == ("gh-releases-zsync", "nodemode-dev", "gritphoto", "latest")
+    assert (kind, owner, repo, tag) == ("gh-releases-zsync", "zahranzarook", "grit-studio", "latest")
     assert fnmatch.fnmatchcase(f"{PRODUCT}_{VERSION}_{arch}.AppImage.zsync", pattern)
     assert not fnmatch.fnmatchcase(f"{PRODUCT}_{VERSION}_{arch}.AppImage.zsync", f"gritphoto_*_{arch}.AppImage.zsync")
 

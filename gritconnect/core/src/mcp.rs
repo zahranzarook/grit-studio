@@ -308,7 +308,7 @@ fn start_app_server(app: &App, places: &Places, policy: &str, settings: &Setting
         e
     };
     let checked = match (&route, settings.verify_off) {
-        (Route::Grit Studio { .. }, false) => Some(verify::check(&places.portal_root, &app.id).map_err(|e| (failed("verify", format!("{} was not started: {e}", app.name)), false))?),
+        (Route::GritStudio { .. }, false) => Some(verify::check(&places.portal_root, &app.id).map_err(|e| (failed("verify", format!("{} was not started: {e}", app.name)), false))?),
         _ => None,
     };
     let env = secrets::env_for(settings, &app.id).map_err(|e| (failed("secrets", format!("{} was not started: {e}", app.name)), false))?;

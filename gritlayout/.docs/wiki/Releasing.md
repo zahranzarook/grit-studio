@@ -1,6 +1,6 @@
 # Releasing
 
-A release is a version bump on `main`, a `compile_v*.*.*` branch cut from it, and the draft release formcompiler (`nodemode-dev/formcompiler`) builds from that branch. GritLayout's own repository builds no release; its GitHub Actions only run the checks.
+A release is a version bump on `main`, a `compile_v*.*.*` branch cut from it, and the draft release formcompiler (`zahranzarook/grit-studio`) builds from that branch. GritLayout's own repository builds no release; its GitHub Actions only run the checks.
 
 ## Steps
 
@@ -36,7 +36,7 @@ The updater stays off until `plugins.updater.pubkey` in `src-tauri/tauri.conf.js
 
 1. `npx tauri signer generate -w ~/.tauri/gritlayout.key` (from `frontend/`), once. Keep the private key out of the repository.
 2. Put the public key in `plugins.updater.pubkey` and the private key and its password in formcompiler's two `TAURI_SIGNING_*` secrets.
-3. Release builds then pass `--config src-tauri/tauri.updater.conf.json`, sign the update archives, and the release job writes `latest.json`, which installed apps read from `https://github.com/nodemode-ai/formcompiler/releases/download/gritlayout-updates/latest.json` once the release is published.
+3. Release builds then pass `--config src-tauri/tauri.updater.conf.json`, sign the update archives, and the release job writes `latest.json`, which installed apps read from `https://grittech.io/products/grit-studio/` once the release is published.
 
 ## Unsigned builds
 

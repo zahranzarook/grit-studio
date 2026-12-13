@@ -5,7 +5,7 @@
   "version": "0.0.0",
   "description": "Make and edit page layouts in GritLayout in plain language: magazines, newsletters, reports, flyers, posters, ads, web pages and decks from your files and a brief, exported as PDF, IDML, HTML, EPUB or images.",
   "long_description": "Connects Claude Desktop to GritLayout running on this computer. Start GritLayout first (the desktop app, or ./gritlayout boot); this extension never starts it. Until GritLayout answers, only a ping tool is offered, and the full tool list appears once it does. Window > Agent Connect in GritLayout decides what outside agents may do.",
-  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "icon": "icon.png",
   "server": {

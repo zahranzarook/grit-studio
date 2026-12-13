@@ -433,7 +433,7 @@ struct Held {
 }
 
 pub fn own_command(command: &str, args: &[String], program: &Path) -> bool {
-    let name = command.rsplit(['/', '\\']).next().unwrap_or_default().to_lowercase();
+    let name = command.rsplit(['/', '\\']).next().unwrap_or_default().to_lowercase().replace(" ", "");
     args.len() == 1 && args[0] == OWN_ARG && (Path::new(command) == program || name.starts_with("gritstudio"))
 }
 

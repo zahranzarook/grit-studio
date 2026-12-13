@@ -34,7 +34,7 @@ or for any infringement of third-party rights or licences by those who use it.
 
 Report anything that breaks this code by opening an
 [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the
-maintainers on GitHub at [@nodemode-ai](https://github.com/nodemode-ai) or
+maintainers on GitHub at [@zahranzarook](https://github.com/zahranzarook) or
 [@gbarnai](https://github.com/gbarnai).
 
 ## What happens next

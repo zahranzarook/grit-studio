@@ -20,7 +20,7 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-FastAPI-3776ab?style=flat-square">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-Tauri%202-2f7bf5?style=flat-square">
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=formdepth-v&expanded=true"><img alt="Latest release: 0.8.1" src="https://img.shields.io/badge/release-0.8.1-3fb950?style=flat-square"></a>
+  <a href="https://grittech.io/products/grit-studio/"><img alt="Latest release: 0.8.1" src="https://img.shields.io/badge/release-0.8.1-3fb950?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -184,7 +184,7 @@ cd gritdepth
 On Windows use `gritdepth_oc_install.bat` and `gritdepth.bat`. The engine listens on http://127.0.0.1:8294 (`GRITDEPTH_PORT` moves it). `./gritdepth doctor` checks the toolchain, the installs and the ports.
 
 > [!IMPORTANT]
-> **Status:** live. GritDepth is built and released for macOS, Windows and Linux from FormCompiler, and runs from source on all three. See [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** live. GritDepth is built for macOS, Windows and Linux by GRIT's release workflow and sold on [grittech.io](https://grittech.io/products/grit-studio/), and runs from source on all three. See [`CHANGELOG.md`](CHANGELOG.md).
 
 **Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). Read [`CLAUDE.md`](CLAUDE.md) first; its laws bind people and agents alike. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 
@@ -214,7 +214,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritDepth is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Every dependency and every family source is listed in [`NOTICE.md`](NOTICE.md).
+GritDepth is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Every dependency and every family source is listed in [`NOTICE.md`](NOTICE.md).
 
 Model weights are not part of GritDepth and are not covered by its licence. Each model you download comes under its publisher's own licence, which GritDepth shows before the download; some, such as the larger Depth Anything models, are for non-commercial use only.
 

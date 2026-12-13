@@ -24,4 +24,4 @@ description: "GritPlugins's desktop build and release: the Tauri 2 shell in src-
 
 - One version `X.YY.Z` in `backend/app/__init__.py`, `frontend/src/shell/version.ts`, `frontend/package.json` and its lockfile, and `src-tauri` (`Cargo.toml`, `tauri.conf.json`).
 - Every shipped dependency (Python, npm, Rust, fonts) has a row in `NOTICE.md`; the contract kit's row is "Grit Extension Contract kit, Apache-2.0, nodemode". GPL stays out of the bundle.
-- `CHANGELOG.md` gets the version's entry; commits follow Conventional Commits, `nodemode-ai <mackin@nodemode.ai>` as author and committer, no trailers, the release commit last.
+- `CHANGELOG.md` gets the version's entry; commits follow Conventional Commits, `GRIT Technologies <hello@grittech.io>` as author and committer, no trailers, the release commit last.

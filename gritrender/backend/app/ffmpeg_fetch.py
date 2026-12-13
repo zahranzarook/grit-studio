@@ -24,8 +24,8 @@ LICENCE = "LGPL-2.1-or-later"
 SOURCE_URL = "https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz"
 SOURCE_SHA256 = "de668509caf9e35e3cd162473441fdb29538c6d96ed080292b3cf9e6fc5d558f"
 BASES = (
-    "https://github.com/nodemode-dev/formai-binaries/releases/download",
-    "https://github.com/nodemode-dev/formcut-binaries/releases/download",
+    "https://github.com/zahranzarook/grit-binaries/releases/download",
+    "https://dl.grittech.io/binaries/releases/download",
 )
 MIRROR_ENV = "GRITCUT_FFMPEG_RELEASE"
 

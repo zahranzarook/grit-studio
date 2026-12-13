@@ -271,7 +271,7 @@ Ports: 8770 the command line's app, 8772 the desktop app, 8775 `gritrecord mcp -
 
 `npm run check` type-checks the server and the client; `npm test` runs the full suite (unit, server, MCP and real headless recordings, about an hour); `npm run test:critical` runs the critical-path suite, the files listed in `vitest.critical.config.ts` (56 files on the paths that must never break: the window and its shell, recording a take, the library, the player and sharing, MCP and the agents with the MCP hardening standard, documents, demos, settings, version sites and notices: about four minutes on two cores); `npm run coverage` adds coverage to the full suite. Pull requests run the critical suite (`.github/workflows/ci.yml`, within 7 minutes); the full suite runs only when a maintainer starts it by hand (Actions, full suite, Run workflow; `.github/workflows/full-suite.yml`), not on pushes to main or on a schedule; `npm run agents:check` checks the skills' tool references against the server and the skills, EVALS.json and plugin against the family's limits. The desktop shell is in `src-tauri/` (`cargo check` there). See `CLAUDE.md` for the rules and `docs/DESIGN.md` for where GritRecord is going.
 
-**Contributing:** fork, keep changes to one thing, and open a pull request into `main`; packaging and releases are left to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md) (security problems are reported privately, never in a public issue).
+**Contributing:** fork, keep changes to one thing, and open a pull request into `main`; packaging and releases are left to the release workflow. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md) (security problems are reported privately, never in a public issue).
 
 ## Repository
 
@@ -300,6 +300,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritRecord is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md).
+GritRecord is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md).
 
 <sub>Screenshot content: GritRecord 0.12.0 with the GritPhoto walkthrough demo, made with this project's own tools from GritPhoto's walkthrough video.</sub>

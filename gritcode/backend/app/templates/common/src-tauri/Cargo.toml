@@ -2,7 +2,7 @@
 name = "{{name}}-app"
 version = "0.1.0"
 description = "{{name}} desktop shell"
-authors = ["nodemode-ai"]
+authors = ["GRIT Technologies"]
 license = "GPL-3.0-only"
 edition = "2021"
 rust-version = "1.90"

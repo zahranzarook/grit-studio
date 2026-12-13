@@ -89,7 +89,7 @@ Only a maintainer pushes to `main`. Everyone else forks the repository and opens
 
 A release is a version, and only a maintainer makes one: after the version is bumped on
 `main`, a maintainer cuts a `compile_vX.Y.Z` branch, and formcompiler
-(`nodemode-dev/formcompiler`) builds every platform and publishes them together. No push
+(`zahranzarook/grit-studio`) builds every platform and publishes them together. No push
 from a contributor starts a release. The README's Desktop section has the details.
 
 ## Licensing

@@ -1,7 +1,7 @@
 {
   "name": "gritsheets",
   "description": "Work in GritSheets, the spreadsheet app: the gritsheets MCP server and the skill that drives it.",
-  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["spreadsheet", "workbook", "formulas", "mcp"],
   "skills": ["./.claude/skills/gritsheets-driving"],

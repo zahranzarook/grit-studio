@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds GritRecord's desktop release for one platform, from the repository root. nodemode-dev/formcompiler runs it on
+# Builds GritRecord's desktop release for one platform, from the repository root. zahranzarook/grit-studio runs it on
 # each platform's own runner from a compile_vX.Y.Z branch (apps/gritrecord.json) and opens the draft release; this
 # repository builds nothing itself.
 #

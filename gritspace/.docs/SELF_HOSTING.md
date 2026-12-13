@@ -2,7 +2,7 @@
 
 A step-by-step guide to running GritSpace on your own domain, as a private workspace for yourself, a small team or an organisation: pages, databases, boards and realtime editing, on a server you control, with the data in one encrypted folder.
 
-It is written by [@nodemode-ai](https://github.com/nodemode-ai) and [@gbarnai](https://github.com/gbarnai), part of the team behind Grit Studio, and works for any domain.
+It is written by [@zahranzarook](https://github.com/zahranzarook) and [@gbarnai](https://github.com/gbarnai), part of the team behind Grit Studio, and works for any domain.
 
 Reference versions of the same material live in the wiki: `.docs/wiki/Self-hosting.md` and `.docs/wiki/Auth0.md`.
 

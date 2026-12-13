@@ -1,6 +1,6 @@
 ---
 name: gritsculpt-harness
-description: "Guides work on gritsculpt, the Form-family 3D sculpting app by nodemode-ai: Rust engine, WASM and PyO3 bindings, MCP tools, Tauri desktop. Use whenever a task touches sculpting, brushes, dyntopo or fsc-topo holes, voxel remesh, multires, masks, layers, the viewport dirty range upload, the command registry, command palette, MCP catalogue, .fsc or glTF import, the Tauri sidecar, doctor and bench runs, version bumps (1.x from 1.0.0), GoF and the integrations, or any file under native/, frontend/src, backend/app, src-tauri or setup/. Enforces project laws (SEDO, zero DOM flicker, z-index tokens). Not for gritphoto."
+description: "Guides work on gritsculpt, the Form-family 3D sculpting app by GRIT Technologies: Rust engine, WASM and PyO3 bindings, MCP tools, Tauri desktop. Use whenever a task touches sculpting, brushes, dyntopo or fsc-topo holes, voxel remesh, multires, masks, layers, the viewport dirty range upload, the command registry, command palette, MCP catalogue, .fsc or glTF import, the Tauri sidecar, doctor and bench runs, version bumps (1.x from 1.0.0), GoF and the integrations, or any file under native/, frontend/src, backend/app, src-tauri or setup/. Enforces project laws (SEDO, zero DOM flicker, z-index tokens). Not for gritphoto."
 license: Apache-2.0
 metadata:
   nodemode.author: GRIT Technologies
@@ -9,7 +9,7 @@ metadata:
 
 # GritSculpt Harness
 
-gritsculpt is a Form-family 3D sculpting and modeling app by nodemode-ai (Apache-2.0), the ZBrush alternative, measured against ZBrush 2026.2.1 and Nomad Sculpt 2.9.24. It is modeled on the sibling repo gritphoto. Current state: v0.1.0 scaffold. The engine crates are minimal shells, so anything described below as a design is marked planned in the sub-skills until code exists. Read the code before trusting a claim here.
+gritsculpt is a Form-family 3D sculpting and modeling app by GRIT Technologies (Apache-2.0), the ZBrush alternative, measured against ZBrush 2026.2.1 and Nomad Sculpt 2.9.24. It is modeled on the sibling repo gritphoto. Current state: v0.1.0 scaffold. The engine crates are minimal shells, so anything described below as a design is marked planned in the sub-skills until code exists. Read the code before trusting a claim here.
 
 This pack exists so that an agent entering the repo cold edits the right layer, in the right order, under the project laws, and proves the result.
 
@@ -73,7 +73,7 @@ These come from the dev-rules operating mode and apply to every sub-skill.
 5. No emoji. No em dash in markdown (use the interpunct).
 6. Near-zero comments. Rationale goes to `frontend/HASHOUT_LOG.md`, `backend/HASHOUT_LOG.md` or `native/HASHOUT_LOG.md`.
 7. Versions v*.*.* are bumped together at every site: frontend/package.json and lock, `frontend/src/version.ts`, `backend/app/__init__.py`, `native/Cargo.toml` workspace.package, `src-tauri/Cargo.toml` and `tauri.conf.json`, README version and status badges, CHANGELOG.
-8. Conventional Commits, authored as nodemode-ai.
+8. Conventional Commits, authored as GRIT Technologies.
 9. Tests only as the family plan names them. `backend/tests` (pytest) and `native/crates/*/tests` (cargo test) hold the suite FAMILY_TEST_PLAN names, and CI runs it; add no other test code. TEST_PLAN.md in the planning sidecar says what is covered and what is manual.
 10. Planning docs (DEV_PLAN, BUILD_NOTES, TEST_PLAN, root HASHOUT_LOG) live in the planning sidecar zip, not in the tree.
 11. Licences: no GPL code (Blender is study only), no code from ZBrush or Nomad.

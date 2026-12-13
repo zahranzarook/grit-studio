@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://gritlibrary.grittech.io/"><b>Download GritLibrary on grittech.io</b></a> ·
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=formDAM-v&expanded=true">Latest release</a> ·
+  <a href="https://grittech.io/products/grit-studio/">Latest release</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
 
@@ -116,7 +116,7 @@
 
 - **Engine:** FastAPI and a SQLite catalog (`dam.db`) in a library folder you choose; originals are copied, moved or referenced in place, SHA-256 fingerprinted.
 - **Interface:** vanilla TypeScript and Vite with inline `currentColor` icons; the engine can serve the built UI itself. Settings > Appearance has one checkbox, AMOLED Black (off by default), that makes the page, panels, menus and dialogs true black for OLED screens. Interface size, at the top of the same pane, scales the whole window from 50 to 200%, also from View > Zoom In, Zoom Out and Actual Size.
-- **Desktop:** a Tauri shell over the engine frozen with PyInstaller; the bundle is built by `./build_app` or by FormCompiler, and built and released for macOS, Windows and Linux (a dmg, an NSIS and MSI installer, a deb and an AppImage). The Linux AppImage adds itself to the applications menu on first start; Settings > App turns that off.
+- **Desktop:** a Tauri shell over the engine frozen with PyInstaller; the bundle is built by `./build_app` or by GRIT's release workflow, and built and released for macOS, Windows and Linux (a dmg, an NSIS and MSI installer, a deb and an AppImage). The Linux AppImage adds itself to the applications menu on first start; Settings > App turns that off.
 - **Local only:** a per-launch key is traded for an HttpOnly session cookie, and automation access for scripts is off until Settings > Privacy turns it on.
 
 ## Download
@@ -166,7 +166,7 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritLibrary is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts). GritLibrary was MIT licensed up to v1.27.5.
+GritLibrary is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), SPDX `Apache-2.0`). Copyright 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Third-party notices: [`NOTICE.md`](NOTICE.md), [`LICENSES.md`](LICENSES.md) (what each component is and why) and [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) (their full licence texts). GritLibrary was MIT licensed up to v1.27.5.
 
 This product includes DNG technology under license by Adobe Systems Incorporated.
 <sub>Adobe, Bridge, Lightroom and Photoshop are trademarks of Adobe, and Apple and Photos are trademarks of Apple Inc. GritLibrary is an independent project and is not affiliated with or endorsed by them; the names describe file formats and compatibility only.</sub>

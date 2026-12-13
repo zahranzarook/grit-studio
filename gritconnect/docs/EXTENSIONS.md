@@ -43,7 +43,7 @@ GritConnect has no open file. Its "document" is the state the person edits in th
   ],
   "profiles": [{ "name": "quiet", "apps_off": 3, "tools_off": 0, "starts": 1, "used_by": ["codex"] }],
   "http": { "running": false, "port": 5625, "address": "http://127.0.0.1:5625/mcp" },
-  "source": "bundled list from nodemode-dev/formcompiler"
+  "source": "bundled list from zahranzarook/grit-studio"
 }
 ```
 

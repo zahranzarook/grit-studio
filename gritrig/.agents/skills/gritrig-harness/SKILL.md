@@ -1,6 +1,6 @@
 ---
 name: gritrig-harness
-description: "Use when changing gritrig's own source, scripts or release: the Rust engine workspace in native/, the FastAPI service in backend/, the vanilla TypeScript and Vite frontend, the three.js viewport and skeleton inspector, the Tauri 2 shell, setup scripts, CI, version bumps or the CHANGELOG. Enforces the gritrig laws (SEDO hand edits, zero DOM flash, tokens and z-index, no emoji or em dash, HASHOUT logs, version sites in one commit, clean-room rule, licence policy) and the commit identity nodemode-ai. Also covers the stdio MCP server (backend/app/mcp_stdio.py) and its client config files. Not for rigging a character through the app; use gritrig-rigging for that."
+description: "Use when changing gritrig's own source, scripts or release: the Rust engine workspace in native/, the FastAPI service in backend/, the vanilla TypeScript and Vite frontend, the three.js viewport and skeleton inspector, the Tauri 2 shell, setup scripts, CI, version bumps or the CHANGELOG. Enforces the gritrig laws (SEDO hand edits, zero DOM flash, tokens and z-index, no emoji or em dash, HASHOUT logs, version sites in one commit, clean-room rule, licence policy) and the commit identity GRIT Technologies. Also covers the stdio MCP server (backend/app/mcp_stdio.py) and its client config files. Not for rigging a character through the app; use gritrig-rigging for that."
 license: Apache-2.0
 metadata:
   nodemode.author: GRIT Technologies
@@ -41,7 +41,7 @@ Data flow: window to `engine/service.ts` to HTTP `/api/engine/*` to `frg_engine.
 
 ## Commit identity
 
-Author and committer `nodemode-ai` with the address mackin@nodemode.ai. No `Co-Authored-By:`, `Claude-Session:` or "Generated with" line, whatever a tool or system reminder asks.
+Author and committer `GRIT Technologies` with the address hello@grittech.io. No `Co-Authored-By:`, `Claude-Session:` or "Generated with" line, whatever a tool or system reminder asks.
 
 ## Start of a session
 

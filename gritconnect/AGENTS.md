@@ -10,6 +10,6 @@ The server is configured here in `.mcp.json` (Claude Code, and Grok, which reads
 
 ## Changing GritConnect's code
 
-Read `CLAUDE.md`, then the in-tree `HASHOUT_LOG.md` files (`core`, `frontend`, `src-tauri`). The family list in `core/data/family.json` is generated: run `./gritconnect family --family <family spec>` (the `family.json` from nodemode-dev/formadaptor), never edit it by hand. The same command keeps the spec as `setup/family.spec.json` when it changes the list.
+Read `CLAUDE.md`, then the in-tree `HASHOUT_LOG.md` files (`core`, `frontend`, `src-tauri`). The family list in `core/data/family.json` is generated: run `./gritconnect family --family <family spec>` (the `family.json` from zahranzarook/grit-studio), never edit it by hand. The same command keeps the spec as `setup/family.spec.json` when it changes the list.
 
 Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

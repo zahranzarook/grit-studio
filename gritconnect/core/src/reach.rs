@@ -9,14 +9,14 @@ use crate::family::App;
 #[serde(tag = "via", rename_all = "kebab-case")]
 pub enum Route {
     Dev { checkout: PathBuf, command: PathBuf },
-    Grit Studio { program: PathBuf, product: String },
+    GritStudio { program: PathBuf, product: String },
 }
 
 impl Route {
     pub fn label(&self) -> &'static str {
         match self {
             Route::Dev { .. } => "dev",
-            Route::Grit Studio { .. } => "gritstudio",
+            Route::GritStudio { .. } => "gritstudio",
         }
     }
 
@@ -33,7 +33,7 @@ impl Route {
                 }
                 Ok((command.clone(), vec!["mcp".into()], Some(checkout.clone())))
             }
-            Route::Grit Studio { program, product } => Ok((program.clone(), vec!["app-mcp".into(), product.clone()], None)),
+            Route::GritStudio { program, product } => Ok((program.clone(), vec!["app-mcp".into(), product.clone()], None)),
         }
     }
 }
@@ -137,7 +137,7 @@ impl Places {
         }
         if installed {
             if let Some(program) = &self.portal_program {
-                return Reach { installed, route: Some(Route::Grit Studio { program: program.clone(), product: app.id.clone() }) };
+                return Reach { installed, route: Some(Route::GritStudio { program: program.clone(), product: app.id.clone() }) };
             }
         }
         Reach { installed, route: None }

@@ -1,6 +1,6 @@
 # Releasing
 
-GritAvatar builds nothing in its repository. formcompiler (nodemode-dev/formcompiler) builds, signs and publishes it from `apps/gritavatar.json`.
+GritAvatar builds nothing in its repository. formcompiler (zahranzarook/grit-studio) builds, signs and publishes it from `apps/gritavatar.json`.
 
 1. **The release commit.** The last commit of the branch bumps every version site together: `chore(release): version x.y.z (x.y.z)` (the list is in `.docs/BRANCHING.md`). `CHANGELOG.md` gets the release's section, which formcompiler copies into the draft release.
 2. **The pull request.** `fpush` (or `formpr`) signs the commits, opens the pull request and merges it with a merge commit when the checks pass.

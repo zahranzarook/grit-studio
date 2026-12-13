@@ -9,7 +9,7 @@ Nothing here has been run end to end: no release has been built on macOS or Wind
 | Piece | Where it lives | Job |
 | --- | --- | --- |
 | gritgen | `zahranzarook/grit-studio` | the app, `ci.yml`, the build scripts in `setup/`, the notes in `CHANGELOG.md` |
-| formcompiler | `nodemode-ai/formcompiler` (GPL, separate) | reads the version, waits for a green `ci.yml`, runs `./gritgen install`, `./gritgen install-desktop` and `./gritgen desktop build --config FILE`, signs, notarises, writes `latest.json`, `SHA256SUMS.txt`, `form-app.json` and the skills zip, and creates the release |
+| formcompiler | `zahranzarook/grit-studio` (GPL, separate) | reads the version, waits for a green `ci.yml`, runs `./gritgen install`, `./gritgen install-desktop` and `./gritgen desktop build --config FILE`, signs, notarises, writes `latest.json`, `SHA256SUMS.txt`, `form-app.json` and the skills zip, and creates the release |
 | Grit Studio | separate repository | lists the app, downloads the installer for your system and connects agents |
 
 The registry entry for gritgen (`apps/gritgen.json`) and the Grit Studio catalogue row are written in formcompiler and Grit Studio, not here. Draft change descriptions for both are kept with the planning documents. Until formcompiler enables the entry (`enabled` false, state `prelaunch`), nothing publishes.

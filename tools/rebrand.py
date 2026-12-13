@@ -16,7 +16,7 @@ What it never touches (the open-source licences require these to stay intact):
   - LICENSE*, NOTICE*, LICENSES*, THIRD-PARTY-NOTICES*, CREDITS*, USE_POLICY.md,
     and folders named licenses / licence-texts / third_party / vendor / node_modules
   - any line holding a copyright or SPDX notice
-  - links to nodemode-dev/formai-binaries (the apps download FFmpeg and other
+  - links to zahranzarook/grit-binaries (the apps download FFmpeg and other
     tools from there; repoint them once Grit hosts its own copy)
   - binary files
 """
@@ -72,7 +72,7 @@ APPS = {
     'bridge': ('gritbridge', 'GritBridge'),    # Comfy-FormBridge-Suite
     'social': ('gritsocial', 'GritSocial'),
 }
-UPSTREAM_REPO = {  # repo name on github.com/nodemode-dev -> grit id
+UPSTREAM_REPO = {  # repo name on github.com/zahranzarook -> grit id
     'form.md': 'gritspace', 'form.ext': 'gritplugins', 'Comfy-FormBridge-Suite': 'gritbridge',
     **{('form' + s): g for s, (g, _) in APPS.items() if s not in ('md', 'ext', 'bridge')},
 }
@@ -151,7 +151,7 @@ def rebrand_text(s):
             parts = rest.split('/', 2)
             return 'https://raw.githubusercontent.com/zahranzarook/grit-studio/main/' + gid + (
                 '/' + parts[2] if len(parts) > 2 else '')
-        if not host:  # "nodemode-dev/formcut" written as owner/repo
+        if not host:  # "zahranzarook/grit-studio" written as owner/repo
             return 'zahranzarook/grit-studio' + (dotgit or '') + rest
         if dotgit:
             return GRIT_REPO + '.git' + rest

@@ -25,7 +25,7 @@ for the project elsewhere.
 
 Report anything that breaks this code by opening an
 [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the
-maintainers on GitHub at [@nodemode-ai](https://github.com/nodemode-ai) and
+maintainers on GitHub at [@zahranzarook](https://github.com/zahranzarook) and
 [@gbarnai](https://github.com/gbarnai).
 
 ## What happens next

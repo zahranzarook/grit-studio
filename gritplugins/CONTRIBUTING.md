@@ -9,7 +9,7 @@ of these you want to do.
 
 | You want to | Where it goes |
 | --- | --- |
-| Publish an extension you made, or update one | **Not here.** Submit it to [form.ext-registry](https://github.com/nodemode-dev/form.ext-registry): GritPlugins's Publish step has **Submit to Registry**, and the registry's [SUBMITTING.md](https://github.com/nodemode-dev/form.ext-registry/blob/main/SUBMITTING.md) has the steps by hand. Pull requests here that add someone's extension are closed with a link to the registry. |
+| Publish an extension you made, or update one | **Not here.** Submit it to [form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry): GritPlugins's Publish step has **Submit to Registry**, and the registry's [SUBMITTING.md](https://github.com/zahranzarook/grit-plugins-registry/blob/main/SUBMITTING.md) has the steps by hand. Pull requests here that add someone's extension are closed with a link to the registry. |
 | Fix or improve the studio: the window, the panes, the engine, the command line, the MCP server, the desktop shell | Here, as described below. |
 | Add or improve a starter (`templates/<app>/`) or the `@gritstudio/ext` SDK (`sdk/`) | Here. These folders stay under the Apache License 2.0 so that what people make from them is theirs. |
 | Change the contract itself: the manifest, permissions, the host bridge, `formpkg` (`contract/`) | **Not here first.** `contract/` is the Grit Extension Contract kit, vendored unchanged in every Grit app and in the registry. Open an issue that describes the change; once the kit changes, the maintainers copy the whole kit into every repository, this one included. A pull request that edits `contract/` alone is closed. |

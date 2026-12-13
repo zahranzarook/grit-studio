@@ -2,7 +2,7 @@
   "format": "gritconnect-family",
   "format_version": 1,
   "source": {
-    "repository": "nodemode-dev/formcompiler"
+    "repository": "zahranzarook/grit-studio"
   },
   "apps": [
     {

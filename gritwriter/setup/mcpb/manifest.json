@@ -6,8 +6,8 @@
   "description": "Edit documents in GritWriter, the local-first document editor: find, describe and run the editor's commands on the document open in its window.",
   "long_description": "Connects Claude Desktop to GritWriter running on this computer through a stdio bridge to the engine's MCP endpoint on 127.0.0.1. Start GritWriter first (the desktop app, or ./gritwriter in the gritwriter folder). Every command runs in the open window as one undoable step, and the first one asks you, in the GritWriter window, to allow outside agents. The version is filled in from the app when the bundle is built.",
   "author": {
-    "name": "nodemode-ai",
-    "email": "mackin@nodemode.ai"
+    "name": "GRIT Technologies",
+    "email": "hello@grittech.io"
   },
   "license": "Apache-2.0",
   "keywords": ["documents", "writing", "editor", "docx", "mcp"],

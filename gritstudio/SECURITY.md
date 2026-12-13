@@ -67,7 +67,7 @@ leaves this computer.
   - `repo` only if you choose Allow sharing, for sharing a Files folder as a private
     repository in your own account and giving a file a public link;
   - `public_repo` only if you choose Set up my extension registry fork and approve it,
-    to fork `nodemode-dev/form.ext-registry` into your account. That fork is made only
+    to fork `zahranzarook/grit-plugins-registry` into your account. That fork is made only
     when you then choose Fork it now; nothing is forked, created or written before.
   Disconnect removes the token from the keychain and the file; revoke Grit Studio under
   Settings, Applications on github.com to withdraw its access there too.
@@ -99,7 +99,7 @@ leaves this computer.
   and each family's licence from Fontsource's copy at `cdn.jsdelivr.net`. A family is
   installed only when its licence is stated and is OFL-1.1, Apache-2.0 or MIT.
 - **Templates**: the list of templates and demos comes from the public repository
-  `nodemode-dev/gritstudio-templates` at `raw.githubusercontent.com`, only when you choose
+  `zahranzarook/grit-studio-templates` at `raw.githubusercontent.com`, only when you choose
   Get the list or Check again, and is then kept on this computer. Each file is fetched
   from there only when you choose Download, with no account, and is kept only if its
   size and SHA-256 match the list.
@@ -130,7 +130,7 @@ leaves this computer.
   what is on the way, the supporter check, and the files the signed catalogue names,
   which are on `dl.grittech.io`); `github.com`,
   `raw.githubusercontent.com` and the download hosts GitHub hands its release files
-  to (app releases, extensions from `nodemode-dev/form.ext-registry`, templates);
+  to (app releases, extensions from `zahranzarook/grit-plugins-registry`, templates);
   `api.github.com` (only if you connect GitHub); `api.fontsource.org`,
   `cdn.jsdelivr.net`, `www.googleapis.com` and `fonts.gstatic.com` (fonts);
   `api.pexels.com`, `pixabay.com`, `api.openverse.org`, `freesound.org`,

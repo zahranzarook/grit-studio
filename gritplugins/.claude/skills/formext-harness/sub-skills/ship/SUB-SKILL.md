@@ -30,7 +30,7 @@ description: "Shipping a Form extension from GritPlugins: Run in App through Gri
 
 ## Submit to the registry
 
-Official Form extensions live in `nodemode-dev/form.ext-registry` (one `extensions/[id]/` folder each; the owners review every pull request, CI runs `tools/check.py`, and the merge publishes a signed release). GritPlugins can open the pull request for the person.
+Official Form extensions live in `zahranzarook/grit-plugins-registry` (one `extensions/[id]/` folder each; the owners review every pull request, CI runs `tools/check.py`, and the merge publishes a signed release). GritPlugins can open the pull request for the person.
 
 1. Make the project registry-ready first. New starter READMEs already carry the `## Permissions` and `## Screenshot` sections: write the real reason for each permission (replace "Why: say here what the extension does with it.") and save the picture at `docs/screenshot.png`. `LICENSE` is written in full for Apache-2.0 and MIT when missing. Also `CHANGELOG.md` with an entry for the version, and source in `src/` when there is any (without `src/` the registry reads the shipped files, bundled SDK included, for the permission check). A changed extension raises its version above the published one.
 2. `submit {id}` fetches GritPlugins's own copy of the registry (the `registry` source; no clone to set up) and runs the registry's `tools/check.py` on `submissions/registry/extensions/[id]/` in the data folder (package/, the source, the metadata; README, LICENSE or CHANGELOG are written only when missing and listed in `made`). `checkout` is only for using the person's own clone instead. `checks.by` says which checker ran (`registry` or `formext`): say which.

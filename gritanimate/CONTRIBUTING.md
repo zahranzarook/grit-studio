@@ -87,7 +87,7 @@ push.
 
 A release is a version, and only the maintainers make one: the version bump is the last
 commit on `main`, and every build is compiled and released from
-[FormCompiler](https://github.com/nodemode-dev/formcompiler), which builds every
+[FormCompiler](https://github.com/zahranzarook/grit-studio), which builds every
 platform and publishes them together. This repository holds the source; packaging and
 releases stay in FormCompiler.
 

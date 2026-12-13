@@ -22,7 +22,7 @@ def _app(overview, product):
 def test_the_family_list_names_every_family_app_in_order(client):
     got = client.get("/api/sources/family").json()
     assert [a["id"] for a in got["apps"]] == [row[0] for row in sources.FAMILY]
-    assert [a["repository"] for a in got["apps"]] == [f"nodemode-dev/{row[2]}" for row in sources.FAMILY]
+    assert [a["repository"] for a in got["apps"]] == [f"zahranzarook/{row[2]}" for row in sources.FAMILY]
 
 
 def test_the_family_list_links_an_api_page_exactly_when_the_docs_folder_holds_one(client):

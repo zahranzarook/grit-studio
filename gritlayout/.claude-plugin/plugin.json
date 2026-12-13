@@ -1,7 +1,7 @@
 {
   "name": "gritlayout",
   "description": "Make and edit page layouts in GritLayout, the page-layout and publishing application, in plain language: the gritlayout MCP server and the skills that drive it.",
-  "author": { "name": "nodemode-ai", "email": "mackin@nodemode.ai" },
+  "author": { "name": "GRIT Technologies", "email": "hello@grittech.io" },
   "license": "Apache-2.0",
   "keywords": ["page layout", "publishing", "templates", "pdf", "mcp"],
   "skills": ["./.claude/skills/gritlayout-harness", "./.claude/skills/gritlayout-template-creator"],

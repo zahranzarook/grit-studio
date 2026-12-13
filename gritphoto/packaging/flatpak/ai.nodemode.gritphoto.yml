@@ -24,23 +24,23 @@ modules:
       - install -Dm644 io.grittech.gritphoto.metainfo.xml /app/share/metainfo/io.grittech.gritphoto.metainfo.xml
     sources:
       - type: file
-        url: https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v1.89.0/GritPhoto_1.89.0_amd64.deb
+        url: https://grittech.io/products/grit-studio/
         sha256: REPLACE_WITH_THE_RELEASE_DEB_SHA256
         dest-filename: gritphoto.deb
         only-arches: [x86_64]
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/nodemode-ai/gritphoto/releases/latest
+          url: https://api.github.com/repos/zahranzarook/grit-studio/releases/latest
           version-query: .tag_name | sub("^v"; "")
           url-query: .assets[] | select(.name == "GritPhoto_" + $version + "_amd64.deb") | .browser_download_url
       - type: file
-        url: https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v1.89.0/GritPhoto_1.89.0_arm64.deb
+        url: https://grittech.io/products/grit-studio/
         sha256: REPLACE_WITH_THE_RELEASE_ARM64_DEB_SHA256
         dest-filename: gritphoto.deb
         only-arches: [aarch64]
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/nodemode-ai/gritphoto/releases/latest
+          url: https://api.github.com/repos/zahranzarook/grit-studio/releases/latest
           version-query: .tag_name | sub("^v"; "")
           url-query: .assets[] | select(.name == "GritPhoto_" + $version + "_arm64.deb") | .browser_download_url
       - type: file

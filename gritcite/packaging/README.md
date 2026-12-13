@@ -1,6 +1,6 @@
 # packaging
 
-Proposals for formcompiler, the family's release builder. Nothing in this repository reads these files: they are here for the owner to carry over to `nodemode-dev/formcompiler` by hand.
+Proposals for formcompiler, the family's release builder. Nothing in this repository reads these files: they are here for the owner to carry over to `zahranzarook/grit-studio` by hand.
 
 | File | Goes to | What it is |
 | --- | --- | --- |

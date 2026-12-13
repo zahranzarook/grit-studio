@@ -18,7 +18,7 @@ description: The gritvector desktop app. Use for the Tauri 2 shell in src-tauri,
 
 ## Release
 
-gritvector's repository builds no release. formcompiler (`nodemode-dev/formcompiler`) builds macOS arm64 and x64, Linux x64 and Windows x64 from a `compile_v*.*.*` branch and drafts the release `gritvector-v*.*.*` on its own release page, with `latest.json` when the updater key is set. The signing secrets live in formcompiler. The steps are on the wiki's Releasing page.
+gritvector's repository builds no release. formcompiler (`zahranzarook/grit-studio`) builds macOS arm64 and x64, Linux x64 and Windows x64 from a `compile_v*.*.*` branch and drafts the release `gritvector-v*.*.*` on its own release page, with `latest.json` when the updater key is set. The signing secrets live in formcompiler. The steps are on the wiki's Releasing page.
 
 ## Rules
 

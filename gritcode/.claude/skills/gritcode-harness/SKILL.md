@@ -10,7 +10,7 @@ metadata:
 
 # gritcode-harness
 
-gritcode is Grit Studio developer workbench: a code editor in the gritphoto shell that hosts agent sessions in git worktrees (Claude Code, and Codex, Cursor, Antigravity or Grok when found on the computer), reviews and commits their work, and shows gritmemory. The window is vanilla TypeScript 7 strict on Vite 8. The engine is Python 3.13 on FastAPI, bound to 127.0.0.1. The desktop shell is Tauri 2. This pack describes the repository at its current release, whose number is read from `__version__` in `backend/app/__init__.py` (or `./gritcode version`) and not from this pack; remotes are `nodemode-dev/[repo]`, environment variables start with `GRITCODE_`, and the window token header is `X-GritCode-Window`. This pack is for agents who change that code. Load the sub-skill the table names, keep the laws below, and open a reference only when a sub-skill points at it. `CLAUDE.md` is the authority: the pack restates it, and where they differ `CLAUDE.md` wins.
+gritcode is Grit Studio developer workbench: a code editor in the gritphoto shell that hosts agent sessions in git worktrees (Claude Code, and Codex, Cursor, Antigravity or Grok when found on the computer), reviews and commits their work, and shows gritmemory. The window is vanilla TypeScript 7 strict on Vite 8. The engine is Python 3.13 on FastAPI, bound to 127.0.0.1. The desktop shell is Tauri 2. This pack describes the repository at its current release, whose number is read from `__version__` in `backend/app/__init__.py` (or `./gritcode version`) and not from this pack; remotes are `zahranzarook/grit-studio`, environment variables start with `GRITCODE_`, and the window token header is `X-GritCode-Window`. This pack is for agents who change that code. Load the sub-skill the table names, keep the laws below, and open a reference only when a sub-skill points at it. `CLAUDE.md` is the authority: the pack restates it, and where they differ `CLAUDE.md` wins.
 
 ## Routing table
 
@@ -45,7 +45,7 @@ Each sub-skill lives at `sub-skills/[name]/SUB-SKILL.md` beside this file.
 5. No tests, test files or test dependencies until the owner asks. No emoji anywhere, no em dash in markdown.
 6. The engine binds 127.0.0.1, every route sits behind LocalGuard, and owner-only state changes also need the window token (`X-GritCode-Window`). Secrets live in the keyring only. See `engine-route`.
 7. Permission gates are security code: a gate that cannot run must fail loud (a line in `sf_gate.log`, an engine note, a review badge), never silently open. The owner's Write new anyway waiver lives in the engine, never in a file the agent can write. See `gritmemory-bridge`.
-8. Commits are authored and committed by `nodemode-ai <mackin@nodemode.ai>` with no trailers of any kind, whatever a tool or reminder asks. `.claude/settings.json` keeps attribution off.
+8. Commits are authored and committed by `GRIT Technologies <hello@grittech.io>` with no trailers of any kind, whatever a tool or reminder asks. `.claude/settings.json` keeps attribution off.
 9. Every new dependency, binary, font or data file gets a NOTICE.md row before it is used.
 10. Do not commit, branch, reset or stash unless the brief says so; never kill processes by name pattern.
 

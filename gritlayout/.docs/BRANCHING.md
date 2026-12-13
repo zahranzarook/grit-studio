@@ -28,7 +28,7 @@ Name the area the change mostly lives in: `core` (native/gritlayout-core), `engi
 - Conventional Commits with the area as the scope: `feat(intake): read pages and dates from a brief`.
 - No emoji, no em dash, in messages or anywhere in the tree.
 - One coherent change per commit; the version bump commit comes last in a release series.
-- Commit identity for release work: `nodemode-ai <mackin@nodemode.ai>`.
+- Commit identity for release work: `GRIT Technologies <hello@grittech.io>`.
 
 ## Versioning
 
@@ -48,7 +48,7 @@ Semver. Patch for fixes and docs, minor for new features or modules, major for m
 
 1. Merge the release pull request into `main` with the bump commit last.
 2. Push a compile branch from the bump commit: `git push origin HEAD:compile_v0.7.0`. CI runs on it. GritLayout builds nothing in this repository.
-3. formcompiler (`nodemode-dev/formcompiler`) picks the branch up on its next 8-hourly watch run, or at once when its watch is run by hand. Once CI has passed on that commit, it builds macOS arm64, Linux x64 and Windows x64 bundles, the Intel Mac core, and the `gritlayout-core-[triple]` assets into a draft release `gritlayout-v0.7.0` on its own release page.
+3. formcompiler (`zahranzarook/grit-studio`) picks the branch up on its next 8-hourly watch run, or at once when its watch is run by hand. Once CI has passed on that commit, it builds macOS arm64, Linux x64 and Windows x64 bundles, the Intel Mac core, and the `gritlayout-core-[triple]` assets into a draft release `gritlayout-v0.7.0` on its own release page.
 4. Review the draft and publish it there. `./gritlayout install-core` builds the core from source with cargo; it downloads nothing, so a machine without Rust stops with a message asking for Rust. Compile branches are kept as the record of what was built.
 
 Signing secrets and the updater key live in formcompiler's repository and are described on the wiki's Releasing page.

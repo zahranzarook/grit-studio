@@ -14,4 +14,4 @@ Two of the owner's design skills ship here too: `.agents/skills/intro-ai-skillse
 
 ## Changing gritpromo's code
 
-Read `CLAUDE.md` and `.claude/skills/gritpromo-skillset/SKILL.md`, then `backend/HASHOUT_LOG.md` and `pipeline/HASHOUT_LOG.md`. After changing an MCP tool or a built-in template, run `./gritpromo agents sync`. Edits are hand-made and surgical, scripts read roots only through `fpconfig.py`, and commits carry one identity, `nodemode-ai <mackin@nodemode.ai>`, with no attribution trailers.
+Read `CLAUDE.md` and `.claude/skills/gritpromo-skillset/SKILL.md`, then `backend/HASHOUT_LOG.md` and `pipeline/HASHOUT_LOG.md`. After changing an MCP tool or a built-in template, run `./gritpromo agents sync`. Edits are hand-made and surgical, scripts read roots only through `fpconfig.py`, and commits carry one identity, `GRIT Technologies <hello@grittech.io>`, with no attribution trailers.

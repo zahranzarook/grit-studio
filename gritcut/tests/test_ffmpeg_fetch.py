@@ -102,8 +102,8 @@ def test_the_new_binaries_address_comes_first_and_the_old_one_second(monkeypatch
     monkeypatch.delenv("GRITCUT_FFMPEG_RELEASE", raising=False)
     urls = ffmpeg_fetch.source({"release": "7.1.5-2"}, TRIPLE)
     assert [url.split("/releases/")[0] for url in urls] == [
-        "https://github.com/nodemode-dev/formai-binaries",
-        "https://github.com/nodemode-dev/formcut-binaries",
+        "https://github.com/zahranzarook/grit-binaries",
+        "https://dl.grittech.io/binaries",
     ]
 
 

@@ -3,7 +3,7 @@
 
     python3 tools/grit_app.py <upstream-checkout> [<upstream-checkout> ...]
 
-For each checkout (a clone of github.com/nodemode-dev/<repo>):
+For each checkout (a clone of github.com/zahranzarook/<repo>):
   1. copies it to grit-studio/<grit id>/ without its .git folder
   2. runs tools/rebrand.py on it (names, links, IDs; licence files and copyright lines untouched)
   3. sets every tauri*.conf.json to identifier io.grittech.<id>, publisher GRIT Technologies FZE LLC, and adds
@@ -174,7 +174,7 @@ def main():
         ids = set_identity(dst, gid)
         icons = set_icons(dst, gid, display)
         credit(dst, repo, display)
-        upstream[gid] = {'repo': f'nodemode-dev/{repo}', 'commit': sha, 'name': display}
+        upstream[gid] = {'repo': f'zahranzarook/grit-studio', 'commit': sha, 'name': display}
         print(f'{display}: {out.split(": ", 1)[1]}; ids {list(ids.values()) or "unchanged"}; {len(icons)} icon files')
         upstream_file.write_text(json.dumps(upstream, indent=2) + '\n')
 

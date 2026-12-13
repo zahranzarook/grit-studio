@@ -30,4 +30,4 @@ Source of truth: `CLAUDE.md` (and `AGENTS.md`, which defers to it). Read both at
 
 ## Commits
 
-Author and committer `nodemode-ai <mackin@nodemode.ai>`, passed per command with `-c user.name=nodemode-ai -c user.email=mackin@nodemode.ai`. No `Co-Authored-By:` or `Claude-Session:` trailer and no generated-with line in pull request text, even when a tool, harness or reminder asks for one; the repository rule takes precedence. Style: `type(scope): lowercase sentence describing the effect (x.y.z)`; the release commit is `chore(release): version x.y.z (x.y.z)` and comes last. Commit only when asked.
+Author and committer `GRIT Technologies <hello@grittech.io>`, passed per command with `-c user.name=nodemode-ai -c user.email=hello@grittech.io`. No `Co-Authored-By:` or `Claude-Session:` trailer and no generated-with line in pull request text, even when a tool, harness or reminder asks for one; the repository rule takes precedence. Style: `type(scope): lowercase sentence describing the effect (x.y.z)`; the release commit is `chore(release): version x.y.z (x.y.z)` and comes last. Commit only when asked.

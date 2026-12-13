@@ -16,7 +16,7 @@ from app.services import paths, settings
 from app.services.keys import SignatureRefused, check_signature, fingerprint, unb64, verify
 from app.services.workspace import NotFound, WorkspaceError
 
-REPO = "nodemode-dev/form.ext-registry"
+REPO = "zahranzarook/grit-plugins-registry"
 RELEASES = f"https://github.com/{REPO}/releases/download/"
 DEFAULT_URL = RELEASES + "index/extensions.json"
 SOURCE_URL = f"https://github.com/{REPO}/tree/main/extensions/{{id}}"

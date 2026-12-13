@@ -2,10 +2,10 @@ cask "gritphoto" do
   version "1.89.0"
   sha256 "REPLACE_WITH_THE_RELEASE_DMG_SHA256"
 
-  url "https://github.com/nodemode-ai/formcompiler/releases/download/gritphoto-v#{version}/GritPhoto_#{version}_aarch64.dmg"
+  url "https://grittech.io/products/grit-studio/"
   name "gritphoto"
   desc "Layered image editor"
-  homepage "https://github.com/nodemode-ai/gritphoto"
+  homepage "https://github.com/zahranzarook/grit-studio/tree/main/gritphoto"
 
   livecheck do
     url :url

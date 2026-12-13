@@ -9,8 +9,8 @@
     "product": {
       "name": "gritphoto",
       "by": "nodemode.ai",
-      "url": "github.com/nodemode-ai/gritphoto",
-      "repository": "https://github.com/nodemode-ai/gritphoto",
+      "url": "github.com/zahranzarook/grit-studio/tree/main/gritphoto",
+      "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritphoto",
       "licence": "GPL-3.0-only",
       "logo": "logo"
     },

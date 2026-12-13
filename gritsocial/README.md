@@ -19,7 +19,7 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Vite-3178c6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-Tauri%202-2f7bf5?style=flat-square">
   <img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-3a3a3a?style=flat-square">
-  <a href="https://github.com/nodemode-dev/formcompiler/releases?q=formsocial-v&expanded=true"><img alt="Latest release: 0.5.0" src="https://img.shields.io/badge/release-0.5.0-3fb950?style=flat-square"></a>
+  <a href="https://grittech.io/products/grit-studio/"><img alt="Latest release: 0.5.0" src="https://img.shields.io/badge/release-0.5.0-3fb950?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -127,7 +127,7 @@ GritSocial is a Grit app, with the family's look, menu bar, command palette and 
 | [GritCut](https://github.com/zahranzarook/grit-studio/tree/main/gritcut) | Opens a post's GritCut project export, to fine-tune the edit and the mix by hand. |
 | [GritPhoto](https://github.com/zahranzarook/grit-studio/tree/main/gritphoto) | Where the agent dock comes from: GritSocial carries the same dock module, checked against its manifest. |
 | [GritSlides](https://github.com/zahranzarook/grit-studio/tree/main/gritslides) | Where the window's commands, dropdowns and toasts come from. |
-| [FormCompiler](https://github.com/nodemode-dev/formcompiler) | Builds and releases GritSocial for macOS, Windows and Linux. |
+| [Release workflow](https://github.com/zahranzarook/grit-studio/blob/main/.github/workflows/release.yml) | Builds GritSocial for macOS, Windows and Linux. |
 
 ## Built for agents
 
@@ -173,7 +173,7 @@ cd gritsocial
 The first person to sign in creates the owner account. The server listens on http://127.0.0.1:8790 (`GRITSOCIAL_ADDR` moves it; `/healthz` answers when it is up), and `./gritsocial where` prints the address, the data folder and every setting it reads. `./build_app` builds the web client, the server at `bin/gritsocial` and the desktop app with the server inside; `./build_app --server-only` builds the server alone. On Windows run both in Git Bash: the server is `bin/gritsocial.exe` and the desktop app an NSIS installer, built with Rust's MSVC toolchain. For a server a team reaches over a network, see [`.docs/wiki/Deploying-on-a-Private-Server.md`](.docs/wiki/Deploying-on-a-Private-Server.md).
 
 > [!IMPORTANT]
-> **Status:** built and released for macOS, Windows and Linux from FormCompiler, and runs from source anywhere Go runs. See [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** built for macOS, Windows and Linux by GRIT's release workflow and sold on [grittech.io](https://grittech.io/products/grit-studio/), and runs from source anywhere Go runs. See [`CHANGELOG.md`](CHANGELOG.md).
 
 **Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). Read [`CLAUDE.md`](CLAUDE.md) first. See [`.docs/wiki/BRANCHING.md`](.docs/wiki/BRANCHING.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md); report security issues as [`SECURITY.md`](SECURITY.md) says.
 
@@ -203,6 +203,6 @@ Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ## License
 
-GritSocial is licensed under the GNU General Public License, version 3 only ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright (C) 2026 NodeAgentc, Inc. Every dependency and every family source is listed in [`NOTICE`](NOTICE) and [`LICENSES.md`](LICENSES.md).
+GritSocial is licensed under the GNU General Public License, version 3 only ([`LICENSE`](LICENSE), SPDX `GPL-3.0-only`). Copyright (C) 2026 NodeAgentc, Inc. Changes and Grit Studio edition copyright 2026 GRIT Technologies FZE LLC. Every dependency and every family source is listed in [`NOTICE`](NOTICE) and [`LICENSES.md`](LICENSES.md).
 
 <sub>Screenshot content: a made-up coffee shop, Harbor Coffee, typed into GritSocial 0.5.0 for these pictures; the cup of coffee is scikit-image's CC0 sample photograph.</sub>

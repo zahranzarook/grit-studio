@@ -16,7 +16,7 @@ An agent reaches GritCite two ways: the MCP server on stdio, `./gritcite mcp` (r
 
 ## Rules in brief
 
-Existing files change only by hand-made single-region edits (no sed, scripts, patches or codemods). No DOM flash or wholesale re-render. No tests unless the owner asks in words. No emoji, no em dash. Near-zero comments. Inline `currentColor` SVG icons only. Every dependency licence-checked and listed in `NOTICE.md`, never AGPL. Outside reference products are never opened or copied. Commits: one per coherent change as `nodemode-ai` with email `mackin@nodemode.ai`, unsigned, with no attribution lines, on a working branch, never `main`.
+Existing files change only by hand-made single-region edits (no sed, scripts, patches or codemods). No DOM flash or wholesale re-render. No tests unless the owner asks in words. No emoji, no em dash. Near-zero comments. Inline `currentColor` SVG icons only. Every dependency licence-checked and listed in `NOTICE.md`, never AGPL. Outside reference products are never opened or copied. Commits: one per coherent change as `GRIT Technologies` with email `hello@grittech.io`, unsigned, with no attribution lines, on a working branch, never `main`.
 
 ## Skills
 

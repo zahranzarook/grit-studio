@@ -8,7 +8,7 @@ Instructions for coding agents (Codex, Cursor, Claude Code, Antigravity, Grok) w
 - Edit existing files with single-region hand edits; no scripted or patch-applied edits.
 - No visible scrollbars, no layout shift, no re-render of a live container; z-index from `--z-*` tokens only.
 - No emoji; no em dash in markdown; tests only as FAMILY_TEST_PLAN names them, in `backend/tests`, run in CI, observing GritChat without changing its shapes.
-- Commits: Conventional Commits, author `nodemode-ai <mackin@nodemode.ai>`.
+- Commits: Conventional Commits, author `GRIT Technologies <hello@grittech.io>`.
 
 ## Skills
 

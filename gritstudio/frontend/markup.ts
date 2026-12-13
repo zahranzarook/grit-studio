@@ -148,7 +148,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   };
   const style = (p: App) => ` data-hue="${p.id}"`;
   const searchable = (p: App) => esc(`${p.name} ${p.summary} ${p.alt_of ?? ""} ${p.note ?? ""} ${p.kind}`.toLowerCase());
-  const repo = (p: App) => (p.repository?.startsWith("https://github.com/nodemode-dev/") ? p.repository.replace(/\/$/, "") : null);
+  const repo = (p: App) => (p.repository?.startsWith("https://github.com/zahranzarook/") ? p.repository.replace(/\/$/, "") : null);
   const web = (href: string, text: string) => `<a class="link" href="${esc(href)}" data-web>${text}</a>`;
   const state = '<span class="st-text" data-field="status"></span><span class="st-ver mono" data-field="version"></span>';
   const bar = '<span class="bar" aria-hidden="true"><i></i></span>';
@@ -224,7 +224,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
       : `<div class="hero-shot hero-plate" aria-hidden="true">${icon(p.id, 120)}</div>`;
     const opensList = [...new Set([...(p.project_extensions ?? []), ...(c.project ? [c.project] : []), ...Object.entries(COMMON).filter(([, id]) => id === p.id).map(([ext]) => `.${ext}`)])].slice(0, 12);
     const does = (c.checks ?? []).slice(0, 6).map((t) => `<li>${esc(t)}</li>`).join("");
-    const linked = (text: string) => text.split(/(https:\/\/github\.com\/nodemode-dev\/[^\s<>"]+)/).map((part, i) => (i % 2 ? web(part, esc(part.replace(/^https:\/\/github\.com\//, "").replace("/blob/main/", "/"))) : esc(part))).join("");
+    const linked = (text: string) => text.split(/(https:\/\/github\.com\/zahranzarook\/[^\s<>"]+)/).map((part, i) => (i % 2 ? web(part, esc(part.replace(/^https:\/\/github\.com\//, "").replace("/blob/main/", "/"))) : esc(part))).join("");
     const chapters = (c.chapters ?? []).map((ch) => `<li class="chapter"><p class="chapter-kicker">${esc(ch.kicker)}</p><h4 class="chapter-title">${esc(ch.title)}</h4><p class="chapter-text">${linked(ch.text)}</p></li>`).join("");
     const sizeNote = "This is the size of the download, not the space the app takes once installed.";
     const links = r ? `${web(`${r}#readme`, "Guide and docs")}${web("https://grittech.io/download/", "Every release")}${web(`${r}/issues/new`, "Report a problem")}${web(`${r}/discussions`, "Ask the community")}` : "";
