@@ -48,6 +48,13 @@ rustup target add wasm32-unknown-unknown
 set "WBGV="
 for /f "delims=" %%V in ('python -I setup\locked_version.py wasm-bindgen 2^>nul') do set "WBGV=%%V"
 if not defined WBGV echo [gritrender] native\Cargo.lock names no wasm-bindgen yet; wasm-bindgen-cli was not installed
+where wasm-bindgen cargo findstr rustup
+echo PATH=%PATH%
+cargo --version
+echo cargo-version-rc=%errorlevel%
+cargo install wasm-bindgen-cli --version %WBGV% --locked > "%TEMP%\wb.log" 2>&1
+echo cargo-install-rc=%errorlevel%
+type "%TEMP%\wb.log"
 if defined WBGV ( wasm-bindgen --version 2>nul | findstr /c:" %WBGV%" >nul || cargo install wasm-bindgen-cli --version %WBGV% --locked || goto end )
 call "%~f0" engine || goto end
 :installfrontend
