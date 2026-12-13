@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release
+  group: debug-gritrender
   cancel-in-progress: false
 
 jobs:

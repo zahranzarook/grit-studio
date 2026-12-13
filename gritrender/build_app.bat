@@ -1,4 +1,4 @@
-@echo off
+@echo on
 setlocal EnableExtensions
 cd /d "%~dp0"
 set "OPEN=0"

@@ -1,4 +1,4 @@
-@echo off
+@echo on
 setlocal
 set "CALLER_DIR=%cd%"
 cd /d "%~dp0"
@@ -41,6 +41,7 @@ if not exist backend ( echo [gritrender] backend is missing; the backend is not 
 if not exist frontend ( echo [gritrender] frontend is missing; the frontend is not there yet & exit /b 1 )
 if exist backend\oc_install.bat ( call backend\oc_install.bat || goto end ) else ( call :backendvenv || goto end )
 cd /d "%~dp0"
+echo on
 where cargo >nul 2>nul || ( echo [gritrender] Rust is not installed; the engine needs it. Install from https://rustup.rs & goto installfrontend )
 rustup toolchain install
 rustup target add wasm32-unknown-unknown
