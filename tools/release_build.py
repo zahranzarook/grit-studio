@@ -144,6 +144,11 @@ def build(gid: str, platform: str) -> None:
         env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
     env.setdefault("CI", "true")
     env.update(EXTRA_ENV.get((gid, platform), {}))
+    if "PIP_NO_BINARY" in env:                   # OpenCV's setup.py still calls scikit-build's CMaker, gone in 1.0
+        pins = ROOT / "out" / "build-constraints.txt"
+        pins.parent.mkdir(parents=True, exist_ok=True)
+        pins.write_text("scikit-build<1\n", encoding="utf-8")
+        env["PIP_BUILD_CONSTRAINT"] = str(pins)
     use_python(app, platform, env)
     for k in [k for k, v in env.items() if k.startswith("APPLE_") and not v.strip()]:
         del env[k]                               # an empty signing secret still makes the bundler try to sign
