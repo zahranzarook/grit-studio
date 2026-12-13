@@ -102,9 +102,9 @@ if "%TEE%"=="1" (
 ) else (
   call "%STEPFILE%"
 )
-set "RC=!errorlevel!"
+set "STEP_RC=!errorlevel!"
 del /q "%STEPFILE%" 2>nul
-exit /b !RC!
+exit /b !STEP_RC!
 
 :rust
 if not "%YES%"=="1" ( echo [gritchem] Rust is needed: https://rustup.rs, or run build_app.bat --yes to install it with winget & exit /b 1 )
