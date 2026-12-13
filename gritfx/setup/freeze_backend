@@ -19,7 +19,7 @@ pyinstaller --noconfirm --clean --onefile "${extra[@]}" --name gritfx-engine \
   --add-data "$GRITFX_ROOT/backend/app/agent/templates${sep}agent_templates" \
   --add-data "$GRITFX_ROOT/.claude/skills${sep}skills" \
   --add-data "$GRITFX_ROOT/presets${sep}presets" \
-  --add-data "$GRITFX_ROOT/python${sep}python" \
+  --add-data "$GRITFX_ROOT/python${sep}python_sdk" \
   --add-data "$GRITFX_ROOT/THIRD-PARTY-NOTICES.txt${sep}." \
   --collect-all fvx_core --collect-submodules app --collect-submodules uvicorn --collect-submodules keyring \
   "$GRITFX_ROOT/backend/gritfx_engine.py"

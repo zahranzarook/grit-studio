@@ -15,7 +15,7 @@ KEEP_ENV = ("PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "WINDIR", "TEMP", "TMP"
 
 
 def package_dir() -> Path | None:
-    frozen = config.bundle_dir() / "python"
+    frozen = config.bundle_dir() / "python_sdk"
     if (frozen / "gritfx" / "__init__.py").is_file():
         return frozen
     root = config.repo_root()

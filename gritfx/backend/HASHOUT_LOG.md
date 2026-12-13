@@ -2,6 +2,10 @@
 
 Living context for the engine service. Code carries almost no comments; the reasoning lives here.
 
+## The frozen engine carries the scripting package as python_sdk
+
+The onefile freeze put the `python/` folder at the extraction root, where macOS's case-insensitive disk already has the runtime's `Python` library, so the bootloader stopped with "Failed to create parent directory structure" and the macOS release build failed. Both freeze scripts now bundle it as `python_sdk`, and `agent/python_run.py` `package_dir` looks there when frozen; a checkout still reads `python/`.
+
 ## Shape
 
 - `app/engine/host.py` owns the one `fvx_core.Engine` on a dedicated thread (the engine is not `Send`). Everything that touches it is submitted as a callable to that thread; a 100 ms tick drains engine events, polls background jobs and autosaves.
