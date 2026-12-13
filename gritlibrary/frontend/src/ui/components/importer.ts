@@ -119,7 +119,7 @@ export function mountImportPage(host: HTMLElement): () => void {
   const dropZone = h("div", { class: "drop-zone" },
     iconEl("upload"),
     h("div", { class: "drop-title" }, "Drop photos, videos & files here"),
-    h("div", { class: "drop-sub" }, "Single files or a whole selection: every image, video and audio type, Form projects, documents, 3D models and design resources. Imports run through the same pipeline: sha-deduped, HEIC decoded, previews made in the background."));
+    h("div", { class: "drop-sub" }, "Single files or a whole selection: every image, video and audio type, Grit projects, documents, 3D models and design resources. Imports run through the same pipeline: sha-deduped, HEIC decoded, previews made in the background."));
 
   const MEDIA_DROP = new Set([
     "jpg", "jpeg", "png", "heic", "heif", "gif", "webp", "tif", "tiff", "bmp",

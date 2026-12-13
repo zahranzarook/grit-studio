@@ -15,7 +15,7 @@ const FILTER_LABELS: Record<string, string> = {
   photos: "Photos",
   videos: "Videos",
   audio: "Audio",
-  projects: "Form Projects",
+  projects: "Grit Projects",
   sequences: "Image Sequences",
   resources: "Design Resources",
   documents: "Documents",

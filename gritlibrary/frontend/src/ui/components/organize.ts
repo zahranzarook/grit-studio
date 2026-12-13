@@ -534,7 +534,7 @@ export async function moveAlbumFlow(albumId: number): Promise<void> {
 export function openQuickFilters(anchor: HTMLElement): void {
   const rect = anchor.getBoundingClientRect();
   const flags: Array<[string, string]> = [
-    ["favorite", "Favorites"], ["photo", "Photos"], ["video", "Videos"], ["audio", "Audio"], ["project", "Form projects"], ["edited", "Edited"], ["raw", "RAW"],
+    ["favorite", "Favorites"], ["photo", "Photos"], ["video", "Videos"], ["audio", "Audio"], ["project", "Grit projects"], ["edited", "Edited"], ["raw", "RAW"],
     ["not_rejected", "Hide rejected"], ["located", "With location"], ["has_keywords", "With keywords"], ["not_in_album", "Not in an album"],
   ];
   const libs = ["personal_library", "shared_library"];
