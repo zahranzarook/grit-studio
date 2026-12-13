@@ -2,6 +2,10 @@
 
 Living log for the launcher, the setup suite and the root configuration, _v0.23.0. Entries are anchored by file and symbol, and removed code is quoted in full.
 
+## gritrender.bat :install returns to the root after the service install
+
+`backend\oc_install.bat` ends inside `backend`, so the rest of `:install` ran there: `npm install` looked for `backend\package.json` and wasm-bindgen was never installed, which stopped the Windows release build. `:install` now runs `cd /d "%~dp0"` right after the service install.
+
 ## Org-navi-map
 
 ```text

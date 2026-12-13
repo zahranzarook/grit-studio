@@ -57,6 +57,9 @@ def product_name(app: Path) -> str:
 
 def run(cmd: list[str], cwd: Path, env: dict, check: bool = True, limit: int | None = None) -> int:
     say("$", " ".join(cmd), f"(in {cwd.name})")
+    git_bash = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git" / "bin" / "bash.exe"
+    if os.name == "nt" and cmd[0] == "bash" and git_bash.exists():
+        cmd = [str(git_bash), *cmd[1:]]
     try:
         return subprocess.run(cmd, cwd=cwd, env=env, check=check, stdin=subprocess.DEVNULL, timeout=limit).returncode
     except subprocess.TimeoutExpired:
@@ -108,6 +111,9 @@ def use_python(app: Path, platform: str, env: dict) -> None:
     say("python", ver)
     env["PY_PYTHON"] = env["PY_PYTHON3"] = ver   # Windows py launcher
     if platform == "windows":
+        git_bin = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git" / "bin"
+        if git_bin.exists():                     # bash is Git Bash, not the WSL stub in System32
+            env["PATH"] = str(git_bin) + os.pathsep + env["PATH"]
         found = shutil.which(f"python{ver}") or next((str(p) for p in Path(os.environ.get("RUNNER_TOOL_CACHE", "C:/hostedtoolcache/windows")).glob(f"Python/{ver}.*/x64/python.exe")), None)
         if found:
             env["PATH"] = str(Path(found).parent) + os.pathsep + str(Path(found).parent / "Scripts") + os.pathsep + env["PATH"]
@@ -134,6 +140,7 @@ def build(gid: str, platform: str) -> None:
         del env[k]                               # an empty signing secret still makes the bundler try to sign
     install(app, platform, env)
     if platform == "windows":
+        run(["rustup", "target", "add", "x86_64-pc-windows-msvc"], app, env, check=False)   # for the toolchain this app pins
         lf = launcher(app, True)
         if (app / "build_app.bat").exists():
             run(["cmd", "/c", "build_app.bat"], app, env, check=False)
@@ -141,7 +148,7 @@ def build(gid: str, platform: str) -> None:
             run(["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build_windows_app.ps1"], app, env, check=False)
         elif (app / "setup" / "build_windows_app.bat").exists():
             run(["cmd", "/c", "setup\\build_windows_app.bat"], app, env, check=False)
-        elif (app / "build_app").exists():           # a bash build that also runs in Git Bash on Windows
+        elif (app / "build_app").exists() and "Git Bash" in (app / "build_app").read_text(encoding="utf-8", errors="replace"):
             run(["bash", "./build_app"], app, env, check=False)
         elif lf is not None:
             run(["cmd", "/c", lf.name, "install-desktop"], app, env, check=False, limit=2400)
@@ -229,6 +236,8 @@ def source_zip(gid: str) -> Path:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     gid, platform = sys.argv[1], sys.argv[2]
     if platform == "source":
         say("source:", source_zip(gid))
