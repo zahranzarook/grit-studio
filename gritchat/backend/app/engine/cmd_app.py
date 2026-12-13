@@ -6,7 +6,7 @@ from app.engine import store
 from app.engine.commands import REGISTRY, command
 
 
-@command("app.info", "About Format", mutates=False, description="Version, ports, data folder, which provider keys are set, the file saved keys are stored in (keysFile), the .env file read at start when running from source (envFile, null in the packaged app) and how many commands the engine has.")
+@command("app.info", "About GritChat", mutates=False, description="Version, ports, data folder, which provider keys are set, the file saved keys are stored in (keysFile), the .env file read at start when running from source (envFile, null in the packaged app) and how many commands the engine has.")
 def info() -> dict:
     return {
         "name": config.APP_NAME,

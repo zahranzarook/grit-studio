@@ -8,7 +8,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/config"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/config"
 )
 
 const (

@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type Window interface {

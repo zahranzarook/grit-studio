@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // fakeResolver answers from a table; unknown names fail.

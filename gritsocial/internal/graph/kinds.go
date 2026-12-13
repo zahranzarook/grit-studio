@@ -1,6 +1,6 @@
 package graph
 
-import "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+import "github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 
 type field struct {
 	name, label, help string

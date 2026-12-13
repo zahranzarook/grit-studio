@@ -11,17 +11,17 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/nodemode-ai/form.md/internal/agentrun"
-	"github.com/nodemode-ai/form.md/internal/ai"
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/collection"
-	"github.com/nodemode-ai/form.md/internal/contextpack"
-	"github.com/nodemode-ai/form.md/internal/doc"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/ids"
-	"github.com/nodemode-ai/form.md/internal/mcp"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentrun"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ai"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/contextpack"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/doc"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/mcp"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 type Deps struct {

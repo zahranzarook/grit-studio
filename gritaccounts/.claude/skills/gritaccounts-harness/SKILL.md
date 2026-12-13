@@ -3,7 +3,7 @@ name: gritaccounts-harness
 description: "Maps the GritAccounts repository and states its binding rules for agents changing it: a local-first business app with a Go server, vanilla TypeScript and Vite client and Tauri 2 shell. Use whenever a task edits, builds, starts or checks this repo: add a module behind the internal/app Module seam, change the store, routes, web engine or UI, the desktop sidecar, the server port 8340, GRITACCOUNTS_ADDR and other variables, or the health route; keep the ledger invariants (one writer, money in integer minor units with a currency code, balanced postings in one transaction, posted rows never edited or deleted, reversals, locked periods, GritSpace link creates drafts only); trace work to docs/BEHAVIOURS.md; write a HASHOUT_LOG entry or NOTICE row; or hand back commits, branches and releases. Not for bookkeeping advice or using GritAccounts as an app, and not for the GritSpace repository."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-11-27"
   version: "0.1.0"
 ---

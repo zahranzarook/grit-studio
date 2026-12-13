@@ -3,7 +3,7 @@ package taxrates
 import (
 	"errors"
 
-	"github.com/nodemode-ai/gritaccounts/internal/money"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/money"
 )
 
 const MaxRateBP = 10000

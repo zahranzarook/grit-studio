@@ -1,4 +1,4 @@
-module https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork
+module github.com/zahranzarook/grit-studio/gritnetwork
 
 go 1.26.9
 

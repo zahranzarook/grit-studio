@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/crypt"
 )
 
 func Encrypt(ctx context.Context, dataDir, keyFile string) (string, error) {

@@ -10,7 +10,7 @@ import (
 const (
 	defaultBase = "https://discord.com/api"
 	baseEnv     = "GRITSOCIAL_DISCORD_API_BASE"
-	userAgent   = "DiscordBot (https://github.com/zahranzarook/grit-studio/tree/main/gritsocial, 0.3.0)"
+	userAgent   = "DiscordBot (https://github.com/zahranzarook/grit-studio, 0.3.0)"
 )
 
 var webhookForm = regexp.MustCompile(`^https://discord\.com(/api(?:/v[0-9]+)?)/webhooks/([0-9]{1,20})/([A-Za-z0-9_-]{1,200})/?$`)

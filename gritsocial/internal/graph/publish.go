@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 )
 
 func (s *Service) waitJobs(ctx context.Context, jobs []contract.Job) ([]contract.Job, error) {

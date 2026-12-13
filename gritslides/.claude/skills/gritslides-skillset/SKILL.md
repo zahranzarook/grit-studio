@@ -3,7 +3,7 @@ name: gritslides-skillset
 description: "Guides development of the gritslides (formerly formsld) codebase: its FastAPI engine, vanilla TypeScript and Vite editor, and Tauri desktop shell. Use whenever a task changes, fixes, reviews or explains gritslides code: the deck store, ops and live channel, compiler and autodraft, intake, templates, pptx import and export, slides from PDF pages, the MCP server and window tools, the renderer and text autofit, stage, filmstrip, thumbnails, inspector, slide sorter, slideshow and presenter view, the .fdec and deck.json format, the sidecar freeze, or a UI flicker, flash or rebuild bug. Trigger on gritslides or formsld with backend/app, frontend/src, src-tauri, setup, HASHOUT_LOG, docs/FORMAT.md, port 8197 or 5197, or adding an MCP tool, a layout, a template or an op. Encodes the repo laws: surgical edits, near-zero comments, no emoji or em dashes, tokens-only z-index, inline SVG icons, Conventional Commits with the version bump last. Not for building decks with gritslides (use gritslides-harness)."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   version: "0.4.3"
 ---
 

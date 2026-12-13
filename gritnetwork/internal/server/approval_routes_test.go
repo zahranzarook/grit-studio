@@ -11,8 +11,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/machine"
 )
 
 // asAgent sends a request with the outside agents' key, as gritnetwork mcp does:

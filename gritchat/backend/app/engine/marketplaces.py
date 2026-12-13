@@ -460,14 +460,14 @@ def start() -> None:
 
 
 @command("marketplace.list", "Plugin marketplaces", mutates=False,
-         description="The marketplaces added to Format (Git repositories or folders with .claude-plugin/marketplace.json) and the plugins each offers: name, description, version, whether it is installed from there, and whether an update is waiting.")
+         description="The marketplaces added to GritChat (Git repositories or folders with .claude-plugin/marketplace.json) and the plugins each offers: name, description, version, whether it is installed from there, and whether an update is waiting.")
 def marketplace_list() -> dict:
     return {"marketplaces": list_()}
 
 
 @command("marketplace.add", "Add a marketplace", {"source": {"type": "string", "required": True, "description": "a repository URL, owner/repo (optionally @ref) for GitHub, or a folder on this computer"},
                                                   "token": {"type": "string", "description": "a GitHub access token, for a private repository; also used for its plugins' github sources"}},
-         description="Adds a plugin marketplace: Format clones the repository (or reads the folder) and lists its plugins in Discover. Nothing is installed until plugin.install. Official Anthropic marketplace names are refused unless the repository is under github.com/anthropics.")
+         description="Adds a plugin marketplace: GritChat clones the repository (or reads the folder) and lists its plugins in Discover. Nothing is installed until plugin.install. Official Anthropic marketplace names are refused unless the repository is under github.com/anthropics.")
 def marketplace_add(source: str, token: str | None = None) -> dict:
     return add(source, token or "")
 
@@ -479,7 +479,7 @@ def marketplace_update(name: str) -> dict:
 
 
 @command("marketplace.sync", "Sync a marketplace automatically", {"name": {"type": "string", "required": True}, "on": {"type": "boolean", "required": True}},
-         description="Turns Sync automatically on or off for a marketplace added from a repository: while on, Format checks it for updates every hour while the engine runs.")
+         description="Turns Sync automatically on or off for a marketplace added from a repository: while on, GritChat checks it for updates every hour while the engine runs.")
 def marketplace_sync(name: str, on: bool) -> dict:
     return set_sync(name, on)
 

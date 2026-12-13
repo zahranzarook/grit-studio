@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/config"
-	"github.com/nodemode-ai/form.md/internal/crypt"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 type Check struct {

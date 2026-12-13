@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
 )
 
 type Style struct {

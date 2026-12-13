@@ -3,7 +3,7 @@ name: gritlayout-skillset
 description: "Develops GritLayout itself across its three layers. Use whenever the task is to change, fix, extend or explain GritLayout's code: the Rust layout core (gritlayout-core over gritlayout-model, -text, -render, -interchange and -engine), the FastAPI engine (intake, template compiler, Make pass, slots, documents, MCP, CLI), the TypeScript editor (tiled canvas, overlays, input, shell, panels) or the setup scripts; a bug in the canvas or a panel, a new MCP tool, a compiler or Make pass change, a new core method, setup or build scripts, versions and release zips. Not for making layouts with GritLayout (gritlayout-harness) or authoring templates (gritlayout-template-creator)."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-10-07"
   version: "0.6.0"
 ---

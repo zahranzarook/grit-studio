@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/collection"
-	"github.com/nodemode-ai/form.md/internal/collection/formula"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection/formula"
 )
 
 const pvW = 592.0

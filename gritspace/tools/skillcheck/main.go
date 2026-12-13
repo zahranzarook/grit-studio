@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	formmd "github.com/nodemode-ai/form.md"
-	"github.com/nodemode-ai/form.md/internal/contextpack"
+	formmd "github.com/zahranzarook/grit-studio/gritspace"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/contextpack"
 )
 
 func main() {

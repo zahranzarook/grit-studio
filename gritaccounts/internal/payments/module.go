@@ -5,13 +5,13 @@ import (
 	"database/sql"
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/app"
-	"github.com/nodemode-ai/gritaccounts/internal/audit"
-	"github.com/nodemode-ai/gritaccounts/internal/auth"
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/policy"
-	"github.com/nodemode-ai/gritaccounts/internal/posting"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/app"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/posting"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 type module struct {

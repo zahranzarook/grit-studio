@@ -64,4 +64,4 @@ its visible words or aria-label in code, and mark containers of user content `tr
 
 Heal brush and remixer (declined for patent risk, 2026-10-23): the brush only paints a selection and a stroke end never repairs; repair runs only from Heal (button, Edit > Heal selection, Alt Shift H), for box, lasso and painted selections alike. Agents heal boxes with `gritaudio_heal_selection` (the `clean-noises` sub-skill), never on a brush stroke. No brush opacity or per-pixel strength. `HEAL_SOURCE` in `backend/app/services/effects.py` ("surround" default, "inside" fallback; env `GRITAUDIO_HEAL_SOURCE`) stays "surround". The remixer (`backend/app/services/remix.py`) never updates transition costs or adds a duplication or repeat penalty to used jumps.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

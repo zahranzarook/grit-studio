@@ -16,11 +16,11 @@ real use and real contributions.
 
 ## Setting up
 
-Clone the repository and run `./format install`, then `./format` (or
-`.\format.bat install` and `.\format.bat` on Windows, never a bare `format`: that
+Clone the repository and run `./gritchat install`, then `./gritchat` (or
+`.\gritchat.bat install` and `.\gritchat.bat` on Windows, never a bare `format`: that
 name is Windows' disk formatter). The first creates the engine's Python
 environment and installs the interface's packages; the second starts the engine on
-127.0.0.1:8490 and the web interface on http://localhost:5490. `./format help` lists
+127.0.0.1:8490 and the web interface on http://localhost:5490. `./gritchat help` lists
 every command, and the README's "Run it from source" has the details and the
 requirements.
 
@@ -63,7 +63,7 @@ checked for.
   releasing.
 - A feature is a command in `backend/app/engine/cmd_*.py`; the window, the CLI and
   the MCP server only dispatch it. After adding, renaming or re-describing a command,
-  add it to `GUIDE` in `backend/app/agent_guide.py` and run `./format agents sync`,
+  add it to `GUIDE` in `backend/app/agent_guide.py` and run `./gritchat agents sync`,
   which regenerates the agent skills' references.
 - Icons are inline `currentColor` SVG in `frontend/src/ui/icons-ft.ts`, and `z-index`
   comes only from the `--z-*` tokens in `frontend/src/styles/tokens.css`.
@@ -76,9 +76,7 @@ checked for.
 
 GritChat is maintained by:
 
-- the [nodemode-dev](https://github.com/nodemode-dev) organisation on GitHub
-- [@nodemode-ai](https://github.com/nodemode-ai)
-- [@gbarnai](https://github.com/gbarnai)
+- [GRIT Technologies](https://grittech.io), hello@grittech.io
 
 Reach them through issues and pull requests.
 

@@ -5,7 +5,7 @@ import (
 
 	"github.com/reearth/ygo/crdt"
 
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 func SyncKey(s string) bool {

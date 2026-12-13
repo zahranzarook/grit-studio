@@ -16,7 +16,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 // FileName is the rules file inside the data folder.

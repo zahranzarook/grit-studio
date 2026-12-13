@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/collection"
-	"github.com/nodemode-ai/form.md/internal/page"
-	"github.com/nodemode-ai/form.md/internal/search"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/page"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/search"
 )
 
 func (s *Server) register() {

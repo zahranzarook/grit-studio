@@ -6,8 +6,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/nodemode-ai/form.md/internal/page"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/page"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type Source struct {

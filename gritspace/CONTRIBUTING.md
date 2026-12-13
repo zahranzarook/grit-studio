@@ -67,9 +67,7 @@ Playwright.
 
 GritSpace is maintained by:
 
-- the [nodemode-dev](https://github.com/nodemode-dev) organisation on GitHub
-- [@nodemode-ai](https://github.com/nodemode-ai)
-- [@gbarnai](https://github.com/gbarnai)
+- [GRIT Technologies](https://grittech.io), hello@grittech.io
 
 Reach them through issues and pull requests.
 

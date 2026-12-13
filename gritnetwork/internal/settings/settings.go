@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 // FileName is the settings file inside the data folder.

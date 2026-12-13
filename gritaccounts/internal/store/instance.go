@@ -3,7 +3,7 @@ package store
 import (
 	"context"
 
-	"github.com/nodemode-ai/gritaccounts/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/ids"
 )
 
 func (s *Store) Bootstrap(ctx context.Context, version string) (instanceID string, err error) {

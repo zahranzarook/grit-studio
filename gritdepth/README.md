@@ -162,15 +162,7 @@ GritDepth does not host Form extensions yet: it has no Extensions menu, and Grit
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritDepth for macOS](https://grittech.io/get/gritdepth/macos) | [GritDepth releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdepth-v&expanded=true) |
-| Windows | [Download GritDepth for Windows](https://grittech.io/get/gritdepth/windows) | [GritDepth releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdepth-v&expanded=true) |
-| Linux | [Download GritDepth for Linux](https://grittech.io/get/gritdepth/linux) | [GritDepth releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdepth-v&expanded=true) |
-
-All GritDepth builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) from [`apps/gritdepth.json`](apps/gritdepth.json); this repo holds the source.
-
-Every installer carries ONNX Runtime, so a first depth map needs only Depth Anything V2 Small's download from the Models page. The other models need PyTorch, which the Models page installs (Model runtime, Install PyTorch); video needs FFmpeg, whose card says how to install it.
+GritDepth is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritdepth/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -194,7 +186,7 @@ On Windows use `gritdepth_oc_install.bat` and `gritdepth.bat`. The engine listen
 > [!IMPORTANT]
 > **Status:** live. GritDepth is built and released for macOS, Windows and Linux from FormCompiler, and runs from source on all three. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. Read [`CLAUDE.md`](CLAUDE.md) first; its laws bind people and agents alike. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). Read [`CLAUDE.md`](CLAUDE.md) first; its laws bind people and agents alike. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -216,8 +208,7 @@ Docs: [`docs/MANUAL.md`](docs/MANUAL.md), [`docs/RELEASE.md`](docs/RELEASE.md), 
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

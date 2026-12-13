@@ -3,7 +3,7 @@ name = "format-render"
 version = "0.8.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "Format's native engine crate on wgpu (Metal, Vulkan, Direct3D 12, OpenGL): the terminal glyph grid, opt-in through native_start"
+description = "GritChat's native engine crate on wgpu (Metal, Vulkan, Direct3D 12, OpenGL): the terminal glyph grid, opt-in through native_start"
 publish = false
 
 [dependencies]

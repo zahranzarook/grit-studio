@@ -10,8 +10,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/nodemode-ai/form.md/internal/collection/formula"
-	"github.com/nodemode-ai/form.md/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection/formula"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
 )
 
 type DateVal struct {

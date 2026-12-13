@@ -503,7 +503,7 @@ Refers to `core/window_key.py` `SIGNING_KEY`, `SIGNED_READS`, `SIGNED_MAX`, `SIG
 
 Refers to `services/agent_lookup.py` (the family's file, version 1.2.0, copied byte for byte, never edited here), `setup/agents.py` `LOOKUP_HASHES` · kind: feat · logged: 0.15.0 · 2026-12-11
 
-- Why: the Grit Studio suite release adds Grok as the fifth agent program, an install line per maker and system, and a route past cmd.exe for spaced Windows paths. 1.2.0 is held to sha256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, recorded in `LOOKUP_HASHES` beside 1.0.0 to 1.1.0.
+- Why: the Grit Studio suite release adds Grok as the fifth agent program, an install line per maker and system, and a route past cmd.exe for spaced Windows paths. 1.2.0 is held to sha256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, recorded in `LOOKUP_HASHES` beside 1.0.0 to 1.1.0.
 - New in it: the `grok` entry (folders `~/.grok/bin`, Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, x.ai's install lines), Cursor's Windows install line, `install_argv` (PowerShell on Windows, the login shell elsewhere) and `short_name`, which `start_argv` tries for every spaced word when the program path and another word both have a space, before it refuses.
 - Tests: `test_agent_start.py` names 1.2.0. Its spaced program path cases use paths that do not exist, so their short name is the path itself on Windows too; they pass with and without the sprint's stand-in for short names, and no case changed.
 

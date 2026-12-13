@@ -10,10 +10,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type Module struct {

@@ -25,7 +25,7 @@ ALLOW_NAMES = {"Bash": "bash", "Write": "write", "Edit": "edit", "MultiEdit": "e
 FILE_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit"}
 MODES = {"ask": "manual", "auto": "acceptEdits", "plan": "plan"}
 FLUSH_SECONDS = 0.04
-NOTE = ("You are answering in Format, a chat window on the person's computer, not in a terminal. Your text is shown as Markdown. "
+NOTE = ("You are answering in GritChat, a chat window on the person's computer, not in a terminal. Your text is shown as Markdown. "
         "Your working directory is this chat's own folder; files you write there appear in the chat's files pane.")
 _cache: dict = {"at": 0.0, "value": None}
 
@@ -169,7 +169,7 @@ def _system(conversation_id: str) -> str:
         parts.append("The project's knowledge files, readable with your tools:\n" + "\n".join(names))
     found = skills.enabled()
     if found:
-        parts.append("The person's skills installed in Format, each a folder with a SKILL.md: when a task matches a skill's description, read its SKILL.md with your Read tool first and follow it. A message may name one as /name or \"use the name skill\".\n"
+        parts.append("The person's skills installed in GritChat, each a folder with a SKILL.md: when a task matches a skill's description, read its SKILL.md with your Read tool first and follow it. A message may name one as /name or \"use the name skill\".\n"
                      + "\n".join(f"- {s['name']} ({skills.root() / s['name']}): {s['description']}" for s in found))
     return "\n\n".join(parts)
 
@@ -302,12 +302,12 @@ def run(conversation_id: str, mid: str, model: dict, settings: dict, cancel: thr
             return respond(request_id, {"behavior": "allow", "updatedInput": got})
         if name == "ExitPlanMode" or mode == "plan":
             status_of(tid, "denied")
-            return respond(request_id, {"behavior": "deny", "message": "Plan mode is on in Format: describe the plan and the person will switch modes to carry it out."})
+            return respond(request_id, {"behavior": "deny", "message": "Plan mode is on in GritChat: describe the plan and the person will switch modes to carry it out."})
         short = ALLOW_NAMES.get(name, name)
         decided = decision_for(short, current(), conversation_id)
         if decided == "deny":
             status_of(tid, "denied")
-            return respond(request_id, {"behavior": "deny", "message": f"The person does not allow {name} in Format."})
+            return respond(request_id, {"behavior": "deny", "message": f"The person does not allow {name} in GritChat."})
         if decided == "allow":
             status_of(tid, "running")
             return respond(request_id, {"behavior": "allow", "updatedInput": inp})

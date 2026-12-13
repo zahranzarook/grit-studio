@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/collection/formula"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection/formula"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 const maxCached = 64

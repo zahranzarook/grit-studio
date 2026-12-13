@@ -15,14 +15,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 // Version and SpecSHA256 name the shared finder this package follows: GritPhoto
 // backend/app/services/agent_lookup.py at that version and hash.
 const Version = "1.2.0"
 
-const SpecSHA256 = "83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b"
+const SpecSHA256 = "8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd"
 
 type Program struct {
 	Title          string

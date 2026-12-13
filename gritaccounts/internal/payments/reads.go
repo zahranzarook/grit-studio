@@ -3,7 +3,7 @@ package payments
 import (
 	"context"
 
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 const allocCols = `x.id, x.payment_id, p.number, p.status, x.invoice_id, d.number, x.amount, x.created_at`

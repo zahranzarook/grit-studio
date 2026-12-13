@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/money"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/money"
 )
 
 func stockVerbs() []verb {

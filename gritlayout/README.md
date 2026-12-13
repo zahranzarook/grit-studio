@@ -115,13 +115,7 @@ The window, the CLI and the MCP server drive the same engine, and the MCP server
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritLayout for macOS](https://grittech.io/get/gritlayout/macos) | [GritLayout releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdesign-v&expanded=true) |
-| Windows | [Download GritLayout for Windows](https://grittech.io/get/gritlayout/windows) | [GritLayout releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdesign-v&expanded=true) |
-| Linux | [Download GritLayout for Linux](https://grittech.io/get/gritlayout/linux) | [GritLayout releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdesign-v&expanded=true) |
-
-All GritLayout builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritLayout is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritlayout/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -150,7 +144,7 @@ The first `install` compiles the layout core, which takes several minutes. `./gr
 > [!IMPORTANT]
 > **Status:** live. GritLayout is built and released for macOS, Windows and Linux. Opening .indd files, stock photo search, DWG drawings and .ai or PSD artwork are not supported; work on existing PDFs belongs to GritPDF.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 Repository: `native/` (Rust layout core), `backend/` (FastAPI engine), `frontend/` (Vite window), `src-tauri/` (desktop shell), `setup/` (scripts), `docs/` (manual, template format).
 
@@ -164,8 +158,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

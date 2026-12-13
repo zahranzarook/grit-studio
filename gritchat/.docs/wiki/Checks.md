@@ -14,7 +14,7 @@ The repository carries the tests CI runs: the engine tests in `backend/tests` (`
 ## The engine
 
 - `tsc --noEmit` and `vite build` for the window; importing `app.main` for the engine.
-- Commands through REST and `./format cli`, including the error paths (a bad id names the command to call next).
+- Commands through REST and `./gritchat cli`, including the error paths (a bad id names the command to call next).
 - Claude's side against a local mock of the streaming Messages API that follows the documented event sequence, with scenarios that make Claude call each tool; a run with a real key is recorded separately.
 
 ## Gotchas

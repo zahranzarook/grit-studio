@@ -17,4 +17,4 @@ Read `.claude/skills/gritboard-harness/SKILL.md` and its relevant specialist bef
 
 Use `./gritboard help` for the current commands. Typical sequence: `./gritboard install`, `./gritboard doctor`, `./gritboard dev`; `./gritboard build` builds the production frontend and native core, and `./gritboard mcp` launches the stdio MCP server. Verify command outputs and report actual platform limits.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

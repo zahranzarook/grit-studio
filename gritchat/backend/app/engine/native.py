@@ -38,7 +38,7 @@ def snapshots_dir() -> Path:
 def _run(args: list[str], timeout: float = 30) -> dict:
     exe = binary()
     if exe is None:
-        raise CommandError("The native renderer is not built; run ./format native build", 409)
+        raise CommandError("The native renderer is not built; run ./gritchat native build", 409)
     try:
         out = subprocess.run([str(exe), *args], capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -63,7 +63,7 @@ def info() -> dict:
 
 def require() -> None:
     if not enabled():
-        raise CommandError("The native renderer is off; build it with ./format native build and start GritChat with FORMAT_NATIVE=1", 409)
+        raise CommandError("The native renderer is off; build it with ./gritchat native build and start GritChat with FORMAT_NATIVE=1", 409)
 
 
 def snapshot(ansi: str, cols: int, rows: int, sid: str) -> dict:
@@ -82,7 +82,7 @@ def snapshot(ansi: str, cols: int, rows: int, sid: str) -> dict:
 
 
 @command("native.status", "Native renderer", mutates=False,
-         description="Whether Format's native wgpu renderer is built and turned on (FORMAT_NATIVE=1), and the GPU adapter it uses. It draws terminal screens as images (terminal.snapshot); the window's own terminal stays in the browser.")
+         description="Whether GritChat's native wgpu renderer is built and turned on (FORMAT_NATIVE=1), and the GPU adapter it uses. It draws terminal screens as images (terminal.snapshot); the window's own terminal stays in the browser.")
 def status() -> dict:
     exe = binary()
     out = {"enabled": enabled(), "built": exe is not None, "binary": str(exe) if exe else None, "crate": str(CRATE)}

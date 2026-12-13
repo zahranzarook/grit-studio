@@ -11,7 +11,7 @@ import (
 	"github.com/reearth/ygo/crdt"
 	"github.com/reearth/ygo/encoding"
 
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 const (

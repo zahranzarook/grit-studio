@@ -11,11 +11,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/secrets"
-	"github.com/nodemode-ai/form.md/internal/settings"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/secrets"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 const (

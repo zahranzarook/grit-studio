@@ -3,7 +3,7 @@ name: gritlayout-harness
 description: "Makes print, web and ad layouts in GritLayout from the person's files and brief through the gritlayout MCP tools. Use whenever someone asks to design, lay out, typeset or make a magazine spread, newsletter, brochure, flyer, poster, ad, Instagram post, banner, website page, blog post, email, report, one-pager, resume, invoice or deck from markdown, a PDF, Word files, images or an idea; to turn an article into a layout; to re-skin a layout with a brand; to read or extract a PDF; or to export a layout as PDF, IDML, a responsive website, HTML, EPUB or images, or publish it online. Covers magazines, newsletters, books, reports, flyers, posters, menus, cards, social and banner ads, landing pages, blogs, emails and decks. Also for GritLayout, the gritlayout MCP, make_layout, slots and templates."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-10-08"
   version: "0.12.0"
 ---

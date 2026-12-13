@@ -21,7 +21,7 @@ def clash(name: str) -> dict:
     return skills.clash(name)
 
 
-@command("skill.list", "Skills", mutates=False, description="The skills installed in Format, with their description, whether they are on, and their file count.")
+@command("skill.list", "Skills", mutates=False, description="The skills installed in GritChat, with their description, whether they are on, and their file count.")
 def list_() -> dict:
     return {"skills": skills.list_()}
 

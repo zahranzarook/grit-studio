@@ -1057,7 +1057,7 @@ Not handled: rotated pages (the field's box is not turned), templates, and signe
 
 kind: feat · logged: v0.70.0 · 2026-12-11
 
-`agent_lookup.py` is the family's 1.2.0, byte for byte (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`), recorded in `LOOKUP_HASHES` beside the earlier four. What it adds is what gritpdf had done around it in 0.67.1, now in the shared file: Cursor's Windows install line, an `install_argv` for install tabs, and in `start_argv` the short-name retry when a spaced program path meets another spaced word. It also brings Grok (`grok`) as the fifth program.
+`agent_lookup.py` is the family's 1.2.0, byte for byte (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`), recorded in `LOOKUP_HASHES` beside the earlier four. What it adds is what gritpdf had done around it in 0.67.1, now in the shared file: Cursor's Windows install line, an `install_argv` for install tabs, and in `start_argv` the short-name retry when a spaced program path meets another spaced word. It also brings Grok (`grok`) as the fifth program.
 
 The Cursor re-registration in agent_programs.py (entry 141) is gone: 1.2.0's table has the same line, and registering it again with `install_windows` now fails with a duplicate keyword. gritpdf's own short names (`claude_code.plain`) and the note and settings files stay: they still cover what the finder cannot, a long note or inline settings that the command interpreter refuses whatever the path.
 

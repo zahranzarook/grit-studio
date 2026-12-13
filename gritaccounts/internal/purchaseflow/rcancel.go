@@ -6,9 +6,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/nodemode-ai/gritaccounts/internal/posting"
-	"github.com/nodemode-ai/gritaccounts/internal/stock"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/posting"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/stock"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 type receiptMove struct {

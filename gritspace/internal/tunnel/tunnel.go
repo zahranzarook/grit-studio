@@ -19,12 +19,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/nowindow"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
 )
 
 var quickURL = regexp.MustCompile(`https://[a-z0-9-]+\.trycloudflare\.com`)

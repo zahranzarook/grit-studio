@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
 )
 
 var (

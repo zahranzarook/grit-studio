@@ -243,7 +243,7 @@ def _call_tool(conversation_id: str, mid: str, call: dict, live: list[dict], can
         return {"type": "tool_result", "tool_use_id": tid, "content": text, "is_error": is_error}
 
     if name not in tools.NAMES and not str(name).startswith("mcp__"):
-        return result(f"Format has no tool named {name}.", True, "error")
+        return result(f"GritChat has no tool named {name}.", True, "error")
     if cancel.is_set():
         return result("Stopped by the person before this ran.", True, "denied")
     if name == "spawn_agent":

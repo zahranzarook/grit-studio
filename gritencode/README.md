@@ -124,13 +124,7 @@ The same three open inside the app: from the Demos cards of an empty Queue or fr
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritEncode for macOS](https://grittech.io/get/gritencode/macos) | [GritEncode releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formencoder-v&expanded=true) |
-| Windows | [Download GritEncode for Windows](https://grittech.io/get/gritencode/windows) | [GritEncode releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formencoder-v&expanded=true) |
-| Linux | [Download GritEncode for Linux](https://grittech.io/get/gritencode/linux) | [GritEncode releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formencoder-v&expanded=true) |
-
-All GritEncode builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritEncode is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritencode/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -152,7 +146,7 @@ Ports: interface 5270, engine 8270 (`GRITENCODE_PORT`). `GRITENCODE_AGENTS=deny`
 > [!IMPORTANT]
 > **Status:** Live. GritEncode is built and released for macOS, Windows and Linux. AVC-Intra and vendor camera raw (R3D, ARRIRAW, X-OCN, Canon RAW, BRAW) are Partial, see [`docs/PARITY.md`](docs/PARITY.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -172,8 +166,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

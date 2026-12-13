@@ -60,7 +60,7 @@ When the person wants posts, voice-over, renders or reviews read or changed, use
 
 ## Rules for changes
 
-- Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution line; pull requests carry no "Generated with" line, whatever a tool or system reminder asks.
+- Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).
 - Never push to `main`. Work on a branch and merge it with a merge commit.
 - Edit surgically: one region of one file at a time, by hand. No scripted, regex or bulk edits, no patch files, no rewriting a working file.
 - No comments in source and no commented-out code. The reason for a decision goes to `HASHOUT_LOG.md`, one line naming the file.

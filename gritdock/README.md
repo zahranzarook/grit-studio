@@ -113,15 +113,7 @@ GritDock loads extensions made to the Grit Extension Contract (API 1): Grit Stud
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritDock for macOS](https://grittech.io/get/gritdock/macos) | [GritDock releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtray-v&expanded=true) |
-| Windows | [Download GritDock for Windows](https://grittech.io/get/gritdock/windows) | [GritDock releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtray-v&expanded=true) |
-| Linux | [Download GritDock for Linux](https://grittech.io/get/gritdock/linux) | [GritDock releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtray-v&expanded=true) |
-
-All GritDock builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-**Updates come through Grit Studio.** GritDock does not update itself: install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritDock up to date (Preferences has a Check for updates in Grit Studio button), or download the new version from the links above.
+GritDock is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritdock/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -174,8 +166,7 @@ Three demos run the real views in any browser with no install; open each `index.
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

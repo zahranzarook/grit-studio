@@ -79,9 +79,9 @@ DEFINITIONS = [
                                                         "caption": {"type": "string", "description": "One line of context, optional"}},
                       "required": ["path"]}},
 ]
-ADD_PLUGIN = {"name": "add_plugin", "description": "Install a Claude plugin you wrote in this chat's workspace into Format (the person approves first). folder is the plugin's folder, the one holding .claude-plugin/plugin.json. Calling it again with the same plugin name replaces the installed copy and keeps the connectors already added.",
+ADD_PLUGIN = {"name": "add_plugin", "description": "Install a Claude plugin you wrote in this chat's workspace into GritChat (the person approves first). folder is the plugin's folder, the one holding .claude-plugin/plugin.json. Calling it again with the same plugin name replaces the installed copy and keeps the connectors already added.",
               "input_schema": {"type": "object", "properties": {"folder": {"type": "string", "description": "Path of the plugin folder, relative to the workspace folder"}}, "required": ["folder"]}}
-SAVE_SKILL = {"name": "save_skill", "description": "Install a skill you wrote or edited in this chat's workspace into Format (the person approves first). folder holds its SKILL.md. If a skill with the same name exists it is refused; pass overwrite true only when the person wants that skill replaced, or give the new skill another name. Skills that came with a plugin cannot be replaced.",
+SAVE_SKILL = {"name": "save_skill", "description": "Install a skill you wrote or edited in this chat's workspace into GritChat (the person approves first). folder holds its SKILL.md. If a skill with the same name exists it is refused; pass overwrite true only when the person wants that skill replaced, or give the new skill another name. Skills that came with a plugin cannot be replaced.",
               "input_schema": {"type": "object", "properties": {"folder": {"type": "string", "description": "Path of the skill folder, relative to the workspace folder"},
                                                                 "overwrite": {"type": "boolean", "description": "true to replace the installed skill of the same name"}}, "required": ["folder"]}}
 NAMES = {d["name"] for d in DEFINITIONS} | {"memory", "skill", "browser", "add_plugin", "save_skill"}
@@ -317,7 +317,7 @@ def run(name: str, args: dict, conversation_id: str, on_output, cancel: threadin
                 got = plugins.install(folder, {"kind": "created", "conversation": conversation_id})
             except CommandError as exc:
                 return f"The plugin was not installed: {exc}", True
-            return (f"Installed the {got['name']} plugin in Format: {len(got['skills'])} skill(s) and command(s)"
+            return (f"Installed the {got['name']} plugin in GritChat: {len(got['skills'])} skill(s) and command(s)"
                     + (f", and {len(got['servers'])} connector(s) the person can add from its page in Customize, Plugins" if got.get("servers") else "") + "."), False
         if name == "save_skill":
             from app.engine import plugins, skills
@@ -331,7 +331,7 @@ def run(name: str, args: dict, conversation_id: str, on_output, cancel: threadin
                 got = skills._install(folder, folder.name, args.get("overwrite") is True)
             except skills.SkillError as exc:
                 return f"The skill was not saved: {exc}", True
-            return f"Saved the {got['name']} skill in Format; it is on and Claude can use it in any chat.", False
+            return f"Saved the {got['name']} skill in GritChat; it is on and Claude can use it in any chat.", False
         if name == "task_list":
             items = args.get("tasks")
             if not isinstance(items, list) or not items:

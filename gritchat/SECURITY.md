@@ -35,7 +35,7 @@ something outside it could get in:
   certificate other than the one whose fingerprint the pairing code carries, or a
   share link opening more than the one artifact it was made for, or still answering
   after Stop sharing.
-- **Agents and the MCP server** (`/mcp`, and `./format mcp` over stdio): an agent
+- **Agents and the MCP server** (`/mcp`, and `./gritchat mcp` over stdio): an agent
   acting before the person has allowed outside agents in Settings.
 - **Approvals and Claude's tools**: a command, file change, browser action or local
   connector tool that runs without the approval the chat's mode asks for, or Claude's

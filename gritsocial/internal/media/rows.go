@@ -1,6 +1,6 @@
 package media
 
-import "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+import "github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 
 const assetColumns = `id, kind, name, mime, bytes, sha256, width, height, aspect, duration_ms, fps, vcodec, acodec, has_audio, source, created_at`
 

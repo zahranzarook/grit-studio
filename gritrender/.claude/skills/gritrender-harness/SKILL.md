@@ -3,7 +3,7 @@ name: gritrender-harness
 description: "Guides work on gritrender, the Form-family 3D product renderer by nodemode-ai. Use whenever a task touches its Rust engine (fsh-*), CPU or GPU (wgpu, WGSL) path tracers, the live viewport (WebGL2, WebAssembly on WebGPU), layered materials, the .fshot file, MCP tools and profiles, the headless service, the scripting channel, the Python client, plugins, live links, the Blender add-on, the agent guide, the render farm (fsh-farm, workers, token, bundles), the FastAPI service or Tauri desktop: the document, commands, BVH, BSDFs, sampling, model import (glTF, OBJ, 3MF, FBX, STEP, IGES, 3DM, IFC, USD), MaterialX, hand-offs, material graphs, the library, the command catalogue, MCP consent, the agent dock, the window shell, editors, export (GLB, USD, web, spin), doctor and notices runs, version bumps, or any file under native/, frontend/src, backend/app, python/, plugins/, integrations/, src-tauri or setup/. Enforces project laws (SEDO, zero DOM flicker, z-index tokens, tests only where the owner asked). Not for gritsculpt or grittexture."
 license: Apache-2.0
 metadata:
-  nodemode.author: nodemode-ai
+  nodemode.author: GRIT Technologies
   nodemode.pack-version: "0.23.0"
 ---
 

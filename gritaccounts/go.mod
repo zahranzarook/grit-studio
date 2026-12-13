@@ -1,4 +1,4 @@
-module github.com/nodemode-ai/gritaccounts
+module github.com/zahranzarook/grit-studio/gritaccounts
 
 go 1.26.9
 

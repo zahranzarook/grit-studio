@@ -7,7 +7,7 @@ import (
 
 	"github.com/reearth/ygo/crdt"
 
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type RemoteImporter func(ctx context.Context, p *policy.Principal, pageID, url string) (string, error)

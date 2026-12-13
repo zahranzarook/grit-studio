@@ -5,7 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 //go:embed starter.json

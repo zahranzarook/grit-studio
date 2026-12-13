@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 )
 
 func (s *Service) hookSvc() (contract.Hooks, error) {

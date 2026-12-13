@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
 )
 
 type Sender interface {

@@ -119,13 +119,7 @@ The `cli` commands talk to a running engine, so start gritconvert first (`./grit
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritConvert for macOS](https://grittech.io/get/gritconvert/macos) | [GritConvert releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtools-v&expanded=true) |
-| Windows | [Download GritConvert for Windows](https://grittech.io/get/gritconvert/windows) | [GritConvert releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtools-v&expanded=true) |
-| Linux | [Download GritConvert for Linux](https://grittech.io/get/gritconvert/linux) | [GritConvert releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtools-v&expanded=true) |
-
-All GritConvert builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritConvert is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritconvert/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -154,7 +148,7 @@ The engine listens on 127.0.0.1:8360 (`GRITCONVERT_PORT`). `./gritconvert deskto
 > [!IMPORTANT]
 > **Status:** live. GritConvert is built and released for macOS, Windows and Linux. The 3D viewer needs WebGL. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -176,8 +170,7 @@ Docs: [`docs/encyclopedia`](docs/encyclopedia) · Agents: [`CLAUDE.md`](CLAUDE.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

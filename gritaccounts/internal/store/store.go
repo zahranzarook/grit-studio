@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/crypt"
-	"github.com/nodemode-ai/gritaccounts/internal/cryptvfs"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/cryptvfs"
 	_ "modernc.org/sqlite"
 )
 

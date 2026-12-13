@@ -3,7 +3,7 @@ name: gritcite-harness
 description: "Maps the gritcite repository for agents changing its code. Use whenever a task edits, builds, runs or hands back work in the gritcite repo, the local-first research library: a Python and FastAPI engine (backend), a vanilla TypeScript and Vite window (frontend) and a Tauri 2 shell. Covers where code lives (backend router, engine core, window key, frontend store, ui, styles, setup, src-tauri), running ./gritcite, ./gritcite serve for the engine only, ./gritcite_oc_install, npm run check and build, the health route, ports 8330 for the engine and 5330 and 5331 for the window dev server and preview, the data folder, bumping the version sites and the release commit, a HASHOUT_LOG entry or NOTICE.md row for a new dependency, the z-index scale, a list that flickers or re-renders on save, and committing, branching and opening a pull request with the right identity. States the binding build rules. Not for using GritCite to collect or cite sources, and not for other Grit Studio repositories."
 license: GPL-3.0-only
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-11-27"
   version: "0.1.0"
 ---

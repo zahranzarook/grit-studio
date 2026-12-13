@@ -3,9 +3,9 @@ package main
 import (
 	"log/slog"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/config"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/proxy"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/settings"
 )
 
 // useUpstream gives the proxy the upstream proxy from the data folder, or

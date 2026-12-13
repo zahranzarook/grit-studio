@@ -6,8 +6,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 const selectAccount = `SELECT a.id, a.code, a.name, a.type, COALESCE(a.parent_id, ''), COALESCE(p.code, ''),

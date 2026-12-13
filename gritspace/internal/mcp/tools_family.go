@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/nodemode-ai/form.md/internal/family"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/family"
 )
 
 type Family interface {

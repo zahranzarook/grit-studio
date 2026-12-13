@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
 )
 
 func (m module) mountSeries(rt *httpx.Router, db *sql.DB) {

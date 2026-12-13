@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 func (s *Server) skillMarkdown(url string) string {

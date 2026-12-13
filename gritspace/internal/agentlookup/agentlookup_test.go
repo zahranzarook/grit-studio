@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
-	"github.com/nodemode-ai/form.md/internal/agentlookup/testguard"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup/testguard"
 )
 
 func TestMain(m *testing.M) { os.Exit(testguard.Run(m)) }

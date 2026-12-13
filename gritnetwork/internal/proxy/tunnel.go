@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // tunnel answers a CONNECT the proxy will not open: dial, confirm, relay and count.

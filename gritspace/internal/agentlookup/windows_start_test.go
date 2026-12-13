@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 const npmShim = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n" +

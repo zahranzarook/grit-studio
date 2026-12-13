@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/url"
 
-	"github.com/nodemode-ai/gritaccounts/internal/money"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/money"
 )
 
 func statementVerbs() []verb {

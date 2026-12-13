@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"syscall"
 
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 const queryLimited = 0x1000

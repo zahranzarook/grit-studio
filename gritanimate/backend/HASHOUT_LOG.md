@@ -75,7 +75,7 @@ Last updated: 2026-11-29 · the fixes of 0.38.1
 
 - Why: the Grit Studio suite release adds Grok Build as the fifth agent program and an Install button for each program. 1.2.0 knows Grok (`grok`, with `~/.grok/bin`, `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`), each maker's official install line (Cursor's Windows line is `irm 'https://cursor.com/install?win32=true' | iex`), and `install_argv(kind)`, the words an Install tab runs.
 - On Windows a program path with a space followed by another spaced or empty word was refused by 1.1.0; 1.2.0 retries with the path's short (8.3) name first, so such a start goes through wherever the volume keeps short names. Operators (`&`, `|`, `%` and the rest) stay refused.
-- SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, recorded beside every earlier version. The finder tests here use paths that do not exist, which have no short name on Windows either, so their refusals hold there; they pass with and without a stand-in for short names.
+- SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, recorded beside every earlier version. The finder tests here use paths that do not exist, which have no short name on Windows either, so their refusals hold there; they pass with and without a stand-in for short names.
 
 ## unreleased · the built-in voice: a download that carries on, a folder of the person's choosing, a status that answers at once (issue #45)
 

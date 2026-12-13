@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/contextpack"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/contextpack"
 )
 
 const skillName = "contextual-compression"

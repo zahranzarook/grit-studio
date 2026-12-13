@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/agents"
 )
 
 // agentsCommand writes or checks the agent files the repository carries.

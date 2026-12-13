@@ -1,6 +1,6 @@
 ---
 name: project-keeper
-description: "Projects and memory in Format: project instructions and knowledge files shared by the chats in a project, moving chats in and out, and Claude's memory tool on a local folder, general or per project. Load to set up shared context or change how it reaches Claude."
+description: "Projects and memory in GritChat: project instructions and knowledge files shared by the chats in a project, moving chats in and out, and Claude's memory tool on a local folder, general or per project. Load to set up shared context or change how it reaches Claude."
 ---
 
 # Project keeper

@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/agentlookup"
 )
 
 var overrides = map[string][]string{"claude": {"GRITNETWORK_CLAUDE_BIN"}, "codex": {"GRITNETWORK_CODEX_BIN"}, "cursor": {"GRITNETWORK_CURSOR_BIN"}, "antigravity": {"GRITNETWORK_ANTIGRAVITY_BIN"}, "grok": {"GRITNETWORK_GROK_BIN"}}

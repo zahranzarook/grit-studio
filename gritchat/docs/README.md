@@ -25,8 +25,8 @@ This manual is for people using GritChat. People changing GritChat's code want t
 ## In one minute
 
 ```bash
-./format_oc_install     # once: the engine and the window
-./format                # start; open the http://localhost:5490/#claim=... link it prints
+./gritchat_oc_install     # once: the engine and the window
+./gritchat                # start; open the http://localhost:5490/#claim=... link it prints
 ```
 
 Add your Anthropic key in Settings, API keys, then type in the composer and press Enter.

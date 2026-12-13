@@ -11,17 +11,17 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/audit"
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/i18n"
-	"github.com/nodemode-ai/form.md/internal/ids"
-	"github.com/nodemode-ai/form.md/internal/mail"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/settings"
-	"github.com/nodemode-ai/form.md/internal/store"
-	"github.com/nodemode-ai/form.md/internal/workspace"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/i18n"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/mail"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/workspace"
 )
 
 const breakGlassTTL = 2 * time.Hour

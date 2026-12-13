@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/config"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 type Deps struct {

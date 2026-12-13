@@ -63,7 +63,7 @@ def _check(spec: Spec, params: dict) -> dict:
 def _spec(cid: str) -> Spec:
     spec = REGISTRY.get(cid)
     if spec is None:
-        raise CommandError(f"Unknown command: {cid}. List them with GET /api/commands or ./format cli list", 404)
+        raise CommandError(f"Unknown command: {cid}. List them with GET /api/commands or ./gritchat cli list", 404)
     return spec
 
 

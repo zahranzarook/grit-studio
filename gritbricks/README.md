@@ -145,13 +145,7 @@ The fetch runs only with your consent, given on the library card in the window o
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritBricks for macOS](https://grittech.io/get/gritbricks/macos) | [GritBricks releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formblocks-v&expanded=true) |
-| Windows | [Download GritBricks for Windows](https://grittech.io/get/gritbricks/windows) | [GritBricks releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formblocks-v&expanded=true) |
-| Linux | [Download GritBricks for Linux](https://grittech.io/get/gritbricks/linux) | [GritBricks releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formblocks-v&expanded=true) |
-
-All GritBricks builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) from [`apps/gritbricks.json`](apps/gritbricks.json); this repo holds the source. The app needs a webview with WebGL 2, and the parts library on first start.
+GritBricks is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritbricks/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -168,7 +162,7 @@ cd gritbricks
 
 The launcher opens no browser by itself and runs until you close its terminal. `./gritbricks help` lists every command, and `./gritbricks doctor` checks the toolchain, the installs and the ports. `./gritbricks install-desktop` then `./gritbricks desktop dev` opens the desktop window instead, and `./build_app` builds and installs the desktop app. On Windows use `gritbricks_oc_install.bat`, `gritbricks.bat` and `build_app.bat`. `GRITBRICKS_PORT` moves the engine and `GRITBRICKS_DATA_DIR` moves the data folder. The wiki's [Building](.docs/wiki/Building.md) page covers building in detail.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. Read [`CLAUDE.md`](CLAUDE.md) first; its laws bind people and agents alike. Write from [`spec/`](spec) and the public LDraw documentation, never from another program. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). Read [`CLAUDE.md`](CLAUDE.md) first; its laws bind people and agents alike. Write from [`spec/`](spec) and the public LDraw documentation, never from another program. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -192,8 +186,7 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md), [`docs/MANUAL.md`](docs/MANUAL.md), [`docs
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 ## License
 

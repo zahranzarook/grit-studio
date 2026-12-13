@@ -3,7 +3,7 @@ package suppliers
 import (
 	"context"
 
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 var documentTables = []string{"purchase_docs", "payments_made"}

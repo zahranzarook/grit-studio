@@ -5,8 +5,8 @@ import (
 	"os"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 func (s *Session) shows(text string) {

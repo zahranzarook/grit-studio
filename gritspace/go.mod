@@ -1,4 +1,4 @@
-module github.com/nodemode-ai/form.md
+module github.com/zahranzarook/grit-studio/gritspace
 
 go 1.26.9
 

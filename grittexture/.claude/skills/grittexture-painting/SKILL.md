@@ -4,7 +4,7 @@ description: Paint and texture 3D models in GritTexture through its MCP server (
 license: Apache-2.0
 metadata:
   version: "0.71.0"
-  author: nodemode-ai
+  author: GRIT Technologies
 ---
 
 # Painting with GritTexture over MCP

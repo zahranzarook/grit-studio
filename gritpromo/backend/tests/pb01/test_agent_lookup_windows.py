@@ -140,6 +140,6 @@ def test_the_shared_file_is_the_recorded_version_byte_for_byte():
 
     raw = Path(agent_lookup.__file__).read_bytes()
     recorded = {"1.1.0": "313fcd40541199c920314516026a0b225aeb4915e9a5dc26bf51d1ba05f1da8e",
-                "1.2.0": "83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b"}
+                "1.2.0": "8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd"}
     assert agent_lookup.VERSION == "1.2.0"
     assert hashlib.sha256(raw).hexdigest() == recorded[agent_lookup.VERSION]

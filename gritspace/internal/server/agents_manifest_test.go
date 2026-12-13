@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/nodemode-ai/form.md/internal/formext"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/formext"
 )
 
 const manifestPath = "agents/manifest.json"

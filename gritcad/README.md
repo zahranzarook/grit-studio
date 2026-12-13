@@ -123,13 +123,7 @@ Nothing else is sent. The engine listens on 127.0.0.1 only.
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritCAD for macOS](https://grittech.io/get/gritcad/macos) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
-| Windows | [Download GritCAD for Windows](https://grittech.io/get/gritcad/windows) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
-| Linux | [Download GritCAD for Linux](https://grittech.io/get/gritcad/linux) | [GritCAD releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formCAD-v&expanded=true) |
-
-All GritCAD builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritCAD is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritcad/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -177,8 +171,7 @@ Docs: [`.docs/wiki`](.docs/wiki) Â· Manual: [`docs/MANUAL.md`](docs/MANUAL.md) Â
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

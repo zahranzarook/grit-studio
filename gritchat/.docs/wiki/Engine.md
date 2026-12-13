@@ -7,7 +7,7 @@ Python 3.12, FastAPI, in `backend/app`.
 1. Write the function in the right module with `@command("noun.verb", "Title", {params}, mutates=..., description="...")`. Parameters are JSON-schema-like dicts; `required: True` marks required ones. Raise `CommandError(message, status)` with a message that says what to do next.
 2. If the module is new, add it to `COMMAND_MODULES` (and its router, if any, to `ROUTERS`) in `routers/__init__.py`.
 3. Add the command to `GUIDE` in `agent_guide.py`: its MCP tool name (verb_noun) and a "Use when" sentence.
-4. Run `./format agents sync` to regenerate the skills' tool and command maps.
+4. Run `./gritchat agents sync` to regenerate the skills' tool and command maps.
 5. Add the rationale to `backend/HASHOUT_LOG.md`.
 
 ## Modules
@@ -30,7 +30,7 @@ Python 3.12, FastAPI, in `backend/app`.
 | `engine/device_tokens.py` | per-device tokens (stored as hashes), unpairing, closing a revoked device's open connections |
 | `engine/browser.py` | the built-in browser on its worker thread |
 | `engine/voice.py` | transcription |
-| `mcp_server.py`, `mcp_stdio.py`, `agent_guide.py` | Format as an MCP server |
+| `mcp_server.py`, `mcp_stdio.py`, `agent_guide.py` | GritChat as an MCP server |
 
 ## Tools for Claude
 

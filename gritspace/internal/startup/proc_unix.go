@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 const ticksPerSecond = 100

@@ -3,7 +3,7 @@ name: gritchem-harness
 description: "Drives GritChem, the Grit Studio structure drawing suite, through its MCP server. Use whenever the person wants an agent to work in GritChem: draw a structure or reaction from SMILES, a molfile, a chemical name or HELM, edit it atom by atom, fuse a ring onto a bond, space a reaction scheme, add pages, check it with render, get_structure or validate, predict NMR, IR bands or MS fragments, open a JCAMP-DX spectrum, build it in 3D, find conformers, run xtb or CREST, open a PDB file or extract a ligand, search a compound database by substructure or similarity, import an SD file, register a compound, add a notebook entry, put a structure in the shared library, convert files, run a menu command, show the demos, or asks what GritChem can do, and GritChem is named or its tools (draw_from_smiles, build_3d, db_search, render, run_command and the rest) are available. Covers 127.0.0.1:8220, the agent token, approval and Stop. Not for changing GritChem's source (gritchem-skillset), other Grit apps, or standalone RDKit scripts."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   version: "0.14.0"
 ---
 

@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 const ServerName = "form-md"

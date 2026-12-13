@@ -113,13 +113,7 @@ Version 0.76.0 · Apache-2.0 · compositing engine: GritFX's own, in Rust (`nati
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritFX for macOS](https://grittech.io/get/gritfx/macos) | [GritFX releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Windows | [Download GritFX for Windows](https://grittech.io/get/gritfx/windows) | [GritFX releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Linux | [Download GritFX for Linux](https://grittech.io/get/gritfx/linux) | [GritFX releases](https://github.com/zahranzarook/grit-studio/releases) |
-
-All GritFX builds are compiled by [FormCompiler](https://github.com/nodemode-dev/formcompiler) and released on this repository's Releases page; this repo holds the source.
+GritFX is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritfx/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -151,7 +145,7 @@ On Windows use `gritfx.bat install` then `gritfx.bat`. The interface is on port 
 > [!IMPORTANT]
 > **Status:** live. GritFX is built and released for macOS, Windows and Linux. [`docs/PARITY.md`](docs/PARITY.md) lists where GritFX trails the reference compositor and what it does not do yet.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -170,8 +164,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

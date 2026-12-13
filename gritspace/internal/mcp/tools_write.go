@@ -7,11 +7,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/collection"
-	"github.com/nodemode-ai/form.md/internal/comment"
-	"github.com/nodemode-ai/form.md/internal/doc"
-	"github.com/nodemode-ai/form.md/internal/page"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/comment"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/doc"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/page"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 var whereProp = enum("Where to put the blocks: end of the page (default), start, before or after the anchor block, or inside_start or inside_end of a container block such as a toggle, quote, callout or list", "end", "start", "before", "after", "inside_start", "inside_end")

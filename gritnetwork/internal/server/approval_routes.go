@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/approval"
 )
 
 // registerApprovals adds the window's side of the question asked before an

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 func TestRestoreKeepsTheFolderWhenTheLockPinsIt(t *testing.T) {

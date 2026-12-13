@@ -3,8 +3,8 @@ package page
 import (
 	"net/http"
 
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 func (m module) mountSharing(route func(string, handler)) {

@@ -1,8 +1,8 @@
 # Architecture
 
 ```
- window (frontend/, Vite, vanilla TS)          agents (Claude Code, Codex, Cursor, agy)   ./format cli
-        |  POST /api/commands/{id}                   |  MCP /mcp or ./format mcp                |
+ window (frontend/, Vite, vanilla TS)          agents (Claude Code, Codex, Cursor, agy)   ./gritchat cli
+        |  POST /api/commands/{id}                   |  MCP /mcp or ./gritchat mcp                |
         |  WS /api/events                            |                                          |
         +--------------------------------------------+------------------------------------------+
                                        |
@@ -17,7 +17,7 @@
 Every action is a function decorated with `@command(id, title, params, description=...)` in `backend/app/engine/` (`cmd_*.py` and the feature modules such as `documents.py`, `devices.py`, `plugins.py`, `browser.py`). The registry serves three surfaces the same way:
 
 - REST: `POST /api/commands/{id}` with a JSON body, answering `{ok, command, result}` or `{ok: false, error}`.
-- CLI: `./format cli <id> key=value ...` (`setup/cli.py`).
+- CLI: `./gritchat cli <id> key=value ...` (`setup/cli.py`).
 - MCP: `backend/app/mcp_server.py` makes a tool per command, named by `backend/app/agent_guide.py`.
 
 A module joins the registry by being listed in `COMMAND_MODULES` in `backend/app/routers/__init__.py`.
@@ -48,7 +48,7 @@ The window keeps only view state, and layout state (sidebar, panel, terminal, si
 
 | Part | Turned on by | Module |
 | --- | --- | --- |
-| Local dictation | `./format install-voice` | `engine/voice.py` |
-| Built-in browser | `./format install-browser` | `engine/browser.py` |
-| Native renderer | `./format native build`, `FORMAT_NATIVE=1` | `engine/native.py`, `native/format-render` |
+| Local dictation | `./gritchat install-voice` | `engine/voice.py` |
+| Built-in browser | `./gritchat install-browser` | `engine/browser.py` |
+| Native renderer | `./gritchat native build`, `FORMAT_NATIVE=1` | `engine/native.py`, `native/format-render` |
 | Other devices | Settings, Other devices | `engine/devices.py` (second server on 8492, https only), `engine/lan_cert.py`, `engine/device_tokens.py` |

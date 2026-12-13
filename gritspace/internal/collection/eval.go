@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/collection/formula"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection/formula"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type cellKey struct{ row, prop string }

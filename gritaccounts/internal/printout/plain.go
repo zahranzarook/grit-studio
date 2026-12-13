@@ -8,7 +8,7 @@ import (
 
 	"github.com/go-pdf/fpdf"
 
-	"github.com/nodemode-ai/gritaccounts/internal/money"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/money"
 )
 
 const (

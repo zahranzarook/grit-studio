@@ -3,7 +3,7 @@ name: gritslides-harness
 description: "Builds and edits slide decks in gritslides (formerly formsld) through its MCP server. Use whenever the person wants to make, restyle, review or fix a slide deck, pitch deck, presentation, keynote, board or investor update, sales deck, QBR, training deck, all-hands or conference talk, and gritslides is mentioned or its tools (get_context, ingest, draft_spec, build_deck, render_slides, lint_deck) are available. Covers turning notes, markdown, PDFs, Word docs, spreadsheets, PowerPoint or Google Slides files, images, GIFs and meeting transcripts into slides; choosing or applying a template (Aurora, Studio and 65 more, or a company .pptx or .potx); the markdown slide script and its 21 layouts; contact-sheet and lint checks; fixing overflowing, crowded or off-brand slides; review handoff; and exporting pptx, potx, pdf, png or fdec. Also use when a gritslides tool fails and the next step is unclear. Not for changing gritslides's own source code (use gritslides-skillset)."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   version: "0.5.0"
 ---
 

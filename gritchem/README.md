@@ -158,13 +158,7 @@ GritChem hosts Form extensions (Grit Extension Contract, API 1): Grit Studio ins
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritChem for macOS](https://grittech.io/get/gritchem/macos) | [GritChem releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formchem-v&expanded=true) |
-| Windows | [Download GritChem for Windows](https://grittech.io/get/gritchem/windows) | [GritChem releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formchem-v&expanded=true) |
-| Linux | [Download GritChem for Linux](https://grittech.io/get/gritchem/linux) | [GritChem releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formchem-v&expanded=true) |
-
-GritChem is built and released for macOS, Windows and Linux. All GritChem builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritChem is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritchem/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -185,7 +179,7 @@ cd gritchem
 
 `./gritchem desktop dev` opens the desktop window instead, and `./build_app` builds the desktop app (macOS and Linux; Rust is also needed). On Windows use `gritchem.bat install`, `gritchem.bat` and `build_app.bat`. `GRITCHEM_DATA_DIR` moves the data folder from `~/gritchem`. The wiki's [Desktop](.docs/wiki/Desktop.md) page and the manual's [Troubleshooting](docs/MANUAL.md#troubleshooting) cover building in detail.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -209,8 +203,7 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md), [`docs/MANUAL.md`](docs/MANUAL.md), [`docs
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

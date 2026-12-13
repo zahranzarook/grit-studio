@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/claudecode"
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/claudecode"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 const (

@@ -16,8 +16,8 @@ import (
 
 	"golang.org/x/net/html"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/netguard"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/netguard"
 )
 
 const (

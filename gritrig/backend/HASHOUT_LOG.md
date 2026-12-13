@@ -40,7 +40,7 @@ Living context for the FastAPI engine service. What would be comments in `backen
 
 ## 2026-12-11 · v0.16.0 (services/agent_lookup.py 1.2.0, setup/agents.py)
 
-- `services/agent_lookup.py` is the family's 1.2.0, byte for byte (sha256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, recorded in `setup/agents.py` beside 1.0.0 to 1.1.0). New in it: Grok (`grok`, folders `~/.grok/bin`, Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, x.ai's install lines), Cursor's Windows install line, `install_argv` (PowerShell on Windows, the login shell elsewhere) and `short_name`, which `start_argv` uses for every spaced word that names a file when the program path and another word both have a space, before it refuses.
+- `services/agent_lookup.py` is the family's 1.2.0, byte for byte (sha256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, recorded in `setup/agents.py` beside 1.0.0 to 1.1.0). New in it: Grok (`grok`, folders `~/.grok/bin`, Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, x.ai's install lines), Cursor's Windows install line, `install_argv` (PowerShell on Windows, the login shell elsewhere) and `short_name`, which `start_argv` uses for every spaced word that names a file when the program path and another word both have a space, before it refuses.
 - The finder's Windows tests in `tests/rb02/test_services_agent_lookup.py` pass with the sprint's stand-in for short names as well as without it: the spaced script paths they refuse do not exist, so their short name is the path itself on Windows too, and no case changed.
 - Removed code: none.
 

@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"unicode/utf8"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 type scriptBody struct {

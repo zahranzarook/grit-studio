@@ -1,13 +1,13 @@
-# Format developer wiki
+# GritChat developer wiki
 
-For people changing Format. People using it want the manual in [`docs/`](../../docs/README.md).
+For people changing GritChat. People using it want the manual in [`docs/`](../../docs/README.md).
 
 | Page | Covers |
 | --- | --- |
 | [Architecture](Architecture.md) | the engine, the window, how they talk, where state lives |
 | [Engine](Engine.md) | commands, events, the store, the tool loop, the harness, the optional parts |
 | [Window](Window.md) | the shell, views and panes, the zero-flash rules, styles and tokens |
-| [Agents and skills](Agents.md) | the MCP server, the agent guide, the two skills, `./format agents` |
+| [Agents and skills](Agents.md) | the MCP server, the agent guide, the two skills, `./gritchat agents` |
 | [Desktop](Desktop.md) | the Tauri shell, the frozen engine sidecar, building for macOS, Windows and Linux |
 | [Checks](Checks.md) | how a change is verified before release |
 | [Releasing](Releasing.md) | versions, commits, tags, the hand-back |

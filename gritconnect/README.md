@@ -103,15 +103,7 @@ GritConnect loads extensions made to the Grit Extension Contract (API 1): Grit S
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritConnect for macOS](https://grittech.io/get/gritconnect/macos) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
-| Windows | [Download GritConnect for Windows](https://grittech.io/get/gritconnect/windows) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
-| Linux | [Download GritConnect for Linux](https://grittech.io/get/gritconnect/linux) | [GritConnect releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formMCP-v&expanded=true) |
-
-All GritConnect builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-**Updates come through Grit Studio.** GritConnect does not update itself: install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritConnect up to date, or download the new version from the links above.
+GritConnect is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritconnect/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -172,8 +164,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

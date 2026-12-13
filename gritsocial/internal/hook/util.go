@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 func newSecret() string {

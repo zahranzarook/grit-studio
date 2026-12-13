@@ -53,7 +53,7 @@ impl ApplicationHandler for App {
         if self.live.is_some() {
             return;
         }
-        let window = Arc::new(el.create_window(Window::default_attributes().with_title("Format · native grid").with_inner_size(winit::dpi::LogicalSize::new(900.0, 420.0))).expect("window"));
+        let window = Arc::new(el.create_window(Window::default_attributes().with_title("GritChat · native grid").with_inner_size(winit::dpi::LogicalSize::new(900.0, 420.0))).expect("window"));
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_with_display_handle_from_env(Box::new(el.owned_display_handle())));
         let surface = instance.create_surface(window.clone()).expect("surface");
         let gpu = Gpu::with(&instance, Some(&surface)).expect("adapter");

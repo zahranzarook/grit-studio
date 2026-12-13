@@ -9,13 +9,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/nodemode-ai/form.md/internal/audit"
-	"github.com/nodemode-ai/form.md/internal/events"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/ids"
-	"github.com/nodemode-ai/form.md/internal/page"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/events"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/page"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 const (

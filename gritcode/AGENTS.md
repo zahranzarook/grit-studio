@@ -14,4 +14,4 @@ Claude Code sessions run behind permission gates: a PreToolUse hook on Write, Ed
 
 Edits are made by hand, one region per change (no sed, scripts or patches). No tests until the owner asks, no emoji, no em dash in Markdown, and a `NOTICE.md` row before any new dependency, as `CLAUDE.md` spells out.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

@@ -18,7 +18,7 @@ echo "ship: building $VERSION for linux/$ARCH"
 go run ./tools/bundlecheck || echo "ship: the start-up bundle is over the development budget; shipping anyway"
 go run ./tools/notices
 CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -trimpath \
-  -ldflags "-s -w -X github.com/nodemode-ai/form.md/internal/app.Version=$VERSION" \
+  -ldflags "-s -w -X github.com/zahranzarook/grit-studio/gritspace/internal/app.Version=$VERSION" \
   -o "$OUT" ./cmd/form-md
 
 STAGE="$(mktemp -d)"

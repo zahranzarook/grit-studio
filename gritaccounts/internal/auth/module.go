@@ -1,9 +1,9 @@
 package auth
 
 import (
-	"github.com/nodemode-ai/gritaccounts/internal/app"
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/app"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/policy"
 )
 
 type module struct{ s *Service }

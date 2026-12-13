@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/config"
 )
 
 func TestVersionHelpAndUnknown(t *testing.T) {

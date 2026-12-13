@@ -7,10 +7,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/nodemode-ai/form.md/internal/config"
-	"github.com/nodemode-ai/form.md/internal/crypt"
-	"github.com/nodemode-ai/form.md/internal/ops"
-	"github.com/nodemode-ai/form.md/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ops"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
 )
 
 func tool(cmd string, args []string) int {

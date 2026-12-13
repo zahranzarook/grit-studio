@@ -26,7 +26,7 @@ async function probe(): Promise<void> {
     frame.set('anthropic', info.providers.anthropic ? 'ok' : 'warn', info.providers.anthropic ? 'set' : 'not set: add one in Settings, API keys');
     frame.set('commands', 'ok', `${info.commands} registered`);
   } catch {
-    frame.set('engine', 'bad', 'not answering: ./format backend');
+    frame.set('engine', 'bad', 'not answering: ./gritchat backend');
     frame.set('anthropic', 'idle', 'unknown');
     frame.set('commands', 'idle', 'unknown');
   }

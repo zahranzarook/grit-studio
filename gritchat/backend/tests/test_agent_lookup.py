@@ -66,7 +66,7 @@ def test_the_status_reports_the_five_agent_programs_and_starts_only_stand_ins(ap
     assert started and set(started) <= {"claude --version", "codex --version", "cursor-agent --version", "agy --version", "grok --version"}
 
 
-def test_agents_install_for_every_folder_adds_format_to_antigravitys_file_and_keeps_the_rest(tmp_path):
+def test_agents_install_for_every_folder_adds_gritchat_to_antigravitys_file_and_keeps_the_rest(tmp_path):
     if sys.platform == "win32":
         return
     module = _agents()
@@ -74,23 +74,23 @@ def test_agents_install_for_every_folder_adds_format_to_antigravitys_file_and_ke
     cfg = home / ".gemini" / "config" / "mcp_config.json"
     cfg.parent.mkdir(parents=True)
     cfg.write_text(json.dumps({"theme": "dark", "mcpServers": {"other": {"command": "/bin/other", "args": ["x"]}}}), encoding="utf-8")
-    launcher = REPO / "format"
+    launcher = REPO / "gritchat"
     module.install_antigravity(home, launcher)
     data = json.loads(cfg.read_text(encoding="utf-8"))
     assert data["theme"] == "dark" and data["mcpServers"]["other"] == {"command": "/bin/other", "args": ["x"]}
-    assert data["mcpServers"]["format"] == {"command": launcher.as_posix(), "args": ["mcp"]}
+    assert data["mcpServers"]["gritchat"] == {"command": launcher.as_posix(), "args": ["mcp"]}
     written = cfg.read_bytes()
     module.install_antigravity(home, launcher)
     assert cfg.read_bytes() == written and [p.name for p in cfg.parent.iterdir()] == ["mcp_config.json"]
-    cfg.write_text(json.dumps({"mcpServers": {"format": {"serverUrl": "https://example.invalid/mcp"}}}), encoding="utf-8")
+    cfg.write_text(json.dumps({"mcpServers": {"gritchat": {"serverUrl": "https://example.invalid/mcp"}}}), encoding="utf-8")
     module.install_antigravity(home, launcher)
-    assert json.loads(cfg.read_text(encoding="utf-8")) == {"mcpServers": {"format": {"serverUrl": "https://example.invalid/mcp"}}}
+    assert json.loads(cfg.read_text(encoding="utf-8")) == {"mcpServers": {"gritchat": {"serverUrl": "https://example.invalid/mcp"}}}
 
 
 def test_the_project_file_for_antigravity_runs_the_stdio_bridge_that_sends_the_agent_key():
     data = json.loads((REPO / ".agents" / "mcp_config.json").read_text(encoding="utf-8"))
-    assert data == {"mcpServers": {"format": {"command": "./format", "args": ["mcp"]}}}
+    assert data == {"mcpServers": {"gritchat": {"command": "./gritchat", "args": ["mcp"]}}}
     for name in (".mcp.json", ".cursor/mcp.json"):
-        entry = json.loads((REPO / name).read_text(encoding="utf-8"))["mcpServers"]["format"]
-        assert entry["command"] == "./format" and entry["args"] == ["mcp"] and "url" not in entry, name
+        entry = json.loads((REPO / name).read_text(encoding="utf-8"))["mcpServers"]["gritchat"]
+        assert entry["command"] == "./gritchat" and entry["args"] == ["mcp"] and "url" not in entry, name
     assert subprocess.run(["git", "check-ignore", "-q", ".agents/mcp_config.json"], cwd=REPO).returncode == 1

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "format": {
-      "command": "./format",
+    "gritchat": {
+      "command": "./gritchat",
       "args": ["mcp"]
     }
   }

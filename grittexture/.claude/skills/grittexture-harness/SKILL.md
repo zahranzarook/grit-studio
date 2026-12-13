@@ -4,7 +4,7 @@ description: Use when building, fixing or extending the GritTexture repo, Grit S
 license: Apache-2.0
 metadata:
   version: "0.71.0"
-  author: nodemode-ai
+  author: GRIT Technologies
 ---
 
 # GritTexture harness

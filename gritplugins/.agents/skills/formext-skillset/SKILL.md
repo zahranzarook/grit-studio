@@ -39,7 +39,7 @@ contract/ (the Grit Extension Contract kit, vendored unchanged: formext_host.py,
 - **Read the logs first.** `backend/HASHOUT_LOG.md`, `frontend/HASHOUT_LOG.md`, `src-tauri/HASHOUT_LOG.md` and each module's own `HASHOUT_LOG.md` in its pane folder.
 - **Keep the agents in step.** After changing an op in `cli.py`, run `./formext agents sync` (regenerates the harness's `references/tools.md` and mirrors every skill to `.agents/skills`; `--check` fails on drift). `./formext agents install` sets the MCP servers and skills up for the user account. The skills copied from the Grit apps are recorded in `.claude/skills/HOSTS.md` and are never edited here.
 - **Versions** are `X.YY.Z`; `backend/app/__init__.py`, `frontend/src/shell/version.ts`, `frontend/package.json` and `src-tauri` carry the same one.
-- **Commits** as `nodemode-ai <mackin@nodemode.ai>` only, no trailers of any kind (see `CLAUDE.md`).
+- **Commits** under GRIT Technologies' own git identity (see `CLAUDE.md`).
 
 ## Run it
 

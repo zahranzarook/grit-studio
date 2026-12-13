@@ -1,6 +1,6 @@
 package elevenlabs
 
-import "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+import "github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 
 func builtInModels() []contract.Model {
 	return []contract.Model{

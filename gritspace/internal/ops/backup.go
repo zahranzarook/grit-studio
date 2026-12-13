@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/crypt"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 	_ "modernc.org/sqlite"
 )
 

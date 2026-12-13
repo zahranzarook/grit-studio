@@ -1,5 +1,5 @@
 VERSION := v0.12.1
-LDFLAGS := -s -w -X https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork)
+LDFLAGS := -s -w -X github.com/zahranzarook/grit-studio/gritnetwork)
 GO_BUILD := CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)"
 TARGETS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64
 

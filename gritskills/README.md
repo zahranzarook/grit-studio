@@ -115,15 +115,7 @@ Open [`demo/index.html`](demo/index.html) in a browser, from `file://` or any st
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSkills for macOS](https://grittech.io/get/gritskills/macos) | [GritSkills releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formskills-v&expanded=true) |
-| Windows | [Download GritSkills for Windows](https://grittech.io/get/gritskills/windows) | [GritSkills releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formskills-v&expanded=true) |
-| Linux | [Download GritSkills for Linux](https://grittech.io/get/gritskills/linux) | [GritSkills releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formskills-v&expanded=true) |
-
-All GritSkills builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-**Updates come through Grit Studio.** GritSkills updates the skills it installs, but not the app itself: install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritSkills up to date, or download the new version from the links above.
+GritSkills is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritskills/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -167,8 +159,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

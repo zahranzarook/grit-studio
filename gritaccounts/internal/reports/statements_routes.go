@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
 )
 
 func (m module) mountStatements(rt *httpx.Router, db *sql.DB) {

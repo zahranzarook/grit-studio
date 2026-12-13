@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/collection"
-	"github.com/nodemode-ai/form.md/internal/doc"
-	"github.com/nodemode-ai/form.md/internal/icon"
-	"github.com/nodemode-ai/form.md/internal/page"
-	"github.com/nodemode-ai/form.md/internal/pagestyle"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/collection"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/doc"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/icon"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/page"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/pagestyle"
 )
 
 type assets struct {

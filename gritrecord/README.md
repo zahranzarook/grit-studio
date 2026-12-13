@@ -135,31 +135,7 @@ What GritRecord does that Loom's own pages do not offer, each checked against Lo
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritRecord for macOS](https://grittech.io/get/gritrecord/macos) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
-| Windows | [Download GritRecord for Windows](https://grittech.io/get/gritrecord/windows) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
-| Linux | [Download GritRecord for Linux](https://grittech.io/get/gritrecord/linux) | [GritRecord releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrec-v&expanded=true) |
-
-All GritRecord builds are compiled, signed and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) and installed from Grit Studio; this repo holds the source.
-
-Which file is for my computer? On a release page each file is named `gritrecord-<version>-<platform>`:
-
-| Your computer | File to download | What it is |
-|---|---|---|
-| Mac with Apple silicon (M1 or newer) | `gritrecord-<version>-macos-arm64.zip` | Portable copy. Unzip it and open GritRecord; nothing is installed. |
-| Mac with an Intel processor | `gritrecord-<version>-macos-x86_64.zip` | The same for Intel Macs. |
-| Windows PC (64-bit Intel or AMD) | `gritrecord-<version>-windows-x86_64-setup.exe` | Installer. The one most people on Windows want. |
-| Windows PC (64-bit Intel or AMD) | `gritrecord-<version>-windows-x86_64.zip` | Portable copy. Unzip it and run; nothing is installed. |
-| Linux PC (64-bit Intel or AMD) | `gritrecord-<version>-linux-x86_64.zip` | Portable copy. The zip holds the AppImage, which runs on most Linux systems with no install. |
-
-Needs macOS 14 or newer, Windows 10 or newer, or Linux with glibc 2.35 or newer.
-
-GritRecord is a desktop app for macOS (Apple silicon and Intel), Windows and Linux. The app is a Tauri 2 window around the same server the command line runs: it starts `gritrecord serve --desktop` with a bundled Node 22 runtime, on 127.0.0.1 only, and shows the window once the page is ready, so there is no white flash. From 0.10.0 the macOS menu bar is built from the same list as the window's menu bar. Guests still join over HTTPS on this network while guests are on.
-
-Walkthroughs an agent records headless need Playwright's Chromium, which is not bundled: Help > Install the Recorder Browser downloads it once. The studio does not need it.
-
-To build it yourself: `setup/build_release --target <triple>` (`aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-pc-windows-msvc` or `x86_64-unknown-linux-gnu`) writes `release-dist/gritrecord-<version>-<platform>.zip`, and on Windows the `-setup.exe` too. With `APPLE_SIGNING_IDENTITY` set it signs with the hardened runtime, notarizes and staples; without it the app is signed ad hoc.
+GritRecord is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritrecord/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demos
 
@@ -318,8 +294,7 @@ Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

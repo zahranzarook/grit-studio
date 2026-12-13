@@ -28,7 +28,7 @@ Click the microphone, speak, click again. Settings, Account, Dictation engine ch
 | Engine | Needs | Notes |
 | --- | --- | --- |
 | ElevenLabs Scribe v2 | an ElevenLabs key in Settings, API keys | the most accurate; audio goes to ElevenLabs |
-| Local Whisper large-v3-turbo | `./format install-voice` (downloads the model once, about 1.6 GB) | runs on your computer; nothing leaves it |
+| Local Whisper large-v3-turbo | `./gritchat install-voice` (downloads the model once, about 1.6 GB) | runs on your computer; nothing leaves it |
 | OpenAI | an OpenAI key | audio goes to OpenAI |
 | The browser | Chrome, Edge or Safari | the browser's own recognition, words appear as you speak |
 

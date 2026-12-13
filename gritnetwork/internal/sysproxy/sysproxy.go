@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 // FileName is the record of the settings GritNetwork replaced, inside the data folder.

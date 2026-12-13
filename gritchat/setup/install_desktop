@@ -7,7 +7,7 @@ ft_say "installing PyInstaller, the built-in browser package and local dictation
 "$py" -m pip install -r "$FORMAT_ROOT/backend/requirements_desktop.txt"
 "$FORMAT_ROOT/setup/build_lgpl_av" "$py"
 if ! command -v cargo >/dev/null 2>&1; then
-  ft_say "Rust is not installed. Install it from https://rustup.rs then run ./build_app from the Format folder (it installs Rust for you)"
+  ft_say "Rust is not installed. Install it from https://rustup.rs then run ./build_app from the GritChat folder (it installs Rust for you)"
   exit 1
 fi
 if [ "$(ft_os)" = linux ] && ! pkg-config --exists webkit2gtk-4.1 2>/dev/null; then

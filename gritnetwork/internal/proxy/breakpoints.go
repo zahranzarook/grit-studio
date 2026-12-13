@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 const (

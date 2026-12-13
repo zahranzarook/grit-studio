@@ -1,6 +1,6 @@
 ---
 name: ui-builder
-description: "Building Format's window: vanilla TypeScript views and panels in frontend/src, the claude.ai flow, the family's Studio Dark tokens, the sidebar and its rail, overlays, and the zero-flash, zero-shift, hidden-scrollbar rules with their throttled checks. Load before editing anything under frontend/."
+description: "Building GritChat's window: vanilla TypeScript views and panels in frontend/src, the claude.ai flow, the family's Studio Dark tokens, the sidebar and its rail, overlays, and the zero-flash, zero-shift, hidden-scrollbar rules with their throttled checks. Load before editing anything under frontend/."
 ---
 
 # UI builder

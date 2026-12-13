@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 const ollamaNote = chatNote + " You run on a local Ollama model: call one tool at a time, and when a tool answers with an error, say so plainly instead of guessing."

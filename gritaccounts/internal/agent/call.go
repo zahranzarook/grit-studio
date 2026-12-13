@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/policy"
 )
 
 const (

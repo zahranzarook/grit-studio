@@ -145,15 +145,7 @@ Grit Studio also looks at each app's own GitHub release, so an app can be update
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download Grit Studio for macOS](https://grittech.io/get/gritstudio/macos) | [Grit Studio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
-| Windows | [Download Grit Studio for Windows](https://grittech.io/get/gritstudio/windows) | [Grit Studio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
-| Linux | [Download Grit Studio for Linux](https://grittech.io/get/gritstudio/linux) | [Grit Studio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
-
-All Grit Studio builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-grittech.io is the Grit apps' website; grittech.io is a full mirror of it, served by the same service. Downloads come from dl.grittech.io and dl.grittech.io, which serve the same files, and Grit Studio accepts both: it reads the catalogue from dl.grittech.io first and from dl.grittech.io when dl.grittech.io cannot be reached, and it installs a file from whichever of the two the signed catalogue names. Builds before 0.74.1 keep reading dl.grittech.io, which stays.
+Grit Studio is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritstudio/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -205,8 +197,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

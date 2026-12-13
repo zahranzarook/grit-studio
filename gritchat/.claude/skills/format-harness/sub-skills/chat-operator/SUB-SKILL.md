@@ -1,13 +1,13 @@
 ---
 name: chat-operator
-description: "Conversations in Format: sending, waiting, branching edits, retry, stop, models and effort, thinking, attachments and the Files API, comments on files, compaction. Load to use these features or before changing them."
+description: "Conversations in GritChat: sending, waiting, branching edits, retry, stop, models and effort, thinking, attachments and the Files API, comments on files, compaction. Load to use these features or before changing them."
 ---
 
 # Chat operator
 
 ## Purpose
 
-Operate and reason about Format's conversation model so changes to it keep the branch tree, the streaming view and the API request consistent. Hands back working chat flows or a precise description of how a change fits.
+Operate and reason about GritChat's conversation model so changes to it keep the branch tree, the streaming view and the API request consistent. Hands back working chat flows or a precise description of how a change fits.
 
 ## Preconditions
 

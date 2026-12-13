@@ -8,8 +8,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/export"
-	"github.com/nodemode-ai/gritaccounts/internal/printout"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/export"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/printout"
 )
 
 type env struct {

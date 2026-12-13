@@ -20,7 +20,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/mcp"
 )
 
 const (
@@ -31,7 +31,7 @@ const (
 	manifestPath = "agents/manifest.json"
 	toolsPath    = "agents/tools.json"
 	toolTable    = "references/mcp-tools.md"
-	module       = "module https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	module       = "module github.com/zahranzarook/grit-studio/gritnetwork"
 )
 
 // Root finds the repository root at or above dir by its go.mod.

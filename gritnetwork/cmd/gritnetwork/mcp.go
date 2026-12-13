@@ -8,9 +8,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/app"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/config"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/mcp"
 )
 
 // mcpCommand serves MCP on stdin and stdout. Only protocol messages reach

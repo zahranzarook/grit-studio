@@ -137,13 +137,7 @@ The commands need the window open, and each one an outside agent runs asks you i
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritWriter for macOS](https://grittech.io/get/gritwriter/macos) | [GritWriter releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtxt-v&expanded=true) |
-| Windows | [Download GritWriter for Windows](https://grittech.io/get/gritwriter/windows) | [GritWriter releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtxt-v&expanded=true) |
-| Linux | [Download GritWriter for Linux](https://grittech.io/get/gritwriter/linux) | [GritWriter releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formtxt-v&expanded=true) |
-
-All GritWriter builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritWriter is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritwriter/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -174,7 +168,7 @@ On Windows use `gritwriter_oc_install.bat` then `gritwriter.bat`. The engine lis
 > [!IMPORTANT]
 > **Status:** released. GritWriter is built and released for macOS, Windows and Linux.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
 
 ## Repository
 
@@ -184,8 +178,7 @@ On Windows use `gritwriter_oc_install.bat` then `gritwriter.bat`. The engine lis
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

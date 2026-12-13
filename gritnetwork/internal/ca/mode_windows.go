@@ -5,7 +5,7 @@ package ca
 import (
 	"fmt"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 // checkKeyMode refuses a key file that other users on this computer could read.

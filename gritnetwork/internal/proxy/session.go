@@ -4,7 +4,7 @@ import (
 	"net"
 	"net/http"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // askOwner asks who holds a new client connection as soon as it is

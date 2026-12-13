@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/nodemode-ai/form.md/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
 )
 
 func direct(e *env, method, path, cookie string, edit func(*http.Request)) *httptest.ResponseRecorder {

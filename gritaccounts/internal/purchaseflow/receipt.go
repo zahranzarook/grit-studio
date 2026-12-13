@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 func warehouseByCode(ctx context.Context, q store.Querier, code string) (string, error) {

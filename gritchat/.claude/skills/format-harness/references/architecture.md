@@ -1,4 +1,4 @@
-# Format architecture
+# GritChat architecture
 
 ## Contents
 
@@ -16,11 +16,11 @@
 
 ## Processes and ports
 
-The engine is FastAPI on `127.0.0.1:8490` (`FORMAT_PORT`), started by `./format backend` or with the window by `./format`. The window is Vite on `localhost:5490` in development (strict port, `host: false`, `/api` and its WebSockets proxied) and `npm run preview` on 5491 for the built bundle; `./format serve` serves the build from the engine. Data lives in `backend/data` (`FORMAT_DATA_DIR`): `format.db` (SQLite, WAL, schema 7), uploads, chat folders under `workspace/chats/[id]`, memory, skills, snapshots.
+The engine is FastAPI on `127.0.0.1:8490` (`FORMAT_PORT`), started by `./gritchat backend` or with the window by `./gritchat`. The window is Vite on `localhost:5490` in development (strict port, `host: false`, `/api` and its WebSockets proxied) and `npm run preview` on 5491 for the built bundle; `./gritchat serve` serves the build from the engine. Data lives in `backend/data` (`FORMAT_DATA_DIR`): `format.db` (SQLite, WAL, schema 7), uploads, chat folders under `workspace/chats/[id]`, memory, skills, snapshots.
 
 ## The command registry
 
-`backend/app/engine/commands.py` holds `@command(id, label, params, mutates, description)`. `dispatch(id, params)` validates types, required fields and enums, then calls the function. Every action is one command, and the same object serves `POST /api/commands/[id]` (the window), `./format cli [id] key=value` (`setup/cli.py`), and the MCP server. `catalogue()` lists them; `routers/__init__.py` imports every `cmd_*` module in `COMMAND_MODULES`, which is what registers them. Errors are `CommandError(message, status)`; messages say what to call next.
+`backend/app/engine/commands.py` holds `@command(id, label, params, mutates, description)`. `dispatch(id, params)` validates types, required fields and enums, then calls the function. Every action is one command, and the same object serves `POST /api/commands/[id]` (the window), `./gritchat cli [id] key=value` (`setup/cli.py`), and the MCP server. `catalogue()` lists them; `routers/__init__.py` imports every `cmd_*` module in `COMMAND_MODULES`, which is what registers them. Errors are `CommandError(message, status)`; messages say what to call next.
 
 ## Events
 
@@ -28,7 +28,7 @@ The engine is FastAPI on `127.0.0.1:8490` (`FORMAT_PORT`), started by `./format 
 
 ## The harness and providers
 
-`backend/app/harness/` is the only place a Claude API request is built: the system prompt (Format's instructions, the person's preferences, project instructions, skills list), content blocks (images, PDFs, text, zips, Files API uploads of 1 MB or more, comments on files), effort and thinking, prompt caching, compaction blocks, betas, MCP connector fields. `backend/app/providers/` holds one adapter per provider; Anthropic through the official SDK is the main one.
+`backend/app/harness/` is the only place a Claude API request is built: the system prompt (GritChat's instructions, the person's preferences, project instructions, skills list), content blocks (images, PDFs, text, zips, Files API uploads of 1 MB or more, comments on files), effort and thinking, prompt caching, compaction blocks, betas, MCP connector fields. `backend/app/providers/` holds one adapter per provider; Anthropic through the official SDK is the main one.
 
 ## The tool loop
 
@@ -56,11 +56,11 @@ Tables: conversations (with `leaf_id` for the visible branch), messages (`parent
 
 ## The window
 
-Vanilla TypeScript and Vite. `app.ts` builds the shell (sidebar, top bar, centre pages, side track, dock) and routes engine events. State is `state/app-state.ts` with small topics (`emit('messages')` and so on). Layout state (sidebar open or rail, side panel, terminal) sits on `documentElement` data attributes set before first paint. Styles: the family's vendored Studio Dark sheets unchanged, plus Format's `ft-*.css`; overlays live in `#overlay-root` at `--z-menu` and above. Lists are keyed maps of nodes moved with `insertBefore` only where order differs; hidden toggles check first; streaming promotes the live tail into the finished block so nothing is re-rendered.
+Vanilla TypeScript and Vite. `app.ts` builds the shell (sidebar, top bar, centre pages, side track, dock) and routes engine events. State is `state/app-state.ts` with small topics (`emit('messages')` and so on). Layout state (sidebar open or rail, side panel, terminal) sits on `documentElement` data attributes set before first paint. Styles: the family's vendored Studio Dark sheets unchanged, plus GritChat's `ft-*.css`; overlays live in `#overlay-root` at `--z-menu` and above. Lists are keyed maps of nodes moved with `insertBefore` only where order differs; hidden toggles check first; streaming promotes the live tail into the finished block so nothing is re-rendered.
 
 ## The MCP server and outside agents
 
-`mcp_server.py` builds a lowlevel MCP server from the catalogue: a tool per command, named and described for agents by `agent_guide.py` (verb_noun names, a sentence on what and one on when, command ids in errors rewritten to tool names), plus `run_command`; resources for chat transcripts and artifact pages; three prompts. It is served at `/mcp` (Streamable HTTP, an explicit route) and over stdio by `./format mcp` (a proxy to the running engine with header `x-format-agent`). `agents.require` applies setting `outsideAgents` (ask, allowed, blocked); ask publishes `agents.consent` and waits for the window. `./format agents sync` regenerates the tool references and the `.agents/skills` mirror.
+`mcp_server.py` builds a lowlevel MCP server from the catalogue: a tool per command, named and described for agents by `agent_guide.py` (verb_noun names, a sentence on what and one on when, command ids in errors rewritten to tool names), plus `run_command`; resources for chat transcripts and artifact pages; three prompts. It is served at `/mcp` (Streamable HTTP, an explicit route) and over stdio by `./gritchat mcp` (a proxy to the running engine with header `x-format-agent`). `agents.require` applies setting `outsideAgents` (ask, allowed, blocked); ask publishes `agents.consent` and waits for the window. `./gritchat agents sync` regenerates the tool references and the `.agents/skills` mirror.
 
 ## The native crate
 

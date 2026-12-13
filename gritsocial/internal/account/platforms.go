@@ -1,8 +1,8 @@
 package account
 
 import (
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/post"
 )
 
 type Field struct {

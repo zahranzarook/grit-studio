@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 func TestTheFixedLaunchWordsPassTheWindowsCmdCheck(t *testing.T) {

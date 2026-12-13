@@ -3,8 +3,8 @@ package page
 import (
 	"context"
 
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 func (s *Service) SetContent(ctx context.Context, id, snippet, thumb, userID string) error {

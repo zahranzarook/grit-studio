@@ -282,7 +282,7 @@ The family's finder is now version 1.1.0, copied byte for byte from GritPhoto; i
 - kind: rationale
 - logged: v0.27.0 · 2026-12-11
 
-The family's finder is now version 1.2.0, copied byte for byte from the family's file; its SHA-256 is `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, recorded in `LOOKUP_HASHES` beside 1.1.0's. 1.2.0 adds Grok Build (`grok`) as the fifth program, with xAI's install lines and its folders (`~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`), Cursor's Windows install line, `install_argv` (the install line as words for the person's shell, PowerShell on Windows), and a retry with short (8.3) names on Windows when the program path and another word both hold a space, so `start_argv` starts what 1.1.0 refused there.
+The family's finder is now version 1.2.0, copied byte for byte from the family's file; its SHA-256 is `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, recorded in `LOOKUP_HASHES` beside 1.1.0's. 1.2.0 adds Grok Build (`grok`) as the fifth program, with xAI's install lines and its folders (`~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`), Cursor's Windows install line, `install_argv` (the install line as words for the person's shell, PowerShell on Windows), and a retry with short (8.3) names on Windows when the program path and another word both hold a space, so `start_argv` starts what 1.1.0 refused there.
 
 ### backend/app/core/binres.py · note_file, drop_note, with_note; Windows starts of Claude Code, Codex and the Cogentics and graph-run turns
 

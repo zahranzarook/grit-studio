@@ -24,8 +24,8 @@ import (
 	"golang.org/x/image/font/gofont/gomonobold"
 	"golang.org/x/image/font/gofont/goregular"
 
-	"github.com/nodemode-ai/form.md/internal/doc"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/doc"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 var pdfMD = goldmark.New(goldmark.WithExtensions(extension.Table, extension.Strikethrough, extension.TaskList))

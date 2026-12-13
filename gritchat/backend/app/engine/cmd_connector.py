@@ -12,7 +12,7 @@ def _do(fn, *args, **kwargs):
 
 
 @command("connector.list", "Connectors", mutates=False,
-         description="MCP servers added to Format: name, URL or command, route (api: sent to Anthropic's MCP connector; local: run by the engine), status, and their tools with on and off.")
+         description="MCP servers added to GritChat: name, URL or command, route (api: sent to Anthropic's MCP connector; local: run by the engine), status, and their tools with on and off.")
 def list_() -> dict:
     return {"connectors": connectors.list_()}
 
@@ -25,7 +25,7 @@ def list_() -> dict:
           "env": {"type": "object", "description": "environment variables for a local server"},
           "headers": {"type": "object", "description": "request headers sent to a server reached by URL; a connector with headers is run by the engine"},
           "auth": {"type": "string", "enum": ["none", "needed", "now"], "description": "for a URL: none (No sign-in), needed (Sign in when needed: connect without credentials, sign in when the server asks), now (Sign in now)"},
-          "oauthClient": {"type": "string", "enum": ["register", "own"], "description": "with sign-in: register (Format registers itself with the server) or own (your OAuth client ID and secret)"},
+          "oauthClient": {"type": "string", "enum": ["register", "own"], "description": "with sign-in: register (GritChat registers itself with the server) or own (your OAuth client ID and secret)"},
           "clientId": {"type": "string"}, "clientSecret": {"type": "string", "description": "only if the server requires one"},
           "transport": {"type": "string", "enum": ["http", "sse"], "description": "http (Streamable HTTP, the default) or sse (older servers; a URL ending in /sse picks it)"}},
          description="Adds an MCP server by URL or by command. A public https URL goes to Claude through Anthropic's MCP connector; a URL on this computer or a private network, and every command, is run by the engine, and its tools ask for approval like commands do. With auth needed or now, connector.signin gives the server's sign-in page. Then connector.connect lists its tools.")
@@ -35,7 +35,7 @@ def add(name: str, url: str | None = None, command: str | None = None, token: st
 
 
 @command("connector.signin", "Sign in to a connector", {"id": CID},
-         description="Starts the server's OAuth sign-in (discovery, client registration or your own client, PKCE) and returns url, the page to open; after you approve there, the server sends you back to Format, which stores the sign-in and connects. Disconnect signs out.")
+         description="Starts the server's OAuth sign-in (discovery, client registration or your own client, PKCE) and returns url, the page to open; after you approve there, the server sends you back to GritChat, which stores the sign-in and connects. Disconnect signs out.")
 def signin(id: str) -> dict:
     return _do(connectors.signin, id)
 

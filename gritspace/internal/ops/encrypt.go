@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/crypt"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 type EncryptReport struct {

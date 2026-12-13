@@ -2774,7 +2774,7 @@ Ran: rebuilt the two stored pages that had stopped opening with ygo's cap raised
 - kind: feature
 - logged: v0.65.0 · 2026-12-11
 
-The specification is the family's `agent_lookup.py` 1.2.0 (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`). GritSpace is Go, so its behaviour is written here, as for 1.0.1 and 1.1.0:
+The specification is the family's `agent_lookup.py` 1.2.0 (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`). GritSpace is Go, so its behaviour is written here, as for 1.0.1 and 1.1.0:
 
 - Grok (xAI's `grok` program, Grok Build) is the fifth program in `Order`: found on PATH, in `~/.grok/bin` and, on Windows, in `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`; installed with `curl -fsSL https://x.ai/cli/install.sh | bash`, or `irm https://x.ai/cli/install.ps1 | iex` on Windows.
 - Cursor has its Windows line, `irm 'https://cursor.com/install?win32=true' | iex`.

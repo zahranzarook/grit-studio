@@ -121,13 +121,7 @@
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritLibrary for macOS](https://grittech.io/get/gritlibrary/macos) | [GritLibrary releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formDAM-v&expanded=true) |
-| Windows | [Download GritLibrary for Windows](https://grittech.io/get/gritlibrary/windows) | [GritLibrary releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formDAM-v&expanded=true) |
-| Linux | [Download GritLibrary for Linux](https://grittech.io/get/gritlibrary/linux) | [GritLibrary releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formDAM-v&expanded=true) |
-
-All GritLibrary builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritLibrary is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritlibrary/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -149,7 +143,7 @@ setup/GritLibrary_oc_install   # backend venv, pip deps, models (about 1.2 GB do
 | Interface | http://localhost:5173 | Vite dev server; open it with the launch key the boot script prints |
 | Engine | http://127.0.0.1:8000 | FastAPI; serves the built UI too after `cd frontend && npm run build` |
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CLAUDE.md`](CLAUDE.md) for the repo rules.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CLAUDE.md`](CLAUDE.md) for the repo rules.
 
 ## Repository
 
@@ -166,8 +160,7 @@ setup/GritLibrary_oc_install   # backend venv, pip deps, models (about 1.2 GB do
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

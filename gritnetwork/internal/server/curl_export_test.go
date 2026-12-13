@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 func TestCurlScriptKeepsFlowFieldsOnTheirOwnLines(t *testing.T) {

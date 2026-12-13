@@ -109,13 +109,7 @@ gritphoto hosts Form extensions (the Grit Extension Contract, API 1): Grit Studi
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritPhoto for macOS](https://grittech.io/get/gritphoto/macos) | [GritPhoto releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formvis-v&expanded=true) |
-| Windows | [Download GritPhoto for Windows](https://grittech.io/get/gritphoto/windows) | [GritPhoto releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formvis-v&expanded=true) |
-| Linux | [Download GritPhoto for Linux](https://grittech.io/get/gritphoto/linux) | [GritPhoto releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formvis-v&expanded=true) |
-
-All GritPhoto builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritPhoto is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritphoto/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -144,7 +138,7 @@ On Windows use `gritphoto.bat install` and `gritphoto.bat boot`. The engine list
 > [!IMPORTANT]
 > **Status:** live. GritPhoto is built and released for macOS, Windows and Linux; see [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -165,8 +159,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

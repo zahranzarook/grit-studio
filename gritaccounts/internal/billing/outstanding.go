@@ -6,8 +6,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 func hasTable(ctx context.Context, q store.Querier, name string) (bool, error) {

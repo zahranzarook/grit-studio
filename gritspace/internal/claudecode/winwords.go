@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
-	"github.com/nodemode-ai/form.md/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
 )
 
 const (

@@ -117,15 +117,7 @@ GritSpace loads Form extensions (Grit Extension Contract, API 1): install them w
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSpace for macOS](https://grittech.io/get/formmd/macos) | [GritSpace releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=form.md-v&expanded=true) |
-| Windows | [Download GritSpace for Windows](https://grittech.io/get/formmd/windows) | [GritSpace releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=form.md-v&expanded=true) |
-| Linux | [Download GritSpace for Linux](https://grittech.io/get/formmd/linux) | [GritSpace releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=form.md-v&expanded=true) |
-
-All GritSpace builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-The desktop app signs you in as the owner by itself, with no password. To open the same workspace in a browser at http://127.0.0.1:8750, first set a password in the app under Settings, Profile (no current password is asked the first time), then sign in with the email shown there, `owner@localhost` until you change it.
+GritSpace is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritspace/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -160,7 +152,7 @@ cd GritSpace
 
 **Host it yourself:** [`.docs/SELF_HOSTING.md`](.docs/SELF_HOSTING.md) takes your own copy of GritSpace to your own domain for a small team, step by step: one VM, automatic HTTPS, encrypted data, accounts by invitation, with the scripts in `deploy/gcp`.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -179,8 +171,7 @@ cd GritSpace
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

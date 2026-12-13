@@ -8,10 +8,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	gritsocial "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	gritsocial "github.com/zahranzarook/grit-studio/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/app"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/config"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/server"
 )
 
 const usage = `gritsocial %s

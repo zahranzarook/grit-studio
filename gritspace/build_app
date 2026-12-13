@@ -81,7 +81,7 @@ fi
 say "writing NOTICES.md"
 go run ./tools/notices
 
-ldflags="-s -w -X github.com/nodemode-ai/form.md/internal/app.Version=$version"
+ldflags="-s -w -X github.com/zahranzarook/grit-studio/gritspace/internal/app.Version=$version"
 if [ "$all" -eq 0 ]; then
   mkdir -p bin
   ext=""

@@ -9,7 +9,7 @@
 | `fix/<short-name>` | one fix, branched from `main` (or from a release tag for a patch) |
 | `docs/<short-name>` | documentation only |
 
-Format has been built on `main` so far, one release at a time, with each release's commits checked before they were made. Branches are for work that spans sessions or people.
+GritChat has been built on `main` so far, one release at a time, with each release's commits checked before they were made. Branches are for work that spans sessions or people.
 
 ## From branch to main
 
@@ -20,7 +20,7 @@ Format has been built on `main` so far, one release at a time, with each release
 
 ## Tags
 
-**Releases.** Format builds nothing in this repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from that commit. CI runs on it, and formcompiler (`nodemode-dev/formcompiler`) picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It builds macOS, Linux and Windows bundles and opens a draft release `format-vX.Y.Z` on formcompiler's release page. Review the draft, then publish it there. The compile branch is kept as the record of what was built. Patch releases (`vX.Y.Z+1`) carry fixes only; minor releases carry a DEV_PLAN phase or part of one.
+**Releases.** GritChat builds nothing in this repository. After the version bump lands on main, push a branch `compile_vX.Y.Z` cut from that commit. CI runs on it, and formcompiler (`nodemode-dev/formcompiler`) picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It builds macOS, Linux and Windows bundles and opens a draft release `format-vX.Y.Z` on formcompiler's release page. Review the draft, then publish it there. The compile branch is kept as the record of what was built. Patch releases (`vX.Y.Z+1`) carry fixes only; minor releases carry a DEV_PLAN phase or part of one.
 
 ## Authorship
 

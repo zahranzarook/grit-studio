@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // timing collects the client-side trace of one upstream exchange. The trace

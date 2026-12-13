@@ -3,9 +3,9 @@ package ops
 import (
 	"context"
 
-	"github.com/nodemode-ai/form.md/internal/secrets"
-	"github.com/nodemode-ai/form.md/internal/settings"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/secrets"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 func SetSetting(ctx context.Context, dataDir, keyFile, key, value string) (string, error) {

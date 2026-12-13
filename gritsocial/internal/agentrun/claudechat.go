@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/store"
 )
 
 const chatNote = Note + " You are answering in GritSocial's chat, shown as plain text in a panel: write short paragraphs, " +

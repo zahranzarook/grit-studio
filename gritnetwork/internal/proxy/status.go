@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // Status reports the proxy's state.

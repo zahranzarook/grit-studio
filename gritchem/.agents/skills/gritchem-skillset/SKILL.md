@@ -3,7 +3,7 @@ name: gritchem-skillset
 description: "Guides development of the GritChem codebase, the Grit Studio drawing suite. Use whenever a task changes, fixes or explains GritChem code: the document format (FORMAT.md, model.ts, model.py), the RDKit service (identifiers, CIP, abbreviations, queries), reactions and Space Reaction, file formats, picture export, page setup, headers and print, the clipboard, the command line, the SVG canvas, journal styles and text formatting, annotations, the template library of whole molecules, names, NMR, IR and MS prediction tables, JCAMP-DX spectra, 3D, PDB, xtb and CREST, the structure database and notebook (.fcdb, search, entry signing hashes), live structures (LIVE_STRUCTURES.md, gritstudio:// links, edit-live), keyboard access, HELM, the shell, menus, extensions, MCP agent tools, the desktop app, files it opens, demos, or a release CHANGELOG. Trigger on GritChem or gritchem with backend/app, frontend/src, src-tauri, FORMAT.md or port 8220. Not for using GritChem (gritchem-harness), other Grit apps, or standalone RDKit scripts."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   version: "0.14.0"
 ---
 

@@ -14,8 +14,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/rules"
 )
 
 // editLimit bounds a body a rule rewrites or a breakpoint holds; a larger

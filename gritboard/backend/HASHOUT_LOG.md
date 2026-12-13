@@ -123,7 +123,7 @@ Grok Build reads a project's `.mcp.json` in Claude Code's format, so a Grok tab 
 
 ## v0.48.0 · The family's program finder 1.2.0
 
-- refers-to: `app/agent/agent_lookup.py` (the family's file, 1.2.0, copied byte for byte from the sprint reference, sha256 83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b) :: PROGRAMS, install_argv, short_name, start_argv; `app/agent_manifest.py` :: LOOKUP_HASHES; `tests/test_windows_start.py`; `tests/test_dock_manifest.py` :: test_the_shared_finder_imports_nothing_from_the_app
+- refers-to: `app/agent/agent_lookup.py` (the family's file, 1.2.0, copied byte for byte from the sprint reference, sha256 8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd) :: PROGRAMS, install_argv, short_name, start_argv; `app/agent_manifest.py` :: LOOKUP_HASHES; `tests/test_windows_start.py`; `tests/test_dock_manifest.py` :: test_the_shared_finder_imports_nothing_from_the_app
 
 1.2.0 adds Grok (xAI's `grok` program) as a fifth program with its makers' install lines and its folders (`~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`), Cursor's Windows install line, `install_argv` (the install line as words for a terminal tab: PowerShell on Windows, the login shell elsewhere), and a retry with short (8.3) names when the program's path and another word both have a space. The 1.1.0 hash stays recorded beside the new one.
 

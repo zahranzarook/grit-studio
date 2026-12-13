@@ -4,7 +4,7 @@ export FORMAT_ROOT
 FORMAT_ENGINE_PORT="${FORMAT_PORT:-8490}"
 FORMAT_FRONTEND_PORT=5490
 export FORMAT_ENGINE_PORT FORMAT_FRONTEND_PORT
-ft_say() { printf '[format] %s\n' "$*"; }
+ft_say() { printf '[gritchat] %s\n' "$*"; }
 ft_window_claim() {
   if [ -z "${FORMAT_WINDOW_CLAIM:-}" ]; then
     FORMAT_WINDOW_CLAIM="$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')"
@@ -18,7 +18,7 @@ ft_window_link() {
     ft_say "the window's link is printed only to a terminal; run this from one to get it"
   fi
 }
-ft_die() { printf '[format] error: %s\n' "$*" >&2; exit 1; }
+ft_die() { printf '[gritchat] error: %s\n' "$*" >&2; exit 1; }
 ft_os() {
   case "$(uname -s 2>/dev/null)" in
     Darwin) echo macos ;;
@@ -38,7 +38,7 @@ ft_python() {
   return 1
 }
 ft_venv_python() {
-  [ -x "$FORMAT_ROOT/backend/venv/bin/python" ] || ft_die "the engine venv is missing; from the Format folder run ./format install (or ./build_app for the desktop app)"
+  [ -x "$FORMAT_ROOT/backend/venv/bin/python" ] || ft_die "the engine venv is missing; from the GritChat folder run ./gritchat install (or ./build_app for the desktop app)"
   echo "$FORMAT_ROOT/backend/venv/bin/python"
 }
 ft_target_triple() {

@@ -88,13 +88,13 @@
 114 engine commands live in one registry; the window, the CLI and the MCP server call the same ones.
 
 ```sh
-./format cli list                              # every engine command
-./format cli chat.send text="..."              # chat from a terminal or an agent
-./format cli chat.wait conversationId=...      # wait for the reply
-./format mcp                                   # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+./gritchat cli list                              # every engine command
+./gritchat cli chat.send text="..."              # chat from a terminal or an agent
+./gritchat cli chat.wait conversationId=...      # wait for the reply
+./gritchat mcp                                   # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
 ```
 
-`.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json` and `.agents/mcp_config.json` (Antigravity) are already wired in this repo. They run `./format mcp`, which sends the agent key GritChat writes to its data folder at start. GritChat's window asks before an outside agent does anything, and the command line counts as one: under the default, Ask me, each call waits for your answer in the window (deny, once, or always for that tool). `./format agents sync` regenerates the agent files and `agents/manifest.json`, and `--check` reports any that are out of date. See [`AGENTS.md`](AGENTS.md).
+`.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json` and `.agents/mcp_config.json` (Antigravity) are already wired in this repo. They run `./gritchat mcp`, which sends the agent key GritChat writes to its data folder at start. GritChat's window asks before an outside agent does anything, and the command line counts as one: under the default, Ask me, each call waits for your answer in the window (deny, once, or always for that tool). `./gritchat agents sync` regenerates the agent files and `agents/manifest.json`, and `--check` reports any that are out of date. See [`AGENTS.md`](AGENTS.md).
 
 ## Under the hood
 
@@ -105,13 +105,7 @@
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritChat for macOS](https://grittech.io/get/format/macos) | [GritChat releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=format-v&expanded=true) |
-| Windows | [Download GritChat for Windows](https://grittech.io/get/format/windows) | [GritChat releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=format-v&expanded=true) |
-| Linux | [Download GritChat for Linux](https://grittech.io/get/format/linux) | [GritChat releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=format-v&expanded=true) |
-
-All GritChat builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritChat is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritchat/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -122,26 +116,26 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 ```sh
 git clone git@github.com:zahranzarook/grit-studio.git
 cd gritchat
-./format_oc_install   # engine venv, frontend packages, backend/.env from the example
-./format              # engine on 127.0.0.1:8490; open the http://localhost:5490/#claim=... link it prints
+./gritchat_oc_install   # engine venv, frontend packages, backend/.env from the example
+./gritchat              # engine on 127.0.0.1:8490; open the http://localhost:5490/#claim=... link it prints
 ```
 
-`./format desktop dev` opens the desktop window instead, and `./build_app` builds the desktop app on macOS or Linux.
+`./gritchat desktop dev` opens the desktop window instead, and `./build_app` builds the desktop app on macOS or Linux.
 
-On Windows run `.\format.bat install` then `.\format.bat`, never a bare `format`: that name is Windows' disk formatter.
+On Windows run `.\gritchat.bat install` then `.\gritchat.bat`, never a bare `format`: that name is Windows' disk formatter.
 
 | Service | URL | Notes |
 |---|---|---|
 | Engine | http://127.0.0.1:8490 | FastAPI; `FORMAT_PORT` overrides |
 | Window (dev) | http://localhost:5490 | Vite, proxies `/api` and `/api/events` |
-| MCP for agents | http://127.0.0.1:8490/mcp | Streamable HTTP with the `x-format-agent-key` header; `./format mcp` serves stdio and sends it |
+| MCP for agents | http://127.0.0.1:8490/mcp | Streamable HTTP with the `x-format-agent-key` header; `./gritchat mcp` serves stdio and sends it |
 
 Add `ANTHROPIC_API_KEY` in `backend/.env` or in Settings. No key? If Claude Code is installed and signed in, GritChat answers through it on your Claude plan.
 
 > [!IMPORTANT]
 > **Status:** live. GritChat is built and released for macOS, Windows and Linux. The native renderer is optional and off by default, and the window's terminal stays the browser one. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -160,8 +154,7 @@ Docs: [`docs/`](docs/README.md) · Wiki: [`.docs/wiki`](.docs/wiki/Home.md) · A
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

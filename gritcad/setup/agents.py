@@ -42,7 +42,7 @@ LOOKUP = os.path.join(BACKEND, "app", "services", "agent_lookup.py")
 LOOKUP_HASHES = {"1.0.1": "62667f9b68b7d101e1896ce617240424e33b7e498c560bc79d45f0ab26c77d51",
                  "1.0.2": "a9f23a5ece7c6a3d344eeac44246e6aa06d311be6420275375938eb4ae8a6b2a",
                  "1.1.0": "313fcd40541199c920314516026a0b225aeb4915e9a5dc26bf51d1ba05f1da8e",
-                 "1.2.0": "83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b"}
+                 "1.2.0": "8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd"}
 OVERRIDE = {"claude": ("GRITCAD_CLAUDE_BIN",)}
 CLIENTS = ["claude", "codex", "cursor", "antigravity", "grok"]
 

@@ -1,6 +1,6 @@
 ---
 name: tool-operator
-description: "The tools Claude uses inside Format chats (bash, read, write, edit, glob, grep, web search and fetch, ask_user, task_list, send_file, spawn_agent, publish_artifact, memory, skill, connector tools), their approval cards and the permission modes Ask, Auto and Plan. Load to use or change them."
+description: "The tools Claude uses inside GritChat chats (bash, read, write, edit, glob, grep, web search and fetch, ask_user, task_list, send_file, spawn_agent, publish_artifact, memory, skill, connector tools), their approval cards and the permission modes Ask, Auto and Plan. Load to use or change them."
 ---
 
 # Tool operator

@@ -167,22 +167,7 @@ See [`AGENTS.md`](AGENTS.md).
 
 ## Download
 
-From 0.15.0 GritCite is built for macOS, Windows and Linux by [FormCompiler](https://github.com/nodemode-dev/formcompiler) and released on [GritCite's releases page](https://github.com/zahranzarook/grit-studio/releases). Earlier versions have no download; you run them from source. In the file names, `X.Y.Z` is the version, for example `0.15.0`.
-
-| Your computer | File to download | What it is |
-| --- | --- | --- |
-| Mac with Apple silicon (M1 or newer) | `gritcite-X.Y.Z-macos-arm64.dmg` | Disk image. Open it and drag GritCite to Applications. |
-| Mac with an Intel processor | `gritcite-X.Y.Z-macos-x64.dmg` | The same for Intel Macs. |
-| Windows PC (64-bit Intel or AMD) | `gritcite-X.Y.Z-windows-x64-setup.exe` | Installer. The one most people on Windows want. |
-| Windows PC (64-bit Intel or AMD) | `gritcite-X.Y.Z-windows-x64.msi` | The same app as an MSI installer, for IT teams that install on many PCs. |
-| Linux PC (64-bit Intel or AMD) | `gritcite-X.Y.Z-linux-x64.AppImage` | One file that runs on most Linux systems with no install. |
-| Linux PC (64-bit Intel or AMD) | `gritcite-X.Y.Z-linux-x64.deb` | Package for Debian, Ubuntu, Linux Mint and Pop!_OS. |
-| Linux PC (64-bit Intel or AMD) | `gritcite-X.Y.Z-linux-x64.rpm` | Package for Fedora, Red Hat, Rocky Linux and openSUSE. |
-
-Other files on a release: `SHA256SUMS.txt` has the checksum of every file, to confirm that a download arrived whole; `form-app.json` is the app's description card, which Grit Studio reads; `gritcite-skills-vX.Y.Z.zip` is the optional skill pack that teaches an agent program to use GritCite. Builds for Windows on Arm and Linux on Arm are not released yet.
-
-Needs macOS 10.13 or newer, Windows 10 or newer, or a Linux with glibc 2.35 or newer, such as Ubuntu 22.04.
-All GritCite builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritCite is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritcite/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -251,7 +236,7 @@ The data folder is `~/GritCite`; `GRITCITE_DATA_DIR` moves it.
 > [!IMPORTANT]
 > **Status:** live. GritCite is built and released for macOS, Windows and Linux: the library, the command line, the cite service, the MCP server, the window in a browser and the desktop app. [`CHANGELOG.md`](CHANGELOG.md) lists what each release adds and fixes.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), [`AGENTS.md`](AGENTS.md) and [`docs/`](docs/README.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), [`AGENTS.md`](AGENTS.md) and [`docs/`](docs/README.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -273,8 +258,7 @@ The data folder is `~/GritCite`; `GRITCITE_DATA_DIR` moves it.
 
 | Maintainer | Role |
 | --- | --- |
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

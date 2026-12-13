@@ -24,11 +24,11 @@ async def _request(method: str, path: str, body: dict | None = None, client: str
         async with httpx.AsyncClient(timeout=600) as http:
             r = await http.request(method, BASE + path, content=json.dumps(body) if body is not None else None, headers=headers)
     except httpx.HTTPError as exc:
-        raise EngineError(f"Format's engine is not answering at {BASE} ({type(exc).__name__}); start Format with ./format, then try again.") from None
+        raise EngineError(f"GritChat's engine is not answering at {BASE} ({type(exc).__name__}); start GritChat with ./gritchat, then try again.") from None
     try:
         return r.json()
     except ValueError:
-        raise EngineError(f"Format's engine answered {r.status_code} without JSON") from None
+        raise EngineError(f"GritChat's engine answered {r.status_code} without JSON") from None
 
 
 async def call(cid: str, params: dict, client: str, generic: bool = False):

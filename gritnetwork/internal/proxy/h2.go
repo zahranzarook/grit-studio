@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // offerH2 lets a client whose HTTPS GritNetwork opens choose HTTP/2 or HTTP/1.1 by ALPN.

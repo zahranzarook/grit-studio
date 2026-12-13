@@ -373,7 +373,7 @@ def _start() -> None:
     if _loop is None:
         raise CommandError("The engine is still starting; try again", 503)
     if not (_dist() / "index.html").is_file():
-        raise CommandError("Build the window first with ./format build, so other devices can load it", 409)
+        raise CommandError("Build the window first with ./gritchat build, so other devices can load it", 409)
     try:
         lan_cert.ensure(lan_addresses())
     except (OSError, ValueError) as exc:
@@ -427,7 +427,7 @@ def _changed() -> None:
 
 
 @command("devices.status", "Other devices", mutates=False,
-         description="Whether Format is reachable from other devices on this network (a phone or another computer), its https addresses, the listener certificate's SHA-256 fingerprint and the paired devices. Only GritChat's window also gets the pairing link, its QR code as SVG, how many seconds the code has left, and the devices waiting to be allowed.")
+         description="Whether GritChat is reachable from other devices on this network (a phone or another computer), its https addresses, the listener certificate's SHA-256 fingerprint and the paired devices. Only GritChat's window also gets the pairing link, its QR code as SVG, how many seconds the code has left, and the devices waiting to be allowed.")
 def devices_status() -> dict:
     return status()
 
@@ -444,7 +444,7 @@ def devices_answer(id: str, allow: bool) -> dict:
 
 
 @command("devices.start", "Open to other devices", window_only=True,
-         description="Starts Format's https network listener (port 8492; the first start makes this install's own certificate) so a paired phone or computer on the same network can use Format, and shared links can be opened. Only paired devices reach chats; shared artifact links are read-only. Only GritChat's window can run this; it gets the pairing link and QR code back.")
+         description="Starts GritChat's https network listener (port 8492; the first start makes this install's own certificate) so a paired phone or computer on the same network can use GritChat, and shared links can be opened. Only paired devices reach chats; shared artifact links are read-only. Only GritChat's window can run this; it gets the pairing link and QR code back.")
 def devices_start() -> dict:
     _start()
     _changed()
@@ -459,7 +459,7 @@ def devices_stop() -> dict:
 
 
 @command("devices.list", "Paired devices", mutates=False,
-         description="The devices paired with Format: id, a name read from the device's browser, when it paired and when it was last seen.")
+         description="The devices paired with GritChat: id, a name read from the device's browser, when it paired and when it was last seen.")
 def devices_list() -> dict:
     return {"devices": device_tokens.listing()}
 

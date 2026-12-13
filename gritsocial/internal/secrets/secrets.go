@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/store"
 )
 
 type Box struct {

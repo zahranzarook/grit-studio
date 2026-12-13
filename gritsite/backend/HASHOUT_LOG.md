@@ -26,7 +26,7 @@ Before, `claude_code._wrap` turned the finder's `CommandLineRefused` into a 400 
 
 ## The shared finder is 1.2.0 · v0.43.0 (2026-12-11)
 
-`app/agent_lookup.py` is the family's finder 1.2.0, copied byte for byte (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`); `setup/agents.py` adds it to `LOOKUP_HASHES` and keeps 1.0.0 to 1.1.0. What 1.2.0 adds: a `grok` entry (Grok Build, `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, its maker's install lines), Cursor's Windows install line, `install_argv(kind)` (PowerShell on Windows, the login shell elsewhere, so no command interpreter reads the line) and, in `start_argv`, a retry with short (8.3) names when the program path and another word both have a space before a start is refused.
+`app/agent_lookup.py` is the family's finder 1.2.0, copied byte for byte (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`); `setup/agents.py` adds it to `LOOKUP_HASHES` and keeps 1.0.0 to 1.1.0. What 1.2.0 adds: a `grok` entry (Grok Build, `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, its maker's install lines), Cursor's Windows install line, `install_argv(kind)` (PowerShell on Windows, the login shell elsewhere, so no command interpreter reads the line) and, in `start_argv`, a retry with short (8.3) names when the program path and another word both have a space before a start is refused.
 
 ## The Intel Mac engine pins cryptography 48.0.1 · v0.42.1 (2026-12-09)
 

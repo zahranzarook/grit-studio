@@ -1,7 +1,7 @@
 {
   "format": "form-agent-manifest",
   "version": 1,
-  "app": "format",
+  "app": "gritchat",
   "mcp": {
     "tools": [
       "get_account",

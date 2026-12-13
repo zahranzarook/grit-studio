@@ -3,7 +3,7 @@ name: gritlayout-template-creator
 description: "Designs, validates and saves new GritLayout layout templates as JSON specs. Use whenever someone asks to create, add, design, clone, adapt or fix a GritLayout template: a new magazine, newsletter, report, flyer, poster, menu, card, ad size, landing page, email or slide layout; a house style or brand template; 'make a template like this PDF or screenshot'; or 'GritLayout has no template for X'. A template carries page setup, theme, style kit, parents, frames with named slots and continuation pages. Not for filling an existing template with content (gritlayout-harness)."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-10-07"
   version: "0.6.0"
 ---

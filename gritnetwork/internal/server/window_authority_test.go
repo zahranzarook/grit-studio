@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // WindowHeaderForTest is the window key's header, spelled out so these

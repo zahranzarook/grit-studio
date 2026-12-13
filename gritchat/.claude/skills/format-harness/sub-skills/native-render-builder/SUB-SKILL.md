@@ -1,6 +1,6 @@
 ---
 name: native-render-builder
-description: "Building native/format-render, Format's optional Rust crate on wgpu: Gpu, budget, native_start, the terminal glyph grid and its shader, the format-render binary, the winit window example, the engine's native.py bridge, and the Tauri desktop bridge to come. Load before editing anything under native/ or backend/app/engine/native.py."
+description: "Building native/format-render, GritChat's optional Rust crate on wgpu: Gpu, budget, native_start, the terminal glyph grid and its shader, the format-render binary, the winit window example, the engine's native.py bridge, and the Tauri desktop bridge to come. Load before editing anything under native/ or backend/app/engine/native.py."
 ---
 
 # Native render builder
@@ -19,7 +19,7 @@ Rust stable and cargo. The owner's rule: Rust where it is needed, scaffolded to 
 2. **Portability.** Textures and `textureLoad` only, no storage buffers in fragment shaders, limits from the WebGL2 defaults raised to the adapter's resolution, so the OpenGL backend works as Metal, Vulkan and Direct3D 12 do.
 3. **Pins.** Exact versions in `Cargo.toml` (wgpu, pollster, fontdue, vt100, png); confirm each licence from the package's repository when adding one; bundled fonts keep their licence file beside them.
 4. **Engine bridge.** `backend/app/engine/native.py` runs the binary as a subprocess with JSON on stdout; nothing runs while FORMAT_NATIVE is unset, and refusals say how to turn it on.
-5. **Commands.** `./format native build`, `./format native info`, `./format native window`.
+5. **Commands.** `./gritchat native build`, `./gritchat native info`, `./gritchat native window`.
 
 ## Gate
 

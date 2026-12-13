@@ -5,10 +5,10 @@ import (
 	"database/sql"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/audit"
-	"github.com/nodemode-ai/gritaccounts/internal/ids"
-	"github.com/nodemode-ai/gritaccounts/internal/secrets"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/secrets"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 const TabTokenSuffix = " tab, GritAccounts dock"

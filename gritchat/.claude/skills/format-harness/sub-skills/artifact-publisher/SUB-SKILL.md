@@ -1,6 +1,6 @@
 ---
 name: artifact-publisher
-description: "Artifacts in Format: publishing HTML pages from Claude or from an agent, versions, the sandboxed artifact panel beside the chat, the Artifacts gallery, code view, download and pop out, and the files pane that previews a chat's folder. Load to publish or revise pages, or to change these surfaces."
+description: "Artifacts in GritChat: publishing HTML pages from Claude or from an agent, versions, the sandboxed artifact panel beside the chat, the Artifacts gallery, code view, download and pop out, and the files pane that previews a chat's folder. Load to publish or revise pages, or to change these surfaces."
 ---
 
 # Artifact publisher

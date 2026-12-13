@@ -98,13 +98,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/app"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/approval"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/ca"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/machine"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/proxy"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/sysproxy"
 )
 
 // ProxyControl is what the API needs from the proxy.

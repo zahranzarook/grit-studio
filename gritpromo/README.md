@@ -102,13 +102,7 @@ The window, the command line and the MCP server all call the same engine, and th
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritPromo for macOS](https://grittech.io/get/gritpromo/macos) | [GritPromo releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Windows | [Download GritPromo for Windows](https://grittech.io/get/gritpromo/windows) | [GritPromo releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Linux | [Download GritPromo for Linux](https://grittech.io/get/gritpromo/linux) | [GritPromo releases](https://github.com/zahranzarook/grit-studio/releases) |
-
-All GritPromo builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritPromo is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritpromo/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -163,8 +157,7 @@ Lines that are not blank, in files git tracks, by area (`./gritpromo counts` pri
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

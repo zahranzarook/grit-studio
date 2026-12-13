@@ -13,14 +13,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/audit"
-	"github.com/nodemode-ai/form.md/internal/auth"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/ids"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/secrets"
-	"github.com/nodemode-ai/form.md/internal/store"
-	"github.com/nodemode-ai/form.md/internal/workspace"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/auth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/secrets"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/workspace"
 )
 
 const (
@@ -163,7 +163,7 @@ func iso(ms int64) string { return time.UnixMilli(ms).UTC().Format(time.RFC3339)
 func (s *Service) providerConfig(c *call) map[string]any {
 	return map[string]any{
 		"schemas":          []string{"urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig"},
-		"documentationUri": "https://github.com/nodemode-ai/form.md",
+		"documentationUri": "https://github.com/zahranzarook/grit-studio/gritspace",
 		"patch":            map[string]bool{"supported": true},
 		"bulk":             map[string]any{"supported": false, "maxOperations": 0, "maxPayloadSize": 0},
 		"filter":           map[string]any{"supported": true, "maxResults": maxPage},

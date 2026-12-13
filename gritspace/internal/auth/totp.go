@@ -13,7 +13,7 @@ import (
 
 	"rsc.io/qr"
 
-	"github.com/nodemode-ai/form.md/internal/secrets"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/secrets"
 )
 
 const (

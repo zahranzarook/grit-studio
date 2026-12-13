@@ -20,7 +20,7 @@ GritDepth is built in the open by people who want desktop apps that belong to th
 
 ## Reporting
 
-Report anything that breaks this code by opening an [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the maintainers through the [nodemode-dev](https://github.com/nodemode-dev) organisation on GitHub.
+Report anything that breaks this code by opening an [issue](https://github.com/zahranzarook/grit-studio/issues), or by emailing GRIT Technologies at hello@grittech.io.
 
 ## What happens next
 

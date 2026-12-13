@@ -3,7 +3,7 @@ package coa
 import (
 	"context"
 
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 type Patch struct {

@@ -47,7 +47,7 @@ Run these with the new version in place. All must pass:
 CI (`ci.yml`) runs the same on every push to main, and FormCompiler builds only a commit whose checks passed.
 ## The release commit
 
-The release commit is `chore(release): X.Y.Z`. It is the last commit on its pull request, and it holds the 18 version sites. Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, and no trailers. Work reaches main through a pull request.
+The release commit is `chore(release): X.Y.Z`. It is the last commit on its pull request, and it holds the 18 version sites. Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).
 
 ## The build, in FormCompiler
 

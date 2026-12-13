@@ -4,7 +4,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/oauth"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/oauth"
 )
 
 func consentChoices(v *oauth.View) (string, string) {

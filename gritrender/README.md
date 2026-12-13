@@ -197,7 +197,7 @@ The agent dock (Cmd or Ctrl+J) holds a shell, Chat and tabs that run the real Cl
 
 ## Download
 
-GritRender is built and released for macOS, Windows and Linux. The builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler/releases) as `gritrender-vX.Y.Z`; the releases so far are 0.15.1, 0.15.2, 0.16.0 and 0.16.1, and an installed GritRender updates itself from the same feed. `main` may be ahead of the latest release; to run it, build from source.
+GritRender is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritrender/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -213,7 +213,7 @@ cd gritrender
 
 Render from the command line with `./gritrender render model.glb out.png --samples 256` (also `--width`, `--height`, `--threads`, `--seed`, `--denoise` and `--device`), or a demo's shots with `./gritrender cli render assets/demos/helmet/project.fshot out.png --all-shots`. `./gritrender engine wasm` builds the optional in-window engine; the window works without it. `./gritrender desktop dev` opens the desktop window instead, after `./gritrender install-desktop`. On Windows use `gritrender_oc_install.bat` and `gritrender.bat`. `GRITRENDER_DATA` moves the data folder and `GRITRENDER_PROJECTS` the projects folder (`~/Documents/GritRender` by default, or the folder set in Preferences > General > Folders).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -232,8 +232,7 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md), [`docs/FEATURES.md`](docs/FEATURES.md), [`
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 ## License
 

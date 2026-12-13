@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/ids"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 type CommandSpec struct {

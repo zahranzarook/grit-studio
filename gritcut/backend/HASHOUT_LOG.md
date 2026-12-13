@@ -39,7 +39,7 @@ Reasoning behind engine changes, newest first.
 
 ## 2.35.0 · the shared finder is 1.2.0: Grok, install words and short names (`app/agent_lookup.py`, replaced; `setup/agents.py` `LOOKUP_HASHES`)
 
-- **The copy.** `app/agent_lookup.py` is the family's 1.2.0 byte for byte (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`); the record keeps 1.0.0 to 1.1.0 and adds 1.2.0, so `./gritcut agents sync --check` accepts it and still refuses an edit in place.
+- **The copy.** `app/agent_lookup.py` is the family's 1.2.0 byte for byte (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`); the record keeps 1.0.0 to 1.1.0 and adds 1.2.0, so `./gritcut agents sync --check` accepts it and still refuses an edit in place.
 - **What changed against 1.1.0.** A `grok` entry (Grok Build's `grok`, found in `~/.grok/bin`, `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, installed with its maker's lines), Cursor's own Windows install line, `install_argv` (PowerShell on Windows, the login shell elsewhere, so no command interpreter reads an install line), and `short_name`: when a .cmd or .bat path and another word both have a space, `start_argv` gives every spaced word by its 8.3 short name before it refuses.
 - **The Windows tests.** `tests/test_windows_start.py` expects a refusal for a spaced program path that does not exist; `short_name` leaves a missing path as it is, so the refusal stands on Windows too and that test is unchanged; the test that names the finder's version now names 1.2.0.
 

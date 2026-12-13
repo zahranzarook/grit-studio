@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/ids"
 )
 
 const (

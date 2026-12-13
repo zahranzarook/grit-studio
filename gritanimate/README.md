@@ -135,13 +135,7 @@
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritAnimate for macOS](https://grittech.io/get/gritanimate/macos) | [GritAnimate releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formmorpheus-v&expanded=true) |
-| Windows | [Download GritAnimate for Windows](https://grittech.io/get/gritanimate/windows) | [GritAnimate releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formmorpheus-v&expanded=true) |
-| Linux | [Download GritAnimate for Linux](https://grittech.io/get/gritanimate/linux) | [GritAnimate releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formmorpheus-v&expanded=true) |
-
-All GritAnimate builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritAnimate is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritanimate/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -180,8 +174,7 @@ The interface runs on port 5194 and proxies `/api` and `/mcp` to the local engin
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

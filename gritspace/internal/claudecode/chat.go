@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 const chatNote = Note + " You are answering in GritSpace's Claude Code chat, shown as Markdown in a side panel: write short paragraphs, " +

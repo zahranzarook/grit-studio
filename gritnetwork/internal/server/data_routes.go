@@ -21,10 +21,10 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/app"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/rules"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 const (

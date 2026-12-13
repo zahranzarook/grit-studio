@@ -111,13 +111,7 @@ The agent dock (Ctrl+J, Cmd+J on a Mac) holds a shell, Chat & tabs that run the 
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritTailor for macOS](https://grittech.io/get/grittailor/macos) | [GritTailor releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formfabric-v&expanded=true) |
-| Windows | [Download GritTailor for Windows](https://grittech.io/get/grittailor/windows) | [GritTailor releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formfabric-v&expanded=true) |
-| Linux | [Download GritTailor for Linux](https://grittech.io/get/grittailor/linux) | [GritTailor releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formfabric-v&expanded=true) |
-
-All GritTailor builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritTailor is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/grittailor/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -151,8 +145,7 @@ Layout: `native/` (engine), `frontend/`, `backend/`, `python/`, `src-tauri/`, `s
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

@@ -53,7 +53,7 @@ def test_initialize_without_origin_answers(client):
     assert r.status_code == 200
     result = reply_of(r)["result"]
     assert result["protocolVersion"]
-    assert result["serverInfo"]["name"] == "format"
+    assert result["serverInfo"]["name"] == "gritchat"
     assert "tools" in result["capabilities"]
 
 
@@ -145,7 +145,7 @@ def test_the_stdio_relay_says_how_to_start_format_when_no_engine_answers(engine)
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
     ]
     replies = relay(lines, env, wanted=2)
-    assert "start Format with ./format" in replies[2]["error"]["message"]
+    assert "start GritChat with ./gritchat" in replies[2]["error"]["message"]
 
 
 def relay(lines, env, wanted, timeout=60):

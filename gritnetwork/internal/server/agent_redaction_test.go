@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 const agentSecret = "s3cret-0b5e55ed"

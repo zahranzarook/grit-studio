@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
 )
 
 // handleConnect takes over a CONNECT: either opens the TLS inside it with the

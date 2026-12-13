@@ -39,7 +39,7 @@ go run ./tools/notices || exit /b 1
 if not exist bin mkdir bin
 echo [build_app] compiling bin\form-md.exe
 set "CGO_ENABLED=0"
-go build -trimpath -ldflags "-s -w -X github.com/nodemode-ai/form.md/internal/app.Version=%VERSION%" -o bin\form-md.exe ./cmd/form-md || exit /b 1
+go build -trimpath -ldflags "-s -w -X github.com/zahranzarook/grit-studio/gritspace/internal/app.Version=%VERSION%" -o bin\form-md.exe ./cmd/form-md || exit /b 1
 if "%SERVER_ONLY%"=="1" (echo [build_app] done: bin\form-md.exe & exit /b 0)
 
 where cargo >nul 2>nul || (echo [build_app] Rust is needed for the desktop app: install it from https://rustup.rs and run build_app.bat again & exit /b 1)

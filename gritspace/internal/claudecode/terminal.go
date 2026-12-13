@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ids"
 )
 
 const scrollback = 256 * 1024

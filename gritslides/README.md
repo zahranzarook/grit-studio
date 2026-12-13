@@ -115,13 +115,7 @@ gritslides hosts Form extensions (Grit Extension Contract, API 1): Grit Studio i
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSlides for macOS](https://grittech.io/get/gritslides/macos) | [GritSlides releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdeck-v&expanded=true) |
-| Windows | [Download GritSlides for Windows](https://grittech.io/get/gritslides/windows) | [GritSlides releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdeck-v&expanded=true) |
-| Linux | [Download GritSlides for Linux](https://grittech.io/get/gritslides/linux) | [GritSlides releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formdeck-v&expanded=true) |
-
-All GritSlides builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritSlides is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritslides/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -143,7 +137,7 @@ cd gritslides
 > [!IMPORTANT]
 > **Status:** live. GritSlides is built and released for macOS, Windows and Linux. Sharing beyond your network needs a relay you run yourself, the 25 translations are machine made and not yet reviewed, and a phone or tablet cannot reach the engine yet. See [`docs/PARITY.md`](docs/PARITY.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -165,8 +159,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

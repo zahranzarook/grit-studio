@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
-	"github.com/nodemode-ai/form.md/internal/claudecode"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/claudecode"
 )
 
 func where(args []string) int {

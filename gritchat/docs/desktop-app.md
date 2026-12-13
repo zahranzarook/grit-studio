@@ -26,12 +26,12 @@ A notarized build opens without the warning.
 
 | | macOS | Windows | Linux |
 | --- | --- | --- | --- |
-| Chats, settings, keys, memory, skills, plugins | `~/Library/Application Support/Format` | `%APPDATA%\Format` | `~/.local/share/format` |
+| Chats, settings, keys, memory, skills, plugins | `~/Library/Application Support/GritChat` | `%APPDATA%\GritChat` | `~/.local/share/format` |
 | Engine log | `~/Library/Logs/io.grittech.gritchat/engine.log` | `%LOCALAPPDATA%\io.grittech.gritchat\logs\engine.log` | `~/.local/share/io.grittech.gritchat/logs/engine.log` |
 | The built-in browser's Chromium | `~/Library/Caches/ms-playwright` | `%LOCALAPPDATA%\ms-playwright` | `~/.cache/ms-playwright` |
 | Local dictation model | `~/.cache/huggingface` | `%USERPROFILE%\.cache\huggingface` | `~/.cache/huggingface` |
 
-The desktop app keeps its own data, separate from a GritChat you run from the repository with `./format`.
+The desktop app keeps its own data, separate from a GritChat you run from the repository with `./gritchat`.
 
 ## What is different in the app
 
@@ -48,7 +48,7 @@ The desktop app keeps its own data, separate from a GritChat you run from the re
 
 ## Building it yourself
 
-On macOS or Linux, one command in the Format folder does all of it:
+On macOS or Linux, one command in the GritChat folder does all of it:
 
 ```bash
 ./build_app
@@ -65,4 +65,4 @@ It checks Python (3.12 or newer), Node (20.19 or newer) and, on macOS, the Xcode
 
 The first build takes a while (about 500 Rust crates, and the engine is frozen with everything inside); later builds reuse the compiled crates. If the Rust compiler changed since the last build, it cleans the old build first; if the Rust compile still fails, it cleans and tries once more.
 
-On Linux the webview libraries come first (`sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf`; `./build_app` prints the line if they are missing). On Windows use `.\format.bat install`, `.\format.bat install-desktop` and `.\format.bat desktop build`. `./format desktop dev` runs the app without bundling. A build makes the app for the machine it runs on; the GitHub workflow makes all four.
+On Linux the webview libraries come first (`sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf`; `./build_app` prints the line if they are missing). On Windows use `.\gritchat.bat install`, `.\gritchat.bat install-desktop` and `.\gritchat.bat desktop build`. `./gritchat desktop dev` runs the app without bundling. A build makes the app for the machine it runs on; the GitHub workflow makes all four.

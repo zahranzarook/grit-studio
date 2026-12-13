@@ -14,7 +14,7 @@ import subprocess
 import threading
 from pathlib import Path
 
-APP_DIR_NAME = "Format"
+APP_DIR_NAME = "GritChat"
 
 
 def resource_dir() -> str:

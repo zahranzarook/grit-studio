@@ -126,13 +126,7 @@ The terminal dock under the viewport (Cmd or Ctrl+J; its side button moves it to
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSculpt for macOS](https://grittech.io/get/gritsculpt/macos) | [GritSculpt releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsculpt-v&expanded=true) |
-| Windows | [Download GritSculpt for Windows](https://grittech.io/get/gritsculpt/windows) | [GritSculpt releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsculpt-v&expanded=true) |
-| Linux | [Download GritSculpt for Linux](https://grittech.io/get/gritsculpt/linux) | [GritSculpt releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsculpt-v&expanded=true) |
-
-All GritSculpt builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritSculpt is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritsculpt/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -168,8 +162,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

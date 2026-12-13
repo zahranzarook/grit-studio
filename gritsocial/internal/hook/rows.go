@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 )
 
 type scanner interface{ Scan(...any) error }

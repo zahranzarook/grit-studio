@@ -18,7 +18,7 @@ NAV_TIMEOUT = 30_000
 ACT_TIMEOUT = 10_000
 TEXT_CAP = 12_000
 REFS_CAP = 250
-INSTALL = "Install the built-in browser first with ./format install-browser"
+INSTALL = "Install the built-in browser first with ./gritchat install-browser"
 
 router = APIRouter(tags=["browser"])
 _jobs: "queue.Queue[tuple]" = queue.Queue()
@@ -363,7 +363,7 @@ def stop() -> None:
     _thread = None
 
 
-DEFINITION = {"name": "browser", "description": "Use Format's built-in browser, which the person can watch and use in the Browser pane beside the chat (its sign-ins stay in Format, apart from their own browser). Every action returns a text snapshot of the page: its title, URL, the visible interactive elements numbered as refs, and the page text. Use navigate to open a URL, then click and type with a ref from the latest snapshot; type with submit presses Enter after typing. Use web_fetch instead for simply reading a public page; use the browser for pages that need clicking, forms, scripts or a sign-in. Ask the person before buying, sending, posting or deleting anything.",
+DEFINITION = {"name": "browser", "description": "Use GritChat's built-in browser, which the person can watch and use in the Browser pane beside the chat (its sign-ins stay in GritChat, apart from their own browser). Every action returns a text snapshot of the page: its title, URL, the visible interactive elements numbered as refs, and the page text. Use navigate to open a URL, then click and type with a ref from the latest snapshot; type with submit presses Enter after typing. Use web_fetch instead for simply reading a public page; use the browser for pages that need clicking, forms, scripts or a sign-in. Ask the person before buying, sending, posting or deleting anything.",
               "input_schema": {"type": "object", "properties": {
                   "action": {"type": "string", "enum": ["navigate", "snapshot", "click", "type", "select", "press", "scroll", "back", "forward", "reload"]},
                   "url": {"type": "string", "description": "For navigate"},
@@ -398,7 +398,7 @@ def status() -> dict:
 
 
 @command("browser.open", "Open a page in the built-in browser", {"url": {"type": "string", "required": True}},
-         description="Opens a URL in Format's built-in browser (starting it if needed) and returns a text snapshot of the page with numbered interactive elements.")
+         description="Opens a URL in GritChat's built-in browser (starting it if needed) and returns a text snapshot of the page with numbered interactive elements.")
 def open_(url: str) -> dict:
     return {"snapshot": act("navigate", {"url": url})} | status_dict()
 

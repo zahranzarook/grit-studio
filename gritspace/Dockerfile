@@ -22,7 +22,7 @@ RUN go mod download
 COPY . .
 COPY --from=web /src/web/dist ./web/dist
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
-      -ldflags "-s -w -X github.com/nodemode-ai/form.md/internal/app.Version=$VERSION" \
+      -ldflags "-s -w -X github.com/zahranzarook/grit-studio/gritspace/internal/app.Version=$VERSION" \
       -o /out/form-md ./cmd/form-md \
  && mkdir -p /out/data
 

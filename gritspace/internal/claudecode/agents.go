@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 const DockContract = "2.3.1"

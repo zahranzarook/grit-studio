@@ -113,13 +113,7 @@ gritpdf loads Grit Studio extensions (API 1): Grit Studio installs them, GritPlu
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritPDF for macOS](https://grittech.io/get/gritpdf/macos) | [GritPDF releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpdf-v&expanded=true) |
-| Windows | [Download GritPDF for Windows](https://grittech.io/get/gritpdf/windows) | [GritPDF releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpdf-v&expanded=true) |
-| Linux | [Download GritPDF for Linux](https://grittech.io/get/gritpdf/linux) | [GritPDF releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formpdf-v&expanded=true) |
-
-All GritPDF builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritPDF is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritpdf/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -155,7 +149,7 @@ cd gritpdf
 > [!IMPORTANT]
 > **Status:** live. GritPDF is built and released for macOS, Windows and Linux. Gaps include hosted sharing, form JavaScript beyond the standard AcroForm functions and print production (CMYK, flattening). See [`docs/PARITY.md`](docs/PARITY.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -175,8 +169,7 @@ cd gritpdf
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

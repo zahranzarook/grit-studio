@@ -119,13 +119,7 @@ Inside the app, the agent dock opens Claude Code, Codex, Cursor, Antigravity and
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritRig for macOS](https://grittech.io/get/gritrig/macos) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
-| Windows | [Download GritRig for Windows](https://grittech.io/get/gritrig/windows) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
-| Linux | [Download GritRig for Linux](https://grittech.io/get/gritrig/linux) | [GritRig releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formrig-v&expanded=true) |
-
-All GritRig builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritRig is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritrig/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -173,8 +167,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

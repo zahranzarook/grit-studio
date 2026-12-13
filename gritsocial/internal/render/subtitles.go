@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 )
 
 type cue struct {

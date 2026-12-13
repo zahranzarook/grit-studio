@@ -117,15 +117,7 @@ GritCut loads extensions under the Grit Extension Contract (API 1): install them
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritCut for macOS](https://grittech.io/get/gritcut/macos) | [GritCut releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Windows | [Download GritCut for Windows](https://grittech.io/get/gritcut/windows) | [GritCut releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Linux | [Download GritCut for Linux](https://grittech.io/get/gritcut/linux) | [GritCut releases](https://github.com/zahranzarook/grit-studio/releases) |
-
-All GritCut builds are compiled by [FormCompiler](https://github.com/nodemode-dev/formcompiler) and released on this repo's Releases page; this repo also holds the source.
-
-**Updates:** GritCut does not update itself. Install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritCut up to date, or download the new version from [grittech.io](https://grittech.io/gritcut/download/).
+GritCut is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritcut/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -170,8 +162,7 @@ Docs: [`.docs/wiki`](.docs/wiki/Home.md) · Agents: [`CLAUDE.md`](CLAUDE.md), [`
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

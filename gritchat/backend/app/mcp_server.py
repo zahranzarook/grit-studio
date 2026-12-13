@@ -22,17 +22,17 @@ OPEN_WORLD_IDS = frozenset({"plugin.install", "models.list", "schedule.run"})
 IDEMPOTENT = ("get", "list", "read", "status", "set", "update", "rename", "pin", "enable", "move", "connect", "wait", "pending", "info")
 RUN_COMMAND_ARGS = ("id", "params")
 
-INSTRUCTIONS = """Format is the person's local chat and agent workspace on the Claude API. Every tool here is one Format engine command, the same ones its window uses, so what you do appears live in the person's open window. To talk to Claude in Format: send_message (omit conversationId to start a chat), then wait_for_reply with the conversationId it returned. To put a page in front of the person: publish_artifact into a chat (create_conversation first if there is none). list_conversations and get_conversation read chats; run_command runs any command by its dotted id with params. Ids come back in every result; pass them on rather than guessing. Never approve tool calls or answer Claude's questions for the person unless they told you to. Unless the person allowed outside agents in Settings, each call waits while GritChat's window asks the person (deny, once, or always for that tool); terminal, key, setting and approval tools ask every time. A refusal says whether to retry. Resources hold chat transcripts (format://conversation/{id}) and artifact pages (format://artifact/{id})."""
+INSTRUCTIONS = """GritChat is the person's local chat and agent workspace on the Claude API. Every tool here is one GritChat engine command, the same ones its window uses, so what you do appears live in the person's open window. To talk to Claude in GritChat: send_message (omit conversationId to start a chat), then wait_for_reply with the conversationId it returned. To put a page in front of the person: publish_artifact into a chat (create_conversation first if there is none). list_conversations and get_conversation read chats; run_command runs any command by its dotted id with params. Ids come back in every result; pass them on rather than guessing. Never approve tool calls or answer Claude's questions for the person unless they told you to. Unless the person allowed outside agents in Settings, each call waits while GritChat's window asks the person (deny, once, or always for that tool); terminal, key, setting and approval tools ask every time. A refusal says whether to retry. Resources hold chat transcripts (gritchat://conversation/{id}) and artifact pages (gritchat://artifact/{id})."""
 
 PROMPTS = [
-    ("ask_claude_in_format", "Ask Claude something in a new Format chat and bring back the reply", [("question", "What to ask", True)]),
-    ("publish_page", "Make a page and publish it as an artifact the person sees in Format", [("description", "What the page should show or do", True), ("chat", "An existing conversation id, or empty for a new chat", False)]),
-    ("summarize_chat", "Read one Format chat and summarize where it stands", [("conversationId", "The chat's id, from list_conversations", True)]),
+    ("ask_claude_in_gritchat", "Ask Claude something in a new GritChat chat and bring back the reply", [("question", "What to ask", True)]),
+    ("publish_page", "Make a page and publish it as an artifact the person sees in GritChat", [("description", "What the page should show or do", True), ("chat", "An existing conversation id, or empty for a new chat", False)]),
+    ("summarize_chat", "Read one GritChat chat and summarize where it stands", [("conversationId", "The chat's id, from list_conversations", True)]),
 ]
 
 
 def describe(c: dict) -> str:
-    return f"{for_agents(c['description'])} {when(c['id'])} (Format command {c['id']})".replace("  ", " ")[:2000]
+    return f"{for_agents(c['description'])} {when(c['id'])} (GritChat command {c['id']})".replace("  ", " ")[:2000]
 
 
 def _schema(params: dict[str, dict]) -> dict:
@@ -77,11 +77,11 @@ def to_tools(catalogue: list[dict]) -> list[types.Tool]:
             annotations=hints_of(c),
         ))
     tools.append(types.Tool(
-        name="run_command", title="Run any Format command",
-        description="Runs one Format engine command by its dotted id (for example chat.send, the command behind send_message) with its params object. Use only for a command no other tool here covers; every tool's description ends with its command id.",
+        name="run_command", title="Run any GritChat command",
+        description="Runs one GritChat engine command by its dotted id (for example chat.send, the command behind send_message) with its params object. Use only for a command no other tool here covers; every tool's description ends with its command id.",
         input_schema={"type": "object", "properties": {"id": {"type": "string", "description": "The dotted command id, shown at the end of each tool's description"},
                                                          "params": {"type": "object", "description": "The command's parameters"}}, "required": ["id"], "additionalProperties": False},
-        annotations=ann("Run any Format command", readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True),
+        annotations=ann("Run any GritChat command", readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True),
     ))
     return tools
 
@@ -149,7 +149,7 @@ def build(call: Caller, catalogue: Catalogue) -> Server:
         else:
             cid, cparams = command_of(params.name, list(known)), args
         if not cid or cid not in known:
-            return _error(f"Format has no tool {params.name if params.name != 'run_command' else cid}; list the tools again, or use run_command with a dotted command id")
+            return _error(f"GritChat has no tool {params.name if params.name != 'run_command' else cid}; list the tools again, or use run_command with a dotted command id")
         wrong = unknown_args(params.name if params.name != "run_command" else cid, cparams, list(known[cid].get("params") or {}))
         if wrong:
             return _error(wrong)
@@ -166,28 +166,28 @@ def build(call: Caller, catalogue: Catalogue) -> Server:
             arts = (await call("artifact.list", {}, client_of(ctx)))["artifacts"][:50]
         except Exception as exc:
             raise ValueError(for_agents(str(exc))) from None
-        out += [types.Resource(uri=f"format://conversation/{c['id']}", name=c["title"], title=c["title"], mime_type="text/markdown",
-                               description="Transcript of a Format chat") for c in convs]
-        out += [types.Resource(uri=f"format://artifact/{a['id']}", name=a["title"], title=a["title"], mime_type="text/html",
+        out += [types.Resource(uri=f"gritchat://conversation/{c['id']}", name=c["title"], title=c["title"], mime_type="text/markdown",
+                               description="Transcript of a GritChat chat") for c in convs]
+        out += [types.Resource(uri=f"gritchat://artifact/{a['id']}", name=a["title"], title=a["title"], mime_type="text/html",
                                description=f"Artifact page, version {a['latest']}, from the chat {a.get('chatTitle', '')}") for a in arts]
         return types.ListResourcesResult(resources=out)
 
     async def list_templates(ctx, params) -> types.ListResourceTemplatesResult:
         return types.ListResourceTemplatesResult(resource_templates=[
-            types.ResourceTemplate(uri_template="format://conversation/{id}", name="conversation", title="Chat transcript", mime_type="text/markdown"),
-            types.ResourceTemplate(uri_template="format://artifact/{id}", name="artifact", title="Artifact page (latest version)", mime_type="text/html"),
+            types.ResourceTemplate(uri_template="gritchat://conversation/{id}", name="conversation", title="Chat transcript", mime_type="text/markdown"),
+            types.ResourceTemplate(uri_template="gritchat://artifact/{id}", name="artifact", title="Artifact page (latest version)", mime_type="text/html"),
         ])
 
     async def read_resource(ctx, params: types.ReadResourceRequestParams) -> types.ReadResourceResult:
         uri = str(params.uri)
-        kind, _, rid = uri.removeprefix("format://").partition("/")
+        kind, _, rid = uri.removeprefix("gritchat://").partition("/")
         if kind == "conversation":
             conv = await call("conversation.get", {"id": rid}, client_of(ctx))
             return types.ReadResourceResult(contents=[types.TextResourceContents(uri=uri, mime_type="text/markdown", text=transcript(conv))])
         if kind == "artifact":
             a = await call("artifact.get", {"id": rid}, client_of(ctx))
             return types.ReadResourceResult(contents=[types.TextResourceContents(uri=uri, mime_type="text/html", text=a["content"])])
-        raise ValueError(f"Format has no resource {uri}")
+        raise ValueError(f"GritChat has no resource {uri}")
 
     async def list_prompts(ctx, params) -> types.ListPromptsResult:
         return types.ListPromptsResult(prompts=[types.Prompt(name=n, title=d, description=d, arguments=[types.PromptArgument(name=a, description=ad, required=r) for a, ad, r in args])
@@ -195,21 +195,21 @@ def build(call: Caller, catalogue: Catalogue) -> Server:
 
     async def get_prompt(ctx, params: types.GetPromptRequestParams) -> types.GetPromptResult:
         a = dict(params.arguments or {})
-        if params.name == "ask_claude_in_format":
-            text = f"Use Format's tools: call send_message with text set to the question below and no conversationId, then wait_for_reply with the conversationId it returns, and report Claude's reply.\n\nQuestion: {a.get('question', '')}"
+        if params.name == "ask_claude_in_gritchat":
+            text = f"Use GritChat's tools: call send_message with text set to the question below and no conversationId, then wait_for_reply with the conversationId it returns, and report Claude's reply.\n\nQuestion: {a.get('question', '')}"
         elif params.name == "publish_page":
             chat = a.get("chat") or ""
             where = f"into the chat {chat}" if chat else "into a new chat (create one with create_conversation, title it after the page)"
-            text = f"Write one self-contained HTML page (inline CSS and JavaScript) that does this: {a.get('description', '')}. Then publish it with publish_artifact {where}, with a short title. Tell the person it is in Format's Artifacts page."
+            text = f"Write one self-contained HTML page (inline CSS and JavaScript) that does this: {a.get('description', '')}. Then publish it with publish_artifact {where}, with a short title. Tell the person it is in GritChat's Artifacts page."
         elif params.name == "summarize_chat":
-            text = f"Read the Format chat {a.get('conversationId', '')} with get_conversation (or the resource format://conversation/{a.get('conversationId', '')}) and summarize what was asked, what Claude did and what is still open."
+            text = f"Read the GritChat chat {a.get('conversationId', '')} with get_conversation (or the resource gritchat://conversation/{a.get('conversationId', '')}) and summarize what was asked, what Claude did and what is still open."
         else:
-            raise ValueError(f"Format has no prompt {params.name}")
+            raise ValueError(f"GritChat has no prompt {params.name}")
         return types.GetPromptResult(description=next((d for n, d, _ in PROMPTS if n == params.name), ""),
                                      messages=[types.PromptMessage(role="user", content=types.TextContent(type="text", text=text))])
 
     return Server(
-        "format", version=config.VERSION, title="Format", description="A.T, the Agentic Terminal: chats, artifacts, projects and tools on the Claude API",
+        "gritchat", version=config.VERSION, title="GritChat", description="A.T, the Agentic Terminal: chats, artifacts, projects and tools on the Claude API",
         instructions=INSTRUCTIONS,
         cache_hints={"tools/list": CacheHint(ttl_ms=300_000, scope="private"), "prompts/list": CacheHint(ttl_ms=300_000, scope="private"),
                      "resources/templates/list": CacheHint(ttl_ms=300_000, scope="private"), "resources/list": CacheHint(ttl_ms=5_000, scope="private"),

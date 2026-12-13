@@ -2,7 +2,7 @@
 
 ## 2026-12-10 · 0.16.0 · the shared finder is version 1.2.0
 
-- `agents.py` :: `LOOKUP_HASHES` · gains `1.2.0` with `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, the hash of `backend/app/services/agent_lookup.py` at 1.2.0 (`backend/HASHOUT_LOG.md`, the entry of this date). The older versions stay.
+- `agents.py` :: `LOOKUP_HASHES` · gains `1.2.0` with `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, the hash of `backend/app/services/agent_lookup.py` at 1.2.0 (`backend/HASHOUT_LOG.md`, the entry of this date). The older versions stay.
 
 ## 2026-11-29 · Unreleased · THIRD-PARTY-NOTICES.txt, written and checked
 

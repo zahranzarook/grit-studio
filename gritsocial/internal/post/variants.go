@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/store"
 )
 
 const variantColumns = `id, post_id, platform, label, body, link, COALESCE(asset_id, ''), status, remote_id, remote_url, published_at, position, rev, updated_at`

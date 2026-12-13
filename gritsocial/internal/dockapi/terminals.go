@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/coder/websocket"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/agentrun"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 const routeTerminal = "/api/terminal"

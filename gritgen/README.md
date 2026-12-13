@@ -111,13 +111,7 @@ Agents are off until you allow them in Preferences, Agents. A request shows as a
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritGen for macOS](https://grittech.io/get/gritgen/macos) | [GritGen releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcraft-v&expanded=true) |
-| Windows | [Download GritGen for Windows](https://grittech.io/get/gritgen/windows) | [GritGen releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcraft-v&expanded=true) |
-| Linux | [Download GritGen for Linux](https://grittech.io/get/gritgen/linux) | [GritGen releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcraft-v&expanded=true) |
-
-All GritGen builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritGen is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritgen/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Getting started
 
@@ -155,7 +149,7 @@ On Windows use `gritgen_oc_install.bat` and `gritgen.bat boot`. The engine liste
 > [!IMPORTANT]
 > **Status:** built and released for macOS, Windows and Linux. All 24 planned phases have landed. Generation runs on fal and World Labs through their official APIs and your own keys.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 
@@ -181,8 +175,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

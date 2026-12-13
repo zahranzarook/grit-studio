@@ -3,7 +3,7 @@ name: gritanimate
 description: "Works with GritAnimate, Grit Studio's animation studio (Vite interface in frontend/, FastAPI engine in backend/, Tauri 2 shell in src-tauri/, iPad build in ios/). Use when driving GritAnimate through its MCP server (list, read, create, rename, duplicate, delete, restore, export, import), when reading or writing .fmo movie files or calling the engine's routes, when a question is about which exports the browser encodes or need the person's ffmpeg, when adding an AI voice (voice-over, text to speech, narration), when adding subtitles or captions, when building the iPad app, or when cutting a release (version sites, changelog, release commit). Trigger on GritAnimate, gritanimate, .fmo, ./gritanimate, port 9494 or 5194, the gritanimate MCP tools (get_context, list_movies, get_movie, get_movie_picture, manage_movie, export_movie, import_file, list_characters, add_character, list_voices, add_voice, list_subtitles, set_subtitles, comfy_status, comfy_workflows, comfy_job, comfy_generate, list_commands, run_command), the window key, the dock, or ios/project.yml."
 license: Apache-2.0
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   version: "0.2.0"
 ---
 

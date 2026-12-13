@@ -12,9 +12,9 @@ import (
 	"slices"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/server"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/userfile"
 )
 
 const (

@@ -148,13 +148,7 @@ Nothing leaves your computer unless you use a feature that needs it. GritCode co
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritCode for macOS](https://grittech.io/get/gritcode/macos) | [GritCode releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Windows | [Download GritCode for Windows](https://grittech.io/get/gritcode/windows) | [GritCode releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Linux | [Download GritCode for Linux](https://grittech.io/get/gritcode/linux) | [GritCode releases](https://github.com/zahranzarook/grit-studio/releases) |
-
-All GritCode builds are compiled and signed by [FormCompiler](https://github.com/nodemode-dev/formcompiler), which drafts each release on this repository's own [Releases page](https://github.com/zahranzarook/grit-studio/releases); this repo holds the source. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+GritCode is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritcode/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -188,8 +182,7 @@ cd gritcode
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

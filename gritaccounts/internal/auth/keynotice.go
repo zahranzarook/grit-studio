@@ -3,10 +3,10 @@ package auth
 import (
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/config"
-	"github.com/nodemode-ai/gritaccounts/internal/crypt"
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/config"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/policy"
 )
 
 func keyState() *crypt.HomeState {

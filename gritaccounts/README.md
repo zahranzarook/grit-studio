@@ -150,21 +150,7 @@ Security reports go through [`SECURITY.md`](SECURITY.md).
 
 ## Download
 
-Pick the file for your computer from the [Releases page](https://github.com/zahranzarook/grit-studio/releases) of this repository. Each file is named `gritaccounts-<version>-<platform>` with the kind of file at the end.
-
-| Your computer | File to download | What it is |
-|---|---|---|
-| Mac with Apple silicon (M1 or newer) | `gritaccounts-<version>-macos-arm64.dmg` | Disk image. Open it and drag GritAccounts to Applications. |
-| Mac with an Intel processor | `gritaccounts-<version>-macos-x64.dmg` | The same for Intel Macs. |
-| Windows PC (64-bit Intel or AMD) | `gritaccounts-<version>-windows-x64-setup.exe` | Installer. The one most people on Windows want. |
-| Windows PC (64-bit Intel or AMD) | `gritaccounts-<version>-windows-x64.msi` | The same app as an MSI installer, for IT teams that install on many PCs. |
-| Linux PC (64-bit Intel or AMD) | `gritaccounts-<version>-linux-x64.AppImage` | One file that runs on most Linux systems with no install. |
-| Linux PC (64-bit Intel or AMD) | `gritaccounts-<version>-linux-x64.deb` | Package for Debian, Ubuntu, Linux Mint and Pop!_OS. |
-| Linux PC (64-bit Intel or AMD) | `gritaccounts-<version>-linux-x64.rpm` | Package for Fedora, Red Hat, Rocky Linux and openSUSE. |
-
-Needs macOS 12 or newer on a Mac, and a Linux system with glibc 2.35 or newer (Ubuntu 22.04 has it). `SHA256SUMS.txt` on the same page lists a checksum for every file, to confirm that a download arrived whole.
-
-All GritAccounts builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritAccounts is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritaccounts/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -201,7 +187,7 @@ On Windows use `gritaccounts_oc_install.bat` and `gritaccounts.bat`.
 > [!IMPORTANT]
 > **Status:** built and released for macOS, Windows and Linux. The ledger, selling, buying and stock have screens in the window and work from the command line and over the server's routes; see [`CHANGELOG.md`](CHANGELOG.md) for what each release adds.
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`BRANCHING.md`](BRANCHING.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Demos and templates
 
@@ -233,8 +219,7 @@ Docs: [`docs/`](docs/) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS
 
 | Maintainer | Role |
 | --- | --- |
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

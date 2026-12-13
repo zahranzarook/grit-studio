@@ -3,7 +3,7 @@ name: gritrig-rigging
 description: "Use when the person wants a character model rigged, checked, skinned, given a face, shapes or motion, or exported for Unity, Unreal, Godot, VRM or Blender, and the gritrig MCP tools (file_import, mesh_check, rig_template, rig_guess, rig_build, skin_bind and the rest) are available. Covers the order of work end to end through tool calls: import, check and fix, template, guess, build, bind, report, controls, face, shapes, retarget a library clip, export GLB and VRM, validate. Covers reading each result, the confidence and report thresholds, long calls, error codes and recovery with undo. Not for changing gritrig's own source code; use gritrig-harness for that."
 license: Apache-2.0
 metadata:
-  nodemode.author: nodemode-ai
+  nodemode.author: GRIT Technologies
   nodemode.pack-version: "0.9.0"
 ---
 

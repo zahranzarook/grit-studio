@@ -16,7 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/rules"
 )
 
 // Preset is a named network.

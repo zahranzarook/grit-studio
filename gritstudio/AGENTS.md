@@ -14,4 +14,4 @@ The MCP server is configured here in `.codex/config.toml` (Codex), `.cursor/mcp.
 
 Read `CLAUDE.md` and `.claude/skills/gritstudio-skillset/SKILL.md`, then the in-tree `HASHOUT_LOG.md` files (`core`, `cli`, `frontend`, `src-tauri`, `design`). After changing MCP tools, run `./gritstudio agents sync`.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

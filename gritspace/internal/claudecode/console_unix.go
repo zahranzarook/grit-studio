@@ -7,7 +7,7 @@ import (
 	"os/exec"
 
 	"github.com/creack/pty"
-	"github.com/nodemode-ai/form.md/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
 )
 
 type ptyConsole struct {

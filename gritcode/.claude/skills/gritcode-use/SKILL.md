@@ -3,7 +3,7 @@ name: gritcode-use
 description: "Guides people and agents who use GritCode (GritCode), the desktop code editor that runs Claude Code sessions in git worktrees. Use whenever someone asks how to open and trust a workspace, start an interactive or headless Claude Code session, read GritCode through its MCP tools, answer an existing-slot gate card (Use, Adapt, Write new anyway), review a session's hunks, comment, commit or discard its work, connect Claude Code, Codex or Cursor as an outside MCP client with GRITCODE_MCP_TOKEN, or run a Studio graph and find its runs. Trigger on how to use GritCode, start an agent session, what is a worktree here, review agent changes, gate card, Sign and Push, gritcode mcp, MCP clients token, run_list, run_status. Not for changing GritCode's own source, engine routes or window panels (use gritcode-harness), and not for gritmemory or Claude Code internals."
 license: GPL-3.0-only
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-11-22"
   version: "1.1.0"
 ---

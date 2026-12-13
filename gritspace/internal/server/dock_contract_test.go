@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 func dockStandIns(t *testing.T) (string, string) {

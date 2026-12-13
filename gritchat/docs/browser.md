@@ -5,7 +5,7 @@ GritChat has its own browser, separate from the one you use every day. You can b
 ## Install
 
 ```bash
-./format install-browser
+./gritchat install-browser
 ```
 
 This installs Playwright and its Chromium into GritChat's engine. Restart GritChat afterwards.

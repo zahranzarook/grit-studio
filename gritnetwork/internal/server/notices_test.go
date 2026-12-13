@@ -7,8 +7,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/machine"
 )
 
 func noticesServer(t *testing.T, text []byte) *httptest.Server {

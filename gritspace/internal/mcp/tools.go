@@ -9,9 +9,9 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/doc"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/doc"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 type Tool struct {

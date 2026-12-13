@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/agentlookup"
 )
 
 const Note = "You are running inside GritSocial, where one person or a small team write, review and publish social posts and make the voice-over, sound effects and music for each post's video. " +

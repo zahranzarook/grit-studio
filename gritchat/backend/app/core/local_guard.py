@@ -58,6 +58,6 @@ class LocalGuard:
         if scope["type"] == "websocket":
             await send({"type": "websocket.close", "code": 4403})
             return
-        body = b'{"detail":"Format answers this computer\'s own window and agents only"}'
+        body = b'{"detail":"GritChat answers this computer\'s own window and agents only"}'
         await send({"type": "http.response.start", "status": 403, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})
         await send({"type": "http.response.body", "body": body})

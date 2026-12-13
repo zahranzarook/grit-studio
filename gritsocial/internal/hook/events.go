@@ -1,6 +1,6 @@
 package hook
 
-import "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+import "github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 
 type eventInfo struct {
 	Name    string `json:"name"`

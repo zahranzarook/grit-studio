@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/nodemode-ai/form.md/internal/i18n"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/i18n"
 )
 
 var (

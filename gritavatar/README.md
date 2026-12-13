@@ -159,13 +159,7 @@ GritAvatar does not host Form extensions yet: it has no Extensions menu or panel
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritAvatar for macOS](https://grittech.io/get/gritavatar/macos) | [GritAvatar releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formavatar-v&expanded=true) |
-| Windows | [Download GritAvatar for Windows](https://grittech.io/get/gritavatar/windows) | [GritAvatar releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formavatar-v&expanded=true) |
-| Linux | [Download GritAvatar for Linux](https://grittech.io/get/gritavatar/linux) | [GritAvatar releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formavatar-v&expanded=true) |
-
-All GritAvatar builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) from [`apps/gritavatar.json`](apps/gritavatar.json); this repo holds the source.
+GritAvatar is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritavatar/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -194,7 +188,7 @@ On Windows use `gritavatar_oc_install.bat` and `gritavatar.bat`. The engine list
 > [!IMPORTANT]
 > **Status:** live. GritAvatar is built and released for macOS, Windows and Linux from FormCompiler, and runs from source on all three. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -216,8 +210,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

@@ -134,13 +134,7 @@ Nothing leaves your computer unless you run one of three commands yourself: `pac
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritMemory for macOS](https://grittech.io/get/gritmemory/macos) | [GritMemory releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Windows | [Download GritMemory for Windows](https://grittech.io/get/gritmemory/windows) | [GritMemory releases](https://github.com/zahranzarook/grit-studio/releases) |
-| Linux | [Download GritMemory for Linux](https://grittech.io/get/gritmemory/linux) | [GritMemory releases](https://github.com/zahranzarook/grit-studio/releases) |
-
-[FormCompiler](https://github.com/nodemode-dev/formcompiler) builds and signs every GritMemory release and publishes it on this repository's releases page. [`CHANGELOG.md`](CHANGELOG.md) says what each version changed.
+GritMemory is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritmemory/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -179,8 +173,7 @@ On Windows use `gritmemory_oc_install.bat` and `gritmemory.bat`. New users can d
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

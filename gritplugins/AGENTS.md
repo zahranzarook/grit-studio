@@ -14,4 +14,4 @@ Read `CLAUDE.md` and `.claude/skills/formext-skillset/SKILL.md`, then the in-tre
 
 Tests live in `tests/` folders and are added when the owner asks. A change in behaviour updates its tests in the same pull request. Every test follows the five rules in `docs/TESTING.md`.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

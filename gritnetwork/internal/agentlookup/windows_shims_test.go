@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/agentlookup"
 )
 
 // The 1.2.0 Windows starter, run on any system: every case passes platform

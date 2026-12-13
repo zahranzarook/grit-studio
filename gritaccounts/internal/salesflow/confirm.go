@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/nodemode-ai/gritaccounts/internal/series"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/series"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 var prefixes = map[string]string{"quote": series.Quote, "order": series.Order}

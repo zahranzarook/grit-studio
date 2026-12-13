@@ -114,13 +114,7 @@ gritraw loads Form extensions (Grit Extension Contract, API 1): web pages in a s
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritRaw for macOS](https://grittech.io/get/gritraw/macos) | [GritRaw releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formlit-v&expanded=true) |
-| Windows | [Download GritRaw for Windows](https://grittech.io/get/gritraw/windows) | [GritRaw releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formlit-v&expanded=true) |
-| Linux | [Download GritRaw for Linux](https://grittech.io/get/gritraw/linux) | [GritRaw releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formlit-v&expanded=true) |
-
-All GritRaw builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritRaw is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritraw/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -142,7 +136,7 @@ On Windows use `gritraw.bat install` and `gritraw.bat boot`. The engine listens 
 > [!IMPORTANT]
 > **Status:** live. GritRaw is built and released for macOS, Windows and Linux. Where it trails its reference is listed in [`docs/PARITY.md`](docs/PARITY.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
 ## Repository
 
@@ -162,8 +156,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

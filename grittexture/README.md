@@ -139,13 +139,7 @@ The agent dock (Agent, Terminal, or Ctrl+J; Cmd+J on a Mac) holds a shell, Chat 
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritTexture for macOS](https://grittech.io/get/grittexture/macos) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
-| Windows | [Download GritTexture for Windows](https://grittech.io/get/grittexture/windows) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
-| Linux | [Download GritTexture for Linux](https://grittech.io/get/grittexture/linux) | [GritTexture releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsurface-v&expanded=true) |
-
-All GritTexture builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritTexture is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/grittexture/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -176,8 +170,7 @@ Repository map: `native/` (Rust engine), `frontend/` (editor), `backend/` (servi
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

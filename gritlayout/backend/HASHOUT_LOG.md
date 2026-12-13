@@ -63,7 +63,7 @@ On Windows Claude Code installed by npm is `claude.cmd`, which the finder starts
 - kind: feat
 - logged: v0.95.0 · 2026-12-11
 
-`agent_lookup.py` is the family's finder 1.2.0 byte for byte (sha256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`), recorded as `LOOKUP_HASHES["1.2.0"]` beside every older hash. It adds Grok (`grok`, `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`) with its install lines, Cursor's Windows install line (PowerShell), `install_argv` for the install tabs, and `short_name`: when a spaced program path and another spaced word would make cmd.exe refuse the words, `start_argv` tries the 8.3 short names first and refuses only when that is not enough. The Windows tests here name programs under folders that do not exist, so their refusals stand on Windows too.
+`agent_lookup.py` is the family's finder 1.2.0 byte for byte (sha256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`), recorded as `LOOKUP_HASHES["1.2.0"]` beside every older hash. It adds Grok (`grok`, `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`) with its install lines, Cursor's Windows install line (PowerShell), `install_argv` for the install tabs, and `short_name`: when a spaced program path and another spaced word would make cmd.exe refuse the words, `start_argv` tries the 8.3 short names first and refuses only when that is not enough. The Windows tests here name programs under folders that do not exist, so their refusals stand on Windows too.
 
 ---
 

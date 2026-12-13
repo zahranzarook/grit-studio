@@ -6,11 +6,11 @@ import urllib.error
 import urllib.request
 
 BASE = os.environ.get("FORMAT_ENGINE_URL", f"http://127.0.0.1:{os.environ.get('FORMAT_PORT', '8490')}")
-USAGE = """usage: ./format cli <command> [key=value ...] [--json '{...}']
+USAGE = """usage: ./gritchat cli <command> [key=value ...] [--json '{...}']
 
-  ./format cli list                      every engine command
-  ./format cli describe <command>        one command's parameters
-  ./format cli <command> key=value ...   run a command (values parse as JSON when they can)
+  ./gritchat cli list                      every engine command
+  ./gritchat cli describe <command>        one command's parameters
+  ./gritchat cli <command> key=value ...   run a command (values parse as JSON when they can)
 """
 
 
@@ -36,7 +36,7 @@ def call(method: str, path: str, body: dict | None = None) -> dict:
     except urllib.error.HTTPError as exc:
         return json.loads(exc.read().decode() or "{}")
     except (urllib.error.URLError, OSError):
-        print(f"[format] the engine is not answering at {BASE}: start it with ./format backend", file=sys.stderr)
+        print(f"[gritchat] the engine is not answering at {BASE}: start it with ./gritchat backend", file=sys.stderr)
         raise SystemExit(1)
 
 
@@ -50,7 +50,7 @@ def parse(args: list[str]) -> dict:
             i += 2
             continue
         if "=" not in a:
-            raise SystemExit(f"[format] expected key=value, got: {a}")
+            raise SystemExit(f"[gritchat] expected key=value, got: {a}")
         k, v = a.split("=", 1)
         try:
             params[k] = json.loads(v)

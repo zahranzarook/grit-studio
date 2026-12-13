@@ -136,13 +136,7 @@ The pages replay the engine's recorded answers that open each workbook; saving a
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSheets for macOS](https://grittech.io/get/gritsheets/macos) | [GritSheets releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcel-v&expanded=true) |
-| Windows | [Download GritSheets for Windows](https://grittech.io/get/gritsheets/windows) | [GritSheets releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcel-v&expanded=true) |
-| Linux | [Download GritSheets for Linux](https://grittech.io/get/gritsheets/linux) | [GritSheets releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formcel-v&expanded=true) |
-
-All GritSheets builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+GritSheets is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritsheets/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -164,7 +158,7 @@ Ports are `GRITSHEETS_WEB_PORT` (5199) and `GRITSHEETS_PORT` (8199), bound to th
 > [!IMPORTANT]
 > **Status:** released. GritSheets is built and released for macOS, Windows and Linux. Comments, pictures, charts and PivotTables do not yet survive every file format, and GritSheets says what it left out when it opens a file. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. See [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). See [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md).
 
 ## Repository
 
@@ -186,8 +180,7 @@ Docs: [`CHANGELOG.md`](CHANGELOG.md) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGEN
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

@@ -89,7 +89,7 @@ def transcribe(data: bytes, filename: str, mime: str, language: str | None, pref
     if prefer in order:
         order = [prefer] + [e for e in order if e != prefer]
     if not order:
-        raise VoiceError("No transcription engine: add an ElevenLabs key (Scribe v2) or an OpenAI key in Settings > API keys, or install local Whisper with ./format install-voice")
+        raise VoiceError("No transcription engine: add an ElevenLabs key (Scribe v2) or an OpenAI key in Settings > API keys, or install local Whisper with ./gritchat install-voice")
     failures = []
     for engine in order:
         try:

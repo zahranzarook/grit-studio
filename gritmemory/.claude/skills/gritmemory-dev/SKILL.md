@@ -61,6 +61,6 @@ Read `CLAUDE.md` first: it holds the owner's rules. This skill is the map that g
 ## Versions and hand-back
 
 - The version is written in six places and all move in the release commit, which is last on the branch: `Cargo.toml`, the two gritmemory entries in `Cargo.lock`, the README version badge and its `Live - vX.Y.Z` status badge, and `plugin/gritmemory/.claude-plugin/plugin.json`. `CHANGELOG.md` gets a section in the same commit.
-- Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, and no attribution line of any kind. One commit per coherent change, in the style of `git log`.
+- Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).
 - Work goes back as a zip of the repository on a working branch with a clean tree, the pull request text, and the planning sidecar. Never push, never create a `compile_v*` branch.
 - formcompiler builds the version it finds on `main` once `ci.yml` has passed on that commit. Do not change the README status line.

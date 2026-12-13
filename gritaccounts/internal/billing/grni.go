@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/settings"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 const (

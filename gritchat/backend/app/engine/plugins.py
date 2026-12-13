@@ -315,7 +315,7 @@ def owner_of_skill(skill: str) -> str:
 
 
 @command("plugin.list", "Plugins", mutates=False,
-         description="The plugins installed in Format: each bundles skills, commands (installed as skills), MCP servers (servers, each connected, not_connected or not_added) and agents, with whether it is on and where it came from (origin: upload or marketplace).")
+         description="The plugins installed in GritChat: each bundles skills, commands (installed as skills), MCP servers (servers, each connected, not_connected or not_added) and agents, with whether it is on and where it came from (origin: upload or marketplace).")
 def plugin_list() -> dict:
     return {"plugins": list_()}
 

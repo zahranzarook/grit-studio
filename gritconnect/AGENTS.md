@@ -12,4 +12,4 @@ The server is configured here in `.mcp.json` (Claude Code, and Grok, which reads
 
 Read `CLAUDE.md`, then the in-tree `HASHOUT_LOG.md` files (`core`, `frontend`, `src-tauri`). The family list in `core/data/family.json` is generated: run `./gritconnect family --family <family spec>` (the `family.json` from nodemode-dev/formadaptor), never edit it by hand. The same command keeps the spec as `setup/family.spec.json` when it changes the list.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

@@ -27,9 +27,7 @@ speaking for the project elsewhere.
 
 Report anything that breaks this code by opening an
 [issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the
-maintainers on GitHub: the [nodemode-dev](https://github.com/nodemode-dev)
-organisation, [@nodemode-ai](https://github.com/nodemode-ai) and
-[@gbarnai](https://github.com/gbarnai).
+maintainers at GRIT Technologies: hello@grittech.io.
 
 ## What happens next
 

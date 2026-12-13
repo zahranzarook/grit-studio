@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/ids"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/ids"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 type line struct {

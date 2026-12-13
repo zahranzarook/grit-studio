@@ -5,11 +5,11 @@ import (
 	"strings"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/config"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/proxy"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/rules"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/throttle"
 )
 
 // useTraffic gives the proxy its rules, throttle and breakpoints from the

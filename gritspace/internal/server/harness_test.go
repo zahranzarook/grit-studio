@@ -17,12 +17,12 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/app"
-	"github.com/nodemode-ai/form.md/internal/config"
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/i18n"
-	"github.com/nodemode-ai/form.md/internal/server"
-	"github.com/nodemode-ai/form.md/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/app"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/i18n"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/server"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
 )
 
 const desktopKey = "0123456789abcdef0123456789abcdef-desk"

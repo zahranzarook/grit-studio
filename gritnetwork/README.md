@@ -137,13 +137,7 @@ Also `/api/flows/{id}`, `/api/hosts`, `/api/machine`, `/api/export/har` and `/ap
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritNetwork for macOS](https://grittech.io/get/gritnetwork/macos) | [GritNetwork releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formNET-v&expanded=true) |
-| Windows | [Download GritNetwork for Windows](https://grittech.io/get/gritnetwork/windows) | [GritNetwork releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formNET-v&expanded=true) |
-| Linux | [Download GritNetwork for Linux](https://grittech.io/get/gritnetwork/linux) | [GritNetwork releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formNET-v&expanded=true) |
-
-All GritNetwork builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source. Updates come through Grit Studio, the family's app for installing and updating its apps.
+GritNetwork is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritnetwork/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 

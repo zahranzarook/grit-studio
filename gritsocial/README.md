@@ -155,15 +155,7 @@ GritSocial does not host Form extensions: it has no Extensions menu, and Grit St
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritSocial for macOS](https://grittech.io/get/gritsocial/macos) | [GritSocial releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsocial-v&expanded=true) |
-| Windows | [Download GritSocial for Windows](https://grittech.io/get/gritsocial/windows) | [GritSocial releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsocial-v&expanded=true) |
-| Linux | [Download GritSocial for Linux](https://grittech.io/get/gritsocial/linux) | [GritSocial releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formsocial-v&expanded=true) |
-
-All GritSocial builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler) from its `apps/gritsocial.json`; this repo holds the source. Windows has an installer and a portable zip from 0.6.0; from 0.8.0 the agent dock's terminals, agent programs, Install buttons and Claude Code chat work on Windows too, through the Windows pseudo console (ConPTY, Windows 10 1809 or later).
-
-The app opens signed in as the owner, with your data in `~/GritSocial`. Add your accounts in Publish, Accounts.
+GritSocial is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritsocial/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Run it from source
 
@@ -183,7 +175,7 @@ The first person to sign in creates the owner account. The server listens on htt
 > [!IMPORTANT]
 > **Status:** built and released for macOS, Windows and Linux from FormCompiler, and runs from source anywhere Go runs. See [`CHANGELOG.md`](CHANGELOG.md).
 
-**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to FormCompiler. Read [`CLAUDE.md`](CLAUDE.md) first. See [`.docs/wiki/BRANCHING.md`](.docs/wiki/BRANCHING.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md); report security issues as [`SECURITY.md`](SECURITY.md) says.
+**Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to the release workflow (`.github/workflows/release.yml` in grit-studio). Read [`CLAUDE.md`](CLAUDE.md) first. See [`.docs/wiki/BRANCHING.md`](.docs/wiki/BRANCHING.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md); report security issues as [`SECURITY.md`](SECURITY.md) says.
 
 ## Repository
 
@@ -205,8 +197,7 @@ Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.m
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

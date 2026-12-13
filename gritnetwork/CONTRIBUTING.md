@@ -85,7 +85,6 @@ is declined:
 
 GritNetwork is maintained by:
 
-- the [nodemode-dev](https://github.com/nodemode-dev) organisation on GitHub
 - [@nodemode-ai](https://github.com/nodemode-ai), Owner
 - [@gbarnai](https://github.com/gbarnai), Co-Owner
 

@@ -166,7 +166,7 @@ def test_the_shared_finder_is_the_recorded_version_1_2_0():
 
     raw = Path(agent_lookup.__file__).read_bytes()
     assert agent_lookup.VERSION == "1.2.0"
-    assert hashlib.sha256(raw).hexdigest() == "83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b"
+    assert hashlib.sha256(raw).hexdigest() == "8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd"
 
 
 def test_a_pnpm_shim_that_sets_node_path_starts_node_and_its_script_without_carrying_node_path(tmp_path):

@@ -29,7 +29,7 @@ _INVISIBLE = re.compile(r"[\u0000-\u0008\u000b-\u001f\u007f​-‏‪-‮⁠-⁩
 _REF_SHORT = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:[@#].+)?$")
 _REMOTE = re.compile(r"^(https?|ssh|git)://|^git@")
 _DRIVE = re.compile(r"^[A-Za-z]:[\\/]")
-BLOCKED = "The person has turned off outside agents in Format's Settings, so this call was refused. Do not retry unless they ask you to."
+BLOCKED = "The person has turned off outside agents in GritChat's Settings, so this call was refused. Do not retry unless they ask you to."
 NO_WINDOW = "GritChat's window is not open, so nobody can approve this call. Ask the person to open GritChat, then retry."
 NO_ANSWER = "Nobody answered the permission question in GritChat's window within 90 seconds. Ask the person to answer it there, then retry."
 DECLINED = "The person declined this call in GritChat's window. Do not retry unless they ask you to."
@@ -247,7 +247,7 @@ def outside_result(cid: str, result):
 
 
 @command("agents.status", "Outside agents", mutates=False,
-         description="Whether outside agents (coding agents over MCP) may use Format (outsideAgents: ask, allowed or blocked), which ones have called since the engine started (names as each agent reported them), and which tools the person allowed always for this run.")
+         description="Whether outside agents (coding agents over MCP) may use GritChat (outsideAgents: ask, allowed or blocked), which ones have called since the engine started (names as each agent reported them), and which tools the person allowed always for this run.")
 def status() -> dict:
     with _lock:
         clients = sorted((dict(v) for v in _seen.values()), key=lambda c: -c.get("last", 0))

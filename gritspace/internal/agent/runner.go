@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/httpx"
-	"github.com/nodemode-ai/form.md/internal/policy"
-	"github.com/nodemode-ai/form.md/internal/store"
-	"github.com/nodemode-ai/form.md/internal/webhook"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/store"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/webhook"
 )
 
 func (s *Service) poke() {

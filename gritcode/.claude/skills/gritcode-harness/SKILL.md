@@ -3,7 +3,7 @@ name: gritcode-harness
 description: "Routing pack for agents changing the gritcode repository itself, Grit Studio developer workbench (vanilla TypeScript and Vite window, Python and FastAPI engine, Tauri shell). Use whenever the task edits this repo's source: add or change a window panel or extension, add an engine route behind LocalGuard or the window token, touch the gritmemory bridge or existing-slot gate, the language server or debug relays, sessions, worktrees, git review and the commit wrapper, run or verify the app, fix DOM flash or z-index, write a HASHOUT entry or NOTICE row, or check commit identity. Routes to a sub-skill by task and states the binding rules. Not for using gritcode as an editor, and not for gritmemory or gritphoto internals."
 license: GPL-3.0-only
 metadata:
-  author: nodemode-ai
+  author: GRIT Technologies
   compiled: "2026-11-22"
   version: "1.2.0"
 ---

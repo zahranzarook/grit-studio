@@ -1,6 +1,6 @@
 ---
 name: task-runner
-description: "Work that runs over time in Format: Claude's task list in a chat, sub-agents, scheduled tasks with their run history, and the Background list of everything working or waiting. Load to schedule prompts, follow running work, or change these features."
+description: "Work that runs over time in GritChat: Claude's task list in a chat, sub-agents, scheduled tasks with their run history, and the Background list of everything working or waiting. Load to schedule prompts, follow running work, or change these features."
 ---
 
 # Task runner

@@ -144,17 +144,7 @@ gritaudio loads extensions made to the Grit Extension Contract: installed throug
 
 ## Download
 
-| Platform | Download | Release |
-|---|---|---|
-| macOS | [Download GritAudio for macOS](https://grittech.io/get/gritaudio/macos) | [GritAudio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formwav-v&expanded=true) |
-| Windows | [Download GritAudio for Windows](https://grittech.io/get/gritaudio/windows) | [GritAudio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formwav-v&expanded=true) |
-| Linux | [Download GritAudio for Linux](https://grittech.io/get/gritaudio/linux) | [GritAudio releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formwav-v&expanded=true) |
-
-All GritAudio builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
-
-**Updates come through Grit Studio.** GritAudio does not update itself: install [Grit Studio](https://grittech.io/gritstudio/) and it keeps GritAudio up to date, or download the new version from the links above.
-
-**ffmpeg.** The downloaded app uses an ffmpeg on your PATH when there is one; when there is none, it downloads its own LGPL build on first run (see [`NOTICE`](NOTICE)).
+GritAudio is part of [Grit Studio](https://grittech.io/products/grit-studio/). Buy it once on [grittech.io](https://grittech.io/products/grit-studio/gritaudio/) and download the macOS, Windows and Linux installers, with this source code, from your GRIT account.
 
 ## Demo
 
@@ -196,8 +186,7 @@ On Windows use `gritaudio_oc_install.bat` and `gritaudio.bat`. Optional keys (`A
 
 | Maintainer | Role |
 |---|---|
-| [@nodemode-ai](https://github.com/nodemode-ai) | Owner |
-| [@gbarnai](https://github.com/gbarnai) | Co-owner |
+| [GRIT Technologies](https://grittech.io) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

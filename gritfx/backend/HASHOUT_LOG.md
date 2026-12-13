@@ -456,7 +456,7 @@ Living context for the engine service. Code carries almost no comments; the reas
 ## The shared finder is 1.2.0: Grok, install words and short names (0.65.0)
 
 - Kind: change. Logged: v0.65.0 · 2026-12-10. Refers to `app/agent/agent_lookup.py` (replaced, copied), `setup/agents.py` (`LOOKUP_HASHES`).
-- `agent_lookup.py` is the family's 1.2.0 byte for byte (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`); the hash record keeps 1.0.0 to 1.1.0 and adds 1.2.0, so `./gritfx agents sync --check` accepts it and still refuses an edit in place.
+- `agent_lookup.py` is the family's 1.2.0 byte for byte (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`); the hash record keeps 1.0.0 to 1.1.0 and adds 1.2.0, so `./gritfx agents sync --check` accepts it and still refuses an edit in place.
 - What changed against 1.1.0: a `grok` entry (Grok Build's `grok`, found in `~/.grok/bin`, `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, installed with its maker's lines), Cursor's own Windows install line, `install_argv` (PowerShell on Windows, the login shell elsewhere, so no command interpreter reads an install line), and `short_name`: when a .cmd or .bat path and another word both have a space, `start_argv` tries every spaced word by its 8.3 short name before it refuses.
 
 ## Grok is the fifth agent program (0.65.0)

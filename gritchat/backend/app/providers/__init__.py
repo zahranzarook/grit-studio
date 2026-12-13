@@ -8,7 +8,7 @@ def get(name: str = "anthropic") -> Provider:
     try:
         return PROVIDERS[name]
     except KeyError:
-        raise ProviderError(f"No provider {name}; Format has {', '.join(PROVIDERS)}") from None
+        raise ProviderError(f"No provider {name}; GritChat has {', '.join(PROVIDERS)}") from None
 
 
 __all__ = ["Provider", "ProviderError", "StreamEvent", "PROVIDERS", "get"]

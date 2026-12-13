@@ -192,7 +192,7 @@ def get(id: str) -> dict:
 
 
 @command("schedule.create", "New scheduled task", FIELDS | {"name": FIELDS["name"] | {"required": True}, "prompt": FIELDS["prompt"] | {"required": True}},
-         description="A prompt Claude runs on a schedule while Format is running, each run in a new chat; a run missed while Format was closed runs once when it starts.")
+         description="A prompt Claude runs on a schedule while GritChat is running, each run in a new chat; a run missed while GritChat was closed runs once when it starts.")
 def create(name: str, prompt: str, cadence: str | None = None, at: str | None = None, weekday: int | None = None, runAt: float | None = None,
            projectId: str | None = None, enabled: bool | None = None) -> dict:
     f = {"cadence": "daily", "at": "09:00", "weekday": 0, "run_at": None, "project_id": None} | _fields(name, prompt, cadence, at, weekday, runAt, projectId)

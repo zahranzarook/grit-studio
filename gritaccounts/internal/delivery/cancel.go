@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/nodemode-ai/gritaccounts/internal/audit"
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
-	"github.com/nodemode-ai/gritaccounts/internal/posting"
-	"github.com/nodemode-ai/gritaccounts/internal/stock"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/audit"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/posting"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/stock"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 func noteMoves(ctx context.Context, q store.Querier, noteID string) ([]string, error) {

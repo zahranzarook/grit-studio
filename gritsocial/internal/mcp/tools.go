@@ -7,8 +7,8 @@ import (
 	"errors"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
 )
 
 type Handler func(ctx context.Context, args json.RawMessage) (data any, summary string, err error)

@@ -5,7 +5,7 @@ source setup/lib.sh
 
 usage() {
   cat <<'EOF'
-./build_app            build Format's desktop app from this folder, start to finish
+./build_app            build GritChat's desktop app from this folder, start to finish
   --no-install         macOS: leave the built app where it is instead of copying it to Applications
   --install            Linux: install the built .deb with apt (asks for your password)
   --open               open the app when the build is done
@@ -29,13 +29,13 @@ done
 log="$FORMAT_ROOT/build_app.log"
 : > "$log"
 exec > >(tee -a "$log") 2>&1
-trap 'status=$?; [ $status -eq 0 ] || printf "\n[format] the build stopped (exit %s). The full log is %s\n" "$status" "$log"' EXIT
+trap 'status=$?; [ $status -eq 0 ] || printf "\n[gritchat] the build stopped (exit %s). The full log is %s\n" "$status" "$log"' EXIT
 
 os="$(ft_os)"
-step() { printf '\n[format] == %s\n' "$*"; }
+step() { printf '\n[gritchat] == %s\n' "$*"; }
 
 step "checking the tools"
-[ "$os" = macos ] || [ "$os" = linux ] || ft_die "build_app runs on macOS and Linux; on Windows run .\\format.bat install-desktop then .\\format.bat desktop build"
+[ "$os" = macos ] || [ "$os" = linux ] || ft_die "build_app runs on macOS and Linux; on Windows run .\\gritchat.bat install-desktop then .\\gritchat.bat desktop build"
 if [ "$os" = macos ]; then
   xcode-select -p >/dev/null 2>&1 || ft_die "the Xcode command line tools are missing: run xcode-select --install, then ./build_app again"
 fi

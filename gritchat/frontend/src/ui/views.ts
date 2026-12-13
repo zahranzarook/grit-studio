@@ -146,7 +146,7 @@ export class SettingsView {
       <section class="ft-prefs-group">
         <h3 class="ft-prefs-label">Dictation</h3>
         <label class="ft-field"><span>Dictation language</span><input class="ft-input" data-a="voiceLanguage" maxlength="16" placeholder="en-US"></label>
-        <label class="ft-field ft-prefs-wide"><span>Dictation engine</span><select class="ft-input" data-a="voiceEngine"><option value="auto">Automatic: Scribe v2, then local Whisper, then OpenAI, else the browser</option><option value="scribe">ElevenLabs Scribe v2 (needs an ElevenLabs key)</option><option value="local">Local Whisper large-v3-turbo (./format install-voice)</option><option value="openai">OpenAI (needs an OpenAI key)</option><option value="browser">The browser's speech recognition</option></select></label>
+        <label class="ft-field ft-prefs-wide"><span>Dictation engine</span><select class="ft-input" data-a="voiceEngine"><option value="auto">Automatic: Scribe v2, then local Whisper, then OpenAI, else the browser</option><option value="scribe">ElevenLabs Scribe v2 (needs an ElevenLabs key)</option><option value="local">Local Whisper large-v3-turbo (./gritchat install-voice)</option><option value="openai">OpenAI (needs an OpenAI key)</option><option value="browser">The browser's speech recognition</option></select></label>
       </section>
       <div class="ft-set-actions"><button type="button" class="ft-btn ft-btn-primary ft-save-account">Save</button><span class="ft-saved" aria-live="polite"></span></div>`);
     prefs.add('Tools', 'terminal', `
@@ -195,7 +195,7 @@ export class SettingsView {
         <small class="ft-set-note ft-dev-none">No devices are paired.</small>
       </section>`);
     prefs.add('Outside agents', 'plug', `
-      <p class="ft-set-note">While GritChat runs it is an MCP server at <code>http://127.0.0.1:8490/mcp</code>, and <code>./format mcp</code> serves the same over stdio, so Claude Code, Codex, Cursor, Antigravity, Grok and other agents on this computer can chat, publish artifacts and run any GritChat command. Agents need the agent key GritChat writes to its data folder at start, which <code>./format mcp</code> sends for them. Ask shows a prompt here for each call, naming the tool and its arguments: deny it, allow it once, or always allow that tool until GritChat restarts. Terminal, key, setting and approval tools ask every time, even when Allowed.</p>
+      <p class="ft-set-note">While GritChat runs it is an MCP server at <code>http://127.0.0.1:8490/mcp</code>, and <code>./gritchat mcp</code> serves the same over stdio, so Claude Code, Codex, Cursor, Antigravity, Grok and other agents on this computer can chat, publish artifacts and run any GritChat command. Agents need the agent key GritChat writes to its data folder at start, which <code>./gritchat mcp</code> sends for them. Ask shows a prompt here for each call, naming the tool and its arguments: deny it, allow it once, or always allow that tool until GritChat restarts. Terminal, key, setting and approval tools ask every time, even when Allowed.</p>
       <section class="ft-prefs-group">
         <h3 class="ft-prefs-label">Access</h3>
         <label class="ft-field"><span>Agents on this computer</span><select class="ft-input" data-g="outsideAgents"><option value="ask">Ask me</option><option value="allowed">Allowed</option><option value="blocked">Blocked</option></select></label>
@@ -548,7 +548,7 @@ export class SettingsView {
     const html = `A key saved here is stored in GritChat's data folder${where} with owner-only permissions. ${rest} Keys never come back to this window.`;
     if (note.dataset.v !== html) { note.dataset.v = html; note.innerHTML = html; }
     void run<{ enabled: boolean; built: boolean; adapter?: string; backend?: string; error?: string }>('native.status').then((n) => {
-      set('native', !n.built ? 'not built (optional: ./format native build)' : !n.enabled ? 'built, off (start GritChat with FORMAT_NATIVE=1)' : n.adapter ? `on: ${n.adapter}, ${n.backend}` : `on, but ${n.error ?? 'no GPU adapter'}`);
+      set('native', !n.built ? 'not built (optional: ./gritchat native build)' : !n.enabled ? 'built, off (start GritChat with FORMAT_NATIVE=1)' : n.adapter ? `on: ${n.adapter}, ${n.backend}` : `on, but ${n.error ?? 'no GPU adapter'}`);
     }).catch(() => set('native', 'unknown'));
     if (voice) this.fillVoice(voice);
   }
@@ -557,6 +557,6 @@ export class SettingsView {
     if (!voice) return;
     const names: Record<string, string> = { scribe: `ElevenLabs ${voice.scribeModel ?? 'scribe_v2'}`, local: `local Whisper ${voice.localModel ?? 'large-v3-turbo'}`, openai: 'OpenAI' };
     const order = (voice.order ?? []).map((e) => names[e] ?? e);
-    setText(q(this.root, '[data-k="voice"]'), order.length ? `${order.join(', then ')}; the browser's speech recognition when none answers` : 'the browser\'s speech recognition only (add an ElevenLabs or OpenAI key, or ./format install-voice)');
+    setText(q(this.root, '[data-k="voice"]'), order.length ? `${order.join(', then ')}; the browser's speech recognition when none answers` : 'the browser\'s speech recognition only (add an ElevenLabs or OpenAI key, or ./gritchat install-voice)');
   }
 }

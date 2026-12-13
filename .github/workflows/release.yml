@@ -1,0 +1,197 @@
+# Build every Grit Studio app for macOS, Windows and Linux, and put the installers in the grittech.io shop.
+#
+# Run it from GitHub: Actions -> release -> Run workflow. Pick the apps (or "all") and the platforms.
+# Each app is built on GitHub's own Mac, Windows and Linux machines with its own build script
+# (tools/release_build.py), zipped with its source (the "Source" download), and uploaded to the private file
+# store the shop downloads from (Cloudflare R2, products/<app>/). The last step tells the shop which files each
+# app has, so it goes on sale. Customers download from their GRIT account, never from GitHub.
+#
+# One-time setup, in this repository's Settings -> Secrets and variables -> Actions:
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY   an R2 API token with write access to grittech-downloads
+#   GRIT_RELEASE_TOKEN                                      the same value as the payments Worker's RELEASE_TOKEN
+# Optional, for installers without the "unidentified developer" warning:
+#   APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID
+#   (Developer ID certificate and notarization), TAURI_SIGNING_PRIVATE_KEY (not needed for the shop).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: 'Apps to build: "all", or names separated by commas (gritphoto,gritraw)'
+        default: all
+      platforms:
+        description: 'Platforms: any of mac, windows, linux'
+        default: mac,windows,linux
+      upload:
+        description: 'Upload to the shop (off: build only, the installers stay on this run as artifacts)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      apps: ${{ steps.m.outputs.apps }}
+      has: ${{ steps.m.outputs.has }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          sparse-checkout-cone-mode: true
+      - id: m
+        run: |
+          # the matrix needs every app folder's src-tauri, which a sparse checkout leaves out; list them from git
+          git ls-tree -d --name-only HEAD | grep '^grit' > /tmp/apps
+          python3 - "${{ inputs.apps }}" "${{ inputs.platforms }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, subprocess, sys
+          RUNNER = {"mac": "macos-14", "windows": "windows-2022", "linux": "ubuntu-22.04"}
+          every = open("/tmp/apps").read().split()
+          want = sys.argv[1].strip()
+          apps = every if want in ("", "all") else [a.strip() for a in want.split(",") if a.strip() in every]
+          plats = [p.strip() for p in sys.argv[2].split(",") if p.strip() in RUNNER]
+          shell = lambda a: subprocess.run(["git", "cat-file", "-e", f"HEAD:{a}/src-tauri/tauri.conf.json"]).returncode == 0
+          inc = [{"app": a, "platform": p, "runner": RUNNER[p]} for a in apps for p in plats if shell(a)]
+          print("matrix=" + json.dumps({"include": inc}))
+          print("apps=" + json.dumps(apps))
+          print("has=" + ("true" if inc else "false"))
+          PY
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.has == 'true'
+    name: ${{ matrix.app }} · ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            brand
+            ${{ matrix.app }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.app }}/src-tauri
+      - name: Linux system libraries for Tauri
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf libasound2-dev libudev-dev
+      - name: Build ${{ matrix.app }}
+        shell: bash
+        run: python3 tools/release_build.py "${{ matrix.app }}" "${{ matrix.platform }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-${{ matrix.platform }}
+          path: out/${{ matrix.app }}
+          retention-days: 7
+      - name: Upload to the shop
+        if: inputs.upload
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
+          for f in out/${{ matrix.app }}/*; do
+            [ "$(basename "$f")" = version.txt ] && continue
+            aws s3 cp "$f" "s3://grittech-downloads/products/${{ matrix.app }}/$(basename "$f")" --endpoint-url "$R2" --only-show-errors
+            echo "uploaded $(basename "$f")"
+          done
+
+  source:
+    needs: plan
+    name: source zips
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+      - name: Zip each app's source
+        run: |
+          for a in $(echo '${{ needs.plan.outputs.apps }}' | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
+            python3 tools/release_build.py "$a" source
+          done
+          python3 - '${{ needs.plan.outputs.apps }}' <<'PY'
+          import json, pathlib, sys, subprocess
+          v = {}
+          for a in json.loads(sys.argv[1]):
+              c = pathlib.Path(a, "src-tauri", "tauri.conf.json")
+              if c.exists():
+                  ver = json.loads(c.read_text()).get("version", "1.0.0")
+                  if ver.endswith(".json"):
+                      ver = json.loads((c.parent / ver).resolve().read_text()).get("version", "1.0.0")
+              else:
+                  ver = "1.0.0"
+              v[a] = ver
+          pathlib.Path("out/versions.json").write_text(json.dumps(v))
+          PY
+      - name: Upload to the shop
+        if: inputs.upload
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
+          for d in out/grit*/; do
+            a=$(basename "$d")
+            for f in "$d"*-Source.zip; do
+              aws s3 cp "$f" "s3://grittech-downloads/products/$a/$(basename "$f")" --endpoint-url "$R2" --only-show-errors
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versions
+          path: out/versions.json
+
+  publish:
+    needs: [plan, build, source]
+    if: always() && inputs.upload && needs.source.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - name: Tell the shop which files each app has
+        env:
+          TOKEN: ${{ secrets.GRIT_RELEASE_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "::error::Add the GRIT_RELEASE_TOKEN secret (see the top of release.yml)"; exit 1; }
+          curl -fsS -X POST https://pay.grittech.io/release/sync \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            --data "{\"versions\": $(cat versions.json)}"

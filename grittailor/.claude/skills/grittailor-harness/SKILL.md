@@ -3,7 +3,7 @@ name: grittailor-harness
 description: "Orchestrates all development of grittailor, the Form-family garment pattern and cloth simulation desktop app by nodemode-ai: Rust engine workspace in native/, FastAPI service in backend/, vanilla TypeScript and Vite frontend, Tauri 2 shell. Use whenever a task touches 2D pattern tools, panels, seams, the cloth solver, the command registry, the MCP catalogue, the .ffbrc project file, the Pattern View or 3D View, the sidecar, setup scripts, version bumps or releases, the Python API in python/, plugins, the Live Link, or any file under native/, frontend/src, backend/app, src-tauri, setup/ or docs/integration/. Enforces the project laws (SEDO, zero DOM flash, z-index tokens) and the commit identity rule. Not for operating the app through MCP (use grittailor-modeling)."
 license: Apache-2.0
 metadata:
-  nodemode.author: nodemode-ai
+  nodemode.author: GRIT Technologies
   nodemode.pack-version: "0.1.0"
 ---
 

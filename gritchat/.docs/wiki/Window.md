@@ -19,7 +19,7 @@ Vanilla TypeScript and Vite in `frontend/src`. No framework: each view is a clas
 | `ui/engine-note.ts` | the notice at the bottom of every page but the chat while the engine is not answering |
 | `demos.ts` | the demo list the window takes from `demo.list` at load (title, blurb, order), and where the demo chats sit in the sidebar and the Help menu |
 | `ui/icons-ft.ts` | every icon, inline SVG paths drawn in `currentColor` |
-| `styles/` | the family's vendored Studio Dark sheets unchanged, and Format's `ft-*.css` |
+| `styles/` | the family's vendored Studio Dark sheets unchanged, and GritChat's `ft-*.css` |
 
 ## Zero flash, zero shift
 

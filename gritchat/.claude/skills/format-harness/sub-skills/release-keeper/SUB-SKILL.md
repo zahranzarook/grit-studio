@@ -1,6 +1,6 @@
 ---
 name: release-keeper
-description: "Releasing Format: version bumps in every place, Conventional Commits as nodemode-ai with no session trailers, compile_v*.*.* branches, CHANGELOG, README status, CLAUDE.md, the HASHOUT logs, the planning sidecar, the two-row parity tracker, and the repo and sidecar zips handed back each turn. Load when cutting a version."
+description: "Releasing GritChat: version bumps in every place, Conventional Commits as nodemode-ai with no session trailers, compile_v*.*.* branches, CHANGELOG, README status, CLAUDE.md, the HASHOUT logs, the planning sidecar, the two-row parity tracker, and the repo and sidecar zips handed back each turn. Load when cutting a version."
 ---
 
 # Release keeper

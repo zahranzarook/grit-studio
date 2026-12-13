@@ -74,7 +74,7 @@ export class AgentConsent {
       this.shownAt = performance.now();
     }
     setText(q(sheet, '.ft-consent-who'), current.agent);
-    setText(q(sheet, '.ft-consent-via'), current.channel === 'http' ? '(through the MCP server)' : current.channel === 'stdio' ? '(through ./format mcp)' : '(from the command line)');
+    setText(q(sheet, '.ft-consent-via'), current.channel === 'http' ? '(through the MCP server)' : current.channel === 'stdio' ? '(through ./gritchat mcp)' : '(from the command line)');
     setText(q(sheet, '.ft-consent-tool'), `${current.tool} (${current.command})`);
     setText(q(sheet, '.ft-consent-args'), current.args);
     const actions = q(sheet, '.ft-consent-actions');

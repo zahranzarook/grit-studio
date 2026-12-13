@@ -1,6 +1,6 @@
 package x
 
-import "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+import "github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 
 func (c *Connector) Info() contract.ConnectorInfo {
 	return contract.ConnectorInfo{

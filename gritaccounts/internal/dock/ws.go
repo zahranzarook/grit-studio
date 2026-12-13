@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/httpx"
 )
 
 const (

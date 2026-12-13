@@ -5,4 +5,4 @@ ft_say "installing the engine"
 ( cd "$FORMAT_ROOT/backend" && ./oc_install )
 ft_say "installing the frontend"
 ( cd "$FORMAT_ROOT/frontend" && ./oc_install )
-ft_say "done. Boot with ./format"
+ft_say "done. Boot with ./gritchat"

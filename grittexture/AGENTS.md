@@ -6,4 +6,4 @@ Paint a model: grittexture_status · grittexture_select_texture_set · grittextu
 
 Changing grittexture's code follows CLAUDE.md and routes through .claude/skills/grittexture-harness/SKILL.md: every editor action is a command in frontend/src/shell/app-shell.ts, the editor never paints itself (the engine does, on the GPU), surgical one-region edits, no emoji, inline SVG icons, tokens-only z-index, Vite on host false, and a new interface string lands in every language table in the same change. Tool names, routes such as /api/smart-masks and the grittexture-smart-asset file format stay as they are.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

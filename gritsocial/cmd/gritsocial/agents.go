@@ -8,11 +8,11 @@ import (
 	"os/signal"
 	"syscall"
 
-	gritsocial "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	gritsocial "github.com/zahranzarook/grit-studio/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/agentkit"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/app"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/mcp"
 )
 
 const (

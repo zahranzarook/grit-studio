@@ -9,10 +9,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/nodemode-ai/gritaccounts/internal/config"
-	"github.com/nodemode-ai/gritaccounts/internal/crypt"
-	"github.com/nodemode-ai/gritaccounts/internal/startup"
-	"github.com/nodemode-ai/gritaccounts/internal/store"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/config"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/crypt"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/startup"
+	"github.com/zahranzarook/grit-studio/gritaccounts/internal/store"
 )
 
 func Main(args []string, stdout, stderr io.Writer) int {

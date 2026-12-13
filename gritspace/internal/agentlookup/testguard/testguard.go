@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/agentlookup"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/agentlookup"
 )
 
 var Names = []string{"claude", "codex", "cursor-agent", "agent", "agy", "grok"}

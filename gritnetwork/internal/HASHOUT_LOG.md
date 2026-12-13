@@ -208,7 +208,7 @@ The audit of Grit Studio's MCP servers found that `gritnetwork mcp` used the win
 
 ## 2026-12-11 · The shared finder 1.2.0
 
-`internal/agentlookup` follows the family's `agent_lookup.py` 1.2.0 (SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, `SpecSHA256` in `winstart.go`); `Version` is 1.2.0. The older hashes stay in this log (1.1.0 `313fcd40541199c920314516026a0b225aeb4915e9a5dc26bf51d1ba05f1da8e`). Go cannot share the Python file, so the rules are ported, as GritSpace's port does:
+`internal/agentlookup` follows the family's `agent_lookup.py` 1.2.0 (SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, `SpecSHA256` in `winstart.go`); `Version` is 1.2.0. The older hashes stay in this log (1.1.0 `313fcd40541199c920314516026a0b225aeb4915e9a5dc26bf51d1ba05f1da8e`). Go cannot share the Python file, so the rules are ported, as GritSpace's port does:
 
 - Grok (xAI's `grok` program, Grok Build) is the fifth program in `Order`: found on PATH, in `~/.grok/bin` and, on Windows, in `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`; installed with `curl -fsSL https://x.ai/cli/install.sh | bash`, or `irm https://x.ai/cli/install.ps1 | iex` on Windows.
 - Cursor has its Windows line, `irm 'https://cursor.com/install?win32=true' | iex`.

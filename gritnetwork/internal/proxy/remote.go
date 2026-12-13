@@ -16,8 +16,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/flow"
+	"github.com/zahranzarook/grit-studio/gritnetwork/internal/rules"
 )
 
 // remoteRefresh is how often the computer's network addresses are read again while remote capture is on.

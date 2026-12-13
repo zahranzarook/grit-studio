@@ -9,7 +9,7 @@ import (
 	"os/user"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/httpx"
 )
 
 const desktopEmail = "owner@localhost"

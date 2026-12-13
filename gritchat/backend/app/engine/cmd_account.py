@@ -26,7 +26,7 @@ def get() -> dict:
 @command("account.set", "Update account",
          {"displayName": {"type": "string"}, "preferences": {"type": "string"}, "sendKey": {"type": "string", "enum": ["enter", "modEnter"]},
           "voiceLanguage": {"type": "string"}, "voiceEngine": {"type": "string", "enum": VOICE_ENGINES}},
-         description="Changes any of the profile fields; the rest stay as they are. voiceEngine picks dictation: auto (Format's best engine, else the browser), browser, scribe (ElevenLabs Scribe v2), local (Whisper large-v3-turbo) or openai.")
+         description="Changes any of the profile fields; the rest stay as they are. voiceEngine picks dictation: auto (GritChat's best engine, else the browser), browser, scribe (ElevenLabs Scribe v2), local (Whisper large-v3-turbo) or openai.")
 def set_(displayName: str | None = None, preferences: str | None = None, sendKey: str | None = None, voiceLanguage: str | None = None, voiceEngine: str | None = None) -> dict:
     data = account()
     for k, v in (("displayName", displayName), ("preferences", preferences), ("sendKey", sendKey), ("voiceLanguage", voiceLanguage), ("voiceEngine", voiceEngine)):
@@ -47,13 +47,13 @@ def _status() -> dict:
 
 
 @command("keys.status", "API keys", mutates=False,
-         description="For each provider: whether a key is set, where it comes from (format: saved in Format's data folder; .env: backend/.env; environment) and its last four characters. Keys themselves are never returned.")
+         description="For each provider: whether a key is set, where it comes from (format: saved in GritChat's data folder; .env: backend/.env; environment) and its last four characters. Keys themselves are never returned.")
 def status() -> dict:
     return _status()
 
 
 @command("keys.set", "Save an API key", {"provider": PROVIDER, "key": {"type": "string", "required": True}},
-         description="Saves a provider key in Format's data folder (owner-only file permissions). A saved key takes precedence over backend/.env and the environment.")
+         description="Saves a provider key in GritChat's data folder (owner-only file permissions). A saved key takes precedence over backend/.env and the environment.")
 def set_key(provider: str, key: str) -> dict:
     key = key.strip()
     if len(key) < 20 or any(c.isspace() for c in key):
@@ -68,7 +68,7 @@ def set_key(provider: str, key: str) -> dict:
 
 
 @command("keys.clear", "Remove a saved API key", {"provider": PROVIDER},
-         description="Removes the key saved in Format; a key in backend/.env or the environment is used again if there is one.")
+         description="Removes the key saved in GritChat; a key in backend/.env or the environment is used again if there is one.")
 def clear_key(provider: str) -> dict:
     secrets.clear(provider)
     provider_obj = providers.PROVIDERS.get(provider)

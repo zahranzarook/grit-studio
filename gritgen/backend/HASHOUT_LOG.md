@@ -2309,7 +2309,7 @@ From VERIFY_v0.8.0_E2E.md. A closed page's long poll could take a queued call: t
 ## 2026-12-11 · v0.13.0 the shared finder 1.2.0 {#lookup-120}
 
 - refers-to: app/services/agent_lookup.py (1.2.0, the family file byte for byte); setup/agents.py :: LOOKUP_HASHES; tests/cb03/test_services_agent_lookup_windows.py
-- **What is new in it.** Grok (`grok`, folders `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, x.ai's install lines), Cursor's Windows install line, `install_argv(kind)` (PowerShell on Windows, the login shell elsewhere) and `short_name`, which `start_argv` uses for every spaced word that names a file when the program path and another word both hold a space, before it refuses. SHA-256 `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b`, recorded in `LOOKUP_HASHES` beside 1.0.0 to 1.1.0.
+- **What is new in it.** Grok (`grok`, folders `~/.grok/bin`, on Windows `%USERPROFILE%\.grok\bin` and `%LOCALAPPDATA%\Programs\grok`, x.ai's install lines), Cursor's Windows install line, `install_argv(kind)` (PowerShell on Windows, the login shell elsewhere) and `short_name`, which `start_argv` uses for every spaced word that names a file when the program path and another word both hold a space, before it refuses. SHA-256 `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd`, recorded in `LOOKUP_HASHES` beside 1.0.0 to 1.1.0.
 - **Tests.** The copy test names 1.2.0. The cb03 finder and Claude Code tests pass with the sprint's stand-in for Windows short names as well as without it: every spaced program path they refuse does not exist, so its short name is the path itself on Windows too, and no case changed.
 - Removed code: none.
 

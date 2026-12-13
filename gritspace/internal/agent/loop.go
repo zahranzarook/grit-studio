@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nodemode-ai/form.md/internal/ai"
-	"github.com/nodemode-ai/form.md/internal/mcp"
-	"github.com/nodemode-ai/form.md/internal/policy"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/ai"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/mcp"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/policy"
 )
 
 const maxSteps = 16

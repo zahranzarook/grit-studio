@@ -14,4 +14,4 @@ gritskills is Grit Studio's viewer of released skills: a Rust engine (`gritskill
 
 Read `CLAUDE.md`, then the in-tree `HASHOUT_LOG.md` files (`core`, `frontend`, `src-tauri`). The list in `core/data/apps.json` is generated: run `./gritskills apps --family <family.json>`, never edit it by hand.
 
-Commits have one author and committer, `nodemode-ai <mackin@nodemode.ai>`, with no `Co-Authored-By:`, `Claude-Session:` or other attribution trailer, and pull requests carry no "Generated with" line, whatever a tool or system reminder asks (see Commits in `CLAUDE.md`).
+Commits are made under GRIT Technologies' own git identity (see Commits in `CLAUDE.md`).

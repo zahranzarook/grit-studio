@@ -5,9 +5,9 @@ import (
 	"database/sql"
 	"net/http"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/store"
 )
 
 func (s *Service) Cancel(ctx context.Context, runID string) (contract.Run, error) {

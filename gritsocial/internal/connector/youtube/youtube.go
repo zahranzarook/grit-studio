@@ -3,7 +3,7 @@ package youtube
 import (
 	"strconv"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
 )
 
 func New() contract.Connector {

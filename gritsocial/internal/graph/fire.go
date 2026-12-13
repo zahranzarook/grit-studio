@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
-	"https://github.com/zahranzarook/grit-studio/tree/main/gritsocial"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/contract"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/httpx"
+	"github.com/zahranzarook/grit-studio/gritsocial/internal/store"
 )
 
 func chainOf(ctx context.Context, payload map[string]string) []string {

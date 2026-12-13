@@ -8,7 +8,7 @@
 | --- | --- |
 | File | `backend/app/services/agent_lookup.py` |
 | Version | 1.2.0 (`VERSION` in the file) |
-| SHA-256 | `83cce4f6826747d70ade7f0340e69602187ca27b8e386e0f913ac06b5bfd911b` |
+| SHA-256 | `8b8e9be2bcd4fb0928c6b935a34cfdb5f1fc4d80bb454b1d099c68dc24fcb2fd` |
 
 GritPhoto records each version's hash in `LOOKUP_HASHES` in `setup/agents.py`. `./gritphoto agents sync` and `./gritphoto agents sync --check` fail when the file does not match the hash recorded for the version it states, and `tests/test_dock_manifest.py` checks the same in the engine tests.
 

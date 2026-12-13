@@ -8,9 +8,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/nodemode-ai/form.md/internal/config"
-	"github.com/nodemode-ai/form.md/internal/nowindow"
-	"github.com/nodemode-ai/form.md/internal/settings"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/config"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/nowindow"
+	"github.com/zahranzarook/grit-studio/gritspace/internal/settings"
 )
 
 var (
