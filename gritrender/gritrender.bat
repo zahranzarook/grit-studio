@@ -47,13 +47,15 @@ rustup target add wasm32-unknown-unknown
 set "WBGV="
 for /f "delims=" %%V in ('python -I setup\locked_version.py wasm-bindgen 2^>nul') do set "WBGV=%%V"
 if not defined WBGV echo [gritrender] native\Cargo.lock names no wasm-bindgen yet; wasm-bindgen-cli was not installed
-if defined WBGV ( wasm-bindgen --version 2>nul | findstr /c:" %WBGV%" >nul || cargo install wasm-bindgen-cli --version %WBGV% --locked || goto end )
+set "WBGOK="
+if defined WBGV for /f "tokens=2" %%W in ('wasm-bindgen --version 2^>nul') do if "%%W"=="%WBGV%" set "WBGOK=1"
+if defined WBGV if not defined WBGOK ( echo [gritrender] installing wasm-bindgen-cli %WBGV% & cargo install wasm-bindgen-cli --version %WBGV% --locked > "%TEMP%\gritrender-wasm-bindgen.log" 2>&1 || ( type "%TEMP%\gritrender-wasm-bindgen.log" & goto end ) )
 call "%~f0" engine || goto end
 :installfrontend
 if exist frontend\oc_install.bat ( call frontend\oc_install.bat || goto end ) else ( pushd frontend & call npm install & popd )
 where cargo >nul 2>nul && ( call "%~f0" engine wasm || echo [gritrender] the browser engine was not built; gritrender engine wasm says why )
 echo [gritrender] done. Boot with gritrender
-goto end
+exit /b 0
 :wasmbindgen
 set "WBGV="
 for /f "delims=" %%V in ('python -I setup\locked_version.py wasm-bindgen 2^>nul') do set "WBGV=%%V"

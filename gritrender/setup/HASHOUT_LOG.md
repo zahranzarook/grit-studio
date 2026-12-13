@@ -8,10 +8,18 @@ Living log for the launcher, the setup suite and the root configuration, _v0.23.
 
 ## gritrender.bat :install checks wasm-bindgen in place
 
-On the Windows release runner, cmd stopped at `call :wasmbindgen` without a word: it never ran the label's first line, and build_app.bat's own failure message did not print either. `:install` now does the same check inline (the version `setup\locked_version.py` reads from `native\Cargo.lock`, then `cargo install wasm-bindgen-cli --version` only when the installed one differs). The `:wasmbindgen` label stays for now. Removed line:
+On the Windows release runner the whole build stopped without a word once `cargo install wasm-bindgen-cli` wrote to the console (first behind `call :wasmbindgen`, then inline behind a pipe to findstr); with its output sent to a file the same install finished. `:install` now reads the installed version with `for /f` over `wasm-bindgen --version`, and when it differs from the one `setup\locked_version.py` reads from `native\Cargo.lock` it installs it with the output in `%TEMP%\gritrender-wasm-bindgen.log`, printed only when the install fails. The `:wasmbindgen` label stays for now. Removed line:
 
 ```bat
 call :wasmbindgen || goto end
+```
+
+## gritrender.bat :install ends with exit /b 0
+
+The browser engine at the end of `:install` is optional (`|| echo ... was not built`), but echo leaves the error level alone, so `goto end` returned 1 and build_app.bat stopped at "installing the service, the engine and the window" whenever `engine wasm` failed, as it does today (`fsh-commands` `ext/spin/assemble.rs` imports `video::encode`, which is native only). `:install` now ends with `exit /b 0`, as `./gritrender install` does. Removed line:
+
+```bat
+goto end
 ```
 
 ## Org-navi-map
