@@ -131,7 +131,15 @@ jobs:
         run: rustup target add x86_64-pc-windows-msvc || true
       - name: macOS libraries some apps link
         if: matrix.platform == 'mac'
-        run: brew install libsndfile portaudio lilv || true
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          # ready-made bottles only, at most 15 minutes: an Intel Mac without bottles compiles them, which takes hours
+          brew install --force-bottle libsndfile portaudio lilv >/tmp/brew.log 2>&1 & pid=$!
+          ( sleep 900; kill $pid 2>/dev/null && echo "::warning::brew stopped after 15 minutes" ) & guard=$!
+          wait $pid || echo "::warning::some macOS libraries were not installed"; kill $guard 2>/dev/null || true
+          tail -5 /tmp/brew.log
       - name: Build ${{ matrix.app }}
         shell: bash
         run: python3 tools/release_build.py "${{ matrix.app }}" "${{ matrix.platform }}"
