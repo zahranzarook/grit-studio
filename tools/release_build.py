@@ -144,7 +144,7 @@ def source_zip(gid: str) -> Path:
         for f in filter(None, files):
             p = ROOT / f
             if p.is_file():
-                z.write(p, f"{name}/{Path(f).relative_to(gid)}")
+                z.write(p, f"{gid}/{Path(f).relative_to(gid)}")
     return dest
 
 

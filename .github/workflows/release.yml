@@ -139,7 +139,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
       - name: Zip each app's source
         run: |
           for a in $(echo '${{ needs.plan.outputs.apps }}' | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
