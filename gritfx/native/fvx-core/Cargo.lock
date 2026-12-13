@@ -466,8 +466,7 @@ dependencies = [
 
 [[package]]
 name = "fsh-accel"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "fsh-core",
  "rayon",
@@ -475,21 +474,18 @@ dependencies = [
 
 [[package]]
 name = "fsh-core"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 
 [[package]]
 name = "fsh-denoise"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "rayon",
 ]
 
 [[package]]
 name = "fsh-io"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "bevy_mikktspace",
  "fsh-core",
@@ -502,8 +498,7 @@ dependencies = [
 
 [[package]]
 name = "fsh-materials"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "fsh-core",
  "serde",
@@ -511,13 +506,11 @@ dependencies = [
 
 [[package]]
 name = "fsh-ocio"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 
 [[package]]
 name = "fsh-render-cpu"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "fsh-accel",
  "fsh-core",
@@ -530,8 +523,7 @@ dependencies = [
 
 [[package]]
 name = "fsh-scene"
-version = "0.22.0"
-source = "git+https://github.com/zahranzarook/grit-studio/tree/main/gritrender?rev=64a3ea5ac72a24debc639577175be59295db2ee6#64a3ea5ac72a24debc639577175be59295db2ee6"
+version = "0.23.0"
 dependencies = [
  "fsh-core",
  "fsh-materials",
