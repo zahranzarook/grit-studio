@@ -124,8 +124,9 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_ID: ${{ secrets.R2_ACCOUNT_ID }}
         run: |
+          id="${R2_ID#*://}"; id="${id%%.*}"; id="${id%%/*}"; R2="https://$id.r2.cloudflarestorage.com"
           [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
           for f in out/${{ matrix.app }}/*; do
             [ "$(basename "$f")" = version.txt ] && continue
@@ -164,8 +165,9 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_ID: ${{ secrets.R2_ACCOUNT_ID }}
         run: |
+          id="${R2_ID#*://}"; id="${id%%.*}"; id="${id%%/*}"; R2="https://$id.r2.cloudflarestorage.com"
           [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
           for d in out/grit*/; do
             a=$(basename "$d")

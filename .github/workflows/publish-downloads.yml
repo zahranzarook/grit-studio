@@ -37,14 +37,17 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
-      R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_ID: ${{ secrets.R2_ACCOUNT_ID }}
       BUCKET: s3://grittech-downloads/public
       # the public releases the helper builds were first published in; read only, used as the copy source
       SOURCES: nodemode-dev/formai-binaries nodemode-dev/formcut-binaries
     steps:
       - uses: actions/checkout@v4
       - name: Check the secrets
-        run: '[ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }'
+        run: |
+          [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
+          id="${R2_ID#*://}"; id="${id%%.*}"; id="${id%%/*}"; R2="https://$id.r2.cloudflarestorage.com"
+          echo "R2=$R2" >> "$GITHUB_ENV"
       - name: Catalogue files the apps read
         run: |
           set -euo pipefail
