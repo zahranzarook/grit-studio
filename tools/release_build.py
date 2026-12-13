@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -54,38 +55,76 @@ def product_name(app: Path) -> str:
     return conf(app).get("productName") or app.name
 
 
-def run(cmd: list[str], cwd: Path, env: dict) -> None:
+def run(cmd: list[str], cwd: Path, env: dict, check: bool = True) -> int:
     say("$", " ".join(cmd), f"(in {cwd.name})")
-    subprocess.run(cmd, cwd=cwd, env=env, check=True)
+    return subprocess.run(cmd, cwd=cwd, env=env, check=check, stdin=subprocess.DEVNULL).returncode
+
+
+def accepts(script: Path, flag: str) -> bool:
+    """True when the script's argument parser has a case label for the flag (help text alone does not count)."""
+    text = script.read_text(encoding="utf-8", errors="replace")
+    return re.search(rf"(?m)^\s*(?:[-\w*]+\|)*{re.escape(flag)}(?:\|[-\w*]+)*\)", text) is not None
+
+
+def launcher(app: Path, windows: bool) -> Path | None:
+    for f in app.iterdir():
+        stem, ext = (f.stem, f.suffix.lower()) if windows else (f.name, "")
+        if f.is_file() and stem.lower() == app.name and ext == (".bat" if windows else ""):
+            return f
+    return None
+
+
+def install(app: Path, platform: str, env: dict) -> None:
+    """The app's own `install` (engine venv, window packages), so the build finds them in place."""
+    win = platform == "windows"
+    lf = launcher(app, win)
+    if lf is None:
+        return
+    text = lf.read_text(encoding="utf-8", errors="replace")
+    has = (re.search(r'(?i)"install"|=install\b|== *install', text) if win
+           else re.search(r"(?m)^\s*(?:\S+\|)*install(?:\|\S+)*\)", text))
+    if not has:                                  # a launcher without an install command would boot the app instead
+        return
+    cmd = ["cmd", "/c", lf.name, "install"] if win else ["bash", f"./{lf.name}", "install"]
+    if run(cmd, app, env, check=False) != 0:
+        say("warning: the app's install step failed; the build tries its own")
 
 
 def build(gid: str, platform: str) -> None:
     app = ROOT / gid
     env = dict(os.environ)
-    # Linux: ask for both a .deb and an AppImage (each app reads <GID>_BUNDLES; others take --bundles).
+    # Linux: ask for both a .deb and an AppImage (apps read <GID>_BUNDLES; some also take --bundles).
     env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
     env.setdefault("CI", "true")
+    env.setdefault("PY_PYTHON", "3.12")          # Windows py launcher: the Python setup-python installed, not the newest on the machine
+    env.setdefault("PY_PYTHON3", "3.12")
+    install(app, platform, env)
     if platform == "windows":
-        launcher = app / f"{gid}.bat"
+        lf = launcher(app, True)
         if (app / "build_app.bat").exists():
             run(["cmd", "/c", "build_app.bat"], app, env)
-        else:
-            run(["cmd", "/c", str(launcher.name), "install-desktop"], app, env)
-            run(["cmd", "/c", str(launcher.name), "desktop", "build"], app, env)
+        elif (app / "build_windows_app.ps1").exists():
+            run(["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build_windows_app.ps1"], app, env)
+        elif (app / "setup" / "build_windows_app.bat").exists():
+            run(["cmd", "/c", "setup\\build_windows_app.bat"], app, env)
+        elif lf is not None:
+            run(["cmd", "/c", lf.name, "install-desktop"], app, env, check=False)
+            run(["cmd", "/c", lf.name, "desktop", "build"], app, env)
         return
-    if (app / "build_app").exists():
-        flags = (app / "build_app").read_text(encoding="utf-8", errors="replace")
+    script = app / "build_app"
+    if script.exists():
         args = ["./build_app"]
-        if "--no-install" in flags:
-            args.append("--no-install")
-        if "--yes" in flags:
-            args.append("--yes")
-        if platform == "linux" and "--bundles" in flags:
+        for flag in ("--no-install", "--yes"):
+            if accepts(script, flag):
+                args.append(flag)
+        if platform == "linux" and accepts(script, "--bundles"):
             args += ["--bundles", "deb,appimage"]
         run(["bash", *args], app, env)
     else:
-        run(["bash", f"./{gid}", "install-desktop"], app, env)
-        run(["bash", f"./{gid}", "desktop", "build"], app, env)
+        lf = launcher(app, False)
+        name = lf.name if lf else gid
+        run(["bash", f"./{name}", "install-desktop"], app, env, check=False)
+        run(["bash", f"./{name}", "desktop", "build"], app, env)
 
 
 def bundle_dirs(gid: str) -> list[Path]:
@@ -132,6 +171,9 @@ def collect(gid: str, platform: str, since: float) -> list[Path]:
     return copied
 
 
+SHARED = {"gritfx": ["gritrender/native"]}   # folders an app builds against, unpacked beside it
+
+
 def source_zip(gid: str) -> Path:
     """The app's source, as committed: everything in its folder that git tracks."""
     app = ROOT / gid
@@ -139,12 +181,12 @@ def source_zip(gid: str) -> Path:
     out = ROOT / "out" / gid
     out.mkdir(parents=True, exist_ok=True)
     dest = out / f"{name}-Source.zip"
-    files = subprocess.run(["git", "ls-files", "-z", gid], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for f in filter(None, files):
-            p = ROOT / f
-            if p.is_file():
-                z.write(p, f"{gid}/{Path(f).relative_to(gid)}")
+        for part in [gid, *SHARED.get(gid, [])]:
+            files = subprocess.run(["git", "ls-files", "-z", part], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")
+            for f in filter(None, files):
+                if (ROOT / f).is_file():
+                    z.write(ROOT / f, f)
     return dest
 
 

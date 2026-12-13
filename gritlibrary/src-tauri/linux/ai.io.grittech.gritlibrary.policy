@@ -3,7 +3,7 @@
   "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>GritLibrary</vendor>
-  <vendor_url>https://nodemode.ai</vendor_url>
+  <vendor_url>https://grittech.io</vendor_url>
   <action id="ai.io.grittech.gritlibrary.unlock">
     <description>Unlock GritLibrary private items</description>
     <message>GritLibrary needs to confirm it is you to unlock your private items</message>

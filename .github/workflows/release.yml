@@ -53,7 +53,7 @@ jobs:
           git ls-tree -d --name-only HEAD | grep '^grit' > /tmp/apps
           python3 - "${{ inputs.apps }}" "${{ inputs.platforms }}" <<'PY' >> "$GITHUB_OUTPUT"
           import json, subprocess, sys
-          RUNNER = {"mac": "macos-14", "windows": "windows-2022", "linux": "ubuntu-22.04"}
+          RUNNER = {"mac": "macos-15", "windows": "windows-2022", "linux": "ubuntu-22.04"}
           every = open("/tmp/apps").read().split()
           want = sys.argv[1].strip()
           apps = every if want in ("", "all") else [a.strip() for a in want.split(",") if a.strip() in every]
@@ -88,6 +88,7 @@ jobs:
           sparse-checkout: |
             tools
             brand
+            gritrender/native
             ${{ matrix.app }}
       - uses: actions/setup-node@v4
         with:
@@ -108,7 +109,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
-            libayatana-appindicator3-dev librsvg2-dev patchelf libasound2-dev libudev-dev
+            libayatana-appindicator3-dev librsvg2-dev patchelf libasound2-dev libudev-dev libgtk-3-dev \
+            libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libdbus-1-dev pkg-config cmake nasm zip python3-venv \
+            libsndfile1-dev portaudio19-dev liblilv-dev libpango1.0-dev libcairo2-dev libjpeg-dev libgif-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libfuse2 squashfs-tools
       - name: Build ${{ matrix.app }}
         shell: bash
         run: python3 tools/release_build.py "${{ matrix.app }}" "${{ matrix.platform }}"

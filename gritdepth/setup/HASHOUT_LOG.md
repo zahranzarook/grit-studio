@@ -2,6 +2,10 @@
 
 Why the install, boot, build and check scripts are the way they are, newest first. Read before editing a script, and add an entry in the same commit as the change.
 
+## The Windows freeze passes the runtime data and the docs as two arguments (freeze_backend.bat)
+
+The `--add-data` for `backend\build\runtime` had no space before the next `--add-data`, so cmd.exe passed them as one word and PyInstaller read the engine script as an unknown extra argument. The space is back; the release build on Windows stopped there.
+
 ## The launcher's arms start through finder 1.2.0, with the MCP entry in a private file · 0.9.0 (agent_launch.py)
 
 `./gritdepth claude` passed the stdio MCP entry as inline JSON after `--mcp-config`, which finder 1.2.0 refuses through cmd.exe (it holds quotes); it now writes it to a private temporary file (`mkstemp`, 0600) and passes the path, on every system, and the file is removed when the program ends. On Windows the words go through the shared finder's `start_argv` (1.2.0) instead of the engine's old `batch_words`: an npm shim starts as its script, another batch file only with words cmd.exe passes unchanged. When those words are refused, Claude Code gets its note from a second private file (`--append-system-prompt-file`) and Codex its `-c` values as TOML literal strings; when even that is refused (a first message with `&`, `%` or a quote, say), the arm says to start without the message and type it into the program, since the program runs in the caller's own console where GritDepth cannot type for them. Checked on Linux with a stand-in `claude`: the file was 0600, held the entry, and was gone afterwards; the message `hi & 100%` arrived whole.
