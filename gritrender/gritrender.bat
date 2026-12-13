@@ -44,7 +44,10 @@ cd /d "%~dp0"
 where cargo >nul 2>nul || ( echo [gritrender] Rust is not installed; the engine needs it. Install from https://rustup.rs & goto installfrontend )
 rustup toolchain install
 rustup target add wasm32-unknown-unknown
-call :wasmbindgen || goto end
+set "WBGV="
+for /f "delims=" %%V in ('python -I setup\locked_version.py wasm-bindgen 2^>nul') do set "WBGV=%%V"
+if not defined WBGV echo [gritrender] native\Cargo.lock names no wasm-bindgen yet; wasm-bindgen-cli was not installed
+if defined WBGV ( wasm-bindgen --version 2>nul | findstr /c:" %WBGV%" >nul || cargo install wasm-bindgen-cli --version %WBGV% --locked || goto end )
 call "%~f0" engine || goto end
 :installfrontend
 if exist frontend\oc_install.bat ( call frontend\oc_install.bat || goto end ) else ( pushd frontend & call npm install & popd )

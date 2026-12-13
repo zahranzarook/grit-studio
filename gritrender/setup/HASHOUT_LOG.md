@@ -6,6 +6,14 @@ Living log for the launcher, the setup suite and the root configuration, _v0.23.
 
 `backend\oc_install.bat` ends inside `backend`, so the rest of `:install` ran there: `npm install` looked for `backend\package.json` and wasm-bindgen was never installed, which stopped the Windows release build. `:install` now runs `cd /d "%~dp0"` right after the service install.
 
+## gritrender.bat :install checks wasm-bindgen in place
+
+On the Windows release runner, cmd stopped at `call :wasmbindgen` without a word: it never ran the label's first line, and build_app.bat's own failure message did not print either. `:install` now does the same check inline (the version `setup\locked_version.py` reads from `native\Cargo.lock`, then `cargo install wasm-bindgen-cli --version` only when the installed one differs). The `:wasmbindgen` label stays for now. Removed line:
+
+```bat
+call :wasmbindgen || goto end
+```
+
 ## Org-navi-map
 
 ```text
