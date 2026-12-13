@@ -101,7 +101,7 @@ case "$os" in
   linux) tauri_args+=(--bundles "${FRG_BUNDLES:-deb}") ;;
 esac
 [ -z "${FRG_TAURI_ARGS:-}" ] || tauri_args+=($FRG_TAURI_ARGS)
-tauri_args+=("${tauri_extra[@]}")
+tauri_args+=(${tauri_extra[@]+"${tauri_extra[@]}"})
 
 step "building the desktop app (the first build compiles several hundred Rust crates)"
 tlog="$(mktemp)"

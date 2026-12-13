@@ -55,9 +55,13 @@ def product_name(app: Path) -> str:
     return conf(app).get("productName") or app.name
 
 
-def run(cmd: list[str], cwd: Path, env: dict, check: bool = True) -> int:
+def run(cmd: list[str], cwd: Path, env: dict, check: bool = True, limit: int | None = None) -> int:
     say("$", " ".join(cmd), f"(in {cwd.name})")
-    return subprocess.run(cmd, cwd=cwd, env=env, check=check, stdin=subprocess.DEVNULL).returncode
+    try:
+        return subprocess.run(cmd, cwd=cwd, env=env, check=check, stdin=subprocess.DEVNULL, timeout=limit).returncode
+    except subprocess.TimeoutExpired:
+        say(f"stopped after {limit // 60} minutes (a launcher that starts the app instead of building it never ends)")
+        return 124
 
 
 def accepts(script: Path, flag: str) -> bool:
@@ -86,7 +90,7 @@ def install(app: Path, platform: str, env: dict) -> None:
     if not has:                                  # a launcher without an install command would boot the app instead
         return
     cmd = ["cmd", "/c", lf.name, "install"] if win else ["bash", f"./{lf.name}", "install"]
-    if run(cmd, app, env, check=False) != 0:
+    if run(cmd, app, env, check=False, limit=2400) != 0:
         say("warning: the app's install step failed; the build tries its own")
 
 
@@ -137,9 +141,11 @@ def build(gid: str, platform: str) -> None:
             run(["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build_windows_app.ps1"], app, env, check=False)
         elif (app / "setup" / "build_windows_app.bat").exists():
             run(["cmd", "/c", "setup\\build_windows_app.bat"], app, env, check=False)
+        elif (app / "build_app").exists():           # a bash build that also runs in Git Bash on Windows
+            run(["bash", "./build_app"], app, env, check=False)
         elif lf is not None:
-            run(["cmd", "/c", lf.name, "install-desktop"], app, env, check=False)
-            run(["cmd", "/c", lf.name, "desktop", "build"], app, env, check=False)
+            run(["cmd", "/c", lf.name, "install-desktop"], app, env, check=False, limit=2400)
+            run(["cmd", "/c", lf.name, "desktop", "build"], app, env, check=False, limit=5400)
         return
     script = app / "build_app"
     if script.exists():
@@ -150,11 +156,13 @@ def build(gid: str, platform: str) -> None:
         if platform == "linux" and accepts(script, "--bundles"):
             args += ["--bundles", "deb,appimage"]
         run(["bash", *args], app, env, check=False)
+    elif (app / "setup" / f"build_{'macos' if platform == 'mac' else 'linux'}_app").exists():
+        run(["bash", f"setup/build_{'macos' if platform == 'mac' else 'linux'}_app"], app, env, check=False)
     else:
         lf = launcher(app, False)
         name = lf.name if lf else gid
-        run(["bash", f"./{name}", "install-desktop"], app, env, check=False)
-        run(["bash", f"./{name}", "desktop", "build"], app, env, check=False)
+        run(["bash", f"./{name}", "install-desktop"], app, env, check=False, limit=2400)
+        run(["bash", f"./{name}", "desktop", "build"], app, env, check=False, limit=5400)
 
 
 def bundle_dirs(gid: str) -> list[Path]:

@@ -118,6 +118,10 @@ jobs:
                    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev; do
             sudo apt-get install -y "$p" >/dev/null 2>&1 && echo "added $p" || echo "::warning::could not install $p"
           done
+      - name: Windows Rust target some apps name
+        if: matrix.platform == 'windows'
+        shell: bash
+        run: rustup target add x86_64-pc-windows-msvc || true
       - name: macOS libraries some apps link
         if: matrix.platform == 'mac'
         run: brew install libsndfile portaudio lilv || true

@@ -18,6 +18,7 @@ for /f "tokens=2" %%T in ('rustc -vV ^| findstr /b "host:"') do set "TRIPLE=%%T"
 echo.
 echo [gritsculpt] == installing the service and the window
 call backend\oc_install.bat || goto :failed
+cd /d "%~dp0"
 pushd frontend
 call npm install --no-audit --no-fund || ( popd & goto :failed )
 popd
