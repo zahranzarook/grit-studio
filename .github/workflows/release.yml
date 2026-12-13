@@ -27,6 +27,9 @@ on:
         description: 'Upload to the shop (off: build only, the installers stay on this run as artifacts)'
         type: boolean
         default: true
+      mac_runner:
+        description: 'Mac machine: macos-15 (Apple chip) or macos-15-intel (Intel, also runs on Apple chip Macs through Rosetta) when GitHub has no Apple chip machine free'
+        default: macos-15
 
 permissions:
   contents: read
@@ -51,9 +54,11 @@ jobs:
         run: |
           # the matrix needs every app folder's src-tauri, which a sparse checkout leaves out; list them from git
           git ls-tree -d --name-only HEAD | grep '^grit' > /tmp/apps
-          python3 - "${{ inputs.apps }}" "${{ inputs.platforms }}" <<'PY' >> "$GITHUB_OUTPUT"
+          python3 - "${{ inputs.apps }}" "${{ inputs.platforms }}" "${{ inputs.mac_runner }}" <<'PY' >> "$GITHUB_OUTPUT"
           import json, subprocess, sys
           RUNNER = {"mac": "macos-15", "windows": "windows-2022", "linux": "ubuntu-22.04"}
+          if len(sys.argv) > 3 and sys.argv[3].strip() in ("macos-15", "macos-15-intel"):
+              RUNNER["mac"] = sys.argv[3].strip()
           every = open("/tmp/apps").read().split()
           want = sys.argv[1].strip()
           apps = every if want in ("", "all") else [a.strip() for a in want.split(",") if a.strip() in every]
