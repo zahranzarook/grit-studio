@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"
 say() { printf '[gritpublish] %s\n' "$*"; }
 die() { printf '[gritpublish] %s\n' "$*" >&2; exit 1; }
 case "$(uname -s 2>/dev/null)" in

@@ -36,7 +36,7 @@ if "%SERVER_ONLY%"=="1" (echo [build_app] done: dist\ ^(run it with gritrecord.b
 
 where cargo >nul 2>nul || (echo [build_app] Rust is needed for the desktop app: install it from https://rustup.rs and run build_app.bat again & exit /b 1)
 where bash >nul 2>nul || (echo [build_app] Git Bash is needed for the desktop build ^(setup\build_release is a bash script^): https://git-scm.com/download/win & exit /b 1)
-rustup target list --installed | findstr /x "x86_64-pc-windows-msvc" >nul || (echo [build_app] the Rust target x86_64-pc-windows-msvc is not installed: rustup target add x86_64-pc-windows-msvc & exit /b 1)
+rustup target add x86_64-pc-windows-msvc >nul 2>nul || (echo [build_app] the Rust target x86_64-pc-windows-msvc is not installed: rustup target add x86_64-pc-windows-msvc & exit /b 1)
 findstr /c:"\"version\": \"%APPV%\"" src-tauri\tauri.conf.json >nul || (echo [build_app] src-tauri\tauri.conf.json does not carry version %APPV% & exit /b 1)
 
 echo [build_app] staging and bundling the desktop app for x86_64-pc-windows-msvc

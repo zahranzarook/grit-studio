@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"
 PYINSTALLER_VERSION="6.22.3"
 say() { printf '[formext] %s\n' "$*"; }
 die() { printf '[formext] %s\n' "$*" >&2; exit 1; }

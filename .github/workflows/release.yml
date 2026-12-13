@@ -144,9 +144,14 @@ jobs:
         run: |
           id="${R2_ID#*://}"; id="${id%%.*}"; id="${id%%/*}"; R2="https://$id.r2.cloudflarestorage.com"
           [ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }
+          aws configure set default.s3.max_concurrent_requests 4
+          aws configure set default.s3.multipart_chunksize 64MB
           for f in out/${{ matrix.app }}/*; do
             [ "$(basename "$f")" = version.txt ] && continue
-            aws s3 cp "$f" "s3://grittech-downloads/products/${{ matrix.app }}/$(basename "$f")" --endpoint-url "$R2" --only-show-errors
+            for try in 1 2 3 4; do
+              aws s3 cp "$f" "s3://grittech-downloads/products/${{ matrix.app }}/$(basename "$f")" --endpoint-url "$R2" --only-show-errors && break
+              [ "$try" = 4 ] && exit 1; echo "retrying $(basename "$f") in $((try * 30)) s"; sleep $((try * 30))
+            done
             echo "uploaded $(basename "$f")"
           done
 
