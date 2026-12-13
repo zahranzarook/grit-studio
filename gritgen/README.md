@@ -130,7 +130,7 @@ For anyone who wants the web UI in a browser or wants to contribute.
 **Requires:** git, Node 20.19+ or 22.12+, Python 3.11+. The installer uses Python 3.12 when it is present, since that is the tested version. Desktop builds also need Rust.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritgen
 ./gritgen_oc_install    # backend venv and frontend dependencies
 ./gritgen boot          # web UI at http://localhost:5400

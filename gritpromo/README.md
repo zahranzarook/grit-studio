@@ -111,7 +111,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.11 or newer, Node 20.19 or newer, and ffmpeg on your PATH (Film export also uses Chromium from Playwright, which `./gritpromo install-desktop` adds).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritpromo
 ./gritpromo_oc_install   # engine venv and window packages
 ./gritpromo              # builds the window if needed, then opens it

@@ -144,7 +144,7 @@ GritNetwork is part of [Grit Studio](https://grittech.io/products/grit-studio/).
 **Requires:** Go 1.26 and Node.js 22.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritNetwork
 make build          # builds the client and bin/gritnetwork
 ./bin/gritnetwork       # client and proxy; prints the address with this run's token
@@ -174,7 +174,7 @@ Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)
 
 | Maintainer | Role |
 |---|---|
-| [@zahranzarook](https://github.com/zahranzarook) (Mackin) | Owner |
+| [@zahranzarook](https://grittech.io/) (Mackin) | Owner |
 
 Code owners are set in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 

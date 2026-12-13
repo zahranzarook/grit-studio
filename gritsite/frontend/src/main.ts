@@ -1589,7 +1589,7 @@ for (const [heading, paragraph] of [
   helpGrid.append(block);
 }
 const helpGuide = element('a', 'help-guide-link');
-helpGuide.href = 'https://github.com/zahranzarook/grit-studio/tree/main/gritsite/docs/guide';
+helpGuide.href = 'https://grittech.io/products/grit-studio/gritsite/';
 helpGuide.target = '_blank';
 helpGuide.rel = 'noopener';
 helpGuide.append(icon('external'), element('span', '', 'Open the full guide'));

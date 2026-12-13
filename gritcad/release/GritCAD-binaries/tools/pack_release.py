@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fcbin
 
-REPO = "https://github.com/zahranzarook/grit-binaries"
+REPO = "https://grittech.io/products/grit-studio/"
 
 
 def pack(args):

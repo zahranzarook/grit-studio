@@ -1,6 +1,6 @@
 # Biopolymers
 
-From 0.12.0 GritChem reads peptides and nucleic acids written in HELM and writes structures back to HELM. The full guide is [`docs/HELM.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/HELM.md).
+From 0.12.0 GritChem reads peptides and nucleic acids written in HELM and writes structures back to HELM. The full guide is [`docs/HELM.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## From HELM
 

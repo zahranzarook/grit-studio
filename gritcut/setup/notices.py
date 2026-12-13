@@ -66,7 +66,7 @@ LICENCE_NAME = re.compile(r"^(licen[cs]e|copying|notice|authors|copyright)", re.
 LICENCE_DIR = re.compile(r"(^|/)licen[cs]es?/", re.IGNORECASE)
 CODE_SUFFIXES = (".py", ".pyc", ".pyi", ".so", ".dylib", ".pyd", ".dll")
 FFMPEG_RECORD = "src-tauri/binaries/ffmpeg-licence.json"
-FFMPEG_RELEASE = "https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}"
+FFMPEG_RELEASE = "https://grittech.io/products/grit-studio/"
 LGPL_URL = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
 INTRO = """gritcut third-party notices
 

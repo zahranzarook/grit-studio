@@ -1,13 +1,13 @@
 use crate::share::{PREFIX, PUBLIC_REPO};
 
 pub const PREFIXES: &[&str] = &[
-    "https://github.com/zahranzarook/",
+    "https://grittech.io/products/grit-studio/",
     "https://github.com/sponsors/",
     "https://grittech.io/download/",
     "https://grittech.io/support/",
     "https://grittech.io/download/",
     "https://grittech.io/support/",
-    "https://github.com/zahranzarook/grit-studio/issues",
+    "https://grittech.io/#contact",
     "https://www.pexels.com/",
     "https://pixabay.com/",
     "https://openverse.org/",

@@ -124,7 +124,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12+ and Node 20.19+.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritslides
 ./gritslides install   # backend venv and frontend packages
 ./gritslides           # web UI at http://localhost:5197

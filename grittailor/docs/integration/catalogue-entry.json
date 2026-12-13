@@ -7,7 +7,7 @@
   "kind": "garment",
   "summary": "Garment pattern design and cloth simulation: draw patterns, sew, drape and export.",
   "identifier": "io.grittech.grittailor",
-  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/grittailor",
+  "repository": "https://grittech.io/products/grit-studio/grittailor/",
   "licence": "Apache-2.0",
   "project_extensions": [".ffbrc"],
   "minimum_os": { "macos": "macOS 12", "windows": "Windows 10" }

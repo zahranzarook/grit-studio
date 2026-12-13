@@ -145,7 +145,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer (22 recommended), Python 3.12 or newer, git. The desktop window also needs Rust stable and the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritvector
 ./gritvector install    # installs the engine service and the frontend
 ./gritvector boot       # engine and web UI, UI at http://localhost:5230

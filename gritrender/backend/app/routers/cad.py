@@ -26,7 +26,7 @@ RECORD_NAME = "occt-licence.json"
 RECORD_SHA256 = "78817041308252ee544019c8f73e9663db8249975e08a1a5dacb4a85eaa0b621"
 SUMS_NAME = "SHA256SUMS"
 PROTOCOL = 2
-BASE = "https://github.com/zahranzarook/grit-binaries/releases/download"
+BASE = "https://dl.grittech.io/binaries/releases/download"
 AGENT = "gritrender-cad-fetch"
 CHUNK = 1 << 20
 

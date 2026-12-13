@@ -2,7 +2,7 @@
   "id": "gritsheets",
   "name": "GritSheets",
   "version": "0.40.9",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritsheets",
+  "repo": "https://grittech.io/products/grit-studio/gritsheets/",
   "kind": "Spreadsheet application",
   "title": "spreadsheets that agents can read and edit while you watch",
   "summary": "An open spreadsheet app with one Rust calculation engine, Excel and CSV file support, charts, PivotTables and an agent interface for Claude Code, Codex, Cursor and Antigravity.",

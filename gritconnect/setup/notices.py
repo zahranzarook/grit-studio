@@ -125,7 +125,7 @@ def kit_section() -> Section:
             "work under the Apache License 2.0, which is compatible with GPL-3.0. The version is the first "
             f"{DIGEST_LENGTH} hex digits of the SHA-256 of {KIT_FILE}.")
     return Section("source", "form-extension-contract-kit", _digest(KIT_FILE), "Apache-2.0",
-                   "https://github.com/zahranzarook/grit-studio/tree/main/gritplugins", [("LICENSE", _read(os.path.join(REPO, KIT_LICENCE)))], note)
+                   "https://grittech.io/products/grit-studio/gritplugins/", [("LICENSE", _read(os.path.join(REPO, KIT_LICENCE)))], note)
 
 
 def media_sections() -> List[Section]:

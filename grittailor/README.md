@@ -120,7 +120,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19+ (22 recommended), Python 3.12+, and Rust at the version pinned by `rust-toolchain.toml` (installed by `rustup`). `./grittailor doctor` checks them.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd grittailor
 ./grittailor_oc_install     # installs the backend, the engine and the frontend
 ./grittailor                # web UI at http://localhost:5380

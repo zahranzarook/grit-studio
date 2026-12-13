@@ -58,7 +58,7 @@ no automated tests yet.
 
 GritAccounts is maintained by:
 
-- the [zahranzarook](https://github.com/zahranzarook) organization on GitHub
+- the [zahranzarook](https://grittech.io/) organization on GitHub
 - [GRIT Technologies](https://grittech.io), hello@grittech.io
 
 Reach them through issues and pull requests.

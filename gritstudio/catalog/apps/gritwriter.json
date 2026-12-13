@@ -2,7 +2,7 @@
   "id": "gritwriter",
   "name": "GritWriter",
   "version": "0.30.6",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritwriter",
+  "repo": "https://grittech.io/products/grit-studio/gritwriter/",
   "kind": "Word processor",
   "title": "paginated and pageless documents with .docx round trips on your own machine",
   "summary": "GritWriter is an open, local-first word processor with real pages, a ribbon, .docx and .odt round trips, and Claude Code, Codex, Cursor or Antigravity editing through the same commands.",

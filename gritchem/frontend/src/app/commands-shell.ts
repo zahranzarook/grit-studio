@@ -59,10 +59,10 @@ export interface ShellCommandDeps {
 }
 
 export const SHELL_LINKS = {
-  github: 'https://github.com/zahranzarook/grit-studio/tree/main/gritchem',
-  issues: 'https://github.com/zahranzarook/grit-studio/issues/new',
+  github: 'https://grittech.io/products/grit-studio/gritchem/',
+  issues: 'https://grittech.io/#contact',
   download: 'https://grittech.io/download/?utm_source=github',
-  licence: 'https://github.com/zahranzarook/grit-studio/blob/main/gritchem/LICENSE',
+  licence: 'https://grittech.io/products/grit-studio/gritchem/',
 } as const;
 
 export const COMMAND_STATE_EVENT = 'fc:command-state';

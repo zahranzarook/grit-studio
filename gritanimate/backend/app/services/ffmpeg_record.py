@@ -1,10 +1,10 @@
 RELEASE = "7.1.5-2"
 FFMPEG_VERSION = "7.1.5"
 LICENCE = "LGPL-2.1-or-later"
-RELEASES = "https://github.com/zahranzarook/grit-binaries/releases"
+RELEASES = "https://grittech.io/products/grit-studio/"
 SOURCES = (
-    "https://github.com/zahranzarook/grit-binaries/releases/download",
     "https://dl.grittech.io/binaries/releases/download",
+    "https://pay.grittech.io/dl/binaries/releases/download",
 )
 
 ARCHIVES = {

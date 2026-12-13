@@ -81,7 +81,7 @@ if [ "$skip_web" -eq 0 ]; then
 fi
 [ -f web/dist/index.html ] || die "web/dist/index.html is missing: run without --skip-web"
 
-ldflags="-s -w -X github.com/zahranzarook/grit-studio/gritnetwork"
+ldflags="-s -w -X github.com/zahranzarook/grit-studio/gritnetwork/internal/app.Version=$version"
 if [ "$all" -eq 0 ]; then
   mkdir -p bin
   ext=""

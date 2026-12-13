@@ -921,44 +921,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gritskills"
-version = "0.15.1"
-dependencies = [
- "gritskills-core",
- "objc2",
- "objc2-app-kit",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
-]
-
-[[package]]
-name = "gritskills-cli"
-version = "0.15.1"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "gritskills-core",
- "serde_json",
- "sha2",
- "zip",
-]
-
-[[package]]
-name = "gritskills-core"
-version = "0.15.1"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "serde",
- "serde_json",
- "sha2",
- "ureq",
- "zip",
-]
-
-[[package]]
 name = "futures-channel"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1266,6 +1228,44 @@ dependencies = [
  "glib-sys",
  "libc",
  "system-deps",
+]
+
+[[package]]
+name = "gritskills"
+version = "0.15.1"
+dependencies = [
+ "gritskills-core",
+ "objc2",
+ "objc2-app-kit",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+]
+
+[[package]]
+name = "gritskills-cli"
+version = "0.15.1"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "gritskills-core",
+ "serde_json",
+ "sha2",
+ "zip",
+]
+
+[[package]]
+name = "gritskills-core"
+version = "0.15.1"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ureq",
+ "zip",
 ]
 
 [[package]]

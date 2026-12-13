@@ -6,7 +6,7 @@ name = "GritRender Link"
 tagline = "Keep a GritRender scene in step with this Blender scene"
 maintainer = "GRIT Technologies"
 type = "add-on"
-website = "https://github.com/zahranzarook/grit-studio/tree/main/gritrender/integrations/blender"
+website = "https://grittech.io/products/grit-studio/gritrender/"
 tags = ["Import-Export", "Render"]
 
 blender_version_min = "4.2.0"

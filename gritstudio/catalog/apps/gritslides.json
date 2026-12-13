@@ -2,7 +2,7 @@
   "id": "gritslides",
   "name": "GritSlides",
   "version": "0.30.5",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritslides",
+  "repo": "https://grittech.io/products/grit-studio/gritslides/",
   "kind": "Presentation and pitch deck app",
   "title": "presentations and pitch decks that agents can draft while you watch",
   "summary": "An open presentation app with 67 templates, .pptx and .odp exchange, a presenter view and an MCP server so an agent can draft a deck from your material.",

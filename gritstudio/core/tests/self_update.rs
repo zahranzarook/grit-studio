@@ -5,7 +5,7 @@ use gritstudio_core::{Catalog, Platform};
 fn catalog(listed: &str) -> Catalog {
     let channels = if listed.is_empty() { "{}".to_string() } else { format!(r#"{{"stable":{{"version":"{listed}","published":"2026-11-19T00:00:00Z","notes":"","artifacts":[]}}}}"#) };
     let text = format!(
-        r#"{{"format":"gritstudio-catalog","format_version":1,"generated":"2026-11-19T00:00:00Z","origin":"test","products":[{{"id":"gritstudio","name":"gritstudio","kind":"portal","summary":"s","identifier":"io.grittech.gritstudio","repository":"https://github.com/zahranzarook/grit-studio/tree/main/gritstudio","licence":"GPL-3.0-only","state":"live","channels":{channels}}}]}}"#
+        r#"{{"format":"gritstudio-catalog","format_version":1,"generated":"2026-11-19T00:00:00Z","origin":"test","products":[{{"id":"gritstudio","name":"gritstudio","kind":"portal","summary":"s","identifier":"io.grittech.gritstudio","repository":"https://grittech.io/products/grit-studio/gritstudio/","licence":"GPL-3.0-only","state":"live","channels":{channels}}}]}}"#
     );
     serde_json::from_str(&text).unwrap()
 }

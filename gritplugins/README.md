@@ -204,7 +204,7 @@ The app opens the same demo in its own window: Home, Demos, or Help, Demo: The S
 **Requires:** Node 20.19 or newer, Python 3.12, git (and GitHub's `gh`, signed in once, only for the one-step registry pull request). Rust stable and the Tauri prerequisites only for the desktop window.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritPlugins
 ./formext_oc_install        # engine venv and interface packages
 ./formext           # interface at http://localhost:5640, engine on 127.0.0.1:8640
@@ -217,7 +217,7 @@ Ports: interface 5640 (Vite, localhost only), engine 8640 (`FORMEXT_PORT`). `./f
 > [!IMPORTANT]
 > **Status:** live. GritPlugins is built and released for macOS, Windows and Linux. Run in App and Send to Grit Studio need Grit Studio and the Grit apps installed on the same computer.
 
-**Contributing:** changes to the studio, its starters and its SDK come here as pull requests into `main`; extensions you made go to [form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry) instead, and changes to the contract go to the Grit Extension Contract kit first. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
+**Contributing:** changes to the studio, its starters and its SDK come here as pull requests into `main`; extensions you made go to [form.ext-registry](https://grittech.io/products/grit-studio/gritplugins/) instead, and changes to the contract go to the Grit Extension Contract kit first. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md). Report security issues privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Repository
 

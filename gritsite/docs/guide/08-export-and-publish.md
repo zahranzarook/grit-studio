@@ -50,7 +50,7 @@ The zip is the finished site, not your editable project. Keep the project too: *
 
 ## Send to GritPublish
 
-[GritPublish](https://github.com/zahranzarook/grit-studio/tree/main/gritpublish) is a separate app from the same family that checks, builds and publishes a finished site. **File > Send to GritPublish** exports the open site and hands it over. If GritPublish is running on this computer the site arrives at once, and sending again adds a new revision of the same site. If it is not running, the zip is put in its inbox folder (by default `GritPublish/inbox` in your home folder) and the status line says, for example, "GritPublish is not running. The site was saved to its inbox (...) and imports when GritPublish starts." A long folder path is shortened in the middle there; point at the status line to read it in full. Your GritSite project is not changed.
+[GritPublish](https://grittech.io/products/grit-studio/gritpublish/) is a separate app from the same family that checks, builds and publishes a finished site. **File > Send to GritPublish** exports the open site and hands it over. If GritPublish is running on this computer the site arrives at once, and sending again adds a new revision of the same site. If it is not running, the zip is put in its inbox folder (by default `GritPublish/inbox` in your home folder) and the status line says, for example, "GritPublish is not running. The site was saved to its inbox (...) and imports when GritPublish starts." A long folder path is shortened in the middle there; point at the status line to read it in full. Your GritSite project is not changed.
 
 ## Publish on this computer
 

@@ -490,7 +490,7 @@ pub fn render(path: &Path, input: crate::wav::Audio, archive: Option<&Path>) -> 
             host_data: std::ptr::null_mut(),
             name: c"gritaudio".as_ptr(),
             vendor: c"GRIT Technologies".as_ptr(),
-            url: c"https://github.com/zahranzarook/grit-studio/tree/main/gritaudio".as_ptr(),
+            url: c"https://grittech.io/products/grit-studio/gritaudio/".as_ptr(),
             version: c"1".as_ptr(),
             get_extension: Some(crate::host_get_extension),
             request_restart: Some(crate::host_request),

@@ -14,7 +14,7 @@ Linux desktop builds also need the webview packages: `sudo apt install libwebkit
 ## Install and boot
 
 ```bash
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritlayout
 ./gritlayout install   # engine venv, font library, layout core, frontend
 ./gritlayout boot      # engine on 8196 and the window on 5196 together

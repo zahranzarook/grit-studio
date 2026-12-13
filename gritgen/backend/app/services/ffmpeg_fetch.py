@@ -20,7 +20,7 @@ from typing import Callable, NamedTuple
 from app.services import events
 from app.services.ffmpeg_record import FILES, RELEASE
 
-SOURCE = "https://github.com/zahranzarook/grit-binaries/releases/download"
+SOURCE = "https://dl.grittech.io/binaries/releases/download"
 DOCUMENTS = ("LGPL-2.1.txt", "THIRD-PARTY-NOTICES.txt", "ffmpeg-licence.json")
 FAMILY_FOLDER = "gritcut-binaries"
 SIBLINGS = ("gritcut", "gritencode")

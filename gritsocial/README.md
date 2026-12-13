@@ -124,10 +124,10 @@ GritSocial is a Grit app, with the family's look, menu bar, command palette and 
 
 | App | What it does with GritSocial |
 | --- | --- |
-| [GritCut](https://github.com/zahranzarook/grit-studio/tree/main/gritcut) | Opens a post's GritCut project export, to fine-tune the edit and the mix by hand. |
-| [GritPhoto](https://github.com/zahranzarook/grit-studio/tree/main/gritphoto) | Where the agent dock comes from: GritSocial carries the same dock module, checked against its manifest. |
-| [GritSlides](https://github.com/zahranzarook/grit-studio/tree/main/gritslides) | Where the window's commands, dropdowns and toasts come from. |
-| [Release workflow](https://github.com/zahranzarook/grit-studio/blob/main/.github/workflows/release.yml) | Builds GritSocial for macOS, Windows and Linux. |
+| [GritCut](https://grittech.io/products/grit-studio/gritcut/) | Opens a post's GritCut project export, to fine-tune the edit and the mix by hand. |
+| [GritPhoto](https://grittech.io/products/grit-studio/gritphoto/) | Where the agent dock comes from: GritSocial carries the same dock module, checked against its manifest. |
+| [GritSlides](https://grittech.io/products/grit-studio/gritslides/) | Where the window's commands, dropdowns and toasts come from. |
+| [Release workflow](https://grittech.io/products/grit-studio/) | Builds GritSocial for macOS, Windows and Linux. |
 
 ## Built for agents
 
@@ -164,7 +164,7 @@ Prefer it in your browser, want it on a server, or want to contribute? Run it st
 **Requires:** Go 1.26 or newer, Node 22 or newer and git; Rust through rustup only for the desktop app; FFmpeg and FFprobe for audio and video work (`brew install ffmpeg` or `sudo apt install ffmpeg`).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritsocial
 ./gritsocial_oc_install    # the web client's packages
 ./gritsocial               # the server and the development client, at http://localhost:5760

@@ -173,8 +173,8 @@ class App {
         Help: [
           { label: 'GritFX Manual', run: () => void ctx.run('help.docs', { page: 'manual' }) },
           { label: 'Demos', id: 'help.demos', children: DEMOS.map((dm) => ({ label: dm.title, id: `help.demo.${dm.id}`, run: () => void this.openDemo(dm.id) })) },
-          { label: 'GritFX on GitHub', run: () => window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritfx', '_blank') },
-          { label: 'Report an Issue', run: () => window.open('https://github.com/zahranzarook/grit-studio/issues', '_blank') },
+          { label: 'GritFX on GitHub', run: () => window.open('https://grittech.io/products/grit-studio/gritfx/', '_blank') },
+          { label: 'Report an Issue', run: () => window.open('https://grittech.io/#contact', '_blank') },
           '-',
           { label: 'About GritFX', run: () => this.about() },
         ],
@@ -735,7 +735,7 @@ class App {
       <div class="fx-about-head">${brandMark(44)}<div><div class="fx-about-name">GritFX</div><div class="fx-note">Version ${VERSION} · Apache-2.0 · NodeAgentc, Inc.</div></div></div>
       <p class="fx-note">Motion graphics and visual effects in Grit Studio, beside GritPhoto and GritCut, on GritFX's own compositing engine written in Rust. Every action is a command that a person or an agent can run.</p>
       <p class="fx-note">NOTICE.md lists each third-party component and why it is there; the full licence texts are below and in THIRD-PARTY-NOTICES.txt.</p>
-      <p class="fx-note">Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc. Licensed under the Apache License 2.0: <a href="https://github.com/zahranzarook/grit-studio/blob/main/gritfx/LICENSE" target="_blank" rel="noopener">LICENSE</a></p>
+      <p class="fx-note">Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc. Licensed under the Apache License 2.0: <a href="https://grittech.io/products/grit-studio/gritfx/" target="_blank" rel="noopener">LICENSE</a></p>
     </div>`));
     d.body.appendChild(thirdPartyNotices());
     d.button('Close', 'primary', () => {

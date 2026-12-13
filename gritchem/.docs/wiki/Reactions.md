@@ -1,6 +1,6 @@
 # Reactions
 
-From 0.5.0 GritChem reads a drawn scheme as a reaction: which structures react, which are reagents, what the conditions are. It can then map the atoms, check the balance and work out the amounts. Everything here is in the Reaction menu, and every change it makes is one undo step. The engine side, with every route, is [`docs/REACTIONS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/REACTIONS.md).
+From 0.5.0 GritChem reads a drawn scheme as a reaction: which structures react, which are reagents, what the conditions are. It can then map the atoms, check the balance and work out the amounts. Everything here is in the Reaction menu, and every change it makes is one undo step. The engine side, with every route, is [`docs/REACTIONS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Draw the scheme
 

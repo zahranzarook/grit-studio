@@ -3,7 +3,7 @@
 A release is a version, and only the maintainer makes one. gritcut builds
 nothing in its own repository: zahranzarook/grit-studio builds every form* app
 and opens a draft release on this repository's Releases page
-(https://github.com/zahranzarook/grit-studio/releases), which the maintainer
+(https://grittech.io/products/grit-studio/), which the maintainer
 reviews and publishes. This repository supplies the build scripts
 (`setup/build_release`, `setup/build_phone`, `setup/release_assets`).
 

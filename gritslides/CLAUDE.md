@@ -14,7 +14,7 @@ The gritslides MCP server is configured in .mcp.json (http://127.0.0.1:8197/mcp)
 
 Load the skill `.claude/skills/gritslides-harness` for the full loop, the slide-script syntax with an example per layout, template choice, visual QA and handoff. The MCP resource gritslides://guide is the short version; the deck format is docs/FORMAT.md. For work on the codebase itself, load `.claude/skills/gritslides-skillset`.
 
-PDF editing lives in gritpdf (https://github.com/zahranzarook/grit-studio/tree/main/gritpdf).
+PDF editing lives in gritpdf (https://grittech.io/products/grit-studio/gritpdf/).
 
 ## Developing gritslides
 

@@ -92,8 +92,8 @@ class App {
         Help: () => [
           ...demoMenuEntries(ctx),
           '-',
-          { label: 'gritencode on GitHub', run: () => window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritencode', '_blank') },
-          { label: 'Report an Issue', run: () => window.open('https://github.com/zahranzarook/grit-studio/issues', '_blank') },
+          { label: 'gritencode on GitHub', run: () => window.open('https://grittech.io/products/grit-studio/gritencode/', '_blank') },
+          { label: 'Report an Issue', run: () => window.open('https://grittech.io/#contact', '_blank') },
           { label: 'Download gritencode’s FFmpeg (LGPL)', run: () => void ctx.client.call('ffmpeg.fetch').catch((e: Error) => toast(e.message, 'error')) },
           '-',
           { label: 'About gritencode', run: () => void this.about() },
@@ -369,7 +369,7 @@ class App {
       <p class="fx-note">The media encoder of Grit Studio, beside gritcut, gritfx, gritaudio and gritphoto: a queue, presets, watch folders, ingest, proxies, loudness, captions and publishing on gritencode's own engine written in Rust, driven by you or by an agent.</p>
       <p class="fx-note">${escapeHtml(caps ? `${caps.commands} commands · ${caps.formats} formats · ${caps.presets} presets · ${caps.engine} · FFmpeg ${caps.ffmpeg?.version ?? '?'} (${caps.ffmpeg?.licence ?? '?'})` : '')}</p>
       <p class="fx-note">FFmpeg runs as a separate program under the LGPL. NOTICE.md lists every component and why it is there; the full licence texts follow.</p>
-      <p class="fx-note">Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc. Licensed under the Apache License 2.0: <a href="https://github.com/zahranzarook/grit-studio/blob/main/gritencode/LICENSE" target="_blank" rel="noopener">LICENSE</a></p>
+      <p class="fx-note">Copyright 2026 GRIT Technologies FZE LLC. Portions copyright 2026 NodeAgentc, Inc. Licensed under the Apache License 2.0: <a href="https://grittech.io/products/grit-studio/gritencode/" target="_blank" rel="noopener">LICENSE</a></p>
     </div>`));
     d.body.appendChild(thirdPartyNotices());
     d.button('Close', 'primary', () => d.close());

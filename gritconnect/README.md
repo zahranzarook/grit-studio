@@ -122,7 +122,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Rust stable, Node 20.19 or newer. On Linux, `libdbus-1-dev` and `pkg-config` for the keychain, and WebKitGTK 4.1 for the window.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritConnect
 ./gritconnect_oc_install   # checks the tools and installs the window's packages
 ./gritconnect              # the window at http://localhost:5620

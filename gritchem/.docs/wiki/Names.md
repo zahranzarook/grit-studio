@@ -1,6 +1,6 @@
 # Names
 
-From 0.9.0 GritChem reads chemical names into structures and names the structures you draw, offline on your computer with no account and no lookup service. Every name and every structure drawn from a name says how it was read: the method, the confidence and the engine version. The engine side, with every route and the full coverage list, is [`docs/NAMES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/NAMES.md).
+From 0.9.0 GritChem reads chemical names into structures and names the structures you draw, offline on your computer with no account and no lookup service. Every name and every structure drawn from a name says how it was read: the method, the confidence and the engine version. The engine side, with every route and the full coverage list, is [`docs/NAMES.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Structure from Name
 

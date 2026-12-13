@@ -2,7 +2,7 @@
   "id": "gritdepth",
   "name": "GritDepth",
   "version": "0.8.1",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritdepth",
+  "repo": "https://grittech.io/products/grit-studio/gritdepth/",
   "kind": "Depth, masks and 3D",
   "title": "depth maps, masks and 3D from pictures and video",
   "summary": "Depth maps, masks and 3D from pictures and video, from Grit Studio, made on your own computer with the model you choose, and sent to Blender, GritSculpt, GritPhoto or GritFX.",
@@ -39,7 +39,7 @@
   "parity": {"against": "", "summary": ""},
   "docs": {
     "requirements": ["Python 3.12", "Node 22", "Rust and the Tauri 2 system packages, only for the desktop app", "FFmpeg, only for video"],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritdepth\n./gritdepth_oc_install\nWindows: gritdepth_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritdepth\n./gritdepth_oc_install\nWindows: gritdepth_oc_install.bat",
     "run": "./gritdepth\nWindows: gritdepth.bat",
     "desktop": "./gritdepth install-desktop, then ./gritdepth desktop dev runs the desktop app and ./build_app builds it.",
     "agents": "./gritdepth mcp serves the engine's MCP server over stdio, and ./gritdepth agents install registers GritDepth with Claude Code, Codex, Cursor and Antigravity. The skill packs gritdepth-driving, gritdepth-harness and gritdepth-blender come with it.",

@@ -6,7 +6,7 @@ name = "GritDepth Link"
 tagline = "Bring GritDepth's depth as a displaced plane, mesh or points"
 maintainer = "GRIT Technologies"
 type = "add-on"
-website = "https://github.com/zahranzarook/grit-studio/tree/main/gritdepth"
+website = "https://grittech.io/products/grit-studio/gritdepth/"
 tags = ["Import-Export", "Camera"]
 
 # Tested against Blender 5.3.0 (the bpy module); older releases are not claimed.

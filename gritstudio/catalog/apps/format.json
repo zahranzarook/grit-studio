@@ -2,7 +2,7 @@
   "id": "format",
   "name": "GritChat",
   "version": "0.25.4",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritchat",
+  "repo": "https://grittech.io/products/grit-studio/gritchat/",
   "kind": "Chat and agent workspace",
   "title": "chats, artifacts, projects and real terminals on your own Claude API key",
   "summary": "A chat and agent workspace for the Claude API with artifacts, projects, a real terminal and an MCP server, in Grit Studio's Studio Dark design.",

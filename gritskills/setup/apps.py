@@ -72,7 +72,7 @@ def build(family):
             "topic": topic_of(entry["kind"], fallen),
             "licence": entry["licence"] or "",
             "summary": entry["summary"],
-            "repository": f"https://github.com/{entry['repository']}",
+            "repository": "https://grittech.io/products/grit-studio/",
             "skills": skills,
             "state": entry["state"],
             "released": entry["release"] is not None,

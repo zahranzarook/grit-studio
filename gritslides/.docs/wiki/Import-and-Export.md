@@ -8,7 +8,7 @@
 
 ## Slides from PDF pages
 
-Insert > Slides from PDF Pages adds one slide per page of a PDF at the end of the deck: the page as a picture fitted to the slide, its text in the speaker notes, all in one undo step (`backend/app/services/pdf_pages.py`, `frontend/src/editor/editor.ts insertPdfPages`). A PDF opened or dropped anywhere else goes to Start from your material and becomes editable slides. Editing PDFs themselves is [gritpdf](https://github.com/zahranzarook/grit-studio/tree/main/gritpdf)'s job.
+Insert > Slides from PDF Pages adds one slide per page of a PDF at the end of the deck: the page as a picture fitted to the slide, its text in the speaker notes, all in one undo step (`backend/app/services/pdf_pages.py`, `frontend/src/editor/editor.ts insertPdfPages`). A PDF opened or dropped anywhere else goes to Start from your material and becomes editable slides. Editing PDFs themselves is [gritpdf](https://grittech.io/products/grit-studio/gritpdf/)'s job.
 
 ## PDF and pictures
 
@@ -16,7 +16,7 @@ The window renders each slide to a canvas (`frontend/src/render/raster.ts`) and 
 
 ## The .fdec package
 
-One zip with `deck.json` and every media file, for gritslides on any computer and for agents. The layout is in [FORMAT.md](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/FORMAT.md#the-fdec-package).
+One zip with `deck.json` and every media file, for gritslides on any computer and for agents. The layout is in [FORMAT.md](https://grittech.io/products/grit-studio/gritslides/).
 
 ## Print
 

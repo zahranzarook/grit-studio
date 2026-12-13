@@ -2,7 +2,7 @@
   "id": "gritconnect",
   "name": "GritConnect",
   "version": "0.7.7",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritconnect",
+  "repo": "https://grittech.io/products/grit-studio/gritconnect/",
   "kind": "MCP gateway for Grit Studio apps",
   "title": "one MCP connection from Claude Code, Codex, Cursor and Antigravity to the whole Grit Studio",
   "summary": "GritConnect is the one MCP server you add for Grit Studio: agents see every Grit Studio app in one short list and load an app's own tools only when a task needs it.",

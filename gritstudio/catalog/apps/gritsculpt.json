@@ -2,7 +2,7 @@
   "id": "gritsculpt",
   "name": "GritSculpt",
   "version": "1.19.6",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritsculpt",
+  "repo": "https://grittech.io/products/grit-studio/gritsculpt/",
   "kind": "3D sculpting and modeling app",
   "title": "3D sculpting and modeling on your own machine",
   "summary": "GritSculpt is a free, open-source 3D sculpting and modeling app with a Rust engine, quad remesh, UVs, painting, a path render and agent control over MCP.",

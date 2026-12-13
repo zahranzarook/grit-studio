@@ -2,7 +2,7 @@
   "id": "grittexture",
   "name": "GritTexture",
   "version": "0.60.4",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/grittexture",
+  "repo": "https://grittech.io/products/grit-studio/grittexture/",
   "kind": "3D texture painter",
   "title": "3D texture painting with layers, baking and PBR export on your own machine",
   "summary": "GritTexture paints directly on 3D models with projection painting, fill layers, generators and baking, and exports PBR maps for game engines and renderers.",

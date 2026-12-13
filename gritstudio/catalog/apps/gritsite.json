@@ -2,7 +2,7 @@
   "id": "gritsite",
   "name": "GritSite",
   "version": "0.18.9",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritsite",
+  "repo": "https://grittech.io/products/grit-studio/gritsite/",
   "kind": "Visual website builder",
   "title": "visual website authoring for people and their agents",
   "summary": "GritSite is a visual website builder with a Rust engine, a CMS, design systems, a vector editor and static export, driven from an editor or from agents over MCP.",

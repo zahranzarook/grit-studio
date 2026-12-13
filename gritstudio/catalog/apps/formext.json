@@ -2,7 +2,7 @@
   "id": "formext",
   "name": "GritPlugins",
   "version": "0.10.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritplugins",
+  "repo": "https://grittech.io/products/grit-studio/gritplugins/",
   "kind": "Extension studio for the Grit apps",
   "title": "an extension studio for every Grit app",
   "summary": "GritPlugins is Grit Studio's extension studio: start from a working project, try it in a simulated app, check it against the contract, then run it in the real app, sign it and publish it.",
@@ -64,21 +64,21 @@
       "id": "registry",
       "kicker": "The GritPlugins registry",
       "title": "Where official extensions live",
-      "text": "The GritPlugins registry is the public repository zahranzarook/grit-plugins-registry, the single source of officially registered extensions for the Grit apps. Each extension in it is a whole source project in its own folder. On every merge the registry builds each one into a reproducible .formpkg, signs it with the nodemode publisher key and publishes a signed index that marks it verified. Grit Studio's Extensions page reads that index and installs from it. https://github.com/zahranzarook/grit-plugins-registry",
+      "text": "The GritPlugins registry is the public repository zahranzarook/grit-plugins-registry, the single source of officially registered extensions for the Grit apps. Each extension in it is a whole source project in its own folder. On every merge the registry builds each one into a reproducible .formpkg, signs it with the nodemode publisher key and publishes a signed index that marks it verified. Grit Studio's Extensions page reads that index and installs from it. https://grittech.io/products/grit-studio/gritplugins/",
       "shot": ""
     },
     {
       "id": "submit",
       "kicker": "Submit your own",
       "title": "From GritPlugins, or by hand",
-      "text": "In GritPlugins, Publish has Submit to Registry: it writes the extension's folder, runs the registry's own checks and opens the pull request through gh, or shows the commands to run. By hand, fork the registry, add the extension as extensions/<id>/ with its built package, its source, a README with a screenshot and a Permissions section, a CHANGELOG and a LICENSE, run python3 tools/check.py on the folder and open a pull request against main. https://github.com/zahranzarook/grit-plugins-registry/blob/main/SUBMITTING.md",
+      "text": "In GritPlugins, Publish has Submit to Registry: it writes the extension's folder, runs the registry's own checks and opens the pull request through gh, or shows the commands to run. By hand, fork the registry, add the extension as extensions/<id>/ with its built package, its source, a README with a screenshot and a Permissions section, a CHANGELOG and a LICENSE, run python3 tools/check.py on the folder and open a pull request against main. https://grittech.io/products/grit-studio/gritplugins/",
       "shot": ""
     },
     {
       "id": "checks",
       "kicker": "Before it is listed",
       "title": "Seven checks, then a review",
-      "text": "Every pull request must pass seven checks: the Grit Extension Contract, a raised version for any change, a build that gives the same bytes twice, no eval, no network use except the SDK's under the network permission and the person's consent, no remote code, no obfuscation and no secrets, permissions that match exactly what the code uses, a README, a licence and a changelog, and an id and version not on the block list. An owner then reads the code, tries the extension in its app and approves it or asks for changes. An extension found breaking the rules later is blocked and turned off in every app. https://github.com/zahranzarook/grit-plugins-registry/blob/main/POLICY.md",
+      "text": "Every pull request must pass seven checks: the Grit Extension Contract, a raised version for any change, a build that gives the same bytes twice, no eval, no network use except the SDK's under the network permission and the person's consent, no remote code, no obfuscation and no secrets, permissions that match exactly what the code uses, a README, a licence and a changelog, and an id and version not on the block list. An owner then reads the code, tries the extension in its app and approves it or asks for changes. An extension found breaking the rules later is blocked and turned off in every app. https://grittech.io/products/grit-studio/gritplugins/",
       "shot": ""
     }
   ],
@@ -208,7 +208,7 @@
       "git",
       "Rust stable and the Tauri prerequisites, only for the desktop window"
     ],
-    "install": "git clone git@github.com:zahranzarook/grit-studio.git\ncd GritPlugins\n./formext_oc_install\nWindows: formext_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd GritPlugins\n./formext_oc_install\nWindows: formext_oc_install.bat",
     "run": "./formext\n./formext cli new \"Beat Board\" --app gritaudio --starter panel\n./formext cli validate beat-board\nWindows: formext.bat",
     "desktop": "./build_app\nWindows: build_app.bat",
     "agents": "./formext mcp runs an MCP server on stdio, and ./formext cli has one command per tool. .mcp.json, .codex/config.toml and .cursor/mcp.json are already wired in the repository, and ./formext agents install sets Claude Code, Codex, Cursor and Antigravity up for your account. See AGENTS.md.",

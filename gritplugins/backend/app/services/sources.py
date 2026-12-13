@@ -22,7 +22,7 @@ from app.services import paths, settings
 from app.services.bus import bus
 from app.services.workspace import NotFound, WorkspaceError, workspace
 
-BASE = "https://github.com/zahranzarook"
+BASE = "https://grittech.io/"
 FAMILY: list[tuple[str, str, str, str]] = [
     ("gritphoto", "GritPhoto", "gritphoto", "host"),
     ("gritcut", "GritCut", "gritcut", "host"),

@@ -85,7 +85,7 @@ is declined:
 
 GritNetwork is maintained by:
 
-- [@zahranzarook](https://github.com/zahranzarook), Owner
+- [@zahranzarook](https://grittech.io/), Owner
 - [@gbarnai](https://github.com/gbarnai), Co-Owner
 
 Reach them through issues and pull requests.

@@ -1,6 +1,6 @@
 # Analysis
 
-From 0.6.0 the Analysis panel computes drug-like properties and the isotope pattern with the method behind every number, and Check Structure lists problems with a code for each. The engine side, with every route, is [`docs/ANALYSIS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/ANALYSIS.md).
+From 0.6.0 the Analysis panel computes drug-like properties and the isotope pattern with the method behind every number, and Check Structure lists problems with a code for each. The engine side, with every route, is [`docs/ANALYSIS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## The Analysis panel
 

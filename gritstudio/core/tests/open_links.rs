@@ -39,7 +39,7 @@ fn every_link_the_interface_opens_is_allowed() {
     let products: serde_json::Value = serde_json::from_str(&repo_file("catalog/products.json")).unwrap();
     let mut app_pages = Vec::new();
     for product in products["products"].as_array().unwrap() {
-        if let Some(repo) = product["repository"].as_str().filter(|r| r.starts_with("https://github.com/zahranzarook/")) {
+        if let Some(repo) = product["repository"].as_str().filter(|r| r.starts_with("https://grittech.io/")) {
             for tail in ["#readme", "/issues/new", "/discussions"] {
                 app_pages.push(format!("{repo}{tail}"));
             }
@@ -73,7 +73,7 @@ fn anything_else_is_refused() {
         "https://github.com/login/device/../../someone/anything",
         "https://github.com/someone/gritstudio-library-",
         "https://github.com/some_one/gritstudio-public",
-        "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio\" --flag",
+        "https://grittech.io/products/grit-studio/\" --flag",
         "https://grittech.io/download/ x",
         "https://grittech.io/download/\\@example.com",
         "https://grittech.io/download/ x",

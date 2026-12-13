@@ -7,7 +7,7 @@
   "kind": "cad",
   "summary": "Parametric solids, NURBS surfaces, 2D drafting and visual programming in one app.",
   "identifier": "io.grittech.gritcad",
-  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcad",
+  "repository": "https://grittech.io/products/grit-studio/gritcad/",
   "licence": "Apache-2.0",
   "project_extensions": [".fcad"],
   "minimum_os": {

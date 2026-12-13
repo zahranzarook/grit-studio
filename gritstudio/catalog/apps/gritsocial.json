@@ -2,7 +2,7 @@
   "id": "gritsocial",
   "name": "GritSocial",
   "version": "0.5.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritsocial",
+  "repo": "https://grittech.io/products/grit-studio/gritsocial/",
   "kind": "Social posts",
   "title": "write, review, voice and publish to your own accounts",
   "summary": "Social posts for your own accounts, from Grit Studio: one self-hosted app to write each post for eight platforms, voice its video, get it reviewed and publish it.",
@@ -39,7 +39,7 @@
   "parity": {"against": "", "summary": ""},
   "docs": {
     "requirements": ["Go 1.26", "Node 22", "Rust and the Tauri 2 system packages, only for the desktop app", "FFmpeg, for audio and video work"],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritsocial\n./gritsocial_oc_install",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritsocial\n./gritsocial_oc_install",
     "run": "./gritsocial",
     "desktop": "./build_app builds the web client, the server and GritSocial.app (a .dmg on macOS, a .deb and an AppImage on Linux); ./build_app --server-only builds bin/gritsocial alone.",
     "agents": "./gritsocial agents install adds GritSocial's MCP server to the agent programs it finds, and ./gritsocial agents skills [folder] writes the gritsocial-harness skills pack into a project. An outside agent can read, and can change things only after you allow it in Settings, Agents.",

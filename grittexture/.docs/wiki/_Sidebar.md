@@ -9,6 +9,6 @@
 
 **Documents**
 
-- [Parity](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/docs/PARITY.md)
-- [README](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/README.md)
-- [Changelog](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/CHANGELOG.md)
+- [Parity](https://grittech.io/products/grit-studio/grittexture/)
+- [README](https://grittech.io/products/grit-studio/grittexture/)
+- [Changelog](https://grittech.io/products/grit-studio/grittexture/)

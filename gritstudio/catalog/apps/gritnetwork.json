@@ -2,7 +2,7 @@
   "id": "gritnetwork",
   "name": "GritNetwork",
   "version": "0.1.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork",
+  "repo": "https://grittech.io/products/grit-studio/gritnetwork/",
   "kind": "Network inspection app",
   "title": "the network tab for your whole computer",
   "summary": "GritNetwork is a network inspector with flows, hosts and every open connection with the process behind it, in one window with no account. Local only.",

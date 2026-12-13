@@ -7,7 +7,7 @@
   "alt_of": "BrickLink Studio",
   "summary": "Brick building on the open LDraw parts library: find parts, place and snap them in 3D, colour them and save LDraw files.",
   "identifier": "io.grittech.gritbricks",
-  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritbricks",
+  "repository": "https://grittech.io/products/grit-studio/gritbricks/",
   "licence": "Apache-2.0",
   "project_extensions": [".fblk"],
   "minimum_os": {

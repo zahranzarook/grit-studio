@@ -133,7 +133,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer, Python 3.12 or newer, Rust stable (for the layout core), git.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritlayout
 ./gritlayout install     # engine venv, layout core, font library, frontend (Windows: gritlayout.bat)
 ./gritlayout boot        # web UI at http://localhost:5196, engine on http://127.0.0.1:8196

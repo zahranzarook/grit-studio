@@ -1,6 +1,6 @@
 # Spectra and NMR
 
-From 0.9.0 a drawing holds spectra: measured ones opened from JCAMP-DX files, and 1H and 13C NMR spectra GritChem predicts for a structure on the page. Peaks, integrals and multiplets link to atoms, so hovering one lights the other. The engine side, with the file support table, the prediction method and its accuracy, and every route, is [`docs/SPECTRA.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/SPECTRA.md).
+From 0.9.0 a drawing holds spectra: measured ones opened from JCAMP-DX files, and 1H and 13C NMR spectra GritChem predicts for a structure on the page. Peaks, integrals and multiplets link to atoms, so hovering one lights the other. The engine side, with the file support table, the prediction method and its accuracy, and every route, is [`docs/SPECTRA.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Opening a spectrum
 

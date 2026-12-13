@@ -8,17 +8,17 @@ Each is the app's icon from `assets/app-icon/<name>-256.png` in the app's reposi
 
 | File | App | Source | Licence |
 | --- | --- | --- | --- |
-| `form.md.webp` | Form.md | https://github.com/zahranzarook/grit-studio/tree/main/gritspace | Apache-2.0 |
-| `formMCP.webp` | formMCP | https://github.com/zahranzarook/grit-studio/tree/main/gritconnect | GPL-3.0-only |
-| `formcut.webp` | formcut | https://github.com/zahranzarook/grit-studio/tree/main/gritcut | Apache-2.0 |
-| `formdeck.webp` | formdeck | https://github.com/zahranzarook/grit-studio/tree/main/gritslides | Apache-2.0 |
-| `formencoder.webp` | formencoder | https://github.com/zahranzarook/grit-studio/tree/main/gritencode | Apache-2.0 |
-| `formlit.webp` | formlit | https://github.com/zahranzarook/grit-studio/tree/main/gritraw | Apache-2.0 |
-| `formpdf.webp` | formpdf | https://github.com/zahranzarook/grit-studio/tree/main/gritpdf | Apache-2.0 |
-| `formportal.webp` | formportal | https://github.com/zahranzarook/grit-studio/tree/main/gritstudio | GPL-3.0-only |
-| `formvfx.webp` | formvfx | https://github.com/zahranzarook/grit-studio/tree/main/gritfx | Apache-2.0 |
-| `formvis.webp` | formvis | https://github.com/zahranzarook/grit-studio/tree/main/gritphoto | Apache-2.0 |
-| `formwav.webp` | formwav | https://github.com/zahranzarook/grit-studio/tree/main/gritaudio | Apache-2.0 |
+| `form.md.webp` | Form.md | https://grittech.io/products/grit-studio/gritspace/ | Apache-2.0 |
+| `formMCP.webp` | formMCP | https://grittech.io/products/grit-studio/gritconnect/ | GPL-3.0-only |
+| `formcut.webp` | formcut | https://grittech.io/products/grit-studio/gritcut/ | Apache-2.0 |
+| `formdeck.webp` | formdeck | https://grittech.io/products/grit-studio/gritslides/ | Apache-2.0 |
+| `formencoder.webp` | formencoder | https://grittech.io/products/grit-studio/gritencode/ | Apache-2.0 |
+| `formlit.webp` | formlit | https://grittech.io/products/grit-studio/gritraw/ | Apache-2.0 |
+| `formpdf.webp` | formpdf | https://grittech.io/products/grit-studio/gritpdf/ | Apache-2.0 |
+| `formportal.webp` | formportal | https://grittech.io/products/grit-studio/gritstudio/ | GPL-3.0-only |
+| `formvfx.webp` | formvfx | https://grittech.io/products/grit-studio/gritfx/ | Apache-2.0 |
+| `formvis.webp` | formvis | https://grittech.io/products/grit-studio/gritphoto/ | Apache-2.0 |
+| `formwav.webp` | formwav | https://grittech.io/products/grit-studio/gritaudio/ | Apache-2.0 |
 
 `formskills.png` in this folder is formskills' own icon (`frontend/public/formskills.png`).
 
@@ -32,15 +32,15 @@ Each file is a demo screenshot of the app, taken from the app's own demo (the ap
 
 | File | Source | App licence |
 | --- | --- | --- |
-| `shots/formcut.webp` | formcut 2.13.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritcut | Apache-2.0 |
-| `shots/formlit.webp` | formlit 0.49.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritraw | Apache-2.0 |
-| `shots/formwav.webp` | formwav 2.23.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritaudio | Apache-2.0 |
-| `shots/formpdf.webp` | formpdf 0.58.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritpdf | Apache-2.0 |
-| `shots/formdeck.webp` | formdeck 0.31.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritslides | Apache-2.0 |
-| `shots/formvis.webp` | formvis 2.0.0 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritphoto | Apache-2.0 |
-| `shots/formvfx.webp` | formvfx 0.53.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritfx | Apache-2.0 |
-| `shots/formencoder.webp` | formencoder 0.6.1 demo, https://github.com/zahranzarook/grit-studio/tree/main/gritencode | Apache-2.0 |
-| `shots/form.md.webp` | form.md demo, https://github.com/zahranzarook/grit-studio/tree/main/gritspace | Apache-2.0 |
+| `shots/formcut.webp` | formcut 2.13.1 demo, https://grittech.io/products/grit-studio/gritcut/ | Apache-2.0 |
+| `shots/formlit.webp` | formlit 0.49.1 demo, https://grittech.io/products/grit-studio/gritraw/ | Apache-2.0 |
+| `shots/formwav.webp` | formwav 2.23.1 demo, https://grittech.io/products/grit-studio/gritaudio/ | Apache-2.0 |
+| `shots/formpdf.webp` | formpdf 0.58.1 demo, https://grittech.io/products/grit-studio/gritpdf/ | Apache-2.0 |
+| `shots/formdeck.webp` | formdeck 0.31.1 demo, https://grittech.io/products/grit-studio/gritslides/ | Apache-2.0 |
+| `shots/formvis.webp` | formvis 2.0.0 demo, https://grittech.io/products/grit-studio/gritphoto/ | Apache-2.0 |
+| `shots/formvfx.webp` | formvfx 0.53.1 demo, https://grittech.io/products/grit-studio/gritfx/ | Apache-2.0 |
+| `shots/formencoder.webp` | formencoder 0.6.1 demo, https://grittech.io/products/grit-studio/gritencode/ | Apache-2.0 |
+| `shots/form.md.webp` | form.md demo, https://grittech.io/products/grit-studio/gritspace/ | Apache-2.0 |
 
 ## Skills (built into `assets/demo.js`)
 

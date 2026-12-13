@@ -2,7 +2,7 @@
   "id": "gritdock",
   "name": "GritDock",
   "version": "0.10.1",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritdock",
+  "repo": "https://grittech.io/products/grit-studio/gritdock/",
   "kind": "Launcher for Grit Studio",
   "title": "one dock icon to switch, launch and arrange every Grit Studio app",
   "summary": "GritDock is a launcher and switching station for the 23 Grit Studio apps: one icon, five views on system glass, rebindable hotkeys, and no network access.",

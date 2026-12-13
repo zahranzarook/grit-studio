@@ -1,6 +1,6 @@
 # Formats and Export
 
-From 0.7.0 GritChem opens and saves the common chemistry files, exports pictures that open again as editable drawings, and prints at real size. Every format, what it loses, the report codes and the engine routes are in [`docs/FORMATS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/FORMATS.md).
+From 0.7.0 GritChem opens and saves the common chemistry files, exports pictures that open again as editable drawings, and prints at real size. Every format, what it loses, the report codes and the engine routes are in [`docs/FORMATS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Opening files
 

@@ -4,7 +4,7 @@ version = "0.13.1"
 description = "gritgen desktop shell"
 authors = ["NodeAgentc, Inc."]
 license = "Apache-2.0"
-repository = "https://github.com/zahranzarook/grit-studio/tree/main/gritgen"
+repository = "https://grittech.io/products/grit-studio/gritgen/"
 edition = "2021"
 rust-version = "1.90"
 

@@ -735,7 +735,7 @@ export function installSettingsPopout(engine: ProjectEngine, bin: MediaBin, open
   licence.className = "panel-note";
   licence.translate = false;
   const licenceLink = document.createElement("a");
-  licenceLink.href = "https://github.com/zahranzarook/grit-studio/blob/main/gritcut/LICENSE";
+  licenceLink.href = "https://grittech.io/products/grit-studio/gritcut/";
   licenceLink.target = "_blank";
   licenceLink.rel = "noopener";
   licenceLink.textContent = "LICENSE";

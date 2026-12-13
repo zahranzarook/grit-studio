@@ -154,7 +154,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12+ and Node 22.12+; Rust only for the desktop app.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritbricks
 ./gritbricks_oc_install    # the engine's venv and the window's packages, once
 ./gritbricks               # engine on 127.0.0.1:8410, web UI at http://localhost:5410

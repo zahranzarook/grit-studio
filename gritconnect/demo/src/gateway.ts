@@ -10,7 +10,7 @@ export const PROFILE_FORMAT = "gritconnect-profile";
 export const PROFILE_LIMIT = 256 * 1024;
 export const MARK = "[redacted by GritConnect]";
 export const PORTAL_ID = "gritstudio";
-export const PORTAL_PAGE = "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio";
+export const PORTAL_PAGE = "https://grittech.io/products/grit-studio/gritstudio/";
 
 type Stored = {
   expose: string[];

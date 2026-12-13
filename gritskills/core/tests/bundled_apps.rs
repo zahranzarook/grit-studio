@@ -18,7 +18,7 @@ fn every_listed_app_has_a_skills_folder_a_topic_from_the_list_and_a_public_repos
         assert!(seen.insert(app.id.clone()), "{} is listed twice", app.id);
         assert!(!app.skills.is_empty(), "{} has no skills folder", app.id);
         assert!(apps.topics.contains(&app.topic), "{} has topic {:?} that is not in the topic list", app.id, app.topic);
-        assert!(app.repository.starts_with("https://github.com/zahranzarook/"), "{}", app.repository);
+        assert!(app.repository.starts_with("https://grittech.io/"), "{}", app.repository);
     }
 }
 

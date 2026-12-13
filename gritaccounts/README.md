@@ -157,7 +157,7 @@ GritAccounts is part of [Grit Studio](https://grittech.io/products/grit-studio/)
 **Requires:** Go 1.26 and Node 22, the versions the checks use. The desktop shell also needs Rust and the Tauri 2 system packages.
 
 ```sh
-git clone https://github.com/zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritaccounts
 ./gritaccounts_oc_install    # Go modules and the web client's packages
 ./gritaccounts               # server at http://127.0.0.1:8340, web client dev server at http://127.0.0.1:5340

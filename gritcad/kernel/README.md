@@ -74,7 +74,7 @@ The worker carries OpenCascade (OCCT), which is LGPL-2.1 with the OCCT exception
 
 - Release tag: `occt-<release>`
 - Archive: `occt-lgpl-<release>-<triple>.tar.gz`, holding one folder `occt-lgpl-<release>-<triple>/` with `gritcad-kernel` (`gritcad-kernel.exe` on Windows), the shared OpenCascade libraries beside it so they can be replaced, the LGPL text and the third-party notices
-- Address: `https://github.com/zahranzarook/grit-binaries/releases/download/occt-<release>/occt-lgpl-<release>-<triple>.tar.gz`
+- Address: `https://dl.grittech.io/binaries/releases/download/occt-<release>/occt-lgpl-<release>-<triple>.tar.gz`
 - The engine checks every file against the SHA-256 in `backend/app/data/kernel-licence.json` and installs to `<data>/kernel/<release>/` only if all of them match. No build is published yet, so the record holds `"release": null` and an empty file list.
 
 ## Dependencies

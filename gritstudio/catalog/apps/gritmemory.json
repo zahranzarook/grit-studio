@@ -2,7 +2,7 @@
   "id": "gritmemory",
   "name": "GritMemory",
   "version": "0.16.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritmemory",
+  "repo": "https://grittech.io/products/grit-studio/gritmemory/",
   "kind": "Codebase memory for coding agents",
   "title": "codebase memory that tells agents what is already built",
   "summary": "GritMemory is Grit Studio's memory for coding agents: what is already built, where it lives and the rules it follows, served in few tokens. Rust and SQLite, on your machine.",
@@ -170,7 +170,7 @@
       "git",
       "Rust 1.90 or later"
     ],
-    "install": "git clone git@github.com:zahranzarook/grit-studio.git\ncd gritmemory\n./gritmemory_oc_install\nWindows: gritmemory_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritmemory\n./gritmemory_oc_install\nWindows: gritmemory_oc_install.bat",
     "run": "./gritmemory setup\nWindows: gritmemory.bat setup",
     "desktop": "",
     "agents": "gritmemory mcp runs an MCP server on stdio for Claude Code, Codex and Cursor. gritmemory install <repo> writes the plugin files and hooks into a repository. See AGENTS.md and docs/CONTRACT.md.",

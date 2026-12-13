@@ -2,7 +2,7 @@
   "id": "grittailor",
   "name": "GritTailor",
   "version": "0.23.5",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/grittailor",
+  "repo": "https://grittech.io/products/grit-studio/grittailor/",
   "kind": "Garment design and cloth simulation app",
   "title": "sewing patterns draped on a body with a real cloth simulation",
   "summary": "GritTailor is a garment design app: draw pattern pieces, sew them edge to edge, drape them with a real cloth simulation, animate and export. Agents drive it over MCP.",

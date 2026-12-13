@@ -36,6 +36,6 @@
 
 **Documents**
 
-- [README](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/README.md)
-- [Manual](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/MANUAL.md)
-- [Notices](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/NOTICE.md)
+- [README](https://grittech.io/products/grit-studio/gritchem/)
+- [Manual](https://grittech.io/products/grit-studio/gritchem/)
+- [Notices](https://grittech.io/products/grit-studio/gritchem/)

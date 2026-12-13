@@ -36,10 +36,10 @@ miniz_oxide = "0.8"
 fancy-regex = "0.14"
 wasmi = "1.1.0"
 libloading = "0.8.9"
-fsh-io = { git = "https://github.com/zahranzarook/grit-studio/tree/main/gritrender", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
-fsh-scene = { git = "https://github.com/zahranzarook/grit-studio/tree/main/gritrender", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
-fsh-core = { git = "https://github.com/zahranzarook/grit-studio/tree/main/gritrender", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
-fsh-render-cpu = { git = "https://github.com/zahranzarook/grit-studio/tree/main/gritrender", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
+fsh-io = { git = "https://grittech.io/products/grit-studio/gritrender/", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
+fsh-scene = { git = "https://grittech.io/products/grit-studio/gritrender/", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
+fsh-core = { git = "https://grittech.io/products/grit-studio/gritrender/", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
+fsh-render-cpu = { git = "https://grittech.io/products/grit-studio/gritrender/", rev = "64a3ea5ac72a24debc639577175be59295db2ee6" }
 
 [profile.dev]
 opt-level = 1

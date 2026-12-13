@@ -5,7 +5,7 @@ cask "gritphoto" do
   url "https://grittech.io/products/grit-studio/"
   name "gritphoto"
   desc "Layered image editor"
-  homepage "https://github.com/zahranzarook/grit-studio/tree/main/gritphoto"
+  homepage "https://grittech.io/products/grit-studio/gritphoto/"
 
   livecheck do
     url :url

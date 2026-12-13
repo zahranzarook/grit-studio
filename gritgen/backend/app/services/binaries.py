@@ -16,8 +16,8 @@ from app.services.ffmpeg_record import FILES, RELEASE
 log = logging.getLogger("gritgen.binaries")
 
 RELEASES = (
-    "https://github.com/zahranzarook/grit-binaries/releases/download",
     "https://dl.grittech.io/binaries/releases/download",
+    "https://pay.grittech.io/dl/binaries/releases/download",
 )
 MIRRORS = ("GRITGEN_FFMPEG_RELEASE", "GRITCUT_FFMPEG_RELEASE")
 DIR_ENV = "GRITGEN_FFMPEG_DIR"

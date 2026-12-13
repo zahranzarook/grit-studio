@@ -22,7 +22,7 @@ from app.services import paths
 from app.services.intake import IntakeError
 
 TEMPLATES_REF = "v0.2.0"
-DEFAULT_BASE = f"https://raw.githubusercontent.com/zahranzarook/grit-studio-templates/{TEMPLATES_REF}/"
+DEFAULT_BASE = f"https://dl.grittech.io/templates/raw/{TEMPLATES_REF}/"
 SITE_TYPES = ("business", "portfolio", "blog", "event", "shop")
 APP = "gritsite"
 PREFIX = "apps/gritsite/"

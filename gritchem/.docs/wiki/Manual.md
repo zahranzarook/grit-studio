@@ -1,6 +1,6 @@
 # Manual
 
-The person's manual is [`docs/MANUAL.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/MANUAL.md) in the repository: one page from installing GritChem to every part of the window, written for the person drawing rather than for developers. It links to these wiki pages and to the specialised documents in `docs/` instead of repeating them.
+The person's manual is [`docs/MANUAL.md`](https://grittech.io/products/grit-studio/gritchem/) in the repository: one page from installing GritChem to every part of the window, written for the person drawing rather than for developers. It links to these wiki pages and to the specialised documents in `docs/` instead of repeating them.
 
 | Manual section | Wiki page for more |
 | --- | --- |

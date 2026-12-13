@@ -156,7 +156,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** git, Python 3.13 or later, Node 20.19 or later, and Claude Code (or Codex, Cursor, Antigravity or Grok) for agent sessions.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritcode
 ./gritcode_oc_install     # backend venv and frontend packages
 ./gritcode                # engine on 127.0.0.1:5655, web UI at http://localhost:5650

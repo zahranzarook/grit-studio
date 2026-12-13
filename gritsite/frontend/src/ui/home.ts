@@ -27,7 +27,7 @@ const PREF_KEY = 'gritsite.homePrefs';
 const NAV_W_KEY = 'gritsite.homeNav';
 const NAV_HIDDEN_KEY = 'gritsite.homeNavHidden';
 const START_CARDS = 5;
-export const GUIDE_URL = 'https://github.com/zahranzarook/grit-studio/tree/main/gritsite/docs/guide';
+export const GUIDE_URL = 'https://grittech.io/products/grit-studio/gritsite/';
 
 const escapeHtml = (value: string): string => value.replace(/[&<>"]/g, c => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'));
 

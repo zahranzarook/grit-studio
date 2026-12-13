@@ -12,9 +12,9 @@ grittexture is Grit Studio's 3D texture painting app. The brush hits the mesh in
 
 The full documents live in the repository:
 
-- [docs/PARITY.md](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/docs/PARITY.md): coverage against the reference painter, row by row.
-- [README.md](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/README.md): what ships, and running from source.
-- [CHANGELOG.md](https://github.com/zahranzarook/grit-studio/blob/main/grittexture/CHANGELOG.md): what each version changed.
+- [docs/PARITY.md](https://grittech.io/products/grit-studio/grittexture/): coverage against the reference painter, row by row.
+- [README.md](https://grittech.io/products/grit-studio/grittexture/): what ships, and running from source.
+- [CHANGELOG.md](https://grittech.io/products/grit-studio/grittexture/): what each version changed.
 
 | Area | State | Note |
 | --- | --- | --- |

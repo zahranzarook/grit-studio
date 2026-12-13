@@ -361,7 +361,7 @@ Two MCP servers are registered: `gritpublish` and `gritconnect`, Grit Studio hub
 **Requires:** Node 22.12 or newer, Python 3.12, git. Rust 1.97.0 (pinned in `src-tauri/rust-toolchain.toml`) and the Tauri prerequisites only for the desktop window, which runs on macOS 13 or newer on Apple silicon, macOS 14 or newer on Intel, Windows and Linux.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritpublish
 ./gritpublish_oc_install        # engine venv and interface packages
 ./setup/install_compiler          # builds gritsite-core for .fweb projects (needs Rust; the install runs it when cargo is present)

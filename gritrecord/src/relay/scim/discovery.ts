@@ -22,7 +22,7 @@ const attr = (name: string, type: string, description: string, more: Record<stri
 export function serviceProviderConfig(base: string): Record<string, unknown> {
   return {
     schemas: [URN_SPC],
-    documentationUri: 'https://github.com/zahranzarook/grit-studio/blob/main/gritrecord/docs/relay.md',
+    documentationUri: 'https://grittech.io/products/grit-studio/gritrecord/',
     patch: { supported: true },
     bulk: { supported: false, maxOperations: 0, maxPayloadSize: 0 },
     filter: { supported: true, maxResults: MAX_RESULTS },
@@ -34,7 +34,7 @@ export function serviceProviderConfig(base: string): Record<string, unknown> {
       name: 'Bearer token',
       description: 'A token the workspace owner creates in Settings, SSO and provisioning, sent as Authorization: Bearer <token> over https.',
       specUri: 'https://www.rfc-editor.org/info/rfc6750',
-      documentationUri: 'https://github.com/zahranzarook/grit-studio/blob/main/gritrecord/docs/relay.md',
+      documentationUri: 'https://grittech.io/products/grit-studio/gritrecord/',
       primary: true,
     }],
     meta: { resourceType: 'ServiceProviderConfig', location: `${base}/ServiceProviderConfig` },

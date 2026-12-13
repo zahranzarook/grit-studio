@@ -165,7 +165,7 @@ Prefer it in your browser, or want to contribute? Run the app straight from this
 **Requires:** Node.js 22 or newer. FFmpeg is optional (it adds MP4 export). The desktop shell also needs Rust and the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritRecord
 ./gritrecord_oc_install   # installs the packages and the recorder's browser, and compiles the server and the client
 ./gritrecord              # the server at http://127.0.0.1:8770 with the client recompiling as you edit, the page opened

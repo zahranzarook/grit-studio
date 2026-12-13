@@ -2,7 +2,7 @@
   "id": "gritrecord",
   "name": "GritRecord",
   "version": "0.10.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritrecord",
+  "repo": "https://grittech.io/products/grit-studio/gritrecord/",
   "kind": "Screen and studio recording",
   "title": "walkthroughs, podcasts and messages, by a person or by an agent",
   "summary": "Record any app, website or desktop: walkthroughs, podcasts and messages, by a person or by an agent, from Grit Studio; agents drive it over MCP. Local first, no account elsewhere. Free and open-source under Apache-2.0.",
@@ -179,7 +179,7 @@
       "FFmpeg, optional, for MP4 export",
       "Rust and the Tauri 2 system packages, only for the desktop shell"
     ],
-    "install": "git clone git@github.com:zahranzarook/grit-studio.git\ncd GritRecord\n./gritrecord_oc_install\nWindows: gritrecord_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd GritRecord\n./gritrecord_oc_install\nWindows: gritrecord_oc_install.bat",
     "run": "./gritrecord\nWindows: gritrecord.bat",
     "desktop": "./gritrecord desktop dev opens the desktop window; ./build_app builds the desktop app for this computer.",
     "agents": "gritrecord agents install connects Claude Code, Codex and Cursor (name desktop or vscode to add those); gritrecord mcp serves the tools on stdio, and the app serves them at /mcp. The gritrecord-harness and gritrecord-skillset skills ship in .claude/skills.",

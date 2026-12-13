@@ -75,7 +75,7 @@ def manifest(version: str, folder: Path) -> dict:
         "version": version,
         "commit": commit,
         "published": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritcut",
+        "repository": "https://grittech.io/products/grit-studio/gritcut/",
         "ffmpeg": {"release": record.get("release") or record["source"]["ffmpeg"]["version"], "licence": "LGPL-2.1-or-later"},
         "assets": assets,
     }

@@ -37,7 +37,7 @@ Insert > Glassware... places the eleven glassware drawings (round-bottom and Erl
 
 ## Your own templates
 
-Put JSON files in `~/gritchem/templates` (or `GRITCHEM_DATA_DIR/templates`) in the format of [`docs/TEMPLATES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/TEMPLATES.md); they show with the built-in ones, marked as yours. The whole-molecule rule is for the built-in library; your own files are yours to fill.
+Put JSON files in `~/gritchem/templates` (or `GRITCHEM_DATA_DIR/templates`) in the format of [`docs/TEMPLATES.md`](https://grittech.io/products/grit-studio/gritchem/); they show with the built-in ones, marked as yours. The whole-molecule rule is for the built-in library; your own files are yours to fill.
 
 ## Changed in 0.14.0
 

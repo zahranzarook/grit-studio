@@ -7,4 +7,4 @@
 - [Architecture](Architecture)
 - [Desktop](Desktop)
 - [Releasing](Releasing)
-- [Parity](https://github.com/zahranzarook/grit-studio/blob/main/gritencode/docs/PARITY.md)
+- [Parity](https://grittech.io/products/grit-studio/gritencode/)

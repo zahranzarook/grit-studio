@@ -1,0 +1,69 @@
+# Puts the free files the apps download while they run onto GRIT's own download host, dl.grittech.io
+# (also reachable as pay.grittech.io/dl). Nothing here goes through GitHub for the person using an app.
+#
+#   binaries/releases/download/<tag>/<file>   the helper programs fetched on first use (LGPL ffmpeg builds,
+#                                             the GritCAD kernel and mesher), each with its licence files and sources
+#   studio/raw/<path>                          catalogue files the apps read: the GritCut effects registry and
+#                                             the GritSlides add-ins index
+#
+# They land in the R2 bucket grittech-downloads under public/, which the pay Worker serves without sign-in.
+# Paid installers stay under products/ and are never served from here.
+#
+# Run it from Actions -> "Publish public downloads" -> Run workflow. It needs the same three secrets as release.yml:
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
+name: Publish public downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Helper release tags to copy (comma separated), or 'all'"
+        default: all
+  push:
+    branches: [main]
+    paths:
+      - gritcut/.docs/registry/**
+      - gritslides/addins/**
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      BUCKET: s3://grittech-downloads/public
+      # the public releases the helper builds were first published in; read only, used as the copy source
+      SOURCES: nodemode-dev/formai-binaries nodemode-dev/formcut-binaries
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets
+        run: '[ -n "$AWS_ACCESS_KEY_ID" ] || { echo "::error::Add the R2_* secrets (see the top of release.yml)"; exit 1; }'
+      - name: Catalogue files the apps read
+        run: |
+          set -euo pipefail
+          for dir in gritcut/.docs/registry gritslides/addins; do
+            aws s3 sync "$dir" "$BUCKET/studio/raw/$dir" --endpoint-url "$R2" --only-show-errors
+          done
+      - name: Helper programs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          WANT: ${{ inputs.tags }}
+        run: |
+          set -euo pipefail
+          for src in $SOURCES; do
+            for tag in $(gh release list -R "$src" --limit 200 --json tagName -q '.[].tagName'); do
+              if [ "$WANT" != "all" ] && ! printf ',%s,' "$WANT" | grep -q ",$tag,"; then continue; fi
+              if aws s3 ls "$BUCKET/binaries/releases/download/$tag/" --endpoint-url "$R2" | grep -q .; then echo "have $tag"; continue; fi
+              echo "copying $tag from $src"
+              rm -rf dl && mkdir dl
+              gh release download "$tag" -R "$src" -D dl
+              aws s3 cp dl "$BUCKET/binaries/releases/download/$tag/" --recursive --endpoint-url "$R2" --only-show-errors
+            done
+          done

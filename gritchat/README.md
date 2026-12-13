@@ -114,7 +114,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer (22 recommended), Python 3.12 or newer, git. ffmpeg on the PATH for video and audio.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritchat
 ./gritchat_oc_install   # engine venv, frontend packages, backend/.env from the example
 ./gritchat              # engine on 127.0.0.1:8490; open the http://localhost:5490/#claim=... link it prints

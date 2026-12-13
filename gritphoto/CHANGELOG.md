@@ -398,9 +398,9 @@ A review release: every fix below came from a full read of the code.
 - The Linux release no longer stops after the rename to GritPhoto. Tauri names the Linux packages after the app (`GritPhoto_<version>_<arch>`), and the step that makes the Linux tar.gz still looked for the old lower-case folder, which Linux treats as a different name. Every packaging step now takes the name from the app's settings, and still finds the old one.
 - The portable macOS zip holds GritPhoto.app.
 - The Linux AppImage now starts. Its menu entry runs the `gritphoto-launch` starter, which only the deb carried, so the AppImage stopped with "Error executing 'gritphoto-launch'"; the AppImage now carries it too.
-- The About box, the app menu and Help say GritPhoto. Help > GritPhoto on GitHub, the About box's source link and Report an Issue open the project at https://github.com/zahranzarook/grit-studio/tree/main/gritphoto; the About box also links the download page, grittech.io/gritphoto/download.
+- The About box, the app menu and Help say GritPhoto. Help > GritPhoto on GitHub, the About box's source link and Report an Issue open the project at https://grittech.io/products/grit-studio/gritphoto/; the About box also links the download page, grittech.io/gritphoto/download.
 - A portable copy that finds a new version opens the download page at grittech.io/gritphoto/download, instead of a release page the public cannot open.
-- The desktop app reads its updates from dl.grittech.io, and the AppImage's update information names the newest release on https://github.com/zahranzarook/grit-studio/tree/main/gritphoto.
+- The desktop app reads its updates from dl.grittech.io, and the AppImage's update information names the newest release on https://grittech.io/products/grit-studio/
 - The Linux software-centre listing names NodeAgentc, Inc. as the developer, grittech.io/gritphoto as the homepage and the nodemode-dev issue page for bugs.
 
 ## 1.99.1 · 2026-11-03

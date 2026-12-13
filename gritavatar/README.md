@@ -121,10 +121,10 @@ GritAvatar is a Grit app. Its characters travel between the family's apps first:
 
 | App | What it does with GritAvatar |
 | --- | --- |
-| [GritPhoto](https://github.com/zahranzarook/grit-studio/tree/main/gritphoto) | Where a character is made, layer by layer; GritAvatar rigs from the GritPhoto document and sends a part back to GritPhoto to be redrawn. |
-| [GritAnimate](https://github.com/zahranzarook/grit-studio/tree/main/gritanimate) | The character's generated voice and performance capture, which drive its mouth and face. |
-| [GritFX](https://github.com/zahranzarook/grit-studio/tree/main/gritfx) | A character's animation placed as a layer on a VFX timeline, as an alpha PNG sequence with its voice. |
-| [GritCut](https://github.com/zahranzarook/grit-studio/tree/main/gritcut) | A character's rendered takes edited into a video, as ProRes 4444 with alpha and sound. |
+| [GritPhoto](https://grittech.io/products/grit-studio/gritphoto/) | Where a character is made, layer by layer; GritAvatar rigs from the GritPhoto document and sends a part back to GritPhoto to be redrawn. |
+| [GritAnimate](https://grittech.io/products/grit-studio/gritanimate/) | The character's generated voice and performance capture, which drive its mouth and face. |
+| [GritFX](https://grittech.io/products/grit-studio/gritfx/) | A character's animation placed as a layer on a VFX timeline, as an alpha PNG sequence with its voice. |
+| [GritCut](https://grittech.io/products/grit-studio/gritcut/) | A character's rendered takes edited into a video, as ProRes 4444 with alpha and sound. |
 
 Other formats are welcome as well, as choices after the family's: a layered PSD or a folder of layers to rig from, and standard exports such as video, image sequences, the `.clm` character file and a web embed.
 
@@ -175,7 +175,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 22.12 or newer, Python 3.12 or newer and git, and Rust through rustup: the character module is built from source on install, and the crate's own `rust-toolchain.toml` picks the version. The desktop shell also needs the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritavatar
 ./gritavatar_oc_install   # the engine's venv, the character module and the window's packages
 ./gritavatar              # web UI at http://localhost:6320

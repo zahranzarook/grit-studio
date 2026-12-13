@@ -13,4 +13,4 @@ Every action in gritencode is a command with an id, so people and agents use the
 - [Architecture](Architecture) · the Rust encoding engine, the engine service, the interface
 - [Desktop](Desktop) · the Tauri app, the frozen engine, the bundled FFmpeg
 - [Releasing](Releasing) · versions, tags, CI
-- [Parity](https://github.com/zahranzarook/grit-studio/blob/main/gritencode/docs/PARITY.md) · gritencode against Media Encoder, row by row
+- [Parity](https://grittech.io/products/grit-studio/gritencode/) · gritencode against Media Encoder, row by row

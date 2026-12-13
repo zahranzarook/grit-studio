@@ -1539,9 +1539,9 @@ export class AboutDialog extends Dialog {
     this.body.appendChild(this.engineLine);
     this.body.appendChild(this.runtimeLine);
     this.body.appendChild(this.pluginLine);
-    this.body.appendChild(el('<p class="cv-note">Source: <a href="https://github.com/zahranzarook/grit-studio/tree/main/gritphoto" target="_blank" rel="noopener">https://github.com/zahranzarook/grit-studio/tree/main/gritphoto</a> · Downloads: <a href="https://grittech.io/gritphoto/download/" target="_blank" rel="noopener">grittech.io/gritphoto/download</a></p>'));
+    this.body.appendChild(el('<p class="cv-note">Source: <a href="https://grittech.io/products/grit-studio/gritphoto/" target="_blank" rel="noopener">https://grittech.io/products/grit-studio/gritphoto/</a> · Downloads: <a href="https://grittech.io/gritphoto/download/" target="_blank" rel="noopener">grittech.io/gritphoto/download</a></p>'));
     this.body.appendChild(el('<p class="cv-note">Apache License 2.0. Copyright 2026 NodeAgentc, Inc.</p>'));
-    this.body.appendChild(el('<p class="cv-note">Licence: <a href="https://github.com/zahranzarook/grit-studio/blob/main/gritphoto/LICENSE" target="_blank" rel="noopener">https://github.com/zahranzarook/grit-studio/blob/main/gritphoto/LICENSE</a></p>'));
+    this.body.appendChild(el('<p class="cv-note">Licence: <a href="https://grittech.io/products/grit-studio/gritphoto/" target="_blank" rel="noopener">https://grittech.io/products/grit-studio/gritphoto/</a></p>'));
     this.body.appendChild(el('<p class="cv-note">Credits: gritphoto is built on open-source components; each one with its license is listed in NOTICE.md beside the app. Help > System Info has the graphics and monitor details.</p>'));
     this.body.appendChild(el('<details class="cv-about-notices"><summary>Licences and notices</summary><p class="cv-note">This product includes DNG technology under license by Adobe Systems Incorporated.</p><p class="cv-note">The licence texts of the third-party software in gritphoto (Python packages, JavaScript packages, Rust crates and the Python runtime) are installed with it in its licenses folder, and NOTICE.md in the source lists each one.</p></details>'));
     this.button('Close', 'primary', () => this.close());
@@ -1585,7 +1585,7 @@ export class ReportIssueDialog extends Dialog {
     this.body.append(el('<p class="cv-dialog-note">This report stays on your computer until you paste it. Read it, remove anything private, then copy it into the issue page.</p>'));
     this.field('What happened', this.what);
     this.field('Diagnostics', this.diag);
-    this.button('Open Issue Page', 'ghost', () => { window.open('https://github.com/zahranzarook/grit-studio/issues/new', '_blank', 'noopener'); });
+    this.button('Open Issue Page', 'ghost', () => { window.open('https://grittech.io/#contact', '_blank', 'noopener'); });
     this.button('Close', 'ghost', () => this.close());
     this.button('Copy Report', 'primary', () => {
       const text = `${this.what.value.trim() ? `${this.what.value.trim()}\n\n` : ''}${this.diag.value}`;

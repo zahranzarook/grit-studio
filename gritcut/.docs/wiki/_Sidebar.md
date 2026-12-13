@@ -15,9 +15,9 @@
 
 **In the repository**
 
-- [README](https://github.com/zahranzarook/grit-studio/blob/main/gritcut/README.md)
-- [Contributing](https://github.com/zahranzarook/grit-studio/blob/main/gritcut/CONTRIBUTING.md)
-- [example.env](https://github.com/zahranzarook/grit-studio/blob/main/gritcut/example.env)
+- [README](https://grittech.io/products/grit-studio/gritcut/)
+- [Contributing](https://grittech.io/products/grit-studio/gritcut/)
+- [example.env](https://grittech.io/products/grit-studio/gritcut/)
 
 ---
 

@@ -5591,7 +5591,7 @@ export function startApp(): void {
     { id: 'copy-frame-trace', label: 'Copy Frame Trace', enabled: () => frameTrace.samples.length > 0, run: () => { void navigator.clipboard?.writeText(frameTrace.csv()).then(() => toast(`Copied ${frameTrace.samples.length} traced frames as CSV.`), () => toast('The clipboard is not available here.', 'error')); } },
     { id: 'tile-grid', label: 'Tile Grid', checked: () => engine.view.tileGrid, enabled: has, run: () => engine.setView({ tileGrid: !engine.view.tileGrid }) },
     { id: 'simulate-gpu-loss', label: 'Simulate GPU Device Loss', enabled: () => !!gpuDisplay, run: () => { const d = gpuDisplay; if (d?.onLost) { d.onLost(); toast('Simulated a lost GPU device; drawing fell back.', 'info'); } } },
-    { id: 'help-github', label: 'GritPhoto on GitHub', run: () => { window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritphoto', '_blank', 'noopener'); } },
+    { id: 'help-github', label: 'GritPhoto on GitHub', run: () => { window.open('https://grittech.io/products/grit-studio/gritphoto/', '_blank', 'noopener'); } },
     {
       id: 'report-issue', label: 'Report an Issue...',
       run: async () => {

@@ -24,7 +24,7 @@ You need ComfyUI 0.46.0 or newer.
 
 ```
 cd ComfyUI/custom_nodes
-git clone https://github.com/zahranzarook/grit-studio/tree/main/gritbridge
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd Comfy-GritBridge-Suite
 <ComfyUI's python> -m pip install -r requirements.txt
 ```

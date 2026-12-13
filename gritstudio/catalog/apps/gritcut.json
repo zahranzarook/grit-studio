@@ -2,7 +2,7 @@
   "id": "gritcut",
   "name": "GritCut",
   "version": "2.11.6",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritcut",
+  "repo": "https://grittech.io/products/grit-studio/gritcut/",
   "kind": "Video editor",
   "title": "local-first video editing with no account and no upload",
   "summary": "GritCut is an open-source video editor: multi-track timeline, one renderer for preview and export, a real effect catalogue, local captions and cutout, and an MCP server.",

@@ -7,7 +7,7 @@ bl_info = {
     "blender": (4, 2, 0),
     "location": "3D Viewport > Sidebar > GritRender",
     "description": "Send meshes, placement, first materials and the camera to GritRender running on this computer",
-    "doc_url": "https://github.com/zahranzarook/grit-studio/tree/main/gritrender/integrations/blender",
+    "doc_url": "https://grittech.io/products/grit-studio/gritrender/",
     "category": "Import-Export",
 }
 

@@ -19,7 +19,7 @@ from . import media
 API = "https://commons.wikimedia.org/w/api.php"
 UPLOAD_HOST = "upload.wikimedia.org"
 # Wikimedia asks API clients for a User-Agent naming the tool and where to reach it
-USER_AGENT = "gritaudio/2 (https://github.com/zahranzarook/grit-studio/tree/main/gritaudio; audio editor)"
+USER_AGENT = "gritaudio/2 (https://grittech.io/products/grit-studio/gritaudio/; audio editor)"
 MAX_BYTES = 100 * 1024 * 1024
 
 _CC_BY = re.compile(r"^cc[ -]by(?:[ -]\d(?:\.\d)?)?$")

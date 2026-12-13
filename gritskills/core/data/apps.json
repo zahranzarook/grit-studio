@@ -19,7 +19,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "One place to install, open and update every Grit Studio app.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -32,7 +32,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "Books for a small company: sales, purchases, payments and stock as numbered documents that post to shared ledgers, local-first.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -45,7 +45,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Audio editing: record, edit, repair, mix and export.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -58,7 +58,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "Reference boards for images, ideas and creative work.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -71,7 +71,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "CAD studio: 2D drafting, parametric parts, NURBS surfaces and automation on OpenCascade.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": "skills",
       "state": "live",
       "released": true
@@ -84,7 +84,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "A chat and agent workspace for the Claude API, with a terminal, artifacts and documents.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -97,7 +97,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "Reference library and citation formatting: import, organize and cite in any CSL style.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -110,7 +110,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "A code and text editor that runs Claude Code agents, each in its own git worktree.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -123,7 +123,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "One MCP connection from Claude Code, Codex and Cursor to every Grit Studio app.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -136,7 +136,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "Viewers for almost any file, batch image tools, 3D viewing and desktop utilities in one window.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -149,7 +149,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Video editing on your own machine: cut, grade, caption and export.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -162,7 +162,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Convert, compress and export media in batches, with presets.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -175,7 +175,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Motion graphics and visual effects on a layered timeline.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -188,7 +188,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "The generation studio: AI images, video, audio, 3D and worlds in canvases, scenes and a timeline, on your own keys.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -201,7 +201,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "Page layout and PDF work in one app: lay out, publish, read, sign and edit.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -214,7 +214,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "Codebase memory for coding agents: what is built, where it lives and the rules it follows.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": "plugin/gritmemory/skills",
       "state": "live",
       "released": true
@@ -227,7 +227,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "The network tab for the whole computer: what websites, apps and the machine actually send.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -240,7 +240,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "A PDF editor that runs on your computer: view, comment, fill, sign and edit.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -253,7 +253,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Layered image editing: layers, masks, selections, painting and export.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -266,7 +266,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "The extension studio: make, preview, check, package and publish extensions for every Grit app.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -279,7 +279,7 @@
       "topic": "Media",
       "licence": "GPL-3.0-only",
       "summary": "Promo films from your own media, style and sourced claims: render a film or hand off an editable project.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -292,7 +292,7 @@
       "topic": "Family",
       "licence": "GPL-3.0-only",
       "summary": "Open GritSite sites, check every route, package them and prepare them for hosts.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -305,7 +305,7 @@
       "topic": "Media",
       "licence": "Apache-2.0",
       "summary": "Photo library and raw development on your own machine.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -318,7 +318,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "Recording for walkthroughs, podcasts, corporate messages and live feeds, by a person or by an agent.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -331,7 +331,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "Character rigging: skeleton, skin, controls, face and retargeting from any mesh, on a Rust engine.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -344,7 +344,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "3D sculpting and modeling, with a Rust engine and a command set agents can drive.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -357,7 +357,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "Spreadsheets on your own machine, with Excel files in and out.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -370,7 +370,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "Design and publish web pages visually.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -383,7 +383,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "Presentations: build slides, present and export.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -396,7 +396,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "Documents and databases in one Go binary with one SQLite file, self-hosted.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -409,7 +409,7 @@
       "topic": "Family",
       "licence": "Apache-2.0",
       "summary": "Garment pattern design and cloth simulation: draw patterns, sew, drape and export.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -422,7 +422,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "Paint textures and materials straight onto 3D models.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -435,7 +435,7 @@
       "topic": "Design",
       "licence": "Apache-2.0",
       "summary": "Vector illustration: paths, shapes, type and artboards.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true
@@ -448,7 +448,7 @@
       "topic": "Documents",
       "licence": "Apache-2.0",
       "summary": "Documents on your own machine: paginated and pageless, with .docx and .odt round trips.",
-      "repository": "https://github.com/zahranzarook/grit-studio",
+      "repository": "https://grittech.io/products/grit-studio/",
       "skills": ".claude/skills",
       "state": "live",
       "released": true

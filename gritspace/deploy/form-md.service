@@ -1,6 +1,6 @@
 [Unit]
 Description=GritSpace
-Documentation=https://github.com/zahranzarook/grit-studio/tree/main/gritspace
+Documentation=https://grittech.io/products/grit-studio/gritspace/
 After=network-online.target
 Wants=network-online.target
 

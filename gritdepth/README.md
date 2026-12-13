@@ -123,9 +123,9 @@ GritDepth is a Grit app. Its results go to the family's apps first, and come fir
 
 | App | What it does with GritDepth |
 | --- | --- |
-| [GritPhoto](https://github.com/zahranzarook/grit-studio/tree/main/gritphoto) | Takes a depth map, colour depth, normal map, matte or the picture as a layer in its open document (GritPhoto asks you first). |
-| [GritFX](https://github.com/zahranzarook/grit-studio/tree/main/gritfx) | Takes depth maps, mattes and whole depth sequences into its composition, and sends its renders back for depth. |
-| [GritSculpt](https://github.com/zahranzarook/grit-studio/tree/main/gritsculpt) | Picks meshes up from its GoF folder, so its Blender and Unreal receivers and GritTexture get them too. |
+| [GritPhoto](https://grittech.io/products/grit-studio/gritphoto/) | Takes a depth map, colour depth, normal map, matte or the picture as a layer in its open document (GritPhoto asks you first). |
+| [GritFX](https://grittech.io/products/grit-studio/gritfx/) | Takes depth maps, mattes and whole depth sequences into its composition, and sends its renders back for depth. |
+| [GritSculpt](https://grittech.io/products/grit-studio/gritsculpt/) | Picks meshes up from its GoF folder, so its Blender and Unreal receivers and GritTexture get them too. |
 
 Other tools are welcome as well: the GritDepth Link add-on brings a send into **Blender** as a displaced plane, a textured relief mesh or a point cloud with a matched camera.
 
@@ -171,7 +171,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 22.12 or newer, Python 3.12 or newer and git; Rust only for the desktop app.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritdepth
 ./gritdepth_oc_install           # the engine's venv and the window's packages
 ./gritdepth install-ml           # the model runtime: ONNX Runtime and the imaging packages (about 150 MB)

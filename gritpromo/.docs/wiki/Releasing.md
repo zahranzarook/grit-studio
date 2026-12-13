@@ -17,4 +17,4 @@ formcompiler (zahranzarook/grit-studio, `apps/gritpromo.json`) builds and publis
 | frontend | type-check and build |
 | window | the window smoke at 4x CPU slowdown with no layout shift, and capture redaction |
 
-See [Branching](https://github.com/zahranzarook/grit-studio/blob/main/gritpromo/.docs/BRANCHING.md) for the branch rules.
+See [Branching](https://grittech.io/products/grit-studio/gritpromo/) for the branch rules.

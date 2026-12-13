@@ -20,7 +20,7 @@ GritBricks is built in the open by people who want desktop apps that belong to t
 
 ## Reporting
 
-Report anything that breaks this code by opening an [issue](https://github.com/zahranzarook/grit-studio/issues), or by emailing GRIT Technologies at hello@grittech.io.
+Report anything that breaks this code by opening an [issue](https://grittech.io/#contact), or by emailing GRIT Technologies at hello@grittech.io.
 
 ## What happens next
 

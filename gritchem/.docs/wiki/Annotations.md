@@ -1,6 +1,6 @@
 # Annotations
 
-Everything on the page that is not a structure: arrows, symbols, brackets, shapes, tables, TLC plates, orbitals, pictures and captions, plus arranging and grouping them, the template library, Find and the rulers. All of it arrived in 0.5.0. Each gesture is one undo step, and `Escape` cancels a gesture in progress. How each object is stored is in [`docs/FORMAT.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/FORMAT.md).
+Everything on the page that is not a structure: arrows, symbols, brackets, shapes, tables, TLC plates, orbitals, pictures and captions, plus arranging and grouping them, the template library, Find and the rulers. All of it arrived in 0.5.0. Each gesture is one undo step, and `Escape` cancels a gesture in progress. How each object is stored is in [`docs/FORMAT.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## The tools
 

@@ -26,7 +26,7 @@ The other tools: `add_slides`, `get_deck`, `apply_ops`, `slides`, `apply_templat
 
 ## Where the agent works, and Follow agent
 
-The agent dock opens on Claude Code, or on a shell with the install command when Claude Code is missing, and remembers the tab the person picks. With the status bar's **Follow agent** switch on (Alt+Shift+F, off by default), the window goes to the slide the agent is editing: it selects the slide in Normal view and highlights and scrolls to it in Slide Sorter. Agents should therefore edit slide by slide in reading order and name slide numbers in the handoff note. The live message the engine sends is described in [AGENT_FOCUS.md](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/AGENT_FOCUS.md).
+The agent dock opens on Claude Code, or on a shell with the install command when Claude Code is missing, and remembers the tab the person picks. With the status bar's **Follow agent** switch on (Alt+Shift+F, off by default), the window goes to the slide the agent is editing: it selects the slide in Normal view and highlights and scrolls to it in Slide Sorter. Agents should therefore edit slide by slide in reading order and name slide numbers in the handoff note. The live message the engine sends is described in [AGENT_FOCUS.md](https://grittech.io/products/grit-studio/gritslides/).
 
 ## Consent and undo
 
@@ -38,4 +38,4 @@ Agents can always read. The first change an outside agent tries asks the person 
 
 ## Without the window
 
-`./gritslides build-deck notes.md q3.pdf shots/ --template aurora --brief "investor update" --out update.pptx`. Options are in the [manual](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/MANUAL.md#the-headless-cli).
+`./gritslides build-deck notes.md q3.pdf shots/ --template aurora --brief "investor update" --out update.pptx`. Options are in the [manual](https://grittech.io/products/grit-studio/gritslides/).

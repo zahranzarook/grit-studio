@@ -22,7 +22,7 @@ State: UNCOMPILED (still true after the 2026-11-02 family port below). The port 
 - `tauri.conf.json`: product gritnetwork, main binary `gritnetwork-desktop`, identifier `io.grittech.gritnetwork`, version 0.1.0, category DeveloperTool, deb section devel, resources `../LICENSE` and, since 2026-11-22, `../NOTICES.md` (see the notices entry below), splash accent `#f97316`.
 - `entitlements.plist`: no microphone; `network.client` and `network.server` instead, since the hardened-runtime app hosts a loopback proxy and client. `Info.plist`: only `NSAllowsLocalNetworking`; no microphone usage string.
 - Icons: `icons/` made by `tauri icon` from `assets/gritnetwork_logo.svg` (a node with three arcs of traffic) rendered to 1024 px with `qlmanage`; only the six files GritSpace keeps (32, 128, 128@2x, icon.png, icns, ico); the splash icon is a copy of `128x128@2x.png`.
-- Build scripts: no NOTICES step and no wiki check; binary `bin/gritnetwork`, ldflags on `https://github.com/zahranzarook/grit-studio/tree/main/gritnetwork`, version from `web/package.json`; the closing line says recordings stay in memory and the root certificate lives in `~/gritnetwork`.
+- Build scripts: no NOTICES step and no wiki check; binary `bin/gritnetwork`, ldflags on `https://grittech.io/products/grit-studio/gritnetwork/`, version from `web/package.json`; the closing line says recordings stay in memory and the root certificate lives in `~/gritnetwork`.
 - `deploy/formcompiler.gritnetwork.json` is the registry entry for formcompiler (passes `scripts/registry.py check`), `deploy/gritstudio-tools.product.json` the products.json entry for grittech.io; both are copied into those repositories by hand when the app is registered.
 
 ## 2026-11-02: the family's shell, from gritphoto v1.96.4

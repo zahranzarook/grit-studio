@@ -134,7 +134,7 @@ export const MENUS: MenuDef[] = [
     ...DEMOS.map((d): MenuItem => ({ id: `help.demo-${d.id}`, label: DEMO_LABELS[d.id] ?? `Demo: ${d.title}`, act: go(`#/demo/${d.id}`) })),
     '-',
     { id: 'help.agents', label: 'Connect an Agent over MCP', ...settings('agents') },
-    { id: 'help.readme', label: 'GritRecord on GitHub', act: () => void window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritrecord#readme', '_blank', 'noopener,noreferrer') },
+    { id: 'help.readme', label: 'GritRecord on GitHub', act: () => void window.open('https://grittech.io/products/grit-studio/', '_blank', 'noopener,noreferrer') },
     { id: 'help.browser', label: 'Install the Recorder Browser...', act: () => undefined, when: wantsNativeMenus },
     '-',
     { id: 'help.about', label: 'About GritRecord', ...settings('about') },

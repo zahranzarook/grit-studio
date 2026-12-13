@@ -1,6 +1,6 @@
 # Live Structures
 
-From 0.12.0 a structure you copy from GritChem into another Grit app (GritSlides, GritWriter, GritSpace) stays a GritChem drawing: the picture carries the drawing inside, and GritChem opens it again for editing. The full guide is [`docs/LIVE-STRUCTURES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/LIVE-STRUCTURES.md); the contract sibling apps follow is [`docs/LIVE_STRUCTURES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/LIVE_STRUCTURES.md).
+From 0.12.0 a structure you copy from GritChem into another Grit app (GritSlides, GritWriter, GritSpace) stays a GritChem drawing: the picture carries the drawing inside, and GritChem opens it again for editing. The full guide is [`docs/LIVE-STRUCTURES.md`](https://grittech.io/products/grit-studio/gritchem/); the contract sibling apps follow is [`docs/LIVE_STRUCTURES.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## A live structure in three steps
 

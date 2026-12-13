@@ -38,7 +38,7 @@ def build(spec):
             "name": entry["name"],
             "kind": entry["kind"],
             "summary": entry["summary"],
-            "repository": f"https://github.com/{entry['repository']}",
+            "repository": "https://grittech.io/products/grit-studio/",
             "launcher": entry["launcher"],
             "state": entry["state"],
             "released": entry.get("release") is not None,

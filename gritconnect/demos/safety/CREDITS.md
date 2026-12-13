@@ -8,19 +8,19 @@ Changes made to the icons: the original 256 px PNG was only downscaled (never en
 
 | File | Title | Author | Source file in the repository | Licence |
 | --- | --- | --- | --- | --- |
-| formmcp-*.png | FormMCP app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritconnect `assets/app-icon/formMCP-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
-| formai-*.png | FormPortal app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritstudio `assets/app-icon/formportal-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
-| formcut-*.png | FormCut app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritcut `assets/app-icon/formcut-256.png` | Apache-2.0 (LICENSE) |
-| formencoder-*.png | FormEncoder app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritencode `assets/app-icon/formencoder-256.png` | Apache-2.0 (LICENSE) |
-| formlit-*.png | FormLit app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritraw `assets/app-icon/formlit-256.png` | Apache-2.0 (LICENSE) |
-| formmd-*.png | form.md app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritspace `assets/app-icon/form.md-256.png` | Apache-2.0 (LICENSE) |
-| formpdf-*.png | FormPDF app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritpdf `assets/app-icon/formpdf-256.png` | Apache-2.0 (LICENSE) |
-| formskills-*.png | FormSkills app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritskills `assets/app-icon/formskills-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
-| formslide-*.png | FormDeck app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritslides `assets/app-icon/formdeck-256.png` | Apache-2.0 (LICENSE) |
-| formtray-*.png | FormTray app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritdock `assets/app-icon/formtray-256.png` | Apache-2.0 (LICENSE) |
-| formvfx-*.png | FormVFX app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritfx `assets/app-icon/formvfx-256.png` | Apache-2.0 (LICENSE) |
-| formvis-*.png | FormVis app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritphoto `assets/app-icon/formvis-256.png` | Apache-2.0 (LICENSE) |
-| formwav-*.png | FormWav app icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritaudio `assets/app-icon/formwav-256.png` | Apache-2.0 (LICENSE) |
+| formmcp-*.png | FormMCP app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritconnect/ `assets/app-icon/formMCP-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
+| formai-*.png | FormPortal app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritstudio/ `assets/app-icon/formportal-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
+| formcut-*.png | FormCut app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritcut/ `assets/app-icon/formcut-256.png` | Apache-2.0 (LICENSE) |
+| formencoder-*.png | FormEncoder app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritencode/ `assets/app-icon/formencoder-256.png` | Apache-2.0 (LICENSE) |
+| formlit-*.png | FormLit app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritraw/ `assets/app-icon/formlit-256.png` | Apache-2.0 (LICENSE) |
+| formmd-*.png | form.md app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritspace/ `assets/app-icon/form.md-256.png` | Apache-2.0 (LICENSE) |
+| formpdf-*.png | FormPDF app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritpdf/ `assets/app-icon/formpdf-256.png` | Apache-2.0 (LICENSE) |
+| formskills-*.png | FormSkills app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritskills/ `assets/app-icon/formskills-256.png` | GPL-3.0-only (LICENSE), the owner's own art |
+| formslide-*.png | FormDeck app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritslides/ `assets/app-icon/formdeck-256.png` | Apache-2.0 (LICENSE) |
+| formtray-*.png | FormTray app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritdock/ `assets/app-icon/formtray-256.png` | Apache-2.0 (LICENSE) |
+| formvfx-*.png | FormVFX app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritfx/ `assets/app-icon/formvfx-256.png` | Apache-2.0 (LICENSE) |
+| formvis-*.png | FormVis app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritphoto/ `assets/app-icon/formvis-256.png` | Apache-2.0 (LICENSE) |
+| formwav-*.png | FormWav app icon | nodemode-ai | https://grittech.io/products/grit-studio/gritaudio/ `assets/app-icon/formwav-256.png` | Apache-2.0 (LICENSE) |
 
 Apps without an icon under `assets/app-icon` in a sibling repository get a plain two-letter tile.
 
@@ -28,7 +28,7 @@ Apps without an icon under `assets/app-icon` in a sibling repository get a plain
 
 | File | Title | Author | Source file in the repository | Licence |
 | --- | --- | --- | --- | --- |
-| formmcp.png | FormMCP mark in the title bar and as the page icon | nodemode-ai | https://github.com/zahranzarook/grit-studio/tree/main/gritconnect `frontend/public/formmcp.png` | GPL-3.0-only (LICENSE), the owner's own art |
+| formmcp.png | FormMCP mark in the title bar and as the page icon | nodemode-ai | https://grittech.io/products/grit-studio/gritconnect/ `frontend/public/formmcp.png` | GPL-3.0-only (LICENSE), the owner's own art |
 
 ## Everything else
 

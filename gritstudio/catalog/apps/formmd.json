@@ -2,7 +2,7 @@
   "id": "formmd",
   "name": "GritSpace",
   "version": "0.47.9",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritspace",
+  "repo": "https://grittech.io/products/grit-studio/gritspace/",
   "kind": "Workspace for people and agents",
   "title": "documents, databases and realtime editing in a single binary",
   "summary": "A self-hosted workspace where people and AI agents write documents, run databases and edit together in realtime, as one Go binary with one SQLite file.",

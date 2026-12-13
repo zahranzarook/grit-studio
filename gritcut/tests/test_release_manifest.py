@@ -65,4 +65,4 @@ def test_the_names_formcompiler_publishes_are_listed(tmp_path):
 
 
 def test_the_manifest_names_the_repository_gritcut_lives_in(tmp_path):
-    assert _load().manifest("9.9.9", tmp_path)["repository"] == "https://github.com/zahranzarook/grit-studio/tree/main/gritcut"
+    assert _load().manifest("9.9.9", tmp_path)["repository"] == "https://grittech.io/products/grit-studio/gritcut/"

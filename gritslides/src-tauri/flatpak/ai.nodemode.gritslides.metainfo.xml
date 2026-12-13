@@ -12,7 +12,7 @@
     <p>gritslides is a presentation editor: slides, layouts, masters and templates in its own .fdec decks, PowerPoint, Keynote and Google Slides exchange through .pptx, PDF export, a Presenter View, and agent automation that builds and edits decks in plain language.</p>
   </description>
   <launchable type="desktop-id">io.grittech.gritslides.desktop</launchable>
-  <url type="homepage">https://github.com/zahranzarook/grit-studio/tree/main/gritslides</url>
+  <url type="homepage">https://grittech.io/products/grit-studio/gritslides/</url>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.50.0" date="2026-12-11"/>

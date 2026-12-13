@@ -1,6 +1,6 @@
 # Lab Notebook
 
-From 0.11.0 every [database](Databases) holds a lab notebook: one entry per experiment, with its reaction scheme, stoichiometry, procedure, observations, products and files, kept in the same `.fcdb` file as the compounds. The full guide is [`docs/DATABASES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/DATABASES.md).
+From 0.11.0 every [database](Databases) holds a lab notebook: one entry per experiment, with its reaction scheme, stoichiometry, procedure, observations, products and files, kept in the same `.fcdb` file as the compounds. The full guide is [`docs/DATABASES.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## An entry in four steps
 

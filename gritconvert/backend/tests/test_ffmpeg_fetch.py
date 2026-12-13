@@ -9,8 +9,8 @@ import pytest
 
 from app.tools.media import fetch
 
-OLD = "https://dl.grittech.io/binaries/releases/download"
-NEW = "https://github.com/zahranzarook/grit-binaries/releases/download"
+OLD = "https://pay.grittech.io/dl/binaries/releases/download"
+NEW = "https://dl.grittech.io/binaries/releases/download"
 
 
 def archive(path: Path, files: dict[str, bytes]) -> None:

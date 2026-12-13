@@ -47,7 +47,7 @@ The workflows also build the Windows release with `setup\build_release.bat`, ref
 
 ## Releases
 
-Only a maintainer makes a release. After the version is bumped on `main`, [FormCompiler](https://github.com/zahranzarook/grit-studio) builds, signs and publishes every platform on this repository's releases page. No push from a contributor starts a release. [`CHANGELOG.md`](CHANGELOG.md) says what each version changed.
+Only a maintainer makes a release. After the version is bumped on `main`, [FormCompiler](https://grittech.io/products/grit-studio/) builds, signs and publishes every platform on this repository's releases page. No push from a contributor starts a release. [`CHANGELOG.md`](CHANGELOG.md) says what each version changed.
 
 ## Licensing
 

@@ -6,8 +6,8 @@ An extension is a `.formpkg` file: a zip with `manifest.json` at its root, check
 
 Extensions come from form.ext-registry (`zahranzarook/grit-plugins-registry`), the one source of officially registered Form extensions. Each extension is reviewed in the registry by pull request, built there, and signed by its publisher; the registry publishes a signed index and a signed block list as release files:
 
-- `https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json` and `.sig`
-- `https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/blocklist.json` and `.sig`
+- `https://dl.grittech.io/plugins/releases/download/index/extensions.json` and `.sig`
+- `https://dl.grittech.io/plugins/releases/download/index/blocklist.json` and `.sig`
 - each package at `.../releases/download/ext-<id>-v<version>/<id>-<version>.formpkg`
 
 Grit Studio checks the index and the block list with registry keys only: the keys compiled from `core/registry_keys.txt`, plus `FORMEXT_REGISTRY_PUBKEY` (comma-separated, for testing). The app catalogue's keys (`core/catalog_keys.txt`) never verify extensions, and registry keys never verify the app catalogue. Every package from the index must carry its publisher's Ed25519 signature, checked with the publisher key the signed index lists. Each listed extension shows Verified (reviewed and published by the registry) and, in its details, Source in form.ext-registry, the folder it was built from.

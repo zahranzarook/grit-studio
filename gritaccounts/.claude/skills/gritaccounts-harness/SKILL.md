@@ -54,7 +54,7 @@ Agents use the app through `./gritaccounts cli mcp` (stdio MCP, in `internal/cli
 | `gritaccounts`, `gritaccounts_oc_install`, `build_app` | Root scripts: run, install, build |
 | `NOTICE.md` | Ported files with donor version, and third-party components with licences |
 
-The Go module path is `github.com/zahranzarook/grit-studio/tree/main/gritaccounts`.
+The Go module path is `github.com/zahranzarook/grit-studio/gritaccounts`.
 
 A feature enters the server as a module:
 

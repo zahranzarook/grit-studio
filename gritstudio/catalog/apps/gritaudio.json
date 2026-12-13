@@ -2,7 +2,7 @@
   "id": "gritaudio",
   "name": "GritAudio",
   "version": "2.22.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritaudio",
+  "repo": "https://grittech.io/products/grit-studio/gritaudio/",
   "kind": "Audio editor and music studio",
   "title": "local-first audio editing, repair and mixing with no account",
   "summary": "GritAudio is an open-source multitrack audio editor and small music studio: record, edit, repair, mix and export on your own machine, with Claude Code inside.",
@@ -207,7 +207,7 @@
       "git",
       "ffmpeg on the PATH"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritaudio\n./gritaudio_oc_install\nWindows: gritaudio_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritaudio\n./gritaudio_oc_install\nWindows: gritaudio_oc_install.bat",
     "run": "./gritaudio\nWindows: gritaudio.bat",
     "desktop": "./build_app\n./build_macos_app",
     "agents": "An MCP server in backend/gritaudio_mcp; Settings > Agents adds GritAudio to Claude Code, Codex, Cursor, Antigravity or Claude Desktop in one click.",

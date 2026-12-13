@@ -132,7 +132,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12+ and Node 20.19+ or 22.12+ (`./gritpdf doctor` checks them).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritpdf
 ./gritpdf install   # backend venv and frontend packages
 ./gritpdf           # web UI at http://localhost:5198

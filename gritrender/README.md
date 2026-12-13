@@ -204,7 +204,7 @@ GritRender is part of [Grit Studio](https://grittech.io/products/grit-studio/). 
 **Requires:** Rust 1.99.1 (pinned in `rust-toolchain.toml`), Node 22.12+, Python 3.12+.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritrender
 ./gritrender_oc_install     # backend venv, engine toolchain and build, npm packages
 ./gritrender doctor         # toolchain, installs and ports, one line each

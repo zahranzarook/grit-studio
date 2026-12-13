@@ -115,7 +115,7 @@ Agent rules are in [`AGENTS.md`](AGENTS.md); two skill packs live in [`skills/`]
 
 GritCAD collects nothing about you and has no account, no telemetry and no update check. It makes a request outside your computer in three cases only, each one started by you:
 
-- **Install kernel** and **Install mesher** download one archive each from the [gritstudio-binaries](https://github.com/zahranzarook/grit-binaries) releases on GitHub and check every file against the record the app ships.
+- **Install kernel** and **Install mesher** download one archive each from the [gritstudio-binaries](https://grittech.io/products/grit-studio/) releases on GitHub and check every file against the record the app ships.
 - **Download** on a render environment fetches that one HDR file from Poly Haven (`dl.polyhaven.org`) and checks it against the catalogue the app ships. Three environments ship with the app and need no download.
 - **The agent dock** shows the line that installs Claude Code, Codex, Cursor, Antigravity or Grok when one is missing. GritCAD runs that line only when you press Install, in a tab that shows it; that program's own installer then contacts its maker. A program you start in a tab then talks to its own service as it always does.
 
@@ -132,7 +132,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 22.12+ and Python 3.12+; Rust only for the desktop shell.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritCAD
 ./GritCAD_oc_install     # engine venv and interface packages
 ./GritCAD install-kernel # the OpenCascade worker, needed for 3D

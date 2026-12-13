@@ -7,7 +7,7 @@ DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 
 MAINTAINER=	hello@grittech.io
 COMMENT=	Layered image editor: the engine and the web page
-WWW=		https://github.com/zahranzarook/grit-studio/tree/main/gritphoto
+WWW=		https://grittech.io/products/grit-studio/gritphoto/
 
 LICENSE=	APACHE20
 

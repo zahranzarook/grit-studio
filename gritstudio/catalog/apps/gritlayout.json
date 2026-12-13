@@ -2,7 +2,7 @@
  "id": "gritlayout",
  "name": "GritLayout",
  "version": "0.85.4",
- "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritlayout",
+ "repo": "https://grittech.io/products/grit-studio/gritlayout/",
  "kind": "Page layout and publishing",
  "title": "page layout and publishing for the web and the desktop",
  "summary": "A page-layout application for magazines, books, reports, print and websites, with its own Rust layout engine, 71 templates and an MCP server for agents.",
@@ -233,7 +233,7 @@
    "Rust stable for the layout core",
    "git"
   ],
-  "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritlayout\n./gritlayout install\n(Windows: gritlayout.bat install)",
+  "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritlayout\n./gritlayout install\n(Windows: gritlayout.bat install)",
   "run": "./gritlayout boot\n(Windows: gritlayout.bat boot)",
   "desktop": "",
   "agents": "An MCP server with 38 tools and five task prompts, with the skills gritlayout-harness, gritlayout-template-creator and gritlayout-skillset in .claude/skills/.",

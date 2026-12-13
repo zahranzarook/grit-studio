@@ -2,7 +2,7 @@
   "id": "gritbricks",
   "name": "GritBricks",
   "version": "0.7.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritbricks",
+  "repo": "https://grittech.io/products/grit-studio/gritbricks/",
   "kind": "Brick building",
   "title": "build with bricks on the open LDraw parts library",
   "summary": "Brick building on the open LDraw parts library, from Grit Studio: find parts, place and snap them in 3D, colour them and save LDraw files. The window, a command line and an MCP server run the same commands. Runs locally. Free and open-source under Apache-2.0.",
@@ -178,7 +178,7 @@
       "Rust and the Tauri 2 system packages, only for the desktop app",
       "A browser or webview with WebGL 2"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritbricks\n./gritbricks_oc_install\nWindows: gritbricks_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritbricks\n./gritbricks_oc_install\nWindows: gritbricks_oc_install.bat",
     "run": "./gritbricks\nWindows: gritbricks.bat",
     "desktop": "./gritbricks install-desktop, then ./gritbricks desktop dev to run the desktop app, or ./build_app to build and install it.",
     "agents": "./gritbricks mcp serves the engine's commands as MCP tools over stdio, and a checkout already names the server for Claude Code, Codex, Cursor and Antigravity. ./gritbricks cli runs the same commands and prints JSON. Two skill packs live in skills/: gritbricks-driving for using the app and gritbricks-harness for changing its code.",

@@ -1,6 +1,6 @@
 # Accessibility
 
-From 0.12.0 GritChem can be used from the keyboard alone, speaks what it focuses through your screen reader, describes a whole structure in words, and offers element colours that stay apart. The full guide is [`docs/ACCESSIBILITY.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/ACCESSIBILITY.md).
+From 0.12.0 GritChem can be used from the keyboard alone, speaks what it focuses through your screen reader, describes a whole structure in words, and offers element colours that stay apart. The full guide is [`docs/ACCESSIBILITY.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Keys
 

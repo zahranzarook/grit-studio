@@ -19,7 +19,7 @@ DEFAULTS: dict[str, Any] = {
     "editor": {"font_size": 13, "tab_size": 2, "wrap": False},
     "preview": {"theme": "dark", "consent": "ask"},
     "registry": {
-        "url": "https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json",
+        "url": "https://dl.grittech.io/plugins/releases/download/index/extensions.json",
         "checkout": "",
         "developer": False,
     },

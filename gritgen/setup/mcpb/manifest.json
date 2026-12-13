@@ -9,10 +9,10 @@
     "name": "NodeAgentc, Inc."
   },
   "license": "Apache-2.0",
-  "homepage": "https://github.com/zahranzarook/grit-studio/tree/main/gritgen",
+  "homepage": "https://grittech.io/products/grit-studio/gritgen/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zahranzarook/grit-studio/tree/main/gritgen"
+    "url": "https://grittech.io/products/grit-studio/gritgen/"
   },
   "icon": "icon.png",
   "keywords": ["generation", "image", "video", "audio", "3d", "studio", "video-editor"],

@@ -2,7 +2,7 @@
   "id": "gritchem",
   "name": "GritChem",
   "version": "0.10.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritchem",
+  "repo": "https://grittech.io/products/grit-studio/gritchem/",
   "kind": "Chemistry",
   "title": "draw molecules and reactions with a chemistry engine underneath",
   "summary": "Structure drawing for molecules and reactions, from Grit Studio, with a chemistry engine that checks every change. An MCP server lets an agent draw in the same window you see. Runs locally. Free and open-source under Apache-2.0.",
@@ -177,7 +177,7 @@
       "Node 20.19 or newer",
       "Rust and the Tauri 2 system packages, only for the desktop app"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritchem\n./gritchem install\nWindows: gritchem.bat install",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritchem\n./gritchem install\nWindows: gritchem.bat install",
     "run": "./gritchem\nWindows: gritchem.bat",
     "desktop": "./gritchem desktop dev opens the desktop window; ./build_app builds the desktop app (build_app.bat on Windows).",
     "agents": "./gritchem mcp is the MCP server on stdio, and the engine serves it over HTTP at /mcp with the agent token. ./gritchem agents install writes the configs for Claude Code, Codex, Cursor and Antigravity and installs the skills; docs/AGENTS.md lists every tool.",

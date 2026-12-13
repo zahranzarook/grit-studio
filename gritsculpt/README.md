@@ -135,7 +135,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Rust 1.99.1 (pinned in `rust-toolchain.toml`), Node 20.19+ or 22.12+, Python 3.12+.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritsculpt
 ./gritsculpt_oc_install     # checks the toolchain, installs the backend and frontend
 ./gritsculpt                # backend on 8260, web UI at http://localhost:5260

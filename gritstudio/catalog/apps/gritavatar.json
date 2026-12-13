@@ -2,7 +2,7 @@
   "id": "gritavatar",
   "name": "GritAvatar",
   "version": "0.15.1",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritavatar",
+  "repo": "https://grittech.io/products/grit-studio/gritavatar/",
   "kind": "2.5D character avatars",
   "title": "characters rigged, animated and given a voice",
   "summary": "2.5D character avatars made layer by layer in GritPhoto, from Grit Studio: rig them, animate them on a timeline and give them a voice, all on your own computer.",
@@ -39,7 +39,7 @@
   "parity": {"against": "", "summary": ""},
   "docs": {
     "requirements": ["Python 3.12", "Node 22", "Rust through rustup (the character module is built with maturin)", "FFmpeg, only for video export"],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritavatar\n./gritavatar_oc_install\nWindows: gritavatar_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritavatar\n./gritavatar_oc_install\nWindows: gritavatar_oc_install.bat",
     "run": "./gritavatar\nWindows: gritavatar.bat",
     "desktop": "./gritavatar install-desktop, then ./gritavatar desktop dev runs the desktop app and ./build_app builds it.",
     "agents": "./gritavatar mcp serves the command catalogue as MCP tools over stdio, and ./gritavatar agents install registers GritAvatar with Claude Code, Codex, Cursor and Antigravity.",

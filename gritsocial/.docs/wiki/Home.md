@@ -31,7 +31,7 @@ GritSocial is built and released for macOS, Windows and Linux. Each outside serv
 
 ## Editing this wiki
 
-The source of truth is the `.docs/wiki/` folder in the main repository. Edit pages there on a `docs/*` branch and merge it through a pull request. To publish, clone `https://github.com/zahranzarook/grit-studio/tree/main/gritsocial.wiki.git`, copy the contents of `.docs/wiki/` into it, commit and push. Direct edits in the GitHub wiki are overwritten by the next copy, so keep changes in the repository.
+The source of truth is the `.docs/wiki/` folder in the main repository. Edit pages there on a `docs/*` branch and merge it through a pull request. To publish, clone `https://grittech.io/products/grit-studio/`, copy the contents of `.docs/wiki/` into it, commit and push. Direct edits in the GitHub wiki are overwritten by the next copy, so keep changes in the repository.
 
 When a change alters how something works, update its page in the same pull request. A page that lags the code is worse than no page, because it is trusted.
 

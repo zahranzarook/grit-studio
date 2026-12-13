@@ -2,7 +2,7 @@
   "id": "gritskills",
   "name": "GritSkills",
   "version": "0.11.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritskills",
+  "repo": "https://grittech.io/products/grit-studio/gritskills/",
   "kind": "Viewer of released agent skills",
   "title": "every Grit Studio app's released skills in one place",
   "summary": "Every Grit Studio app's released skills in one place: read them, download them, keep your own edited copies and install them into Claude Code, Codex or Cursor.",

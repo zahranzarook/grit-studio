@@ -8,7 +8,7 @@ Preferences, Profile, Connect to GitHub. The part is shown only in a build with 
 
 ## Your extension registry fork
 
-Once connected, Set up my extension registry fork says first what it will do and which permission it needs. If GitHub has not given Grit Studio `public_repo` yet, Approve on GitHub asks for it with a new code. Only Fork it now forks `zahranzarook/grit-plugins-registry` into your account (`POST /repos/nodemode-dev/form.ext-registry/forks`, after `GET /repos/<you>/form.ext-registry` to see whether you have one already). It then shows the fork's address and the next steps from the registry's [SUBMITTING.md](https://github.com/zahranzarook/grit-plugins-registry/blob/main/SUBMITTING.md), and opens GritPlugins if it is installed.
+Once connected, Set up my extension registry fork says first what it will do and which permission it needs. If GitHub has not given Grit Studio `public_repo` yet, Approve on GitHub asks for it with a new code. Only Fork it now forks `zahranzarook/grit-plugins-registry` into your account (`POST /repos/nodemode-dev/form.ext-registry/forks`, after `GET /repos/<you>/form.ext-registry` to see whether you have one already). It then shows the fork's address and the next steps from the registry's [SUBMITTING.md](https://grittech.io/products/grit-studio/gritplugins/), and opens GritPlugins if it is installed.
 
 From the command line: `./gritstudio cli sign-in` prints the address and the code and waits; `./gritstudio cli account` says who is signed in; `./gritstudio cli sign-out` forgets it. The MCP server has a read-only `account` tool; it never signs anyone in or out.
 

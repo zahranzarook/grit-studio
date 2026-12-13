@@ -148,7 +148,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   };
   const style = (p: App) => ` data-hue="${p.id}"`;
   const searchable = (p: App) => esc(`${p.name} ${p.summary} ${p.alt_of ?? ""} ${p.note ?? ""} ${p.kind}`.toLowerCase());
-  const repo = (p: App) => (p.repository?.startsWith("https://github.com/zahranzarook/") ? p.repository.replace(/\/$/, "") : null);
+  const repo = (p: App) => (p.repository?.startsWith("https://grittech.io/") ? p.repository.replace(/\/$/, "") : null);
   const web = (href: string, text: string) => `<a class="link" href="${esc(href)}" data-web>${text}</a>`;
   const state = '<span class="st-text" data-field="status"></span><span class="st-ver mono" data-field="version"></span>';
   const bar = '<span class="bar" aria-hidden="true"><i></i></span>';

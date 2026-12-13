@@ -137,7 +137,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12 or newer, and Node.js 20.19+ or 22.12+. The desktop window also needs Rust.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritconvert
 ./gritconvert_oc_install     # backend venv, Python packages, frontend packages
 ./gritconvert                # engine on :8360 and the web UI at http://127.0.0.1:5360

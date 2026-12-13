@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HUB = Path(__file__).resolve().parent.parent
-REPOSITORY = "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio"
+REPOSITORY = "https://grittech.io/products/grit-studio/gritstudio/"
 STORE = "https://dl.grittech.io/gritstudio"
 FLOORS = {"macos": "macOS 12", "windows": "Windows 10"}
 

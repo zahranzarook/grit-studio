@@ -80,7 +80,7 @@ popd
 if not exist web\dist\index.html (echo [build_app] web\dist\index.html is missing: run without --skip-web & exit /b 1)
 
 set "CGO_ENABLED=0"
-set "LDFLAGS=-s -w -X github.com/zahranzarook/grit-studio/gritnetwork"
+set "LDFLAGS=-s -w -X github.com/zahranzarook/grit-studio/gritnetwork/internal/app.Version=%VERSION%"
 if "%ALL%"=="1" goto release
 if not exist bin mkdir bin
 set "GO_OS="

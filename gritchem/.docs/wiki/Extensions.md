@@ -12,7 +12,7 @@ GritChem is a host of the Grit Extension Contract, API 1, the same contract ever
 | GritChem's side: handlers, commands, panels | `frontend/src/extensions/host.ts` |
 | Agents | MCP `extensions_list`, `extension_command`; `./gritchem cli extensions` and `./gritchem cli extension <id> <command>` |
 
-From 0.3.0 an extension with the `document` permission reads the active drawing (`document.read`), changes it in one undo step (`document.apply`), and runs any of the window's commands (`app.commands`, `app.run`): the 312 commands of 0.12.0, from Structure from Name to Search Database. GritChem sends `document.changed` and `document.opened`; `selection.changed` and the selection itself are not handed to extensions yet. The full GritChem side of the contract, with the commands that take arguments and the reasons an extension is refused, is [`docs/EXTENSIONS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/EXTENSIONS.md).
+From 0.3.0 an extension with the `document` permission reads the active drawing (`document.read`), changes it in one undo step (`document.apply`), and runs any of the window's commands (`app.commands`, `app.run`): the 312 commands of 0.12.0, from Structure from Name to Search Database. GritChem sends `document.changed` and `document.opened`; `selection.changed` and the selection itself are not handed to extensions yet. The full GritChem side of the contract, with the commands that take arguments and the reasons an extension is refused, is [`docs/EXTENSIONS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 Grit Studio keeps the installed list in `enabled.json` and the extensions in development in `dev.json`, in its extensions folder for `gritchem`; the engine reads both.
 

@@ -2,7 +2,7 @@
   "id": "gritpublish",
   "name": "GritPublish",
   "version": "0.10.1",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritpublish",
+  "repo": "https://grittech.io/products/grit-studio/gritpublish/",
   "kind": "Site publisher",
   "title": "start a GritSite site from a template, check it, package it and host it yourself",
   "summary": "GritPublish starts GritSite sites from templates, checks, packages and signs them, and prepares a folder for your own host, on your computer with no account and no monthly subscription.",
@@ -190,7 +190,7 @@
       "git",
       "Rust 1.97.0 and the Tauri prerequisites, only for the desktop window"
     ],
-    "install": "git clone git@github.com:zahranzarook/grit-studio.git\ncd gritpublish\n./gritpublish_oc_install\n./setup/install_compiler\nWindows: gritpublish_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritpublish\n./gritpublish_oc_install\n./setup/install_compiler\nWindows: gritpublish_oc_install.bat",
     "run": "./gritpublish\nWindows: gritpublish.bat",
     "desktop": "./build_app builds the desktop app start to finish and logs to build_app.log; ./gritpublish desktop dev opens the desktop window over the source tree.",
     "agents": "./gritpublish mcp starts the MCP server on stdio, and ./gritpublish agents install registers it with Claude Code, Codex, Cursor and Antigravity.",

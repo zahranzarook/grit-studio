@@ -33,7 +33,7 @@ Python 3.12 (x86 build on windows-x86), Node 22, stable Rust with rust_targets i
 
 Then once: riscv64 (needs frontend/dist: npm ci --prefix frontend; npm run build --prefix frontend), then collect every
 artifact into bundles/ and run, in this order:
-  feed --tag vX.Y.Z --base-url https://github.com/zahranzarook/grit-studio/releases/download/vX.Y.Z/ --dir bundles
+  feed --tag vX.Y.Z --base-url https://dl.grittech.io/studio/releases/download/vX.Y.Z/ --dir bundles
   python3 setup/release_notes.py vX.Y.Z --out release-notes.md     (this script wants the v form, not gritphoto-vX.Y.Z)
   python3 setup/mcpb.py --out bundles
   sums --dir bundles

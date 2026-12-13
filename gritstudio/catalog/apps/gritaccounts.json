@@ -2,7 +2,7 @@
   "id": "gritaccounts",
   "name": "GritAccounts",
   "version": "0.15.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritaccounts",
+  "repo": "https://grittech.io/products/grit-studio/gritaccounts/",
   "kind": "Books for a small company",
   "title": "sales, purchases, payments and stock in one ledger",
   "summary": "Books for a small company: sales, purchases, payments and stock in one ledger, from Grit Studio. Every document posts to shared ledgers for money and stock, and a command line drives the same books. Runs locally. Free and open-source under Apache-2.0.",
@@ -176,7 +176,7 @@
       "Node 22",
       "Rust and the Tauri 2 system packages, only for the desktop shell"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritaccounts\n./gritaccounts_oc_install\nWindows: gritaccounts_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritaccounts\n./gritaccounts_oc_install\nWindows: gritaccounts_oc_install.bat",
     "run": "./gritaccounts\nWindows: gritaccounts.bat",
     "desktop": "./gritaccounts desktop dev opens the desktop window with the server just compiled; ./build_app --server-only compiles bin/gritaccounts with the web client inside.",
     "agents": "The command line is a client of the running server: ./gritaccounts cli --help lists every command, and it needs an app token in GRITACCOUNTS_TOKEN (./gritaccounts cli token says how to make one). GritAccounts has no MCP server yet.",

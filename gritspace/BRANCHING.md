@@ -56,7 +56,7 @@ A release is one version bump commit on `main` plus a `compile_vX.Y.Z` branch cu
    git push origin main:refs/heads/compile_vX.Y.Z
    ```
 
-4. CI runs on the branch. formcompiler picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It checks that the branch's version equals `VERSION` in the `Makefile`, runs `make check` and `make release`, builds the desktop app with `./build_app --yes` (`build_app.bat` on Windows), and drafts the release `GritSpace-vX.Y.Z` on its own release page with the five binaries, `SHA256SUMS`, `install.sh`, `form-md.service` and the desktop bundles. It also builds the container image for `linux/amd64` and `linux/arm64` (`ghcr.io/zahranzarook/grit-studio:vX.Y.Z` and `:latest`) and keeps `GritSpace-updates/latest.json` current for the update check. The steps the old workflows ran are quoted in `src-tauri/HASHOUT_LOG.md`.
+4. CI runs on the branch. formcompiler picks it up on its next 8-hourly watch run, or at once when its watch is run by hand. It checks that the branch's version equals `VERSION` in the `Makefile`, runs `make check` and `make release`, builds the desktop app with `./build_app --yes` (`build_app.bat` on Windows), and drafts the release `GritSpace-vX.Y.Z` on its own release page with the five binaries, `SHA256SUMS`, `install.sh`, `form-md.service` and the desktop bundles. It also builds the container image for `linux/amd64` and `linux/arm64` (`gritspace:vX.Y.Z` and `:latest`) and keeps `GritSpace-updates/latest.json` current for the update check. The steps the old workflows ran are quoted in `src-tauri/HASHOUT_LOG.md`.
 5. Check the draft, publish it, and run the installer against it (`sh install.sh --version=vX.Y.Z`) on a scratch machine.
 
 ## Versioning

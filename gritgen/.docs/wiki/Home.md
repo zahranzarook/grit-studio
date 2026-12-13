@@ -32,7 +32,7 @@ gritgen is built and released for macOS, Windows and Linux, compiled and publish
 The workflow `.github/workflows/wiki.yml` publishes `.docs/wiki/` to the GitHub wiki on every push to `main` that changes it, and can be started by hand from the Actions tab. The wiki must have one first page created in the GitHub web interface once, or the workflow stops and says so. To publish by hand instead, run these from a clone of the code repository, once the change is merged.
 
 ```shell
-git clone https://github.com/zahranzarook/grit-studio/tree/main/gritgen.wiki.git ../gritgen.wiki
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it.wiki.git ../gritgen.wiki
 cp .docs/wiki/*.md ../gritgen.wiki/
 cd ../gritgen.wiki
 git add -A

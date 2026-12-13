@@ -13,7 +13,7 @@ authors = [{ name = "NodeAgentc, Inc." }]
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/zahranzarook/grit-studio/tree/main/grittailor"
+Repository = "https://grittech.io/products/grit-studio/grittailor/"
 
 [tool.setuptools]
 packages = ["grittailor", "grittailor.assist"]

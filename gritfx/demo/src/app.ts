@@ -200,7 +200,7 @@ function menus(): Array<[string, () => PopupEntry[]]> {
     ['View', () => [
       ...Object.entries(THEMES).map(([id, t]) => ({ label: `Theme: ${t.label}`, checked: readChoice().theme === id, run: () => setTheme(id) })),
     ]],
-    ['Help', () => [{ label: 'About GritFX Demo', run: openAbout }, { label: 'GritFX on GitHub', run: () => window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritfx', '_blank', 'noopener') }]],
+    ['Help', () => [{ label: 'About GritFX Demo', run: openAbout }, { label: 'GritFX on GitHub', run: () => window.open('https://grittech.io/products/grit-studio/gritfx/', '_blank', 'noopener') }]],
   ];
 }
 

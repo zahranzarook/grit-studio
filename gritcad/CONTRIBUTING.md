@@ -100,9 +100,9 @@ branch and a maintainer has approved it after its last push.
 A release is a version, and only the maintainers make one: the version bump is the
 last commit on `main`, a maintainer cuts a `compile_vX.Y.Z` branch from it, and every
 build is compiled, signed and released from
-[FormCompiler](https://github.com/zahranzarook/grit-studio). The kernel and mesher
+[FormCompiler](https://grittech.io/products/grit-studio/). The kernel and mesher
 workers are built and signed there as well and published in
-[gritstudio-binaries](https://github.com/zahranzarook/grit-binaries). This repository
+[gritstudio-binaries](https://grittech.io/products/grit-studio/). This repository
 holds the source and no signing value. See [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Licensing

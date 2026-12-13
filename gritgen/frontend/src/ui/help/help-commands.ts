@@ -11,7 +11,7 @@ import { toast } from '../toasts';
 import { hasTour, mountTours, startTour, tourIdFor } from './tour';
 import { WHATS_NEW, WHATS_NEW_VERSION } from './whats-new-data';
 
-const ISSUES_URL = 'https://github.com/zahranzarook/grit-studio/issues';
+const ISSUES_URL = 'https://grittech.io/#contact';
 const LOG_FILE = 'gritgen-engine.log';
 const DEMO_MAX = 12;
 const DEMO_IDS: readonly string[] = Array.from({ length: DEMO_MAX }, (_, i) => `open-demo-${i}`);

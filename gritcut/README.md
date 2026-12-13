@@ -126,7 +126,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 18+, Python 3.11+, and `ffmpeg` and `ffprobe`. GritCut uses the ones on PATH; when it finds none, it downloads its own checked LGPL build on first run (`GRITCUT_FFMPEG_AUTO=0` turns that off).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritcut
 chmod +x gritcut
 ./gritcut           # installs the engine and the interface on first run, then boots both

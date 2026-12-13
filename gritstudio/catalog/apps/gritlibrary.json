@@ -2,7 +2,7 @@
  "id": "gritlibrary",
  "name": "GritLibrary",
  "version": "1.28.6",
- "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritlibrary",
+ "repo": "https://grittech.io/products/grit-studio/gritlibrary/",
  "kind": "Photo library and asset manager",
  "title": "a local-first photo library and asset manager",
  "summary": "An open-source, local-first photo library with a SQLite catalog, RAW and HEIC, CLIP search, a non-destructive editor, offline maps and private albums.",

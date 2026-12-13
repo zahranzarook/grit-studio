@@ -17,9 +17,9 @@ from app.services.keys import SignatureRefused, check_signature, fingerprint, un
 from app.services.workspace import NotFound, WorkspaceError
 
 REPO = "zahranzarook/grit-plugins-registry"
-RELEASES = f"https://github.com/{REPO}/releases/download/"
+RELEASES = "https://dl.grittech.io/plugins/releases/download/"
 DEFAULT_URL = RELEASES + "index/extensions.json"
-SOURCE_URL = f"https://github.com/{REPO}/tree/main/extensions/{{id}}"
+SOURCE_URL = "https://grittech.io/products/grit-studio/gritplugins/"
 KEYS_FILE = Path(__file__).resolve().parents[1] / "registry_keys.txt"
 MAX_INDEX = 8 * 1024 * 1024
 MAX_PACKAGE = 20 * 1024 * 1024

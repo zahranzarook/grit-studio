@@ -86,7 +86,7 @@ On macOS the freeze is a one-folder build. When `APPLE_SIGNING_IDENTITY` is set,
 | `windows` | windows-latest | msi and NSIS exe |
 | `linux` | ubuntu-22.04 | AppImage and deb |
 
-Each upload carries a `SHA256SUMS` file. No secret is needed. Without a certificate the macOS app is ad-hoc signed; with an `APPLE_CERTIFICATE` secret it is signed with that identity, and with `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` as well it is notarised. The Windows bundles are unsigned. Published releases are built by formcompiler, as [BRANCHING.md](https://github.com/zahranzarook/grit-studio/blob/main/gritrig/BRANCHING.md) describes.
+Each upload carries a `SHA256SUMS` file. No secret is needed. Without a certificate the macOS app is ad-hoc signed; with an `APPLE_CERTIFICATE` secret it is signed with that identity, and with `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` as well it is notarised. The Windows bundles are unsigned. Published releases are built by formcompiler, as [BRANCHING.md](https://grittech.io/products/grit-studio/gritrig/) describes.
 
 ## Optional add-ons
 

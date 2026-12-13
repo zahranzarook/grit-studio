@@ -26,7 +26,7 @@ discussions, and to anyone speaking for the project elsewhere.
 ## Reporting
 
 Report anything that breaks this code by opening an
-[issue](https://github.com/zahranzarook/grit-studio/issues), or by reaching the
+[issue](https://grittech.io/#contact), or by reaching the
 maintainers at GRIT Technologies: hello@grittech.io.
 
 ## What happens next

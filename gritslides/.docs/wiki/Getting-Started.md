@@ -30,7 +30,7 @@ Windows: `gritslides.bat install`, then `gritslides.bat`. One-click installers: 
 
 ## Ports and folders
 
-The engine listens on 127.0.0.1:8197 (`GRITSLIDES_PORT`), the Vite app on localhost:5197. The library lives in `~/gritslides` (`GRITSLIDES_DATA_DIR`): `Decks`, `Templates`, `Media`, `Intake`, `Exports`, `settings.json` and `engine.json`. The layout is in the [manual's data folder section](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/MANUAL.md#the-data-folder).
+The engine listens on 127.0.0.1:8197 (`GRITSLIDES_PORT`), the Vite app on localhost:5197. The library lives in `~/gritslides` (`GRITSLIDES_DATA_DIR`): `Decks`, `Templates`, `Media`, `Intake`, `Exports`, `settings.json` and `engine.json`. The layout is in the [manual's data folder section](https://grittech.io/products/grit-studio/gritslides/).
 
 ## First deck
 

@@ -268,7 +268,7 @@ def _copy_skills(root: Path, dry: bool, said: list) -> None:
 
 def _hub_note(said: list) -> None:
     if HUB not in servers():
-        said.append("  GritConnect is not installed here, so only the gritpublish server is set; install GritConnect (https://github.com/zahranzarook/grit-studio/tree/main/gritconnect) and run this again to reach every Grit app's own tools")
+        said.append("  GritConnect is not installed here, so only the gritpublish server is set; install GritConnect (https://grittech.io/products/grit-studio/gritconnect/) and run this again to reach every Grit app's own tools")
 
 
 def _ask(cmd: list[str], home: Path) -> subprocess.CompletedProcess | None:
@@ -401,7 +401,7 @@ def status() -> int:
     found = gritconnect_command()
     print(f"GritPublish at {ROOT}")
     print(f"MCP entry this writes: {json.dumps({'command': LAUNCH, 'args': ARGS})}")
-    print(f"GritConnect: {' '.join(found) if found else 'not installed (the family hub that reaches every installed Grit app; https://github.com/zahranzarook/grit-studio/tree/main/gritconnect)'}")
+    print(f"GritConnect: {' '.join(found) if found else 'not installed (the family hub that reaches every installed Grit app; https://grittech.io/products/grit-studio/gritconnect/)'}")
     print(f"skills in this repository: {len(user_skills())} for agents ({len(skill_names())} with the skillset)")
     claude = shutil.which("claude")
     print("Claude Code:")

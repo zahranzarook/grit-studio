@@ -2,7 +2,7 @@
   "id": "gritencode",
   "name": "GritEncode",
   "version": "0.5.3",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritencode",
+  "repo": "https://grittech.io/products/grit-studio/gritencode/",
   "kind": "Media encoder",
   "title": "a media encoder with a queue, presets and its own Rust engine",
   "summary": "A media encoder with a parallel queue, 93 encoding presets, 40 formats, watch folders and publishing, on its own Rust engine driving a pinned LGPL FFmpeg.",

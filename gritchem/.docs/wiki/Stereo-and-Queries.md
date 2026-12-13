@@ -1,6 +1,6 @@
 # Stereo and Queries
 
-From 0.6.0 GritChem reads and edits stereochemistry in depth and draws query structures: atom lists, generic atoms, query bonds, R-groups and Markush structures. Every command here is one undo step. The engine side, with every route, is [`docs/ANALYSIS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/ANALYSIS.md).
+From 0.6.0 GritChem reads and edits stereochemistry in depth and draws query structures: atom lists, generic atoms, query bonds, R-groups and Markush structures. Every command here is one undo step. The engine side, with every route, is [`docs/ANALYSIS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Stereo labels
 

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-What to check when GritChem does not start, an agent cannot reach it, or a build stops. The person's version of this page is the Troubleshooting section of [`docs/MANUAL.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/MANUAL.md#troubleshooting).
+What to check when GritChem does not start, an agent cannot reach it, or a build stops. The person's version of this page is the Troubleshooting section of [`docs/MANUAL.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## First checks
 
@@ -41,7 +41,7 @@ The engine's log is `[data folder]/Logs/gritchem-engine.log` (`~/gritchem` unles
 
 ## Extensions
 
-The Extensions panel shows a refused extension with its reason: a manifest that is not a `gritstudio-package`, another product or API, a `minimum_app` newer than GritChem, an unknown permission, or an `entry.ui` outside the package. Extensions > Reload Extensions reads Grit Studio's lists again. The full list is in [`docs/EXTENSIONS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/EXTENSIONS.md#why-an-extension-is-refused).
+The Extensions panel shows a refused extension with its reason: a manifest that is not a `gritstudio-package`, another product or API, a `minimum_app` newer than GritChem, an unknown permission, or an `entry.ui` outside the package. Extensions > Reload Extensions reads Grit Studio's lists again. The full list is in [`docs/EXTENSIONS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Building the desktop app
 

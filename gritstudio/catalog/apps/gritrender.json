@@ -2,7 +2,7 @@
   "id": "gritrender",
   "name": "GritRender",
   "version": "0.12.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritrender",
+  "repo": "https://grittech.io/products/grit-studio/gritrender/",
   "kind": "3D product rendering",
   "title": "physically based pictures of your products",
   "summary": "3D product rendering, from Grit Studio: open a model, dress its parts in materials, light it and watch a physically based picture converge. The window, a command line and an MCP server call the same commands. Runs locally. Free and open-source under Apache-2.0.",
@@ -177,7 +177,7 @@
       "Node 22.12 or newer",
       "Python 3.12 or newer"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritrender\n./gritrender_oc_install\nWindows: gritrender_oc_install.bat",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritrender\n./gritrender_oc_install\nWindows: gritrender_oc_install.bat",
     "run": "./gritrender\nWindows: gritrender.bat",
     "desktop": "./gritrender desktop dev opens the desktop window; ./build_app builds the installable desktop app start to finish (build_app.bat on Windows).",
     "agents": "./gritrender mcp is the MCP server on stdio, and ./gritrender agents install registers it with Claude Code, Codex, Cursor and Antigravity. ./gritrender cli catalogue prints the engine's command catalogue as JSON.",

@@ -144,7 +144,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19+ or 22.12+ and Python 3.12+. `./gritanimate doctor` checks them.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritanimate
 ./gritanimate_oc_install   # installs the frontend and engine dependencies
 ./gritanimate              # web UI at http://localhost:5194

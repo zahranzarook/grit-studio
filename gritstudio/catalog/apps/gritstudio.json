@@ -2,7 +2,7 @@
   "id": "gritstudio",
   "name": "Grit Studio",
   "version": "0.54.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritstudio",
+  "repo": "https://grittech.io/products/grit-studio/gritstudio/",
   "kind": "Grit Studio app installer and updater",
   "title": "one place to install, open and update every Grit Studio app",
   "summary": "Grit Studio installs, opens, updates and rolls back every Grit Studio app, with no account and no background process. Free and open-source under GPL-3.0.",

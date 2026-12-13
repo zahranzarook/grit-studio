@@ -146,7 +146,7 @@ GritTexture is part of [Grit Studio](https://grittech.io/products/grit-studio/).
 Prefer it in your browser, or want to contribute? Run the web UI straight from this repo. **Requires:** Rust (rustup), Node 22.12+, Python 3.12+, and a browser with WebGPU (Chrome, Edge, Safari 26, Firefox on Windows or macOS) or WebGL 2.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd grittexture
 ./grittexture install     # wasm target, wasm-bindgen, backend venv, npm packages, engine build
 ./grittexture             # backend and editor; open the claim link it prints (http://localhost:5176/#claim=...)

@@ -2,7 +2,7 @@
   "id": "gritcode",
   "name": "GritCode",
   "version": "0.16.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritcode",
+  "repo": "https://grittech.io/products/grit-studio/gritcode/",
   "kind": "Developer workbench for Claude Code agents",
   "title": "a code and text editor that runs several Claude Code agents at once",
   "summary": "GritCode is Grit Studio's code and text editor. It runs several Claude Code agents at once, each in its own git worktree, with hunk-by-hunk review and GritMemory checks before an agent writes.",

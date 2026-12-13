@@ -141,7 +141,7 @@ function mount(el: HTMLElement, ctx: ShellContext): () => void {
             <div class="section-title">Open the pull request</div>
             <div class="publish-reg-pr-row">
               <button class="btn primary publish-reg-pr" type="button" disabled>${icon('upload')}<span>Open pull request</span></button>
-              <a class="publish-reg-pr-link" href="https://github.com/zahranzarook/grit-plugins-registry/pulls" target="_blank" rel="noreferrer" hidden>&nbsp;</a>
+              <a class="publish-reg-pr-link" href="https://grittech.io/#contact" target="_blank" rel="noreferrer" hidden>&nbsp;</a>
             </div>
             <div class="notice publish-reg-pr-status info" role="status"><span class="publish-reg-pr-icon">${icon('info')}</span><span class="publish-reg-pr-text">&nbsp;</span></div>
             <ul class="publish-reg-pr-needs"></ul>

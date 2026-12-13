@@ -146,7 +146,7 @@ How to read the State column:
 The source of truth for this wiki is the `.docs/wiki/` folder in the main repository. Edit pages there on a `docs/*` branch, merge the pull request into `main`, then publish:
 
 ```sh
-git clone https://github.com/zahranzarook/grit-studio/tree/main/gritspace.wiki.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it.wiki.git
 cp GritSpace/.docs/wiki/*.md GritSpace.wiki/
 cd GritSpace.wiki
 git add -A

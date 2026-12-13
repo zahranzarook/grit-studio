@@ -145,7 +145,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12+, Node 20.19+ and Rust ([rustup.rs](https://rustup.rs)).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritsheets
 ./gritsheets_oc_install    # engine venv, Rust engine for Python, npm packages, Rust engine for the window
 ./gritsheets               # engine on 127.0.0.1:8199, web UI at http://localhost:5199

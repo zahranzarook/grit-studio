@@ -131,7 +131,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19+ or 22.12+, Python 3.12+, and Rust 1.95 or newer for the compositing engine.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritfx
 ./gritfx doctor    # checks Node, Python, the Rust version and the ports
 ./gritfx install   # engine venv, the Rust engine (the first build takes a few minutes), interface packages

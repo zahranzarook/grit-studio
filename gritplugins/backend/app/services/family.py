@@ -64,7 +64,7 @@ def _here(key: str) -> list[dict]:
 def _run_cli(args: list[str], dev: bool = False) -> dict:
     cli = gritskills_cli()
     if not cli:
-        raise NotFound("gritskills-cli is not on this computer; GritSkills (https://github.com/zahranzarook/grit-studio/tree/main/gritskills) ships it")
+        raise NotFound("gritskills-cli is not on this computer; GritSkills (https://grittech.io/products/grit-studio/gritskills/) ships it")
     env = dict(os.environ)
     if dev:
         env["GRITSKILLS_DEV"] = "1"

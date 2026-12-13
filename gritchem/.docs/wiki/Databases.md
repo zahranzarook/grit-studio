@@ -1,6 +1,6 @@
 # Databases
 
-From 0.11.0 GritChem keeps compounds in structure databases. A database is one `.fcdb` file (a SQLite file any SQLite browser opens), so copying the file copies everything: records, your fields, files, hit lists, saved queries, forms and the [lab notebook](Lab-Notebook). The full guide is [`docs/DATABASES.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/DATABASES.md); the file and its routes are defined in [`docs/DATABASE.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/DATABASE.md).
+From 0.11.0 GritChem keeps compounds in structure databases. A database is one `.fcdb` file (a SQLite file any SQLite browser opens), so copying the file copies everything: records, your fields, files, hit lists, saved queries, forms and the [lab notebook](Lab-Notebook). The full guide is [`docs/DATABASES.md`](https://grittech.io/products/grit-studio/gritchem/); the file and its routes are defined in [`docs/DATABASE.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## A database in three steps
 

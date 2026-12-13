@@ -6,7 +6,7 @@
   "kind": "depth",
   "summary": "Depth maps, masks and 3D from pictures and video, made on your own computer.",
   "identifier": "io.grittech.gritdepth",
-  "repository": "https://github.com/zahranzarook/grit-studio/tree/main/gritdepth",
+  "repository": "https://grittech.io/products/grit-studio/gritdepth/",
   "licence": "Apache-2.0",
   "project_extensions": [],
   "minimum_os": {

@@ -40,5 +40,5 @@ def test_a_new_site_started_from_blank_has_one_empty_page(editor):
 def test_the_start_screen_points_a_newcomer_to_the_user_guide(editor):
     link = editor.page.get_by_role("link", name="New to GritSite? Read the guide")
     expect(link).to_be_visible()
-    expect(link).to_have_attribute("href", "https://github.com/zahranzarook/grit-studio/tree/main/gritsite/docs/guide")
+    expect(link).to_have_attribute("href", "https://grittech.io/products/grit-studio/gritsite/")
     expect(link).to_have_attribute("target", "_blank")

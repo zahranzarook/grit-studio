@@ -14,7 +14,7 @@
   </description>
   <launchable type="desktop-id">io.grittech.gritphoto.desktop</launchable>
   <url type="homepage">https://grittech.io/gritphoto/</url>
-  <url type="bugtracker">https://github.com/zahranzarook/grit-studio/issues</url>
+  <url type="bugtracker">https://grittech.io/#contact</url>
   <categories>
     <category>Graphics</category>
     <category>2DGraphics</category>

@@ -56,8 +56,8 @@ def test_the_new_address_comes_first_and_the_old_one_second(monkeypatch):
     monkeypatch.delenv("GRITENCODE_FFMPEG_RELEASE", raising=False)
     urls = ffmpeg_fetch.sources({"release": "7.1.5-2"}, "x86_64-unknown-linux-gnu")
     assert urls == [
-        "https://github.com/zahranzarook/grit-binaries/releases/download/ffmpeg-7.1.5-2/ffmpeg-lgpl-7.1.5-2-x86_64-unknown-linux-gnu.tar.gz",
         "https://dl.grittech.io/binaries/releases/download/ffmpeg-7.1.5-2/ffmpeg-lgpl-7.1.5-2-x86_64-unknown-linux-gnu.tar.gz",
+        "https://pay.grittech.io/dl/binaries/releases/download/ffmpeg-7.1.5-2/ffmpeg-lgpl-7.1.5-2-x86_64-unknown-linux-gnu.tar.gz",
     ]
 
 

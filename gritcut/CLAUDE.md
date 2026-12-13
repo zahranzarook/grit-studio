@@ -86,7 +86,7 @@ which ask first, and its skills; the family's spec reads it) follow;
 `setup/preflight.py` runs it before a release.
 
 The reasoning behind a change belongs in its commit message, and releases, with
-their notes, are on this repository's Releases page (https://github.com/zahranzarook/grit-studio/releases), where zahranzarook/grit-studio opens each draft. The repository carries the readme, this guide, the wiki source under `.docs/wiki/`,
+their notes, are on this repository's Releases page (https://grittech.io/products/grit-studio/), where zahranzarook/grit-studio opens each draft. The repository carries the readme, this guide, the wiki source under `.docs/wiki/`,
 the project skills under `.claude/skills/` and code. Licences for assets and
 dependencies are in `.docs/wiki/Licences.md`.
 

@@ -1,6 +1,6 @@
 # Extensions
 
-gritcut loads extensions under the Grit Extension Contract, API 1, the same contract every Grit app follows. Grit Studio installs them, GritPlugins makes them and grittech.io lists them; none is bundled with gritcut. The API an extension programs against (the document snapshot, the commands, the events) is in [`docs/EXTENSIONS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritcut/docs/EXTENSIONS.md).
+gritcut loads extensions under the Grit Extension Contract, API 1, the same contract every Grit app follows. Grit Studio installs them, GritPlugins makes them and grittech.io lists them; none is bundled with gritcut. The API an extension programs against (the document snapshot, the commands, the events) is in [`docs/EXTENSIONS.md`](https://grittech.io/products/grit-studio/gritcut/).
 
 ## Using them
 

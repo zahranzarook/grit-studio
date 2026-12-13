@@ -176,7 +176,7 @@ Prefer it in your browser, or want to contribute? Run the window straight from t
 **Requires:** Python 3.12 or later and Node 22. Rust is needed only if no prebuilt citation style engine is found for your platform; the desktop shell also needs Rust and the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritcite
 ./gritcite install         # engine venv and window packages
 ./gritcite                 # engine on 127.0.0.1:8330, window at http://localhost:5330

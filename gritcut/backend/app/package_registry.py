@@ -18,7 +18,7 @@ import httpx
 
 from .effect_packages import MAX_UPLOAD, install
 
-DEFAULT_INDEX = "https://raw.githubusercontent.com/zahranzarook/grit-studio/main/gritcut/.docs/registry/effects-registry.json"
+DEFAULT_INDEX = "https://dl.grittech.io/studio/raw/gritcut/.docs/registry/effects-registry.json"
 FORMAT = "gritcut-effects-registry"
 FIELDS = ("id", "name", "kind", "author", "description", "url", "sha256")
 

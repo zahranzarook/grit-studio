@@ -36,7 +36,7 @@ gritphoto does not ship FFmpeg. When no ffmpeg is installed (and GRITPHOTO_FFMPE
 set), the engine downloads this LGPL build (--disable-gpl --disable-nonfree; libopus
 and libvpx BSD-3-Clause) on first use from
 
-    https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}
+    https://grittech.io/products/grit-studio/
 
 checks each file against backend/app/ffmpeg_record.py and runs it as a separate
 program. That release carries its own THIRD-PARTY-NOTICES.txt (the licences of

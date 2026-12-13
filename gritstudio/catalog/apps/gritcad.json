@@ -2,7 +2,7 @@
   "id": "gritcad",
   "name": "GritCAD",
   "version": "0.16.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritcad",
+  "repo": "https://grittech.io/products/grit-studio/gritcad/",
   "kind": "CAD studio",
   "title": "2D drafting, parametric parts and NURBS surfaces on your own machine",
   "summary": "GritCAD is the CAD studio of Grit Studio: 2D drafting, parametric parts, NURBS surfaces and automation on an OpenCascade engine, with no account. Agents drive it over MCP.",

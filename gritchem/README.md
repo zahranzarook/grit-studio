@@ -171,7 +171,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12+ and Node 20.19+.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritchem
 ./gritchem install   # backend venv and frontend packages
 ./gritchem           # engine on 127.0.0.1:8220, web UI at http://localhost:5220

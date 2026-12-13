@@ -133,7 +133,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19+ or 22.12+, Python 3.12+ and Rust 1.95+. `./gritencode doctor` checks them. FFmpeg is downloaded on first boot.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritencode
 ./gritencode install   # engine venv, the Rust encoding engine, interface packages
 ./gritencode           # web UI at http://localhost:5270, engine on 127.0.0.1:8270

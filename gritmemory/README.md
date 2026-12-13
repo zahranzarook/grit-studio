@@ -138,12 +138,12 @@ GritMemory is part of [Grit Studio](https://grittech.io/products/grit-studio/). 
 
 ## Run it from source
 
-GritMemory has no window of its own: you use it from a terminal, from Claude Code, or in [Substrate](https://github.com/zahranzarook/grit-studio/tree/main/gritcode) (GritCode), where its panel lives.
+GritMemory has no window of its own: you use it from a terminal, from Claude Code, or in [Substrate](https://grittech.io/products/grit-studio/gritcode/) (GritCode), where its panel lives.
 
 **Requires:** git and Rust 1.90 or later.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritmemory
 ./gritmemory_oc_install     # checks git and cargo, builds the release binary
 ./gritmemory setup          # guided first-time setup in plain language

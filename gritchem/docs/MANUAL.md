@@ -59,7 +59,7 @@ Released builds come from [grittech.io](https://grittech.io/download/). Until th
 You need Python 3.12 or newer and Node 20.19 or newer.
 
 ```sh
-git clone https://github.com/zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritchem
 ./gritchem install    # the engine's Python packages and the window's npm packages
 ./gritchem            # engine on 127.0.0.1:8220, window on http://localhost:5220

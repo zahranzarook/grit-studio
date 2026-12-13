@@ -128,7 +128,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 22, Python 3.12+ and Rust 1.99.1 (pinned in `rust-toolchain.toml`). Linux desktop builds also need the WebKitGTK 4.1 development packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritrig
 ./gritrig_oc_install     # installs the backend, builds the engine, installs the frontend
 ./gritrig                # backend on 8370, web UI at http://localhost:5370

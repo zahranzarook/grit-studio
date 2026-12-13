@@ -14,7 +14,7 @@ import { readConnection } from '../relay/state.js'
 import { liveState } from '../tunnel/store.js'
 
 /** Where the repository's docs live, for the INSTALL.md link. */
-export const DOCS_BASE = 'https://github.com/zahranzarook/grit-studio/blob/main/gritrecord'
+export const DOCS_BASE = 'https://grittech.io/products/grit-studio/gritrecord/'
 
 export interface AppsEnv {
   dataDir: string

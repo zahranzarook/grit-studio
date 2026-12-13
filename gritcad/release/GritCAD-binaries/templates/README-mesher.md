@@ -4,5 +4,5 @@ The mesh worker of GritCAD: a frozen Python program with Netgen and OpenCascade 
 
 - `gritcad-mesher` starts the worker. It speaks JSON lines on standard input and output.
 - The library folder next to it holds the shared libraries and the Python runtime. They are separate files and you may replace them with your own build.
-- `THIRD-PARTY-NOTICES.txt` has the licences and the written offer of source. The source is on the release page `mesher-{release}` of https://github.com/zahranzarook/grit-binaries together with `requirements.lock`.
+- `THIRD-PARTY-NOTICES.txt` has the licences and the written offer of source. The source is on the release page `mesher-{release}` of https://grittech.io/products/grit-studio/ together with `requirements.lock`.
 - Check this archive with `SHA256SUMS` from the release page.

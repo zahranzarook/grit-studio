@@ -26,4 +26,4 @@ gritcut is a local video editor: a TypeScript interface, a Python engine that re
 | `src-tauri/` | the desktop shell |
 | `.docs/wiki` | these pages |
 
-Every release is on the [Releases page](https://github.com/zahranzarook/grit-studio/releases), with its downloads, checksums and the changes it carries.
+Every release is on the [Releases page](https://grittech.io/products/grit-studio/), with its downloads, checksums and the changes it carries.

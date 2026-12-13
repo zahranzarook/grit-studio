@@ -5,7 +5,7 @@ Requirements: Node 20.19 or newer (22 recommended), Python 3.12 or newer, git. T
 ## macOS and Linux
 
 ```bash
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritvector
 ./gritvector install
 ./gritvector boot
@@ -14,7 +14,7 @@ cd gritvector
 ## Windows
 
 ```bat
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritvector
 gritvector.bat install
 gritvector.bat boot

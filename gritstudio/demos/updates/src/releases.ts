@@ -78,4 +78,4 @@ export const RELEASES: Record<string, Line> = {
   },
 };
 
-export const CUT_NOTE = "From 2.5.7 to 2.6.2 the work that ran outside gritcut is in it: a ledger of export jobs that finished jobs return from and a job caught mid-render is queued again, loudness set to a target under a true-peak ceiling, and a delivery check.\n\nhttps://github.com/zahranzarook/grit-studio/releases/tag/v2.6.2";
+export const CUT_NOTE = "From 2.5.7 to 2.6.2 the work that ran outside gritcut is in it: a ledger of export jobs that finished jobs return from and a job caught mid-render is queued again, loudness set to a target under a true-peak ceiling, and a delivery check.\n\nhttps://grittech.io/products/grit-studio/";

@@ -130,7 +130,7 @@ function start(): void {
   ]));
   const helpBtn = q(shell, '[data-m="help"]');
   helpBtn.addEventListener('click', () => menu(helpBtn, [
-    { label: 'GritEncode on GitHub', run: () => window.open('https://github.com/zahranzarook/grit-studio/tree/main/gritencode', '_blank', 'noopener') },
+    { label: 'GritEncode on GitHub', run: () => window.open('https://grittech.io/products/grit-studio/gritencode/', '_blank', 'noopener') },
     { label: 'About this demo', run: about },
   ]));
 

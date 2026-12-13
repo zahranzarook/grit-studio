@@ -28,7 +28,7 @@ TARGETS = (
 LICENCE_NAME = re.compile(r"^(licen[cs]e|copying|notice|authors|copyright)", re.IGNORECASE)
 LICENCE_DIR = re.compile(r"(^|/)licen[cs]es?/", re.IGNORECASE)
 CODE_SUFFIXES = (".py", ".pyc", ".pyi", ".so", ".dylib", ".pyd", ".dll")
-FFMPEG_RELEASES = "https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}"
+FFMPEG_RELEASES = "https://grittech.io/products/grit-studio/"
 LGPL_URL = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
 DATA = (
     ("liberation-fonts", "2.1", "OFL-1.1", "https://github.com/liberationfonts", ("shared/fonts/liberation/LICENSE",),

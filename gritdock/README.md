@@ -122,7 +122,7 @@ Prefer it in your browser, or want to contribute? Run the interface straight fro
 **Requires:** Rust (stable), Node 20.19+, and on Linux WebKitGTK 4.1 for the desktop window (the installer prints the packages).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritdock
 ./gritdock_oc_install   # checks tools, installs the interface packages, fetches the Rust crates
 ./gritdock              # starts the interface on port 5610 and the desktop app

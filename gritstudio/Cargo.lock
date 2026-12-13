@@ -1250,52 +1250,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gritstudio"
-version = "0.80.1"
-dependencies = [
- "gritstudio-cli",
- "gritstudio-core",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
-]
-
-[[package]]
-name = "gritstudio-cli"
-version = "0.80.1"
-dependencies = [
- "gritstudio-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "gritstudio-core"
-version = "0.80.1"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "getrandom 0.2.17",
- "hmac",
- "keyring",
- "regex",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "ureq",
- "zip 2.4.2",
-]
-
-[[package]]
 name = "futures-channel"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1616,6 +1570,52 @@ dependencies = [
  "glib-sys",
  "libc",
  "system-deps",
+]
+
+[[package]]
+name = "gritstudio"
+version = "0.80.1"
+dependencies = [
+ "gritstudio-cli",
+ "gritstudio-core",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+]
+
+[[package]]
+name = "gritstudio-cli"
+version = "0.80.1"
+dependencies = [
+ "gritstudio-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "gritstudio-core"
+version = "0.80.1"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "getrandom 0.2.17",
+ "hmac",
+ "keyring",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "ureq",
+ "zip 2.4.2",
 ]
 
 [[package]]

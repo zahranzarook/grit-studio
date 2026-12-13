@@ -7,7 +7,7 @@ version = "0.50.0"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["GRIT Technologies <hello@grittech.io>"]
-repository = "https://github.com/zahranzarook/grit-studio/tree/main/gritsheets"
+repository = "https://grittech.io/products/grit-studio/gritsheets/"
 
 [profile.release]
 opt-level = "s"

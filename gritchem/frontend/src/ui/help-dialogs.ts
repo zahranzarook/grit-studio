@@ -10,7 +10,7 @@ import { icon } from './icons';
 import { THEMES, readChoice, readDensity } from './themes';
 import { toast } from './toast';
 
-const REPO = 'https://github.com/zahranzarook/grit-studio/tree/main/gritchem';
+const REPO = 'https://grittech.io/products/grit-studio/gritchem/';
 const ISSUES = `${REPO}/issues/new`;
 const LICENCE = `${REPO}/blob/main/LICENSE`;
 const DOWNLOADS = 'https://grittech.io/download/?utm_source=github';
@@ -81,7 +81,7 @@ class HelpDialog extends Dialog {
 <section class="fc-dlg-section"><div class="fc-dlg-section-title">${h('Where things stand')}</div>
 <p class="fc-text">${h('This version is Grit Studio shell. Drawing, chemistry checks, reactions, analysis and 3D arrive in the next versions; their menu items are shown but not yet available.')}</p>
 <p class="fc-text">${h('Press')} ${kbd('Mod+/')} ${h('to see every keyboard shortcut.')}</p>
-<p class="fc-text">${h('Source, issues and documentation:')} ${link(REPO, 'https://github.com/zahranzarook/grit-studio/tree/main/gritchem')}</p>
+<p class="fc-text">${h('Source, issues and documentation:')} ${link(REPO, 'https://grittech.io/products/grit-studio/gritchem/')}</p>
 </section></div>`));
     this.button(t('Close'), 'primary', () => this.close());
   }
@@ -302,7 +302,7 @@ class AboutDialog extends Dialog {
     super(t('About GritChem'), 460);
     this.body.appendChild(el(`<div class="fc-dlg-about">${brandMark(40)}<div><div class="fc-dlg-about-name">GritChem ${escapeHtml(VERSION)}</div><div class="fc-dlg-about-tag">${h('Chemical structure drawing in Grit Studio')}</div></div></div>`));
     this.body.appendChild(this.engine);
-    this.body.appendChild(el(`<p class="fc-note">${h('Source:')} ${link(REPO, 'https://github.com/zahranzarook/grit-studio/tree/main/gritchem')} · ${h('Downloads:')} ${link(DOWNLOADS, 'grittech.io/download')}</p>`));
+    this.body.appendChild(el(`<p class="fc-note">${h('Source:')} ${link(REPO, 'https://grittech.io/products/grit-studio/gritchem/')} · ${h('Downloads:')} ${link(DOWNLOADS, 'grittech.io/download')}</p>`));
     this.body.appendChild(el(`<p class="fc-note">${h('Apache License 2.0.')} Copyright 2026 NodeAgentc, Inc. · ${link(LICENCE, t('Licence'))}</p>`));
     this.body.appendChild(el(`<p class="fc-note">${h('Credits: GritChem is built on open-source components. Each one with its licence is listed in NOTICE.md beside the app.')}</p>`));
     this.body.appendChild(el(`<details class="fc-dlg-notices"><summary>${h('Data sources')}</summary><ul class="fc-note">${[

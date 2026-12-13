@@ -598,7 +598,7 @@ SCENES.E3 = (durF, m, ver, sh) => {
   logoWrap.append(halo, logo);
   const name = el('div', '', 'margin-top:34px;font-weight:700;font-size:100px;letter-spacing:-.035em'); name.textContent = slot(sh, 'name', 'gritphoto');
   const by = el('div', '', 'margin-top:4px;font-size:26px;color:var(--dim)'); by.textContent = slot(sh, 'by', 'by GRIT');
-  const url = el('div', 'mono', 'margin-top:42px;font-weight:500;font-size:26px;letter-spacing:.08em;color:#e2e2e8'); url.textContent = slot(sh, 'url', 'github.com/zahranzarook/grit-studio/tree/main/gritphoto');
+  const url = el('div', 'mono', 'margin-top:42px;font-weight:500;font-size:26px;letter-spacing:.08em;color:#e2e2e8'); url.textContent = slot(sh, 'url', 'grittech.io/products/grit-studio/gritphoto/');
   const lic = el('div', '', 'margin-top:16px;font-size:20px;color:var(--dim)'); lic.textContent = slot(sh, 'licence', 'Free and open source · GPL-3.0');
   col.append(logoWrap, name, by, url, lic); root.appendChild(col);
   const hit = m.hit !== undefined && m.hit > 6 && m.hit < durF ? m.hit : -1;

@@ -2,7 +2,7 @@
   "id": "gritphoto",
   "name": "GritPhoto",
   "version": "1.99.1",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritphoto",
+  "repo": "https://grittech.io/products/grit-studio/gritphoto/",
   "kind": "Layered image editor",
   "title": "layered image compositing with local AI on your own machine",
   "summary": "GritPhoto is a layered image editor with selection, painting and retouching tools, 27 blend modes, adjustment layers, layer styles, PSD files, local generation and an MCP server with 134 tools.",
@@ -220,7 +220,7 @@
       "git",
       "Rust stable and the Tauri 2 system packages for the desktop build"
     ],
-    "install": "git clone https://github.com/zahranzarook/grit-studio.git\ncd gritphoto\n./gritphoto install\nWindows: gritphoto.bat install",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritphoto\n./gritphoto install\nWindows: gritphoto.bat install",
     "run": "./gritphoto boot\nWindows: gritphoto.bat boot",
     "desktop": "./build_app",
     "agents": "An MCP server with 134 tools and the gritphoto-driving skill; ./gritphoto agents install sets up Claude Code, Codex and Cursor.",

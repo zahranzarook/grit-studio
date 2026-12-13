@@ -9,7 +9,7 @@ GritCite works offline. From version 0.5.0 it can look a reference up by its ide
 3. **You hold the switches.** The whole network can be switched off, and so can each service. When a switch is off, the lookup fails with a plain sentence before any connection is opened, and nothing is added to the library.
 4. **Every call is logged** in a file in your data folder that you can read.
 
-Other limits: a call waits at most 10 seconds by default; an answer larger than 5 MB is refused; answers may be gzip-compressed; each service gets a polite minimum gap between two calls (one second unless the service asks for more), kept inside one running GritCite process. Every request carries the same `User-Agent`: `GritCite/VERSION (+https://github.com/zahranzarook/grit-studio/tree/main/gritcite)`.
+Other limits: a call waits at most 10 seconds by default; an answer larger than 5 MB is refused; answers may be gzip-compressed; each service gets a polite minimum gap between two calls (one second unless the service asks for more), kept inside one running GritCite process. Every request carries the same `User-Agent`: `GritCite/VERSION (+https://grittech.io/products/grit-studio/gritcite/)`.
 
 ## The contact address
 

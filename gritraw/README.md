@@ -123,7 +123,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer, Python 3.12 or newer, git. `ffmpeg` on the PATH for video export and slideshows.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritraw
 ./gritraw install     # engine (add --lite to skip the AI extra) and frontend
 ./gritraw boot        # web UI at http://localhost:5390

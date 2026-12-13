@@ -134,7 +134,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Go 1.26 or newer and Node.js 22 or newer.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd GritSpace
 ./form-md_oc_install   # installs Go modules and the web client's packages
 ./form-md              # server at http://127.0.0.1:8750, web client at http://127.0.0.1:5750

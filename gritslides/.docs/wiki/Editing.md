@@ -20,4 +20,4 @@ The editor is a title bar with ten menus (File, Edit, View, Insert, Format, Slid
 - **Names**: Save and Save As give the deck the file's name, and the tab, title bar, recent decks and Home change together. Home has a Back to decks button (Alt+Left).
 - **Follow agent**: a switch in the status bar, left of Notes (Alt+Shift+F, off by default). When it is on, the editor goes to the slide an agent is working on.
 
-Every key is in the [manual's shortcut table](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/MANUAL.md#keyboard-shortcuts) and in the app under Help > Keyboard Shortcuts (Mod+/). What is not built yet (master editing, animation authoring, table cell typing, crop handles) is listed in [PARITY.md](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/PARITY.md).
+Every key is in the [manual's shortcut table](https://grittech.io/products/grit-studio/gritslides/) and in the app under Help > Keyboard Shortcuts (Mod+/). What is not built yet (master editing, animation authoring, table cell typing, crop handles) is listed in [PARITY.md](https://grittech.io/products/grit-studio/gritslides/).

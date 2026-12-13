@@ -2,7 +2,7 @@
   "id": "gritfx",
   "name": "GritFX",
   "version": "0.52.7",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritfx",
+  "repo": "https://grittech.io/products/grit-studio/gritfx/",
   "kind": "Motion graphics and VFX compositor",
   "title": "motion graphics and visual effects compositing on your own machine",
   "summary": "GritFX is a motion graphics and VFX compositor with 306 effects, a Rust engine, OpenFX and WebAssembly plug-ins, tracking, roto and a Render Queue.",

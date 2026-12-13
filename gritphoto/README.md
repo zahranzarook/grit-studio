@@ -125,7 +125,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer, Python 3.10 or newer and git. The desktop shell also needs Rust and the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritphoto
 ./gritphoto install   # installs the engine, the local-model runtime and the frontend
 ./gritphoto boot      # web UI at http://localhost:5190

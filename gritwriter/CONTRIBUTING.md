@@ -81,7 +81,7 @@ Only the maintainers push to `main`. Everyone else forks the repository and open
 
 A release is a version, and only the maintainers make one: the version is bumped on
 `main` with a `release: x.y.z` commit, and every platform is built and published from
-[FormCompiler](https://github.com/zahranzarook/grit-studio), which releases a commit
+[FormCompiler](https://grittech.io/products/grit-studio/), which releases a commit
 only when CI passed on that exact commit. No pull request here starts a release, and
 packaging stays in FormCompiler.
 

@@ -8,7 +8,7 @@ SERVICE = {
     "label": "Journal Folder (example)",
     "version": "1.0.0",
     "author": "gritraw",
-    "url": "https://github.com/zahranzarook/grit-studio/blob/main/gritraw/docs/plugins/journal_folder.py",
+    "url": "https://grittech.io/products/grit-studio/gritraw/",
     "description": "Example plug-in: copies published photos into a folder, keeps an index.json of titles and keywords, and stores comments beside it.",
     "help": "Copy this file into the Plugins folder, then press Reload in the Plug-in Manager.",
     "comments": True,

@@ -15,7 +15,7 @@ Three cuts (a 2:19 master, 67 seconds and 26 seconds), each cut to all four of y
 | Logo | The repo mark in the previz end card | The app's paint-roller tile (frontend/public/favicon.svg) |
 | Opener | Keep "Photon Studio is dead" | Kept as is |
 
-Defaults I took, cheap to change: the end card URL is github.com/zahranzarook/grit-studio/tree/main/gritphoto (the README's clone URL), and the agent's brief stays the astronaut poster.
+Defaults I took, cheap to change: the end card URL is grittech.io/products/grit-studio/gritphoto/ (the README's clone URL), and the agent's brief stays the astronaut poster.
 
 ## 2. The reference film
 
@@ -139,7 +139,7 @@ Previz, built from real gritphoto captures and your assets (not final art; toast
 | A7 | 2:04 | 4.0 s | Payoff | "1:1, Instagram" / "16:9, X" / "9:16, Stories" | The three exports fan out |
 | E1 | 2:08 | 4.0 s | Where it runs | "Runs where you work." Open question 1 | Dip to black, 9 frames |
 | E2 | 2:12 | 2.0 s | Price | "Free. Open source." | Dip to black, 9 frames |
-| E3 | 2:14 | 5.0 s | End card | The paint-roller mark, "gritphoto", "by NodeMode", github.com/zahranzarook/grit-studio/tree/main/gritphoto | Holds; the mark pulses on the last hit at 2:16 |
+| E3 | 2:14 | 5.0 s | End card | The paint-roller mark, "gritphoto", "by NodeMode", grittech.io/products/grit-studio/gritphoto/ | Holds; the mark pulses on the last hit at 2:16 |
 
 The same master on each track:
 

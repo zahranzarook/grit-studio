@@ -140,7 +140,7 @@ def font_sections() -> List[Section]:
 def binary_sections() -> List[Section]:
     release = notices_other.ffmpeg_release(REPO)
     ffmpeg = Section("binary", "ffmpeg", release, "LGPL-2.1-or-later",
-                     f"https://github.com/zahranzarook/grit-binaries/releases/tag/ffmpeg-{release}",
+                     f"https://grittech.io/products/grit-studio/",
                      notices_other.ffmpeg_files(REPO), NOTES["ffmpeg"])
     spec = notices_other.tools(REPO)["openh264"]
     cisco = Section("binary", "openh264", spec["tag"], spec["licence"], "https://www.openh264.org/",

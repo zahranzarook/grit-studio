@@ -2,7 +2,7 @@
   "id": "gritpdf",
   "name": "GritPDF",
   "version": "0.57.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritpdf",
+  "repo": "https://grittech.io/products/grit-studio/gritpdf/",
   "kind": "PDF editor",
   "title": "PDF editing that stays on your computer",
   "summary": "GritPDF is a free, open-source PDF editor that runs on your computer, with in-place text editing, redaction, OCR, signing, forms and an agent dock.",

@@ -155,7 +155,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Python 3.12 or newer and Node 20.19 or newer.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritwriter
 ./gritwriter_oc_install      # backend venv and frontend packages
 ./gritwriter                 # engine on 127.0.0.1:8210, web UI at http://localhost:5210

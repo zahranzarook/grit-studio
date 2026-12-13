@@ -7,7 +7,7 @@ Node 22.12 or newer and Python 3.12 or newer. Rust and the Tauri toolchain are n
 ## Install and boot
 
 ```sh
-git clone https://github.com/zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritbricks
 ./gritbricks_oc_install    # the engine's venv and the window's packages
 ./gritbricks               # the engine and the window together

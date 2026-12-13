@@ -12,7 +12,7 @@
 
 **Documents**
 
-- [Manual](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/MANUAL.md)
-- [Format](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/FORMAT.md)
-- [Parity](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/docs/PARITY.md)
-- [README](https://github.com/zahranzarook/grit-studio/blob/main/gritslides/README.md)
+- [Manual](https://grittech.io/products/grit-studio/gritslides/)
+- [Format](https://grittech.io/products/grit-studio/gritslides/)
+- [Parity](https://grittech.io/products/grit-studio/gritslides/)
+- [README](https://grittech.io/products/grit-studio/gritslides/)

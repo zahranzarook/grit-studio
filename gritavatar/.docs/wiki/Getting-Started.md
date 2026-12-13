@@ -3,7 +3,7 @@
 **Requires:** Node 22.12 or newer, Python 3.12 or newer, git, and Rust through rustup (the character module is built from source; `native/favatar-core/rust-toolchain.toml` picks the version). The desktop shell also needs the Tauri 2 system packages.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritavatar
 ./gritavatar install     # the engine's venv, the character module, the window's packages and the local voice
 ./gritavatar boot        # the engine on 127.0.0.1:8420 and the window at http://localhost:6320

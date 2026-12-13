@@ -1,6 +1,6 @@
 # Command Line
 
-From 0.7.0 four commands work on whole files of structures without the window (and from 0.11.0 `./gritchem db` works on databases, and from 0.12.0 `./gritchem edit-live` opens a live structure in the running GritChem, both below): convert between formats, convert a folder, write properties to a CSV file and draw every record as a picture. They run from the source tree with the engine's Python; the full reference with timings is [`docs/CLI.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/CLI.md).
+From 0.7.0 four commands work on whole files of structures without the window (and from 0.11.0 `./gritchem db` works on databases, and from 0.12.0 `./gritchem edit-live` opens a live structure in the running GritChem, both below): convert between formats, convert a folder, write properties to a CSV file and draw every record as a picture. They run from the source tree with the engine's Python; the full reference with timings is [`docs/CLI.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## The four commands
 

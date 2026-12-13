@@ -47,8 +47,8 @@ def tampered(world):
 
 def test_the_new_address_is_tried_first_and_the_old_one_second():
     first, second = ffmpeg_fetch.sources()
-    assert "/zahranzarook/grit-binaries/releases/download/" in first
-    assert "dl.grittech.io/binaries/releases/download/" in second
+    assert "dl.grittech.io/binaries/releases/download/" in first
+    assert "pay.grittech.io/dl/binaries/releases/download/" in second
     assert first.rsplit("/", 2)[1:] == second.rsplit("/", 2)[1:]
 
 

@@ -21,5 +21,5 @@ pub fn text(resource_dir: Option<&Path>) -> Result<String, String> {
             return Ok(text);
         }
     }
-    Err(format!("{FILE_NAME} was not found beside GritConnect; the same texts are at https://github.com/zahranzarook/grit-studio/tree/main/gritconnect"))
+    Err(format!("{FILE_NAME} was not found beside GritConnect; the same texts are at https://grittech.io/products/grit-studio/gritconnect/"))
 }

@@ -190,7 +190,7 @@ Returns: `Wrote /path/file.pptx (70 KB, 9 slides).` or `Exported 9 slides as PDF
 - asTemplate: boolean, save it as a reusable template instead
 Returns: `Opened d_... · N slides` with the outline and import notes, or `Saved template id (21 layouts: ...)`.
 
-PDF editing lives in gritpdf (github.com/zahranzarook/grit-studio/tree/main/gritpdf); gritslides has no pdf tool. A PDF reaches a deck through `ingest`, and export_deck writes a deck as PDF.
+PDF editing lives in gritpdf (grittech.io/products/grit-studio/gritpdf/); gritslides has no pdf tool. A PDF reaches a deck through `ingest`, and export_deck writes a deck as PDF.
 
 ## Extensions
 

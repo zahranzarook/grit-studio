@@ -124,7 +124,7 @@ Want to contribute or try the latest code? Run it straight from this repo.
 **Requires:** Rust (stable), Node 20.19+, and on Linux WebKitGTK 4.1 for the window (the installer prints the packages).
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritskills
 ./gritskills_oc_install   # checks tools, installs the window packages, fetches the Rust crates
 ./gritskills              # starts the interface on localhost:5630 and opens the desktop window

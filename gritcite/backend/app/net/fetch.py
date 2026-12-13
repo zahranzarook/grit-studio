@@ -14,7 +14,7 @@ from app.net import calllog, pace, services, switches, tls
 from app.net.errors import NetworkError, NetworkOff, RemoteNotFound
 from app.store.errors import Invalid, NotFound
 
-USER_AGENT = f"{APP_TITLE}/{VERSION} (+https://github.com/zahranzarook/grit-studio/tree/main/gritcite)"
+USER_AGENT = f"{APP_TITLE}/{VERSION} (+https://grittech.io/products/grit-studio/gritcite/)"
 MAX_BYTES = 5 * 1024 * 1024
 CHUNK = 1024 * 1024
 MAX_REDIRECTS = 3
@@ -35,7 +35,7 @@ def user_agent() -> str:
     contact = switches.contact()
     if not contact:
         return USER_AGENT
-    return f"{APP_TITLE}/{VERSION} (+https://github.com/zahranzarook/grit-studio/tree/main/gritcite; mailto:{contact})"
+    return f"{APP_TITLE}/{VERSION} (+https://grittech.io/products/grit-studio/gritcite/; mailto:{contact})"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

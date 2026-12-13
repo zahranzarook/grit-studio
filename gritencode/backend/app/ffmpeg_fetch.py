@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Callable
 
 SOURCES = (
-    "https://github.com/zahranzarook/grit-binaries/releases/download",
     "https://dl.grittech.io/binaries/releases/download",
+    "https://pay.grittech.io/dl/binaries/releases/download",
 )
 DOCUMENTS = ("LGPL-2.1.txt", "THIRD-PARTY-NOTICES.txt", "README.md")
 

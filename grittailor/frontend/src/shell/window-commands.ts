@@ -32,7 +32,7 @@ export interface WindowCtx {
 export const SAMPLES: ReadonlyArray<readonly [string, string]> = [['tshirt', 'T-shirt'], ['skirt', 'A-line skirt'], ['dress', 'Sleeveless dress']];
 export const SAMPLE_BODIES: ReadonlyArray<readonly [string, string, string | null]> = [['current', 'Current body', null], ['female', 'MPFB2 Female', 'MPFB2 Female'], ['male', 'MPFB2 Male', 'MPFB2 Male']];
 
-const REPO = 'https://github.com/zahranzarook/grit-studio/tree/main/grittailor';
+const REPO = 'https://grittech.io/products/grit-studio/grittailor/';
 const inTauri = (): boolean => '__TAURI_INTERNALS__' in window;
 const isMac = /Mac/.test(navigator.platform);
 

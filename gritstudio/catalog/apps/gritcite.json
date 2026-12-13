@@ -2,7 +2,7 @@
   "id": "gritcite",
   "name": "GritCite",
   "version": "0.15.0",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritcite",
+  "repo": "https://grittech.io/products/grit-studio/gritcite/",
   "kind": "Research library",
   "title": "collect sources, organize them and cite them from the app you are writing in",
   "summary": "Grit Studio's personal research library: collect sources, organize them and cite them from the app you are writing in, from Grit Studio; agents use it over MCP. Runs locally, no account. Free and open-source under GPL-3.0.",
@@ -166,7 +166,7 @@
       "Node 22",
       "Rust, only when no prebuilt citation style engine fits your platform, and for the desktop shell with the Tauri 2 system packages"
     ],
-    "install": "git clone git@github.com:zahranzarook/grit-studio.git\ncd gritcite\n./gritcite install\nWindows: gritcite.bat install",
+    "install": "# download the source zip from https://grittech.io/products/grit-studio/ and unzip it\ncd gritcite\n./gritcite install\nWindows: gritcite.bat install",
     "run": "./gritcite\nWindows: gritcite.bat",
     "desktop": "./gritcite desktop dev opens the desktop window instead of the browser.",
     "agents": "./gritcite mcp serves MCP on stdio, read-only unless started with --allow-write, and the running engine answers POST /mcp with a token. ./gritcite agents install registers it with Claude Code, Codex, Cursor and Antigravity; --dry-run shows what it would write.",

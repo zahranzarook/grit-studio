@@ -1,6 +1,6 @@
 # Clipboard
 
-From 0.7.0 Copy, Cut and Paste work on the drawing, between GritChem windows and with other programs, in several forms at once. The engine side of the text formats is in [`docs/FORMATS.md`](https://github.com/zahranzarook/grit-studio/blob/main/gritchem/docs/FORMATS.md).
+From 0.7.0 Copy, Cut and Paste work on the drawing, between GritChem windows and with other programs, in several forms at once. The engine side of the text formats is in [`docs/FORMATS.md`](https://grittech.io/products/grit-studio/gritchem/).
 
 ## Copy, Cut and Paste
 

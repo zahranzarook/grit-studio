@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://gritstudio.grittech.io/"><b>Download Grit Studio on grittech.io</b></a> ·
-  <a href="https://github.com/zahranzarook/grit-studio/releases/latest">Latest release</a> ·
+  <a href="https://grittech.io/products/grit-studio/">Latest release</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
 
@@ -82,7 +82,7 @@
 
 ## Extensions from form.ext-registry
 
-Extensions for the Grit apps that host them come from one place, [form.ext-registry](https://github.com/zahranzarook/grit-plugins-registry), where each is reviewed, built and signed. Grit Studio reads the registry's signed index and block list, checks them with registry keys only (`core/registry_keys.txt`, plus `FORMEXT_REGISTRY_PUBKEY` for testing; the app catalogue's keys never verify extensions), and checks every package's SHA-256 and its publisher's signature before it installs. Each extension shows Verified and links its source in the registry. A blocked extension cannot be installed, and an installed one is turned off with a notice naming the reason. Until the owners add the registry key, a build refuses the index with "this build trusts no registry key yet"; while the registry is private, the page says "the registry is private or unreachable". Make an extension opens GritPlugins. See [Extensions Troubleshooting](.docs/wiki/Extensions-Troubleshooting.md).
+Extensions for the Grit apps that host them come from one place, [form.ext-registry](https://grittech.io/products/grit-studio/gritplugins/), where each is reviewed, built and signed. Grit Studio reads the registry's signed index and block list, checks them with registry keys only (`core/registry_keys.txt`, plus `FORMEXT_REGISTRY_PUBKEY` for testing; the app catalogue's keys never verify extensions), and checks every package's SHA-256 and its publisher's signature before it installs. Each extension shows Verified and links its source in the registry. A blocked extension cannot be installed, and an installed one is turned off with a notice naming the reason. Until the owners add the registry key, a build refuses the index with "this build trusts no registry key yet"; while the registry is private, the page says "the registry is private or unreachable". Make an extension opens GritPlugins. See [Extensions Troubleshooting](.docs/wiki/Extensions-Troubleshooting.md).
 
 ## What Grit Studio keeps and sends
 
@@ -154,7 +154,7 @@ Prefer it in your browser, or want to contribute? Run the web UI straight from t
 **Requires:** Node 20.19 or newer, Rust stable, git. On Linux the window also needs WebKitGTK 4.1 and `libdbus-1-dev`.
 
 ```sh
-git clone git@github.com:zahranzarook/grit-studio.git
+# download the source zip from https://grittech.io/products/grit-studio/ and unzip it
 cd gritstudio/frontend
 npm ci              # installs the interface
 npm run dev         # web UI at http://localhost:3250, on the sample catalogue

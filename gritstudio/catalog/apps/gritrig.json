@@ -2,7 +2,7 @@
   "id": "gritrig",
   "name": "GritRig",
   "version": "0.13.2",
-  "repo": "https://github.com/zahranzarook/grit-studio/tree/main/gritrig",
+  "repo": "https://grittech.io/products/grit-studio/gritrig/",
   "kind": "Character rigging studio",
   "title": "skeleton, skin, controls, face and retargeting from any mesh",
   "summary": "GritRig is a rigging studio for 3D characters: skeleton, skin, controls, face and retargeting from any mesh, on your own computer. Agents rig over MCP.",

@@ -88,7 +88,7 @@ const params = new URLSearchParams(window.location.search);
 const sampleTutorial = {
   id: "gritcut-first-cut", product: "gritcut", title: "Make your first cut", summary: "A sample of an app's tutorial from the tutorial index: import a clip, trim it and export.", minutes: 5, level: "beginner",
   steps: [
-    { title: "Import a clip", body: "Sample step from the browser preview.", route: null, url: "https://github.com/zahranzarook/grit-studio/tree/main/gritcut#readme" },
+    { title: "Import a clip", body: "Sample step from the browser preview.", route: null, url: "https://grittech.io/products/grit-studio/" },
     { title: "Trim it", body: "Sample step from the browser preview.", route: null, url: null },
     { title: "Export", body: "Sample step from the browser preview.", route: null, url: null },
   ],
@@ -188,7 +188,7 @@ for (const seed of (new URLSearchParams(window.location.search).get("installed")
 }
 
 const extInstalled = new Map<string, InstalledExtension>();
-const REGISTRY_INDEX = "https://github.com/zahranzarook/grit-plugins-registry/releases/download/index/extensions.json";
+const REGISTRY_INDEX = "https://dl.grittech.io/plugins/releases/download/index/extensions.json";
 const blockedFor = (blocked: ExtensionBlocked[], id: string, version: string) => blocked.find((b) => b.id === id && (b.versions.length === 0 || b.versions.includes("*") || b.versions.includes(version)))?.reason;
 const readIndex = async (): Promise<ExtensionIndex> => {
   const search = new URLSearchParams(window.location.search);
