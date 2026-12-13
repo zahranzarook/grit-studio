@@ -122,7 +122,8 @@ def build(gid: str, platform: str) -> None:
     app = ROOT / gid
     env = dict(os.environ)
     # Linux: ask for both a .deb and an AppImage (apps read <GID>_BUNDLES; some also take --bundles).
-    env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
+    if platform == "linux":
+        env[f"{gid.upper()}_BUNDLES"] = "deb,appimage"
     env.setdefault("CI", "true")
     use_python(app, platform, env)
     for k in [k for k, v in env.items() if k.startswith("APPLE_") and not v.strip()]:
@@ -131,14 +132,14 @@ def build(gid: str, platform: str) -> None:
     if platform == "windows":
         lf = launcher(app, True)
         if (app / "build_app.bat").exists():
-            run(["cmd", "/c", "build_app.bat"], app, env)
+            run(["cmd", "/c", "build_app.bat"], app, env, check=False)
         elif (app / "build_windows_app.ps1").exists():
-            run(["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build_windows_app.ps1"], app, env)
+            run(["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build_windows_app.ps1"], app, env, check=False)
         elif (app / "setup" / "build_windows_app.bat").exists():
-            run(["cmd", "/c", "setup\\build_windows_app.bat"], app, env)
+            run(["cmd", "/c", "setup\\build_windows_app.bat"], app, env, check=False)
         elif lf is not None:
             run(["cmd", "/c", lf.name, "install-desktop"], app, env, check=False)
-            run(["cmd", "/c", lf.name, "desktop", "build"], app, env)
+            run(["cmd", "/c", lf.name, "desktop", "build"], app, env, check=False)
         return
     script = app / "build_app"
     if script.exists():
@@ -148,12 +149,12 @@ def build(gid: str, platform: str) -> None:
                 args.append(flag)
         if platform == "linux" and accepts(script, "--bundles"):
             args += ["--bundles", "deb,appimage"]
-        run(["bash", *args], app, env)
+        run(["bash", *args], app, env, check=False)
     else:
         lf = launcher(app, False)
         name = lf.name if lf else gid
         run(["bash", f"./{name}", "install-desktop"], app, env, check=False)
-        run(["bash", f"./{name}", "desktop", "build"], app, env)
+        run(["bash", f"./{name}", "desktop", "build"], app, env, check=False)
 
 
 def bundle_dirs(gid: str) -> list[Path]:
@@ -230,7 +231,10 @@ def main() -> None:
     build(gid, platform)
     files = collect(gid, platform, start)
     if not files:
-        say("the build finished but no installer was found")
+        say("no installer was made; the end of the app's own build log follows")
+        for log in sorted((ROOT / gid).rglob("build*.log"))[:3]:
+            say(f"--- {log.relative_to(ROOT)}")
+            print("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-80:]), flush=True)
         sys.exit(1)
     (ROOT / "out" / gid / "version.txt").write_text(version_of(ROOT / gid), encoding="utf-8")
     for f in files:

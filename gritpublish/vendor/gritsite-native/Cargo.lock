@@ -53,43 +53,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "formweb-core"
-version = "0.27.0"
-dependencies = [
- "formweb-engine",
- "formweb-export",
- "formweb-model",
- "serde_json",
-]
-
-[[package]]
-name = "formweb-engine"
-version = "0.27.0"
-dependencies = [
- "formweb-model",
- "getrandom",
- "serde_json",
-]
-
-[[package]]
-name = "formweb-export"
-version = "0.27.0"
-dependencies = [
- "formweb-model",
- "serde_json",
- "sha2",
-]
-
-[[package]]
-name = "formweb-model"
-version = "0.27.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
-]
-
-[[package]]
 name = "getrandom"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -98,6 +61,43 @@ dependencies = [
  "cfg-if",
  "libc",
  "r-efi",
+]
+
+[[package]]
+name = "gritsite-core"
+version = "0.44.0"
+dependencies = [
+ "gritsite-engine",
+ "gritsite-export",
+ "gritsite-model",
+ "serde_json",
+]
+
+[[package]]
+name = "gritsite-engine"
+version = "0.44.0"
+dependencies = [
+ "getrandom",
+ "gritsite-model",
+ "serde_json",
+]
+
+[[package]]
+name = "gritsite-export"
+version = "0.44.0"
+dependencies = [
+ "gritsite-model",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "gritsite-model"
+version = "0.44.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]

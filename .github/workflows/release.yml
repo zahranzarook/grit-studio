@@ -118,6 +118,9 @@ jobs:
                    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev; do
             sudo apt-get install -y "$p" >/dev/null 2>&1 && echo "added $p" || echo "::warning::could not install $p"
           done
+      - name: macOS libraries some apps link
+        if: matrix.platform == 'mac'
+        run: brew install libsndfile portaudio lilv || true
       - name: Build ${{ matrix.app }}
         shell: bash
         run: python3 tools/release_build.py "${{ matrix.app }}" "${{ matrix.platform }}"
